@@ -257,7 +257,7 @@
   .add select{
     flex:0 0 auto;height:46px;border-radius:13px;border:1px solid var(--line);
     background:#fff;padding:0 6px;font-size:12px;color:var(--ink2);
-    max-width:96px;
+    min-width:64px;max-width:96px;
   }
   .add button{
     flex:0 0 auto;width:46px;height:46px;border-radius:13px;border:0;
@@ -1039,7 +1039,7 @@
       }, {once:true});
     }
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, actionLabel ? 5200 : 1900);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, actionLabel ? 9000 : 2200);
   }
 
   /* ── editor ── */
@@ -1340,7 +1340,7 @@
     if(kind === 'todo'){
       toast('할 일을 추가했어요');
     } else {
-      toast((kind === 'exhibition' ? '전시' : kind === 'wedding' ? '웨딩' : '메모') + '를 추가했어요', '상세 입력', function(){
+      toast((kind === 'exhibition' ? '전시 프로젝트를 추가했어요' : kind === 'wedding' ? '웨딩 프로젝트를 추가했어요' : '메모를 추가했어요'), '상세 입력', function(){
         openEditor(kind, id);
       });
     }
