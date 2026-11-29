@@ -249,14 +249,14 @@
   .add{display:flex;gap:8px;margin-top:12px}
   .add input{
     flex:1;min-width:0;height:46px;border-radius:13px;border:1px solid var(--line);
-    background:#fff;padding:0 13px;font-size:14px;color:var(--ink);
+    background:#fff;padding:0 13px;font-size:16px;color:var(--ink);
     box-shadow:inset 0 1px 2px rgba(80,60,30,.03);
   }
   .add input::placeholder{color:#a89d8c}
   .add input:focus{outline:2px solid rgba(150,116,63,.3);outline-offset:1px;border-color:var(--gold2)}
   .add select{
     flex:0 0 auto;height:46px;border-radius:13px;border:1px solid var(--line);
-    background:#fff;padding:0 6px;font-size:12px;color:var(--ink2);
+    background:#fff;padding:0 6px;font-size:16px;color:var(--ink2);
     min-width:64px;max-width:96px;
   }
   .add button{
@@ -412,7 +412,7 @@
   }
   .field input,.field select,.field textarea{
     width:100%;border:1px solid #e4d9c6;background:#fff;border-radius:12px;
-    padding:11px 12px;font-size:14.5px;color:var(--ink);line-height:1.4;
+    padding:11px 12px;font-size:16px;color:var(--ink);line-height:1.4;
   }
   .field input,.field select{height:46px}
   .field textarea{min-height:92px;resize:vertical;line-height:1.55}
@@ -1165,8 +1165,11 @@
         item.date = validDate(data.get('date'));
       }
       item.done = data.get('done') === 'on';
-      if(item.done) item.stage = '종료';
-      if(item.stage === '종료') item.done = true;
+      if(item.done){
+        item.stage = '종료';
+      } else if(item.stage === '종료'){
+        item.stage = kind === 'exhibition' ? '운영' : '준비';
+      }
     } else if(kind === 'todo'){
       item.text = clean(data.get('text'), 110);
       if(!item.text){
@@ -1338,8 +1341,10 @@
     input.value = '';
     input.focus();
     if(kind === 'todo'){
+      setFilter('todo', 'all');
       toast('할 일을 추가했어요');
     } else {
+      if(kind === 'news') setFilter('news', 'all');
       toast((kind === 'exhibition' ? '전시 프로젝트를 추가했어요' : kind === 'wedding' ? '웨딩 프로젝트를 추가했어요' : '메모를 추가했어요'), '상세 입력', function(){
         openEditor(kind, id);
       });
