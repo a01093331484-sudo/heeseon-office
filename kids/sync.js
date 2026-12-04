@@ -98,6 +98,7 @@
     var pollTimer = null;
     var lastSyncAt = 0;
     var realtimeClient = null;
+    var info = { pulls: 0, applies: 0, pushes: 0, errors: 0, rowAt: null, local: "", remote: "" };
 
     function paint() {
       if (!badge) return;
@@ -114,8 +115,8 @@
 
     function applyDoc(doc, src) {
       applying = true;
-      try { opts.apply(doc, src); }
-      catch (e) { try { console.warn("[kids-sync] apply 실패", e); } catch (_) {} }
+      try { opts.apply(doc, src); info.applies++; }
+      catch (e) { info.errors++; try { console.warn("[kids-sync] apply 실패", e); } catch (_) {} }
       applying = false;
     }
 
@@ -127,6 +128,8 @@
       try { merged = opts.merge(remote || {}, local) || local; }
       catch (e) { merged = local; }
       var remoteJson = J(remote);
+      info.local = J(local);
+      info.remote = remoteJson;
       if (J(merged) !== J(local)) applyDoc(merged, src || "remote");
       if (J(merged) !== remoteJson) queuePush(200);
       lastSyncAt = Date.now();
@@ -156,11 +159,13 @@
         })
         .then(function (rows) {
           connected = true;
+          info.pulls++;
           clearRetry();
           setMode(rtOk ? "live" : "poll");
           if (!Array.isArray(rows)) return;
           if (!rows.length) { queuePush(80); return; }        // 아직 행이 없으면 로컬 값을 최초 업로드
           var row = rows[0] || {};
+          info.rowAt = row.updated_at || null;
           if (row && row.data) consider(row.data, src || "remote");
         })
         .catch(function (err) {
@@ -195,7 +200,7 @@
         body: J([{ id: docId, data: doc, updated_at: new Date().toISOString() }]),
         prefer: "resolution=merge-duplicates,return=minimal"
       }).then(function (r) {
-        if (r.ok) { lastPushJson = dataJson; lastSyncAt = Date.now(); return; }
+        if (r.ok) { lastPushJson = dataJson; lastSyncAt = Date.now(); info.pushes++; return; }
         if (r.status === 401 || r.status === 403 || r.status === 404) {
           connected = false; setMode("local"); scheduleRetry();
         }
@@ -275,6 +280,7 @@
       isApplying: function () { return applying; },
       mode: function () { return mode; },
       lastSyncAt: function () { return lastSyncAt; },
+      info: function () { return info; },
       docId: docId
     };
     if (opts.autostart !== false) {
