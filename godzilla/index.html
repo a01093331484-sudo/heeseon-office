@@ -1543,6 +1543,8 @@
         }
       });
       if(changed) writeDel(del);
+      // 화면은 state.data 를 보므로, 저장한 내용을 state 에도 다시 읽어 넣는다
+      state.data = { yeha: readAll("yeha"), yuha: readAll("yuha") };
       try{ renderGrid(); renderReviews(); paintHud(); }catch(e){}
     }
     function trackKey(k){ return /^gm_(yeha|yuha)_\d\d$/.test(k) || k === "gm_del"; }
