@@ -32,6 +32,24 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
   function J(v) { try { return JSON.stringify(v); } catch (e) { return ""; } }
+  /* 키 순서가 달라도 같은 내용이면 같게 보이도록 정렬해 비교한다
+     (jsonb 는 키 순서를 보존하지 않으므로, 이게 없으면 5초마다 쓸데없이 다시 올리게 된다) */
+  function canon(v) {
+    if (v === null || v === undefined) return "null";
+    if (typeof v !== "object") return JSON.stringify(v);
+    if (Array.isArray(v)) {
+      var out = [];
+      for (var i = 0; i < v.length; i++) out.push(canon(v[i]));
+      return "[" + out.join(",") + "]";
+    }
+    var keys = Object.keys(v).sort();
+    var parts = [];
+    for (var k = 0; k < keys.length; k++) {
+      if (v[keys[k]] === undefined) continue;
+      parts.push(JSON.stringify(keys[k]) + ":" + canon(v[keys[k]]));
+    }
+    return "{" + parts.join(",") + "}";
+  }
   function N(v, d) { var n = Number(v); return isFinite(n) ? n : (d || 0); }
 
   function api(path, opt) {
@@ -127,11 +145,11 @@
       var merged;
       try { merged = opts.merge(remote || {}, local) || local; }
       catch (e) { merged = local; }
-      var remoteJson = J(remote);
+      var remoteJson = canon(remote);
       info.local = J(local);
       info.remote = remoteJson;
-      if (J(merged) !== J(local)) applyDoc(merged, src || "remote");
-      if (J(merged) !== remoteJson) queuePush(200);
+      if (canon(merged) !== canon(local)) applyDoc(merged, src || "remote");
+      if (canon(merged) !== remoteJson) queuePush(200);
       lastSyncAt = Date.now();
     }
 
@@ -192,7 +210,7 @@
       if (pushBusy) { pushAgain = true; return; }
       var doc = snapshot();
       if (!doc) return;
-      var dataJson = J(doc);
+      var dataJson = canon(doc);
       if (dataJson === lastPushJson) return;
       pushBusy = true;
       api("/" + TABLE + "?on_conflict=id", {
