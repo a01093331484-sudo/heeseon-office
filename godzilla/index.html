@@ -600,6 +600,18 @@
   }
   .toast.on{opacity:1; transform:translate(-50%,0)}
 
+  /* ---------- sync badge ---------- */
+  .sync-badge{
+    display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:99px;
+    font-size:10px; font-weight:800; letter-spacing:.01em; white-space:nowrap;
+    color:#8ea4c2; background:rgba(10,18,31,.82); border:1px solid rgba(148,163,184,.3);
+    transition:color .3s, border-color .3s, background .3s;
+  }
+  .sync-badge.live{ color:#a7f3ce; background:rgba(6,38,26,.82); border-color:rgba(52,211,153,.6); }
+  .sync-badge.poll{ color:#bae6fd; background:rgba(8,42,66,.82); border-color:rgba(56,189,248,.6); }
+  .sync-badge.local{ color:#8ea4c2; }
+  .sync-badge.connecting{ color:#fde68a; background:rgba(41,32,8,.75); border-color:rgba(251,191,36,.5); }
+
   @media (min-width:420px){
     .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
@@ -626,9 +638,12 @@
   <section class="hero" id="hero" aria-label="고질라 레고 3D 쇼케이스">
     <div class="topbar">
       <div class="stage-label">BOSS STAGE</div>
-      <button class="snd" id="snd" aria-pressed="false" aria-label="배경음악 켜기">
-        <span class="snd-ico" id="snd-ico">🔇</span><span id="snd-txt">사운드 OFF</span>
-      </button>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="sync-badge connecting" id="syncBadge" title="두 태블릿 기록을 맞추는 중">🟡 연결 중</span>
+        <button class="snd" id="snd" aria-pressed="false" aria-label="배경음악 켜기">
+          <span class="snd-ico" id="snd-ico">🔇</span><span id="snd-txt">사운드 OFF</span>
+        </button>
+      </div>
     </div>
 
     <div class="scene" id="scene" aria-label="턴테이블 위에서 회전하는 고질라 레고. 좌우로 드래그하거나 탭하면 포효합니다.">
@@ -815,6 +830,8 @@
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
 
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../kids/sync.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1105,11 +1122,20 @@
       stars: draft.stars,
       score: draft.score,
       note: note,
-      at: new Date().toISOString().slice(0,10)
+      at: new Date().toISOString().slice(0,10),
+      t: Date.now()
     };
     try{
       localStorage.setItem(lkey(state.kid,n), JSON.stringify(entry));
     }catch(e){ toast("저장 공간이 부족해요"); return; }
+    // 지웠던 기록을 다시 저장하는 경우: 삭제 표시를 지운다
+    try{
+      var dm = JSON.parse(localStorage.getItem("gm_del") || "{}") || {};
+      if(dm[state.kid] && dm[state.kid][n]){
+        delete dm[state.kid][n];
+        localStorage.setItem("gm_del", JSON.stringify(dm));
+      }
+    }catch(e){}
 
     var before = totals();
     state.data[state.kid][n] = entry;
@@ -1121,6 +1147,7 @@
     renderGrid();
     renderReviews();
     paintHud(true);
+    syncTouch();
 
     // per-kid goal reached right now?
     var g = KIDS[state.kid].goal;
@@ -1147,11 +1174,19 @@
       return;
     }
     try{ localStorage.removeItem(lkey(state.kid,n)); }catch(e){}
+    // 다른 태블릿에도 지워진 것이 전해지도록 삭제 시각을 남긴다
+    try{
+      var delMap = JSON.parse(localStorage.getItem("gm_del") || "{}") || {};
+      delMap[state.kid] = delMap[state.kid] || {};
+      delMap[state.kid][n] = Date.now();
+      localStorage.setItem("gm_del", JSON.stringify(delMap));
+    }catch(e){}
     state.data[state.kid][n] = null;
     closeSheet();
     renderGrid();
     renderReviews();
     paintHud();
+    syncTouch();
     toast("기록을 지웠어요");
   });
 
@@ -1408,6 +1443,124 @@
     if(document.hidden){ try{ AUD.bgm.pause(); }catch(e){} }
     else if(soundOn){ startBgm(); }
   });
+
+  /* 공유 저장소로 바로 밀어넣기 (localStorage 감시가 막힌 브라우저 대비) */
+  function syncTouch(){
+    try{
+      var s = window.__godzillaSync;
+      if(s && s.isConnected()) s.touch(350);
+    }catch(e){}
+  }
+
+  /* ==================== 공유 저장소 (Supabase 실시간 연동) ==================== */
+  var SYNC = (function(){
+    if(!window.KidsSync) return null;
+    var lsGet = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+    var lsSet = function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} };
+    var lsDel = function(k){ try{ localStorage.removeItem(k); }catch(e){} };
+
+    function readDel(){
+      try{ var o = JSON.parse(lsGet("gm_del") || "{}"); return (o && typeof o === "object") ? o : {}; }catch(e){ return {}; }
+    }
+    function writeDel(o){ lsSet("gm_del", JSON.stringify(o || {})); }
+
+    function entryOf(kid,n){
+      var e = readEntry(kid,n);
+      if(!e) return null;
+      return {
+        read: !!e.read,
+        stars: Number(e.stars) || 0,
+        score: (typeof e.score === "number") ? e.score : 0,
+        note: e.note ? String(e.note) : "",
+        at: e.at || null,
+        t: Number(e.t) || (e.at ? (Date.parse(e.at) || 0) : 0)
+      };
+    }
+    function tombsOf(kid){
+      var d = readDel(), map = d[kid] || {}, out = {};
+      Object.keys(map).forEach(function(n){
+        var t = Number(map[n]) || 0;
+        if(t) out[n] = { x: 1, t: t };
+      });
+      return out;
+    }
+    function snapshot(){
+      var kids = {};
+      ["yeha","yuha"].forEach(function(kid){
+        var books = {}, tomb = tombsOf(kid);
+        for(var n=1;n<=20;n++){
+          var e = entryOf(kid,n), tb = tomb[n];
+          if(e) books[n] = (tb && tb.t > e.t) ? tb : e;
+          else if(tb) books[n] = tb;
+        }
+        kids[kid] = { name: KIDS[kid].name, goal: KIDS[kid].goal, books: books };
+      });
+      return { v:1, kids: kids };
+    }
+    function merge(remote, local){
+      var out = { v:1, kids:{} };
+      ["yeha","yuha"].forEach(function(kid){
+        var rb = (remote.kids && remote.kids[kid] && remote.kids[kid].books) || {};
+        var lb = (local.kids && local.kids[kid] && local.kids[kid].books) || {};
+        var books = {};
+        for(var n=1;n<=20;n++){
+          var r = rb[n], l = lb[n];
+          if(!r){ if(l) books[n] = l; continue; }
+          if(!l){ books[n] = r; continue; }
+          books[n] = ((Number(l.t)||0) >= (Number(r.t)||0)) ? l : r;
+        }
+        out.kids[kid] = { name: KIDS[kid].name, goal: KIDS[kid].goal, books: books };
+      });
+      return out;
+    }
+    function apply(doc){
+      if(!doc) return;
+      var del = readDel(), changed = false;
+      ["yeha","yuha"].forEach(function(kid){
+        var books = (doc.kids && doc.kids[kid] && doc.kids[kid].books) || {};
+        for(var n=1;n<=20;n++){
+          var e = books[n];
+          if(!e) continue;
+          var key = lkey(kid,n);
+          if(e.x){
+            lsDel(key);
+            if(!del[kid]) del[kid] = {};
+            del[kid][n] = Math.max(Number(del[kid][n])||0, Number(e.t)||0);
+            changed = true;
+          }else{
+            var next = {
+              read: !!e.read,
+              stars: Number(e.stars) || 0,
+              score: (typeof e.score === "number") ? e.score : 0,
+              note: e.note ? String(e.note) : "",
+              at: e.at || null,
+              t: Number(e.t) || 0
+            };
+            var cur = readEntry(kid,n);
+            if(JSON.stringify(next) !== (cur ? JSON.stringify(cur) : "")) lsSet(key, JSON.stringify(next));
+            if(del[kid] && del[kid][n]){ delete del[kid][n]; changed = true; }
+          }
+        }
+      });
+      if(changed) writeDel(del);
+      try{ renderGrid(); renderReviews(); paintHud(); }catch(e){}
+    }
+    function trackKey(k){ return /^gm_(yeha|yuha)_\d\d$/.test(k) || k === "gm_del"; }
+
+    var api = window.KidsSync.create({
+      docId: "godzilla_shared",
+      badge: "syncBadge",
+      snapshot: snapshot,
+      merge: merge,
+      apply: apply
+    });
+    window.__godzillaSync = api;
+    window.KidsSync.hookStorage(trackKey, function(){
+      if(api.isApplying()) return;
+      api.touch(400);
+    });
+    return api;
+  })();
 
   /* ---------------- boot ---------------- */
   /* 아이패드 바로가기: ?kid=yeha / ?kid=yuha 가 있으면 그 아이로 시작 (URL > sessionStorage) */

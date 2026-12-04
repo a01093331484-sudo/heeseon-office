@@ -605,6 +605,19 @@
   body { font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
   .brand-title, .evo-name { font-family: 'Jua', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', sans-serif; }
   button, input, select { font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
+
+  /* 공유 저장소 상태 표시 */
+  .sync-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    border: 1px solid #EADFC8; background: #FFFDF3; color: #8A7862;
+    transition: background .3s, color .3s, border-color .3s;
+  }
+  .sync-badge.live { background: #EAF9EF; border-color: #B9E7C9; color: #1F7A43; }
+  .sync-badge.poll { background: #EFF7FF; border-color: #C6E1F8; color: #1B5E8C; }
+  .sync-badge.local { background: #F7F4EC; border-color: #E7DFCE; color: #8A7862; }
+  .sync-badge.connecting { background: #FFF7E2; border-color: #F0DFAE; color: #8A6A1E; }
 </style>
 </head>
 <body>
@@ -632,6 +645,7 @@
       <button class="pill-btn star-pill" id="starBtn" type="button">⭐ <span id="starCount">0</span>개</button>
       <button class="pill-btn" id="bgmBtn" type="button" aria-pressed="false">🔇 BGM 꺼짐</button>
       <button class="pill-btn" id="openSettings" type="button">⚙️ 부모 설정</button>
+      <span class="sync-badge connecting" id="syncBadge" title="두 태블릿 기록을 맞추는 중">🟡 연결 중</span>
     </div>
   </header>
 
@@ -821,6 +835,8 @@
   </div>
 </div>
 
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../kids/sync.js"></script>
 <script>
 (function () {
   const CARDS = [
@@ -1077,6 +1093,7 @@
           localStorage.setItem(`pika_k${activeKid}_awarded_bonus`, getTodayKey());
           launchConfetti();
         }
+        syncTouch();
         renderTopbarNames();
         renderMissionsAndTrack();
         renderClockAndHeader();
@@ -1185,6 +1202,7 @@
     owned[toId] = (owned[toId] || 0) + 1;
     setCards(activeKid, owned);
     showEvoReveal(fromCard, toCard);
+    syncTouch();
     renderTopbarNames();
     renderGacha();
   }
@@ -1257,6 +1275,7 @@
     launchConfetti();
     if (isArceus || isMega) setTimeout(launchConfetti, 500);
     gachaBusy = false;
+    syncTouch();
     renderTopbarNames();
     renderGacha();
   }
@@ -1269,6 +1288,12 @@
   let p1CardId = "pika";
   let p2CardId = "pika";
   let battleState = null;
+  // 형제 실시간 배틀: 두 태블릿이 함께 보는 배틀 방
+  let sharedRoom = null;
+  let roomBid = null;
+  let roomRound = 0;
+  let roomMoves = { p1: null, p2: null };
+  let roomPokeAt = 0;
 
   function getBattleDaily() {
     const today = getTodayKey();
@@ -1288,6 +1313,57 @@
 
   function cardById(id) { return CARDS.find((c) => c.id === id) || CARDS[0]; }
 
+  /* ---------------- 공유 배틀 방 (두 태블릿 동시 관전) ---------------- */
+  function myDevId() { return window.KidsSync && KidsSync.DEV_ID ? KidsSync.DEV_ID : "device"; }
+
+  function buildRoom() {
+    return {
+      bid: roomBid,
+      at: Date.now(),
+      by: myDevId(),
+      mode: battleMode,
+      p1: { cardId: p1CardId, hp: battleState ? battleState.hp1 : 100, max: battleState ? battleState.max1 : 100 },
+      p2: { cardId: p2CardId, hp: battleState ? battleState.hp2 : 100, max: battleState ? battleState.max2 : 100 },
+      turn: battleState ? battleState.turn : 1,
+      round: roomRound,
+      moves: { p1: roomMoves.p1, p2: roomMoves.p2 },
+      log: (document.getElementById("battleLog") || {}).textContent || "",
+      over: !!(battleState && battleState.over)
+    };
+  }
+
+  function publishRoom() {
+    if (battleMode !== "pvp") { sharedRoom = null; return; }
+    sharedRoom = buildRoom();
+    if (SYNC && SYNC.isConnected()) SYNC.touch(260);
+  }
+
+  function adoptRoom(room) {
+    if (!room || !room.p1 || !room.p2) return;
+    sharedRoom = room;
+    if (room.by && room.by !== myDevId()) roomPokeAt = Date.now();
+    if (room.bid) roomBid = room.bid;
+    if (room.p1.cardId) p1CardId = room.p1.cardId;
+    if (room.p2.cardId) p2CardId = room.p2.cardId;
+    if (typeof room.round === "number" && room.round >= roomRound) roomRound = room.round;
+    if (room.moves) roomMoves = { p1: room.moves.p1, p2: room.moves.p2 };
+    if (battleMode !== "pvp" || battleBusy) return;
+    if (!battleState) {
+      battleState = {
+        hp1: room.p1.hp, max1: room.p1.max, hp2: room.p2.hp, max2: room.p2.max,
+        turn: room.turn || 1, move1: null, over: !!room.over
+      };
+    } else {
+      battleState.hp1 = room.p1.hp; battleState.max1 = room.p1.max;
+      battleState.hp2 = room.p2.hp; battleState.max2 = room.p2.max;
+      battleState.turn = room.turn || 1;
+      if (room.over) battleState.over = true;
+    }
+    if (battleState.turn === 2 && roomMoves.p1 !== null && roomMoves.p1 !== undefined) battleState.move1 = roomMoves.p1;
+    const logEl = document.getElementById("battleLog");
+    if (logEl && room.log) logEl.textContent = room.log;
+  }
+
   function initBattle() {
     const c1 = cardById(p1CardId);
     const c2 = cardById(p2CardId);
@@ -1302,6 +1378,11 @@
     if (battleState.over) {
       document.getElementById("battleLog").textContent = "오늘 배틀 2번을 모두 마쳤어요! 내일 다시 붙어요 ⚡";
     }
+    // 공유 배틀 방 새로 열기 (다른 태블릿도 이 방을 같이 본다)
+    roomBid = "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    roomRound = 0;
+    roomMoves = { p1: null, p2: null };
+    publishRoom();
     renderBattle();
   }
 
@@ -1401,7 +1482,10 @@
     } else if (battleBusy) {
       prompt.textContent = "전투 진행 중!! ⚡";
     } else if (battleMode === "pvp") {
-      prompt.textContent = battleState.turn === 1 ? `👦 ${s0.name} 차례! 기술을 고르세요` : `👦 ${s1.name} 차례! 기술을 고르세요`;
+      const live = roomPokeAt && Date.now() - roomPokeAt < 30000;
+      prompt.textContent = battleState.turn === 1
+        ? `👦 ${s0.name} 차례! 기술을 고르세요${live ? " · 형제 실시간 ⚡" : ""}`
+        : `👦 ${s1.name} 차례! 기술을 고르세요${live ? " · 형제 실시간 ⚡" : ""}`;
     } else {
       prompt.textContent = `👦 ${s0.name} 차례! 기술을 고르세요`;
     }
@@ -1460,6 +1544,13 @@
   }
 
   async function resolveRound(m1, m2) {
+    await resolveRoundCore(m1, m2);
+    roomRound += 1;
+    roomMoves = { p1: null, p2: null };
+    publishRoom();
+  }
+
+  async function resolveRoundCore(m1, m2) {
     battleBusy = true;
     renderBattle();
     const s0 = loadKidSettings(0);
@@ -1575,9 +1666,13 @@
         if (battleState.turn === 1) {
           battleState.move1 = mv;
           battleState.turn = 2;
+          roomMoves.p1 = mv;
           document.getElementById("battleLog").textContent = `👦 ${s0.name} 선택 완료! 이제 👦 ${s1.name}가 기술을 고르세요 👀`;
+          publishRoom();
           renderBattle();
         } else {
+          roomMoves.p2 = mv;
+          publishRoom();
           resolveRound(battleState.move1, mv);
         }
       }
@@ -1809,6 +1904,7 @@
     };
     localStorage.setItem(`pika_k${activeKid}_settings`, JSON.stringify(next));
     modal.classList.remove("open");
+    syncTouch();
     renderTopbarNames();
     renderClockAndHeader();
     renderMissionsAndTrack();
@@ -1820,17 +1916,176 @@
     localStorage.removeItem(`pika_k${activeKid}_awarded`);
     localStorage.removeItem(`pika_k${activeKid}_awarded_bonus`);
     modal.classList.remove("open");
+    syncTouch();
     renderMissionsAndTrack();
     renderClockAndHeader();
   });
 
   document.getElementById("giveStarBtn").addEventListener("click", () => {
     setStars(activeKid, getStars(activeKid) + 1);
+    syncTouch();
     renderTopbarNames();
     renderGacha();
   });
 
   document.getElementById("refreshWeather").addEventListener("click", loadWeather);
+
+  /* 공유 저장소로 바로 밀어넣기 (localStorage 감시가 막힌 브라우저 대비) */
+  function syncTouch() {
+    try {
+      const s = window.__pikaSync;
+      if (s && s.isConnected()) s.touch(350);
+    } catch (e) {}
+  }
+
+  /* ==================== 공유 저장소 (Supabase 실시간 연동) ==================== */
+  const SYNC = (function () {
+    if (!window.KidsSync) return null;
+    let meta = {};
+    try { meta = JSON.parse(localStorage.getItem("pika_sync_at") || "{}") || {}; } catch (e) { meta = {}; }
+    const saveMeta = () => { try { localStorage.setItem("pika_sync_at", JSON.stringify(meta)); } catch (e) {} };
+    const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+
+    function missionsOf(k) {
+      const m = {};
+      for (let i = 0; i < 7; i++) if (lsGet(`pika_k${k}_m${i}`) === "1") m[i] = 1;
+      return m;
+    }
+    // 처음 켜진 기기(기본값뿐)와 실제 기록이 있는 기기를 구분
+    function kidMeaningful(s) {
+      if (!s) return false;
+      if (Object.keys(s.missions || {}).length) return true;
+      if (s.awarded || s.awardedBonus) return true;
+      if ((Number(s.stars) || 0) !== 1) return true;
+      const cards = s.cards || {};
+      const keys = Object.keys(cards);
+      if (keys.length !== 1 || keys[0] !== "pika" || (Number(cards.pika) || 0) !== 1) return true;
+      return false;
+    }
+    function snapshot() {
+      const kids = {};
+      [0, 1].forEach((k) => {
+        kids[k] = {
+          stars: getStars(k),
+          cards: getCards(k),
+          settings: loadKidSettings(k),
+          date: lsGet(`pika_k${k}_date`),
+          missions: missionsOf(k),
+          awarded: lsGet(`pika_k${k}_awarded`),
+          awardedBonus: lsGet(`pika_k${k}_awarded_bonus`),
+          at: Number(meta[k]) || 0
+        };
+      });
+      let wins = { w0: 0, w1: 0 };
+      let daily = null;
+      try { const w = JSON.parse(lsGet("pika_battle_wins") || "{}"); if (w) wins = { w0: Number(w.w0) || 0, w1: Number(w.w1) || 0 }; } catch (e) {}
+      try { const d = JSON.parse(lsGet("pika_battle_daily") || "null"); if (d && d.date) daily = { date: d.date, count: Number(d.count) || 0 }; } catch (e) {}
+      return {
+        v: 1,
+        kids: kids,
+        battle: { daily: daily, wins: wins, room: sharedRoom || null, at: Number(meta.battle) || 0 }
+      };
+    }
+    function merge(remote, local) {
+      const out = { v: 1, kids: {}, battle: null };
+      [0, 1].forEach((k) => {
+        const r = (remote.kids || {})[k];
+        const l = (local.kids || {})[k];
+        let pick;
+        if (!r) pick = l;
+        else if (!l) pick = r;
+        else if (!kidMeaningful(r) && kidMeaningful(l)) pick = l;
+        else if (kidMeaningful(r) && !kidMeaningful(l)) pick = r;
+        else pick = (Number(l.at) || 0) > (Number(r.at) || 0) ? l : r;
+        out.kids[k] = pick ? JSON.parse(JSON.stringify(pick)) : null;
+      });
+      const rb = remote.battle || null;
+      const lb = local.battle || null;
+      if (!rb) out.battle = lb;
+      else if (!lb) out.battle = rb;
+      else {
+        let daily = null;
+        const da = rb.daily, db = lb.daily;
+        if (da && db) daily = da.date === db.date
+          ? { date: da.date, count: Math.max(Number(da.count) || 0, Number(db.count) || 0) }
+          : (da.date > db.date ? da : db);
+        else daily = da || db;
+        const wins = {
+          w0: Math.max(Number(rb.wins && rb.wins.w0) || 0, Number(lb.wins && lb.wins.w0) || 0),
+          w1: Math.max(Number(rb.wins && rb.wins.w1) || 0, Number(lb.wins && lb.wins.w1) || 0)
+        };
+        let room = null;
+        if (rb.room && lb.room) room = (Number(rb.room.at) || 0) > (Number(lb.room.at) || 0) ? rb.room : lb.room;
+        else room = rb.room || lb.room || null;
+        out.battle = { daily: daily, wins: wins, room: room, at: Math.max(Number(rb.at) || 0, Number(lb.at) || 0) };
+      }
+      return out;
+    }
+    function apply(doc) {
+      if (!doc) return;
+      const today = getTodayKey();
+      [0, 1].forEach((k) => {
+        const s = (doc.kids || {})[k];
+        if (!s) return;
+        if (typeof s.stars === "number") lsSet(`pika_k${k}_stars`, String(Math.max(0, s.stars)));
+        if (s.cards && typeof s.cards === "object") lsSet(`pika_k${k}_cards`, JSON.stringify(s.cards));
+        if (s.settings && typeof s.settings === "object") lsSet(`pika_k${k}_settings`, JSON.stringify(s.settings));
+        if (s.date) lsSet(`pika_k${k}_date`, s.date);
+        if (s.awarded) lsSet(`pika_k${k}_awarded`, s.awarded); else lsDel(`pika_k${k}_awarded`);
+        if (s.awardedBonus) lsSet(`pika_k${k}_awarded_bonus`, s.awardedBonus); else lsDel(`pika_k${k}_awarded_bonus`);
+        if (s.date === today) {
+          const m = s.missions || {};
+          for (let i = 0; i < 7; i++) {
+            if (m[i] === 1 || m[String(i)] === 1) lsSet(`pika_k${k}_m${i}`, "1");
+            else lsDel(`pika_k${k}_m${i}`);
+          }
+        }
+      });
+      const b = doc.battle;
+      if (b) {
+        if (b.daily && b.daily.date) lsSet("pika_battle_daily", JSON.stringify({ date: b.daily.date, count: Number(b.daily.count) || 0 }));
+        if (b.wins) lsSet("pika_battle_wins", JSON.stringify({ w0: Number(b.wins.w0) || 0, w1: Number(b.wins.w1) || 0 }));
+        if (b.room) adoptRoom(b.room);
+      }
+      refreshAll();
+    }
+    function refreshAll() {
+      try {
+        renderTopbarNames();
+        renderClockAndHeader();
+        renderMissionsAndTrack();
+        renderGacha();
+        const panel = document.getElementById("panel-battle");
+        if (panel && panel.classList.contains("active") && battleState) renderBattle();
+      } catch (e) {}
+    }
+    function sectionOf(key) {
+      const m = /^pika_k([01])_(stars|cards|settings|date|awarded|awarded_bonus|m[0-6])$/.exec(key);
+      if (m) return m[1];
+      if (key === "pika_battle_daily" || key === "pika_battle_wins") return "battle";
+      return null;
+    }
+
+    const api = window.KidsSync.create({
+      docId: "pikachu_shared",
+      badge: "syncBadge",
+      snapshot: snapshot,
+      merge: merge,
+      apply: apply
+    });
+    window.__pikaSync = api;
+    window.KidsSync.hookStorage((k) => !!sectionOf(k), (k) => {
+      if (api.isApplying()) return;
+      const sec = sectionOf(k);
+      if (!sec) return;
+      meta[sec] = Date.now();
+      saveMeta();
+      api.touch(400);
+    });
+    return api;
+  })();
 
   // BGM (mp3 through <audio> — iPhone plays it after a tap; AudioContext does not exist there)
   const bgmAudio = document.getElementById("bgmAudio");
