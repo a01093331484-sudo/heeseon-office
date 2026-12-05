@@ -1539,6 +1539,7 @@
     if (!battleState) { initBattle(); return; }
     renderDeckPicker();
     updateBattleModeButtons();
+    renderPairPick();
     const s1 = loadKidSettings(battleKid1);
     const s2 = loadKidSettings(battleKid2);
     const c1 = cardById(p1CardId);
