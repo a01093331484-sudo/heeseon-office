@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>mobile preview</title>
-<style>html,body{margin:0;padding:0;background:#ffffff}iframe{display:block;width:390px;height:844px;border:0}</style>
+<style>html,body{margin:0;padding:0;background:#ffffff}iframe{display:block;border:0}#screen{width:390px;height:844px;overflow:hidden}#full{width:390px;height:2860px;overflow:hidden;margin-top:16px}</style>
 </head>
-<body><iframe src="./?shot=1"></iframe></body>
+<body>
+<iframe id="screen" src="./?shot=1" scrolling="no"></iframe>
+<iframe id="full" src="./?shot=2" scrolling="no"></iframe>
+</body>
 </html>
