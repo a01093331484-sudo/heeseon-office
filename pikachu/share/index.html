@@ -1218,7 +1218,7 @@
       el.innerHTML = `
         <span class="rarity-tag">${c.rarity}</span>
         ${cnt > 0 ? `<span class="count-tag">x${cnt}</span>` : ""}
-        <img class="poke-img" src="${c.img}" alt="${cnt > 0 ? c.name : '미보유'}">
+        <img class="poke-img" src="${c.img}" loading="lazy" decoding="async" alt="${cnt > 0 ? c.name : '미보유'}">
         <div class="poke-name">${cnt > 0 ? c.name : "???"}</div>
         <div class="poke-type">${c.type} · ${c.skill}</div>
         <div class="poke-stats">HP ${c.hp} · ATK ${c.atk}</div>
