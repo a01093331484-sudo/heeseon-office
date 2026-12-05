@@ -1408,6 +1408,17 @@
     };
   }
 
+  function pickAiOpponent(playerCard) {
+    const power = (c) => c.hp + c.atk * 2;
+    const p = power(playerCard);
+    const band = Math.max(30, Math.round(p * 0.22));
+    let pool = CARDS.filter((c) => c.rarity !== "SSR" && Math.abs(power(c) - p) <= band);
+    if (!pool.length) {
+      pool = CARDS.filter((c) => c.rarity !== "SSR").sort((a, b) => Math.abs(power(a) - p) - Math.abs(power(b) - p)).slice(0, 5);
+    }
+    return pool[Math.floor(Math.random() * pool.length)] || CARDS[0];
+  }
+
   function getWins() {
     try {
       const w = JSON.parse(localStorage.getItem("share_pika_battle_wins") || "{}") || {};
@@ -1434,8 +1445,8 @@
       const pool2 = Object.keys(getCards(battleKid2));
       if (!pool2.includes(p2CardId)) p2CardId = pool2[0] || "pika";
     } else {
-      // AI(로켓단)는 매번 다른 카드로 나옵니다
-      p2CardId = pickRandomCard().id;
+      // AI(로켓단)는 매번 다른 카드로 나오되, 아이 카드와 너무 차이 나지 않게 고릅니다
+      p2CardId = pickAiOpponent(cardById(p1CardId)).id;
     }
 
     const c1 = cardById(p1CardId);
