@@ -228,9 +228,10 @@
   .track-ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
 
   /* Missions */
-  .missions-head { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 0; }
+  .missions-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; margin: 2px 2px 0; }
   .missions-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; }
   .missions-hint { font-size: 12px; color: var(--muted); }
+  @media (max-width: 430px) { .missions-title { font-size: 16.5px; line-height: 1.3; } .missions-hint { font-size: 11px; } }
   .missions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
   @media (min-width: 720px) { .missions-grid { grid-template-columns: repeat(4, 1fr); } }
   .missions-bonus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
