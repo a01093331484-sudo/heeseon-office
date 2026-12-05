@@ -658,7 +658,7 @@
 
   <div class="controls-bar">
     <div class="kid-switch single">
-      <span class="kid-tab active" id="profilePill">⚡ 우빈이의 아침 모험</span>
+      <span class="kid-tab active" id="profilePill">👦 우빈</span>
     </div>
 
     <div class="mode-tabs">
@@ -972,7 +972,7 @@
   function renderTopbarNames() {
     const s0 = loadKidSettings(activeKid);
     const pill = document.getElementById("profilePill");
-    if (pill) pill.textContent = `⚡ ${s0.name}의 아침 모험`;
+    if (pill) pill.textContent = `👦 ${s0.name}`;
     document.getElementById("starCount").textContent = String(getStars(activeKid));
   }
 
