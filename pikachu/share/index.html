@@ -874,6 +874,7 @@
     <div class="field"><label>준비 미션 7가지 (1~4 기본 · 5~7 보너스)</label><div id="missionInputs"></div></div>
     <div class="modal-actions">
       <button class="btn-danger" id="resetTodayBtn" type="button">오늘 미션 초기화</button>
+      <button class="btn-secondary" id="resetKidBtn" type="button">기본값으로</button>
       <button class="btn-secondary" id="giveStarBtn" type="button">보너스 ⭐+1</button>
       <button class="btn-primary" id="saveSettingsBtn" type="button">저장하기</button>
     </div>
@@ -2158,6 +2159,13 @@
     localStorage.removeItem(`share_pika_k${settingsKid}_awarded`);
     localStorage.removeItem(`share_pika_k${settingsKid}_awarded_bonus`);
     modal.classList.remove("open");
+    renderAll();
+  });
+
+  document.getElementById("resetKidBtn").addEventListener("click", () => {
+    if (!confirm("이 아이의 이름·목적지·미션을 기본값으로 되돌릴까요?")) return;
+    localStorage.removeItem(`share_pika_k${settingsKid}_settings`);
+    fillSettingsForm(settingsKid);
     renderAll();
   });
 
