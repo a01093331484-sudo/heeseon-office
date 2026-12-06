@@ -2206,7 +2206,8 @@
   let activeQuizMissionIdx = 5;
   let quizSet = [];
   let quizStep = 0;
-  let quizCorrectCount = 0;
+  let quizWrong = [];
+  let quizRetrying = false;
 
   function buildTodayQuizSet() {
     const d = new Date();
@@ -2218,9 +2219,14 @@
     return set;
   }
 
+  function quizMetaText() {
+    const head = quizRetrying ? "🔄 틀린 문제만 다시 풀기" : "조선 건국~병자호란";
+    return `${head} · 문제 ${quizStep + 1} / ${quizSet.length}`;
+  }
+
   function renderQuizStep() {
     const item = quizSet[quizStep];
-    document.getElementById("quizMeta").textContent = `조선 건국~병자호란 · 문제 ${quizStep + 1} / ${QUIZ_COUNT} (맞힌 수: ${quizCorrectCount}개)`;
+    document.getElementById("quizMeta").textContent = quizMetaText();
     document.getElementById("quizQuestion").textContent = `Q${quizStep + 1}. ${item.q}`;
     const optsEl = document.getElementById("quizOptions");
     const fbEl = document.getElementById("quizFeedback");
@@ -2242,25 +2248,25 @@
           else if (j === i && i !== item.ans) btn.classList.add("wrong");
         });
         if (i === item.ans) {
-          quizCorrectCount++;
           fbEl.className = "quiz-feedback show ok";
           fbEl.textContent = `⭕ 정답! ${item.exp}`;
         } else {
+          quizWrong.push(item);
           fbEl.className = "quiz-feedback show no";
           fbEl.textContent = `❌ 정답은 ${item.ans + 1}번이에요. ${item.exp}`;
         }
-        document.getElementById("quizMeta").textContent = `조선 건국~병자호란 · 문제 ${quizStep + 1} / ${QUIZ_COUNT} (맞힌 수: ${quizCorrectCount}개)`;
+        document.getElementById("quizMeta").textContent = quizMetaText();
         actionsEl.style.display = "flex";
-        if (quizStep < QUIZ_COUNT - 1) {
+        if (quizStep < quizSet.length - 1) {
           nextBtn.textContent = "다음 문제 →";
-        } else if (quizCorrectCount === QUIZ_COUNT) {
-          nextBtn.textContent = "⭐ 3문제 다 맞혔어요! 완료";
+        } else if (quizWrong.length === 0) {
+          nextBtn.textContent = "⭐ 다 맞혔어요! 완료";
           if (!isDone(0, activeQuizMissionIdx)) {
             toggleMissionDone(0, activeQuizMissionIdx, true);
-            showToast("🏛️ 한국사 3문제 올클리어! 미션 완료!");
           }
+          showToast(quizRetrying ? "🏛️ 틀린 문제까지 다 맞혔어요! 미션 완료!" : "🏛️ 한국사 3문제 올클리어! 미션 완료!");
         } else {
-          nextBtn.textContent = `🔄 ${QUIZ_COUNT}문제 다시 도전하기`;
+          nextBtn.textContent = `🔄 틀린 ${quizWrong.length}문제만 다시 풀기`;
         }
       });
       optsEl.appendChild(b);
@@ -2270,21 +2276,24 @@
   function openHistoryQuiz(missionIdx) {
     activeQuizMissionIdx = missionIdx;
     quizSet = buildTodayQuizSet();
+    quizWrong = [];
+    quizRetrying = false;
     quizStep = 0;
-    quizCorrectCount = 0;
     renderQuizStep();
     quizModal.classList.add("open");
   }
 
   document.getElementById("quizNextBtn").addEventListener("click", () => {
-    if (quizStep < QUIZ_COUNT - 1) {
+    if (quizStep < quizSet.length - 1) {
       quizStep++;
       renderQuizStep();
-    } else if (quizCorrectCount === QUIZ_COUNT) {
+    } else if (quizWrong.length === 0) {
       quizModal.classList.remove("open");
     } else {
+      quizSet = quizWrong.slice();
+      quizWrong = [];
+      quizRetrying = true;
       quizStep = 0;
-      quizCorrectCount = 0;
       renderQuizStep();
     }
   });
