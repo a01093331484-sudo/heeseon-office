@@ -253,9 +253,10 @@
       keys.forEach(function (ik) { inFlight[ik] = false; dirty[ik] = true; });
       info.errors++;
       if (r.status === 401 || r.status === 403 || r.status === 404) fail();
-    }).catch(function () {
+    }).catch(function (err) {
       keys.forEach(function (ik) { inFlight[ik] = false; dirty[ik] = true; });
       info.errors++;
+      info.lastError = "push " + ((err && err.message) || String(err));
       fail();
     }).then(function () {
       pushBusy = false;
@@ -339,7 +340,7 @@
         if (r.status === 401 || r.status === 403 || r.status === 404) {
           var e = new Error("auth"); e.fatal = true; throw e;
         }
-        if (!r.ok) throw new Error("http " + r.status);
+        if (!r.ok) { var he = new Error("http " + r.status); he.status = r.status; throw he; }
         return r.json();
       })
       .then(function (rows) {
@@ -355,8 +356,9 @@
         scheduleRender();
         if (hasDirty()) schedulePush(200);
       })
-      .catch(function () {
+      .catch(function (err) {
         info.errors++;
+        info.lastError = (err && (err.name || "Error")) + ": " + ((err && err.message) || String(err));
         if (!connected) fail();
       })
       .then(function () { pullBusy = false; });
