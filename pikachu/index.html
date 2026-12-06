@@ -2426,8 +2426,10 @@
   setInterval(renderClockAndHeader, 15000);
 
   // 기기 간 실시간 공유(Supabase): 다른 기기에서 별·카드·미션·설정이 바뀌면 화면을 다시 그립니다
-  function renderAllLive() {
-    if (gachaBusy || battleBusy) { setTimeout(renderAllLive, 900); return; }
+  function renderAllLive(tries) {
+    tries = tries || 0;
+    if ((gachaBusy || battleBusy) && tries < 4) { setTimeout(() => renderAllLive(tries + 1), 900); return; }
+    if (gachaBusy || battleBusy) return;
     renderTopbarNames();
     renderClockAndHeader();
     renderMissionsAndTrack();
