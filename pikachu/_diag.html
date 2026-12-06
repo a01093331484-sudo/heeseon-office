@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="UTF-8"><title>supabase 진단</title>
+<style>body{font-family:monospace;padding:16px;font-size:13px;white-space:pre-wrap}h3{margin:18px 0 4px}.ok{color:#0a7d32}.bad{color:#b00020}</style>
+</head>
+<body>
+<h1>Supabase 연결 진단</h1>
+<div id="out">running…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SB_URL = "https://dpdccnkscoqxknmqiklp.supabase.co";
+var SB_KEY = "sb_publishable_iqNuhr1MIJlaPyxnB23yzQ_4jB1fQIB";
+var out = document.getElementById("out");
+function log(name, status, body) {
+  var cls = status === 200 ? "ok" : "bad";
+  out.innerHTML += "\n[" + name + "] <span class='" + cls + "'>" + status + "</span> " + String(body).slice(0, 220);
+}
+var base = SB_URL + "/rest/v1/kids_board_state?select=id&limit=1";
+var tasks = [];
+tasks.push(fetch(base, { headers: { apikey: SB_KEY }, cache: "no-store", credentials: "omit", mode: "cors" })
+  .then(function (r) { return r.text().then(function (t) { log("A. apikey header", r.status, t); }); })
+  .catch(function (e) { log("A. apikey header", "ERR", e); }));
+
+tasks.push(fetch(base + "&apikey=" + encodeURIComponent(SB_KEY), { cache: "no-store", credentials: "omit", mode: "cors" })
+  .then(function (r) { return r.text().then(function (t) { log("B. query apikey", r.status, t); }); })
+  .catch(function (e) { log("B. query apikey", "ERR", e); }));
+
+tasks.push(fetch(base, { headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }, cache: "no-store", credentials: "omit", mode: "cors" })
+  .then(function (r) { return r.text().then(function (t) { log("C. apikey + bearer", r.status, t); }); })
+  .catch(function (e) { log("C. apikey + bearer", "ERR", e); }));
+
+tasks.push(new Promise(function (resolve) {
+  try {
+    var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
+    sb.from("kids_board_state").select("id").limit(1).then(function (res) {
+      log("D. supabase-js", res.error ? (res.error.code || "error") : 200, res.error ? (res.error.message + " / " + res.error.hint) : JSON.stringify(res.data));
+      resolve();
+    }).catch(function (e) { log("D. supabase-js", "ERR", e); resolve(); });
+  } catch (e) { log("D. supabase-js", "THROW", e); resolve(); }
+}));
+
+Promise.all(tasks).then(function () {
+  out.innerHTML += "\n\norigin=" + location.origin + "\nua=" + navigator.userAgent;
+});
+</script>
+</body>
+</html>
