@@ -176,10 +176,12 @@
   /* ------------------------------------------------------------------ 서버 */
   function api(path, opt) {
     opt = opt || {};
-    var headers = { "apikey": SB_KEY };  // Authorization: Bearer <publishable key> 는 Supabase 게이트웨이가 401 로 막습니다
+    /* 키는 쿼리로 보냅니다 — 브라우저에서 apikey 헤더가 빠져 401이 나는 환경이 있습니다 */
+    var url = SB_URL + "/rest/v1" + path + (path.indexOf("?") === -1 ? "?" : "&") + "apikey=" + encodeURIComponent(SB_KEY);
+    var headers = {};
     if (opt.body) headers["Content-Type"] = "application/json";
     if (opt.prefer) headers["Prefer"] = opt.prefer;
-    return fetch(SB_URL + "/rest/v1" + path, {
+    return fetch(url, {
       method: opt.method || "GET",
       headers: headers,
       body: opt.body,
