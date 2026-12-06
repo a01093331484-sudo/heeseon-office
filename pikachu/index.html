@@ -80,6 +80,11 @@
   }
   .pill-btn:active { transform: scale(0.96); }
   .star-pill { background: #FFF6CC; border-color: #F2D04E; color: #996600; }
+  .sync-pill { font-size: 12px; padding: 6px 10px; }
+  .sync-pill.live { background: #EAFBEF; border-color: #A9E3BC; color: #1B7A44; }
+  .sync-pill.poll { background: #F1FBF4; border-color: #BFE7CC; color: #2A6E45; }
+  .sync-pill.local { background: #F7F5EF; border-color: #E4DED0; color: #7A6A55; }
+  .sync-pill.connecting { background: #FFF9E6; border-color: #F0DFA6; color: #8A6D1E; }
 
   /* Kid Switcher + Mode Tabs */
   .controls-bar {
@@ -681,6 +686,7 @@
 
     <div class="top-actions">
       <button class="pill-btn star-pill" id="starBtn" type="button">⭐ <span id="starCount">0</span>개</button>
+      <button class="pill-btn sync-pill connecting" id="syncBadge" type="button" title="다른 기기와 맞추는 중이에요">🟡 연결 중</button>
       <button class="pill-btn" id="bgmBtn" type="button" aria-pressed="false">🔇 BGM 꺼짐</button>
       <button class="pill-btn" id="openSettings" type="button">⚙️ 부모 설정</button>
     </div>
@@ -909,6 +915,8 @@
 
 <div class="pika-toast" id="pikaToast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="sync.js?v=1"></script>
 <script>
 (function () {
   // 1회성 전체 초기화: 이 버전을 처음 여는 기기에서 기존 별·카드·미션 기록을 깨끗이 지우고 새로 시작합니다.
@@ -1073,6 +1081,12 @@
   ];
 
   let activeKid = parseInt(localStorage.getItem("pika_active_kid") || "0", 10) || 0;
+  // 패드별 주소(?kid=yeha / ?kid=yuha)로 열면 그 아이 화면으로 시작합니다
+  try {
+    const qk = new URLSearchParams(location.search).get("kid");
+    if (qk === "yeha" || qk === "0") activeKid = 0;
+    else if (qk === "yuha" || qk === "1") activeKid = 1;
+  } catch (e) {}
   let activeMode = "mission";
 
   function getTodayKey() {
@@ -2410,6 +2424,30 @@
   updateNewsButtons();
   loadStaticWeather();
   setInterval(renderClockAndHeader, 15000);
+
+  // 기기 간 실시간 공유(Supabase): 다른 기기에서 별·카드·미션·설정이 바뀌면 화면을 다시 그립니다
+  function renderAllLive() {
+    if (gachaBusy || battleBusy) { setTimeout(renderAllLive, 900); return; }
+    renderTopbarNames();
+    renderClockAndHeader();
+    renderMissionsAndTrack();
+    if (activeMode === "gacha") renderGacha();
+    if (activeMode === "battle") renderBattle();
+  }
+  function syncModeText() {
+    const m = window.PikaSync ? window.PikaSync.mode() : "local";
+    if (m === "live") return "🟢 다른 기기와 실시간으로 맞추고 있어요";
+    if (m === "poll") return "🟢 2.5초마다 다른 기기와 맞추고 있어요";
+    if (m === "local") return "⚪ 지금은 이 기기에만 저장하고 있어요";
+    return "🟡 다른 기기와 맞추는 중이에요";
+  }
+  if (window.PikaSync) {
+    window.PikaSync.start({
+      badge: "syncBadge",
+      onApply: renderAllLive,
+      onTap: () => showToast(syncModeText())
+    });
+  }
 
   // 날짜가 바뀌면(패드 홈화면 앱을 다음 날 열었을 때) 자동으로 새로고침해 최신 화면·뉴스를 불러옵니다. 같은 날에는 한 번만 실행됩니다.
   let daySeen = getTodayKey();
