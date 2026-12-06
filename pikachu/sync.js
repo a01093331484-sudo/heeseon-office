@@ -214,7 +214,8 @@
 
   function markDirty(ik) {
     var t = now();
-    if (!tsMap[ik] || t <= tsMap[ik]) t = (tsMap[ik] || 0) + 1;
+    var prev = tsMap[ik] || 0;
+    if (t <= prev) t = prev + 1;   // 시계가 같거나 거꾸로여도 항상 더 최신이 되게
     tsMap[ik] = t;
     dirty[ik] = true;
     saveTs();
