@@ -337,10 +337,21 @@
     pullBusy = true;
     api("?select=id,data&id=like." + PREFIX + "*", {})
       .then(function (r) {
+        info.http = r.status;
         if (r.status === 401 || r.status === 403 || r.status === 404) {
-          var e = new Error("auth"); e.fatal = true; throw e;
+          return r.text().then(function (t) {
+            info.lastBody = String(t).slice(0, 200);
+            var e = new Error("http " + r.status);
+            e.fatal = true;
+            throw e;
+          });
         }
-        if (!r.ok) { var he = new Error("http " + r.status); he.status = r.status; throw he; }
+        if (!r.ok) {
+          return r.text().then(function (t) {
+            info.lastBody = String(t).slice(0, 200);
+            throw new Error("http " + r.status);
+          });
+        }
         return r.json();
       })
       .then(function (rows) {
@@ -358,7 +369,7 @@
       })
       .catch(function (err) {
         info.errors++;
-        info.lastError = (err && (err.name || "Error")) + ": " + ((err && err.message) || String(err));
+        info.lastError = (err && (err.name || "Error")) + ": " + ((err && err.message) || String(err)) + " @" + (err && err.status);
         if (!connected) fail();
       })
       .then(function () { pullBusy = false; });
