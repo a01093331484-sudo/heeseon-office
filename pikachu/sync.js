@@ -177,7 +177,7 @@
   function api(path, opt) {
     opt = opt || {};
     /* 키는 쿼리로 보냅니다 — 브라우저에서 apikey 헤더가 빠져 401이 나는 환경이 있습니다 */
-    var url = SB_URL + "/rest/v1" + path + (path.indexOf("?") === -1 ? "?" : "&") + "apikey=" + encodeURIComponent(SB_KEY);
+    var url = SB_URL + "/rest/v1/" + TABLE + path + (path.indexOf("?") === -1 ? "?" : "&") + "apikey=" + encodeURIComponent(SB_KEY);
     info.lastUrl = url.replace(encodeURIComponent(SB_KEY), "KEY").replace(SB_KEY, "KEY");
     var headers = {};
     if (opt.body) headers["Content-Type"] = "application/json";
