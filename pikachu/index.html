@@ -117,6 +117,8 @@
     color: var(--ink);
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   }
+  .kid-tab.locked { opacity: 0.55; }
+  .kid-tab.locked:active { transform: scale(0.96); }
   .mode-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -609,6 +611,7 @@
   .m-listen-btn.playing { background: var(--pika-cheek); color: #FFFFFF; box-shadow: 0 2px 10px rgba(255, 107, 91, 0.45); }
   .m-card.done .m-listen-btn { background: var(--pika-yellow); color: #6B4B00; }
   .m-card.news-locked .m-btn { background: #F1EAE0; color: #8A7968; box-shadow: none; }
+  .m-card.quiz-locked .m-btn { background: #EFE9FB; color: #6D4ABB; box-shadow: none; }
   .m-card.shake { animation: cardShake 0.36s ease; }
   @keyframes cardShake {
     0%, 100% { transform: translateX(0); }
@@ -862,10 +865,10 @@
 <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true">
   <div class="modal" style="max-width:340px">
     <h2>
-      <span>🔒 부모 설정 잠금</span>
+      <span id="pinTitle">🔒 부모 설정 잠금</span>
       <button class="refresh-mini" id="closePin" type="button">닫기 ✕</button>
     </h2>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">부모님 비밀번호 4자리를 입력해 주세요.</div>
+    <div id="pinHint" style="font-size:13px;color:var(--muted);margin-bottom:10px">부모님 비밀번호 4자리를 입력해 주세요.</div>
     <div class="field">
       <input type="password" id="pinInput" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리" autocomplete="off" style="text-align:center;font-size:20px;letter-spacing:8px">
     </div>
@@ -1081,13 +1084,24 @@
   ];
 
   let activeKid = parseInt(localStorage.getItem("pika_active_kid") || "0", 10) || 0;
-  // 패드별 주소(?kid=yeha / ?kid=yuha)로 열면 그 아이 화면으로 시작합니다
-  try {
-    const qk = new URLSearchParams(location.search).get("kid");
-    if (qk === "yeha" || qk === "0") activeKid = 0;
-    else if (qk === "yuha" || qk === "1") activeKid = 1;
-  } catch (e) {}
   let activeMode = "mission";
+
+  // 패드 전용 잠금: ?kid=yeha(0) / ?kid=yuha(1) 로 열면 그 아이 화면에 잠깁니다.
+  // 다른 아이 탭·형제 대결은 부모 비밀번호를 통과해야 열립니다.
+  const PAD_KID = (function () {
+    try {
+      const q = new URLSearchParams(location.search).get("kid");
+      if (q === null || q === "") return null;
+      const v = String(q).toLowerCase();
+      if (v === "yeha" || v === "0") return 0;
+      if (v === "yuha" || v === "1") return 1;
+      const n = parseInt(v, 10);
+      return n === 0 || n === 1 ? n : null;
+    } catch (e) { return null; }
+  })();
+  const PAD_LOCKED = PAD_KID !== null;
+  if (PAD_LOCKED) activeKid = PAD_KID;
+  let pvpUnlocked = false;
 
   function getTodayKey() {
     const d = new Date();
@@ -1161,10 +1175,14 @@
   function renderTopbarNames() {
     const s0 = loadKidSettings(0);
     const s1 = loadKidSettings(1);
-    document.getElementById("kidTab0").textContent = `👦 ${s0.name}`;
-    document.getElementById("kidTab1").textContent = `👦 ${s1.name}`;
-    document.getElementById("kidTab0").classList.toggle("active", activeKid === 0);
-    document.getElementById("kidTab1").classList.toggle("active", activeKid === 1);
+    const t0 = document.getElementById("kidTab0");
+    const t1 = document.getElementById("kidTab1");
+    t0.textContent = `👦 ${s0.name}${PAD_LOCKED && activeKid !== 0 ? " 🔒" : ""}`;
+    t1.textContent = `👦 ${s1.name}${PAD_LOCKED && activeKid !== 1 ? " 🔒" : ""}`;
+    t0.classList.toggle("active", activeKid === 0);
+    t1.classList.toggle("active", activeKid === 1);
+    t0.classList.toggle("locked", PAD_LOCKED && activeKid !== 0);
+    t1.classList.toggle("locked", PAD_LOCKED && activeKid !== 1);
     document.getElementById("starCount").textContent = String(getStars(activeKid));
   }
 
@@ -1222,11 +1240,12 @@
       const isNews = m.name.indexOf("뉴스") !== -1;
       const isQuiz = m.name.indexOf("한국사") !== -1;
       const newsUnlocked = !isNews || isNewsHeardToday() || done;
+      const quizUnlocked = !isQuiz || isQuizPassedToday(activeKid) || done;
       const card = document.createElement(isNews || isQuiz ? "div" : "button");
       if (!isNews && !isQuiz) card.type = "button";
-      card.className = `m-card ${idx < 4 ? "c" + idx : "bonus"} ${done ? "done" : ""}${isNews ? " is-news" : ""}${isNews && !newsUnlocked ? " news-locked" : ""}`;
+      card.className = `m-card ${idx < 4 ? "c" + idx : "bonus"} ${done ? "done" : ""}${isNews ? " is-news" : ""}${isNews && !newsUnlocked ? " news-locked" : ""}${isQuiz && !quizUnlocked ? " quiz-locked" : ""}`;
       if (isNews || isQuiz) { card.setAttribute("role", "button"); card.tabIndex = 0; }
-      const btnText = done ? "✓ 다 했어요" : (isNews && !newsUnlocked ? "🔒 끝까지 듣기" : "👆 다 하면 꾹!");
+      const btnText = done ? "✓ 다 했어요" : (isNews && !newsUnlocked ? "🔒 끝까지 듣기" : (isQuiz && !quizUnlocked ? "🔒 퀴즈 풀기" : "👆 다 하면 꾹!"));
       card.innerHTML = `
         <span class="m-check">${done ? "✓" : ""}</span>
         <div class="m-icon">${m.icon}</div>
@@ -1247,7 +1266,7 @@
       if (isQuiz) {
         card.querySelector("[data-quiz-open]").addEventListener("click", (e) => {
           e.stopPropagation();
-          openHistoryQuiz(idx);
+          openHistoryQuiz(idx, activeKid);
         });
         card.addEventListener("keydown", (e) => {
           if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); card.click(); }
@@ -1259,6 +1278,14 @@
           void card.offsetWidth;
           card.classList.add("shake");
           showToast("🎧 뉴스를 끝까지 다 들어야 체크할 수 있어요!");
+          return;
+        }
+        if (isQuiz && !isDone(activeKid, idx) && !isQuizPassedToday(activeKid)) {
+          card.classList.remove("shake");
+          void card.offsetWidth;
+          card.classList.add("shake");
+          showToast("🔒 오늘 퀴즈 3문제를 다 맞혀야 체크할 수 있어요!");
+          setTimeout(() => openHistoryQuiz(idx, activeKid), 450);
           return;
         }
         toggleMissionDone(activeKid, idx);
@@ -1520,10 +1547,22 @@
 
   // Battle
   const DAILY_BATTLE_LIMIT = 2;
-  let battleMode = "pvp"; // pvp | ai
+  let battleMode = PAD_LOCKED ? "ai" : "pvp"; // pvp | ai
   let p1CardId = "pika";
   let p2CardId = "pika";
   let battleState = null;
+
+  function updateBattleModeButtons() {
+    const pvpBtn = document.getElementById("bModePvp");
+    const aiBtn = document.getElementById("bModeAi");
+    if (!pvpBtn || !aiBtn) return;
+    aiBtn.style.background = battleMode === "ai" ? "#FFF6CC" : "#FFFFFF";
+    aiBtn.style.borderColor = battleMode === "ai" ? "#F2D04E" : "";
+    pvpBtn.style.background = battleMode === "pvp" ? "#FFF6CC" : "#FFFFFF";
+    pvpBtn.style.borderColor = battleMode === "pvp" ? "#F2D04E" : "";
+    const hint = document.getElementById("battleRuleHint");
+    if (hint) hint.style.display = battleMode === "pvp" ? "" : "none";
+  }
 
   function getBattleDaily() {
     const today = getTodayKey();
@@ -1626,6 +1665,7 @@
   function renderBattle() {
     if (!battleState) initBattle();
     renderDeckPicker();
+    updateBattleModeButtons();
     const s0 = loadKidSettings(0);
     const s1 = loadKidSettings(1);
     const c1 = cardById(p1CardId);
@@ -1849,15 +1889,23 @@
   });
 
   document.getElementById("bModePvp").addEventListener("click", () => {
+    if (PAD_LOCKED && !pvpUnlocked) {
+      requestPin(
+        "🔒 형제 대결 잠금",
+        "형·동생이 같이 있을 때만 대결할 수 있어요! 부모님 비밀번호를 입력해 주세요.",
+        () => {
+          pvpUnlocked = true;
+          battleMode = "pvp";
+          initBattle();
+        }
+      );
+      return;
+    }
     battleMode = "pvp";
-    document.getElementById("bModePvp").style.background = "#FFF6CC";
-    document.getElementById("bModeAi").style.background = "#FFFFFF";
     initBattle();
   });
   document.getElementById("bModeAi").addEventListener("click", () => {
     battleMode = "ai";
-    document.getElementById("bModeAi").style.background = "#FFF6CC";
-    document.getElementById("bModePvp").style.background = "#FFFFFF";
     initBattle();
   });
   document.getElementById("bResetBtn").addEventListener("click", () => {
@@ -1866,15 +1914,29 @@
   });
 
   // Tab & Kid switching
+  function switchKid(k) {
+    activeKid = k;
+    localStorage.setItem("pika_active_kid", String(activeKid));
+    document.getElementById("drawResultBox").style.display = "none";
+    renderTopbarNames();
+    renderClockAndHeader();
+    renderMissionsAndTrack();
+    renderGacha();
+    if (activeMode === "battle") renderBattle();
+  }
   document.querySelectorAll(".kid-tab").forEach((t) => {
     t.addEventListener("click", () => {
-      activeKid = parseInt(t.dataset.kid, 10);
-      localStorage.setItem("pika_active_kid", String(activeKid));
-      document.getElementById("drawResultBox").style.display = "none";
-      renderTopbarNames();
-      renderClockAndHeader();
-      renderMissionsAndTrack();
-      renderGacha();
+      const k = parseInt(t.dataset.kid, 10) || 0;
+      if (k === activeKid) return;
+      if (PAD_LOCKED) {
+        requestPin(
+          "🔒 다른 아이 화면 잠금",
+          "형·동생 화면으로 바꾸려면 부모님 비밀번호가 필요해요.",
+          () => switchKid(k)
+        );
+        return;
+      }
+      switchKid(k);
     });
   });
 
@@ -1884,7 +1946,11 @@
     document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
     document.getElementById("panel-" + mode).classList.add("active");
     if (mode === "gacha") renderGacha();
-    if (mode === "battle") renderBattle();
+    if (mode === "battle") {
+      // 패드 잠금 모드에서는 기본이 "혼자 도장 배틀"이고, 형제 대결은 부모님 확인을 받아야 열립니다.
+      if (PAD_LOCKED && !pvpUnlocked) battleMode = "ai";
+      renderBattle();
+    }
     syncBgm(mode);
   }
   document.querySelectorAll(".mode-tab").forEach((t) => t.addEventListener("click", () => switchMode(t.dataset.mode)));
@@ -2037,6 +2103,19 @@
   const pinInput = document.getElementById("pinInput");
   const pinError = document.getElementById("pinError");
   const modal = document.getElementById("settingsModal");
+  let pinOnSuccess = null;
+
+  function requestPin(title, hint, onSuccess) {
+    pinOnSuccess = onSuccess || openParentSettingsModal;
+    const titleEl = document.getElementById("pinTitle");
+    const hintEl = document.getElementById("pinHint");
+    if (titleEl) titleEl.textContent = title || "🔒 부모 설정 잠금";
+    if (hintEl) hintEl.textContent = hint || "부모님 비밀번호 4자리를 입력해 주세요.";
+    pinInput.value = "";
+    pinError.textContent = "";
+    pinModal.classList.add("open");
+    setTimeout(() => pinInput.focus(), 50);
+  }
 
   function openParentSettingsModal() {
     const s = loadKidSettings(activeKid);
@@ -2059,7 +2138,9 @@
     if (pinInput.value.trim() === PARENT_PIN) {
       pinModal.classList.remove("open");
       pinError.textContent = "";
-      openParentSettingsModal();
+      const cb = pinOnSuccess;
+      pinOnSuccess = null;
+      if (cb) cb();
     } else {
       pinError.textContent = "비밀번호가 맞지 않아요!";
       pinInput.value = "";
@@ -2068,15 +2149,12 @@
   }
 
   document.getElementById("openSettings").addEventListener("click", () => {
-    pinInput.value = "";
-    pinError.textContent = "";
-    pinModal.classList.add("open");
-    setTimeout(() => pinInput.focus(), 50);
+    requestPin("🔒 부모 설정 잠금", "부모님 비밀번호 4자리를 입력해 주세요.", openParentSettingsModal);
   });
   document.getElementById("pinConfirmBtn").addEventListener("click", submitPin);
   pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") submitPin(); });
-  document.getElementById("closePin").addEventListener("click", () => pinModal.classList.remove("open"));
-  pinModal.addEventListener("click", (e) => { if (e.target === pinModal) pinModal.classList.remove("open"); });
+  document.getElementById("closePin").addEventListener("click", () => { pinOnSuccess = null; pinModal.classList.remove("open"); });
+  pinModal.addEventListener("click", (e) => { if (e.target === pinModal) { pinOnSuccess = null; pinModal.classList.remove("open"); } });
   document.getElementById("closeSettings").addEventListener("click", () => modal.classList.remove("open"));
   modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
@@ -2185,6 +2263,10 @@
     return localStorage.getItem("pika_news_heard_date") === getTodayKey();
   }
 
+  function isQuizPassedToday(kid) {
+    return localStorage.getItem(`pika_k${kid}_quiz_passed_date`) === getTodayKey();
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("pikaToast");
@@ -2244,6 +2326,7 @@
 
   const quizModal = document.getElementById("quizModal");
   const QUIZ_COUNT = 3;
+  let activeQuizKid = 0;
   let activeQuizMissionIdx = 5;
   let quizSet = [];
   let quizStep = 0;
@@ -2302,8 +2385,9 @@
           nextBtn.textContent = "다음 문제 →";
         } else if (quizWrong.length === 0) {
           nextBtn.textContent = "⭐ 다 맞혔어요! 완료";
-          if (!isDone(0, activeQuizMissionIdx)) {
-            toggleMissionDone(0, activeQuizMissionIdx, true);
+          localStorage.setItem(`pika_k${activeQuizKid}_quiz_passed_date`, getTodayKey());
+          if (!isDone(activeQuizKid, activeQuizMissionIdx)) {
+            toggleMissionDone(activeQuizKid, activeQuizMissionIdx, true);
           }
           showToast(quizRetrying ? "🏛️ 틀린 문제까지 다 맞혔어요! 미션 완료!" : "🏛️ 한국사 3문제 올클리어! 미션 완료!");
         } else {
@@ -2314,7 +2398,8 @@
     });
   }
 
-  function openHistoryQuiz(missionIdx) {
+  function openHistoryQuiz(missionIdx, kid) {
+    activeQuizKid = typeof kid === "number" ? kid : activeKid;
     activeQuizMissionIdx = missionIdx;
     quizSet = buildTodayQuizSet();
     quizWrong = [];
