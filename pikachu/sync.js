@@ -382,7 +382,7 @@
       .then(function () { pullBusy = false; });
   }
 
-  /* 이 기기에만 있는 기록을 서버로 올려 보존 (서버에 없는 키만) */
+  /* 이 기기에만 있는 기록을 서버로 올려 보존 (서버에 행이 없는 키만, 페이지 열 때 한 번) */
   function seed() {
     try {
       for (var i = 0; i < localStorage.length; i++) {
@@ -394,13 +394,13 @@
           snapCards(kid);
           Object.keys(cards).forEach(function (id) {
             var ik = "cards:" + kid + ":" + id;
-            if (seen[ik] || tsMap[ik]) return;
+            if (seen[ik]) return;
             if (Number(cards[id] || 0) > 0) markDirty(ik);
           });
           continue;
         }
         if (!KEY_RE.test(k)) continue;
-        if (seen[k] || tsMap[k]) continue;
+        if (seen[k]) continue;
         markDirty(k);
       }
     } catch (e) {}
