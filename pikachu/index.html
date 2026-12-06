@@ -884,6 +884,7 @@
     <div class="field"><label>준비 미션 7가지 (1~4 기본 · 5~7 보너스)</label><div id="missionInputs"></div></div>
     <div class="modal-actions">
       <button class="btn-danger" id="resetTodayBtn" type="button">오늘 미션 초기화</button>
+      <button class="btn-danger" id="resetAllBtn" type="button">🧹 전체 초기화</button>
       <button class="btn-secondary" id="giveStarBtn" type="button">보너스 ⭐+1</button>
       <button class="btn-primary" id="saveSettingsBtn" type="button">저장하기</button>
     </div>
@@ -912,7 +913,7 @@
 (function () {
   // 1회성 전체 초기화: 이 버전을 처음 여는 기기에서 기존 별·카드·미션 기록을 깨끗이 지우고 새로 시작합니다.
   // pika_reset_epoch 값이 이미 같으면 다시 지우지 않으므로, 이후 저장은 정상적으로 유지됩니다.
-  const RESET_EPOCH = "2026-12-06-v2";
+  const RESET_EPOCH = "2026-12-06-v3";
   try {
     if (localStorage.getItem("pika_reset_epoch") !== RESET_EPOCH) {
       Object.keys(localStorage).filter((k) => k.indexOf("pika_") === 0).forEach((k) => localStorage.removeItem(k));
@@ -1082,8 +1083,8 @@
   function initStarterIfNew() {
     [0, 1].forEach((k) => {
       if (localStorage.getItem(`pika_k${k}_init`) !== "1") {
-        localStorage.setItem(`pika_k${k}_stars`, "1");
-        localStorage.setItem(`pika_k${k}_cards`, JSON.stringify({ pika: 1 }));
+        localStorage.setItem(`pika_k${k}_stars`, "0");
+        localStorage.setItem(`pika_k${k}_cards`, JSON.stringify({}));
         localStorage.setItem(`pika_k${k}_init`, "1");
       }
     });
@@ -1132,8 +1133,8 @@
   function getStars(k) { return parseInt(localStorage.getItem(`pika_k${k}_stars`) || "0", 10) || 0; }
   function setStars(k, n) { localStorage.setItem(`pika_k${k}_stars`, String(Math.max(0, n))); }
   function getCards(k) {
-    try { return JSON.parse(localStorage.getItem(`pika_k${k}_cards`) || "{}") || { pika: 1 }; }
-    catch (e) { return { pika: 1 }; }
+    try { return JSON.parse(localStorage.getItem(`pika_k${k}_cards`) || "{}") || {}; }
+    catch (e) { return {}; }
   }
   function setCards(k, obj) { localStorage.setItem(`pika_k${k}_cards`, JSON.stringify(obj)); }
 
@@ -2097,6 +2098,32 @@
     setStars(activeKid, getStars(activeKid) + 1);
     renderTopbarNames();
     renderGacha();
+  });
+
+  let resetAllArmed = false;
+  const resetAllBtn = document.getElementById("resetAllBtn");
+  resetAllBtn.addEventListener("click", () => {
+    if (!resetAllArmed) {
+      resetAllArmed = true;
+      resetAllBtn.textContent = "⚠️ 한 번 더 누르면 0으로 초기화!";
+      setTimeout(() => {
+        resetAllArmed = false;
+        resetAllBtn.textContent = "🧹 전체 초기화";
+      }, 4000);
+      return;
+    }
+    resetAllArmed = false;
+    resetAllBtn.textContent = "🧹 전체 초기화";
+    Object.keys(localStorage).filter((k) => k.indexOf("pika_") === 0).forEach((k) => localStorage.removeItem(k));
+    localStorage.setItem("pika_reset_epoch", RESET_EPOCH);
+    initStarterIfNew();
+    modal.classList.remove("open");
+    renderTopbarNames();
+    renderClockAndHeader();
+    renderMissionsAndTrack();
+    renderGacha();
+    renderBattle();
+    showToast("🧹 예하·유하 모든 기록이 0으로 초기화됐어요!");
   });
 
   document.getElementById("refreshWeather").addEventListener("click", () => { loadStaticWeather(); });
