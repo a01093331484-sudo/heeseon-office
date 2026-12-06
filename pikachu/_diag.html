@@ -16,7 +16,17 @@ function log(name, status, body) {
   out.innerHTML += "\n[" + name + "] <span class='" + cls + "'>" + status + "</span> " + String(body).slice(0, 220);
 }
 var base = SB_URL + "/rest/v1/kids_board_state?select=id&limit=1";
+var likeUrl = SB_URL + "/rest/v1/kids_board_state?select=id,data&id=like.pikachu:*";
 var tasks = [];
+tasks.push(fetch(likeUrl + "&apikey=" + encodeURIComponent(SB_KEY), { cache: "no-store", credentials: "omit", mode: "cors" })
+  .then(function (r) { return r.text().then(function (t) { log("E. like + query key", r.status, t); }); })
+  .catch(function (e) { log("E. like + query key", "ERR", e); }));
+tasks.push(fetch(likeUrl, { headers: { apikey: SB_KEY }, cache: "no-store", credentials: "omit", mode: "cors" })
+  .then(function (r) { return r.text().then(function (t) { log("F. like + header key", r.status, t); }); })
+  .catch(function (e) { log("F. like + header key", "ERR", e); }));
+tasks.push(fetch(SB_URL + "/rest/v1/kids_board_state?select=id,data&id=like.pikachu%3A*&apikey=" + encodeURIComponent(SB_KEY), { cache: "no-store", credentials: "omit", mode: "cors" })
+  .then(function (r) { return r.text().then(function (t) { log("G. like encoded + query key", r.status, t); }); })
+  .catch(function (e) { log("G. like encoded + query key", "ERR", e); }));
 tasks.push(fetch(base, { headers: { apikey: SB_KEY }, cache: "no-store", credentials: "omit", mode: "cors" })
   .then(function (r) { return r.text().then(function (t) { log("A. apikey header", r.status, t); }); })
   .catch(function (e) { log("A. apikey header", "ERR", e); }));
