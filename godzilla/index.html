@@ -275,12 +275,23 @@
     animation:pulse 1.8s ease-in-out infinite;
   }
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
-  .hero h1{
-    margin-top:8px; font-size:33px; line-height:1.08;
-    color:#fff;
-    text-shadow:0 0 26px rgba(56,189,248,.55), 0 2px 0 rgba(0,0,0,.5);
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0}
+  .logo-lockup{
+    display:flex; align-items:flex-end; gap:9px; margin-top:9px;
+    filter:drop-shadow(0 5px 16px rgba(2,8,18,.85));
   }
-  .hero h1 .b{color:var(--blue)}
+  .logo-lockup .lego-badge{
+    width:52px; height:52px; flex:0 0 auto; display:block;
+    filter:drop-shadow(0 3px 9px rgba(0,0,0,.72));
+  }
+  .logo-lockup .gz-mark{
+    display:block; height:44px; width:auto; max-width:100%; flex:0 1 auto; min-width:0;
+    filter:drop-shadow(0 0 14px rgba(56,189,248,.5));
+  }
+  .rw-lock{display:inline-flex; align-items:center; gap:5px; vertical-align:-3px}
+  .rw-lock .lego-mini{width:18px; height:18px; display:block}
+  .rw-lock .gz-mini{display:block; height:11px; width:auto}
   .hero-sub{
     margin-top:7px; font-size:12.5px; color:#c2d3ea; max-width:290px; line-height:1.5;
     text-shadow:0 1px 10px rgba(0,0,0,.9);
@@ -619,12 +630,14 @@
     .scene{height:390px}
     .aura{width:400px; height:360px}
     .turntable{width:340px; height:100px}
-    .hero h1{font-size:38px}
+    .logo-lockup .lego-badge{width:58px; height:58px}
+    .logo-lockup .gz-mark{height:50px}
   }
   @media (min-width:680px){
     .wrap{max-width:760px;padding:0 20px}
     .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-    .hero h1{font-size:42px}
+    .logo-lockup .lego-badge{width:62px; height:62px}
+    .logo-lockup .gz-mark{height:54px}
     .hero-sub{max-width:340px;font-size:13.5px}
     .energy{max-width:560px}
     .stage-label{font-size:9.5px}
@@ -669,26 +682,26 @@
 
       <div class="stage3d" id="stage3d">
         <div class="gspin" id="gspin">
-          <div class="gslide photo" data-i="0" data-mx="50%" data-my="24%">
-            <img src="img/angle-1-case.jpg" alt="아크릴 케이스에 전시한 고질라 레고 전신" draggable="false">
+          <div class="gslide photo" data-i="0" data-mx="50%" data-my="26%">
+            <img src="img/gz-1-boxset.jpg" alt="레고 아이디어 고질라 21375 박스와 완성 모델" draggable="false">
           </div>
-          <div class="gslide" data-i="1" data-mx="54%" data-my="20%">
-            <img src="img/angle-2-breath-front.webp" alt="원자력 브레스를 발사하는 고질라 레고 전신" draggable="false">
+          <div class="gslide" data-i="1" data-mx="31%" data-my="14%">
+            <img src="img/gz-2-breath-front.webp" alt="정면에서 방사열선을 쏘아 올리는 레고 고질라" draggable="false">
           </div>
-          <div class="gslide" data-i="2" data-mx="50%" data-my="18%">
-            <img src="img/angle-3-breath-side.webp" alt="측면에서 본 고질라 레고 브레스 자세" draggable="false">
+          <div class="gslide card" data-i="2" data-mx="42%" data-my="22%">
+            <img src="img/gz-3-breath-side.jpg" alt="측면에서 본 레고 고질라 방사열선 자세" draggable="false">
           </div>
-          <div class="gslide" data-i="3" data-mx="40%" data-my="17%">
-            <img src="img/angle-4-stand-left.webp" alt="왼쪽을 바라보는 고질라 레고 전신" draggable="false">
+          <div class="gslide" data-i="3" data-mx="24%" data-my="12%">
+            <img src="img/gz-4-stand-left.webp" alt="왼쪽을 바라보는 레고 고질라 전신" draggable="false">
           </div>
-          <div class="gslide" data-i="4" data-mx="44%" data-my="15%">
-            <img src="img/angle-5-stand-right.webp" alt="오른쪽을 바라보는 고질라 레고 전신" draggable="false">
+          <div class="gslide" data-i="4" data-mx="50%" data-my="9%">
+            <img src="img/gz-5-stand-back.webp" alt="뒷면에서 본 레고 고질라 전신과 등지느러미" draggable="false">
           </div>
-          <div class="gslide" data-i="5" data-mx="30%" data-my="26%">
-            <img src="img/angle-6-roar.webp" alt="입을 크게 벌리고 포효하는 고질라 레고 클로즈업" draggable="false">
+          <div class="gslide" data-i="5" data-mx="40%" data-my="12%">
+            <img src="img/gz-6-roar.webp" alt="입을 크게 벌리고 포효하는 레고 고질라" draggable="false">
           </div>
-          <div class="gslide card" data-i="6" data-mx="34%" data-my="45%">
-            <img src="img/angle-7-breath-build.jpg" alt="고질라 입과 브레스 조립 부품" draggable="false">
+          <div class="gslide card" data-i="6" data-mx="34%" data-my="42%">
+            <img src="img/gz-7-breath-part.jpg" alt="고질라 입과 방사열선 부품 교체" draggable="false">
           </div>
         </div>
       </div>
@@ -704,15 +717,72 @@
       <button class="ang" data-i="1" role="tab" aria-selected="false"><b>②</b>브레스 정면</button>
       <button class="ang" data-i="2" role="tab" aria-selected="false"><b>③</b>브레스 측면</button>
       <button class="ang" data-i="3" role="tab" aria-selected="false"><b>④</b>좌측 전신</button>
-      <button class="ang" data-i="4" role="tab" aria-selected="false"><b>⑤</b>우측 전신</button>
+      <button class="ang" data-i="4" role="tab" aria-selected="false"><b>⑤</b>뒷면 전신</button>
       <button class="ang" data-i="5" role="tab" aria-selected="false"><b>⑥</b>포효</button>
       <button class="ang" data-i="6" role="tab" aria-selected="false"><b>⑦</b>브레스 조립</button>
     </div>
 
     <div class="info">
-      <h1>고질라 <span class="b">레고</span></h1>
+      <h1 class="logo-lockup"><span class="sr">고질라 레고</span>
+        <svg class="lego-badge" viewBox="0 0 200 200" role="img" aria-label="LEGO" >
+  <defs>
+    <linearGradient id="lgbRedA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f41924"/><stop offset=".5" stop-color="#e2001a"/><stop offset="1" stop-color="#b90016"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="192" height="192" rx="22" fill="#0b0b0b"/>
+  <rect x="7" y="7" width="186" height="186" rx="19" fill="#ffd200"/>
+  <rect x="12" y="12" width="176" height="176" rx="15" fill="url(#lgbRedA)"/>
+  <g fill="none" stroke="#101010" stroke-width="22.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 55 V133 H45"/><path d="M70 56 H84 M70 56 V144 M70 144 H84 M70 100 H80"/><path d="M131 90 V78 A11 11 0 0 0 120 67 H119 A10 10 0 0 0 109 77 V123 A10 10 0 0 0 119 133 H120 A11 11 0 0 0 131 122 V112 M131 100 H119"/><path d="M175 76 V124 A9 9 0 0 1 166 133 H157 A9 9 0 0 1 148 124 V76 A9 9 0 0 1 157 67 H166 A9 9 0 0 1 175 76 Z"/></g>
+  <g fill="none" stroke="#ffffff" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 55 V133 H45"/><path d="M70 56 H84 M70 56 V144 M70 144 H84 M70 100 H80"/><path d="M131 90 V78 A11 11 0 0 0 120 67 H119 A10 10 0 0 0 109 77 V123 A10 10 0 0 0 119 133 H120 A11 11 0 0 0 131 122 V112 M131 100 H119"/><path d="M175 76 V124 A9 9 0 0 1 166 133 H157 A9 9 0 0 1 148 124 V76 A9 9 0 0 1 157 67 H166 A9 9 0 0 1 175 76 Z"/></g>
+</svg>
+        <svg class="gz-mark" viewBox="-3 0 552 106" role="img" aria-label="GODZILLA" >
+  <defs>
+    <linearGradient id="gzFaceA" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".16" stop-color="#cbeaff"/>
+      <stop offset=".40" stop-color="#79cdf4"/>
+      <stop offset=".55" stop-color="#2f95cf"/>
+      <stop offset=".74" stop-color="#9fe0ff"/>
+      <stop offset="1" stop-color="#2774a8"/>
+    </linearGradient>
+    <linearGradient id="gzDeepA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3350"/><stop offset="1" stop-color="#02101c"/>
+    </linearGradient>
+  </defs>
+  <path d="M0.0 26.0 L0.0 74.0 L0.0 100.0 L26.0 100.0 L52.0 100.0 L78.0 100.0 L78.0 74.0 L78.0 48.0 L52.0 48.0 L40.0 48.0 L40.0 74.0 L26.0 74.0 L26.0 26.0 L78.0 26.0 L78.0 0.0 L26.0 0.0 L0.0 0.0 Z M82.0 26.0 L82.0 74.0 L82.0 100.0 L108.0 100.0 L134.0 100.0 L160.0 100.0 L160.0 74.0 L160.0 26.0 L160.0 0.0 L134.0 0.0 L108.0 0.0 L82.0 0.0 Z M108.0 26.0 L134.0 26.0 L134.0 74.0 L108.0 74.0 Z M164.0 26.0 L164.0 74.0 L164.0 100.0 L190.0 100.0 L216.0 100.0 L220.0 100.0 L242.0 100.0 L242.0 0.0 L220.0 0.0 L216.0 0.0 L190.0 0.0 L164.0 0.0 Z M190.0 26.0 L216.0 26.0 L216.0 74.0 L190.0 74.0 Z M310.0 0.0 L246.0 0.0 L246.0 26.0 L286.4 26.0 L247.6 74.0 L246.0 74.0 L246.0 76.0 L246.0 100.0 L310.0 100.0 L310.0 74.0 L269.6 74.0 L308.4 26.0 L310.0 26.0 L310.0 24.0 Z M314.0 0.0 L340.0 0.0 L340.0 100.0 L314.0 100.0 Z M370.0 0.0 L344.0 0.0 L344.0 74.0 L344.0 100.0 L370.0 100.0 L402.0 100.0 L402.0 74.0 L370.0 74.0 Z M432.0 0.0 L406.0 0.0 L406.0 74.0 L406.0 100.0 L432.0 100.0 L464.0 100.0 L464.0 74.0 L432.0 74.0 Z M520.0 100.0 L546.0 100.0 L520.0 0.0 L494.0 0.0 L468.0 100.0 L494.0 100.0 L501.0 70.0 L513.0 70.0 Z M502.0 56.0 L507.0 22.0 L512.0 56.0 Z" fill="url(#gzDeepA)" fill-rule="evenodd" transform="translate(0 6)"/>
+  <path d="M0.0 26.0 L0.0 74.0 L0.0 100.0 L26.0 100.0 L52.0 100.0 L78.0 100.0 L78.0 74.0 L78.0 48.0 L52.0 48.0 L40.0 48.0 L40.0 74.0 L26.0 74.0 L26.0 26.0 L78.0 26.0 L78.0 0.0 L26.0 0.0 L0.0 0.0 Z M82.0 26.0 L82.0 74.0 L82.0 100.0 L108.0 100.0 L134.0 100.0 L160.0 100.0 L160.0 74.0 L160.0 26.0 L160.0 0.0 L134.0 0.0 L108.0 0.0 L82.0 0.0 Z M108.0 26.0 L134.0 26.0 L134.0 74.0 L108.0 74.0 Z M164.0 26.0 L164.0 74.0 L164.0 100.0 L190.0 100.0 L216.0 100.0 L220.0 100.0 L242.0 100.0 L242.0 0.0 L220.0 0.0 L216.0 0.0 L190.0 0.0 L164.0 0.0 Z M190.0 26.0 L216.0 26.0 L216.0 74.0 L190.0 74.0 Z M310.0 0.0 L246.0 0.0 L246.0 26.0 L286.4 26.0 L247.6 74.0 L246.0 74.0 L246.0 76.0 L246.0 100.0 L310.0 100.0 L310.0 74.0 L269.6 74.0 L308.4 26.0 L310.0 26.0 L310.0 24.0 Z M314.0 0.0 L340.0 0.0 L340.0 100.0 L314.0 100.0 Z M370.0 0.0 L344.0 0.0 L344.0 74.0 L344.0 100.0 L370.0 100.0 L402.0 100.0 L402.0 74.0 L370.0 74.0 Z M432.0 0.0 L406.0 0.0 L406.0 74.0 L406.0 100.0 L432.0 100.0 L464.0 100.0 L464.0 74.0 L432.0 74.0 Z M520.0 100.0 L546.0 100.0 L520.0 0.0 L494.0 0.0 L468.0 100.0 L494.0 100.0 L501.0 70.0 L513.0 70.0 Z M502.0 56.0 L507.0 22.0 L512.0 56.0 Z" fill="url(#gzFaceA)" fill-rule="evenodd" stroke="#062437" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/>
+</svg>
+      </h1>
       <p class="hero-sub">우리 고전 <b>22권</b>의 미션 에너지를 모으면<br>전설의 보스가 소환된다!</p>
-      <div class="reward">🎁 최종 보상 · <b>고질라 레고</b></div>
+      <div class="reward">🎁 최종 보상 · <span class="rw-lock"><svg class="lego-mini" viewBox="0 0 200 200" role="img" aria-label="LEGO" >
+  <defs>
+    <linearGradient id="lgbRedB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f41924"/><stop offset=".5" stop-color="#e2001a"/><stop offset="1" stop-color="#b90016"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="192" height="192" rx="22" fill="#0b0b0b"/>
+  <rect x="7" y="7" width="186" height="186" rx="19" fill="#ffd200"/>
+  <rect x="12" y="12" width="176" height="176" rx="15" fill="url(#lgbRedB)"/>
+  <g fill="none" stroke="#101010" stroke-width="22.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 55 V133 H45"/><path d="M70 56 H84 M70 56 V144 M70 144 H84 M70 100 H80"/><path d="M131 90 V78 A11 11 0 0 0 120 67 H119 A10 10 0 0 0 109 77 V123 A10 10 0 0 0 119 133 H120 A11 11 0 0 0 131 122 V112 M131 100 H119"/><path d="M175 76 V124 A9 9 0 0 1 166 133 H157 A9 9 0 0 1 148 124 V76 A9 9 0 0 1 157 67 H166 A9 9 0 0 1 175 76 Z"/></g>
+  <g fill="none" stroke="#ffffff" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 55 V133 H45"/><path d="M70 56 H84 M70 56 V144 M70 144 H84 M70 100 H80"/><path d="M131 90 V78 A11 11 0 0 0 120 67 H119 A10 10 0 0 0 109 77 V123 A10 10 0 0 0 119 133 H120 A11 11 0 0 0 131 122 V112 M131 100 H119"/><path d="M175 76 V124 A9 9 0 0 1 166 133 H157 A9 9 0 0 1 148 124 V76 A9 9 0 0 1 157 67 H166 A9 9 0 0 1 175 76 Z"/></g>
+</svg><svg class="gz-mini" viewBox="-3 0 552 106" role="img" aria-label="GODZILLA" >
+  <defs>
+    <linearGradient id="gzFaceB" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".16" stop-color="#cbeaff"/>
+      <stop offset=".40" stop-color="#79cdf4"/>
+      <stop offset=".55" stop-color="#2f95cf"/>
+      <stop offset=".74" stop-color="#9fe0ff"/>
+      <stop offset="1" stop-color="#2774a8"/>
+    </linearGradient>
+    <linearGradient id="gzDeepB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3350"/><stop offset="1" stop-color="#02101c"/>
+    </linearGradient>
+  </defs>
+  <path d="M0.0 26.0 L0.0 74.0 L0.0 100.0 L26.0 100.0 L52.0 100.0 L78.0 100.0 L78.0 74.0 L78.0 48.0 L52.0 48.0 L40.0 48.0 L40.0 74.0 L26.0 74.0 L26.0 26.0 L78.0 26.0 L78.0 0.0 L26.0 0.0 L0.0 0.0 Z M82.0 26.0 L82.0 74.0 L82.0 100.0 L108.0 100.0 L134.0 100.0 L160.0 100.0 L160.0 74.0 L160.0 26.0 L160.0 0.0 L134.0 0.0 L108.0 0.0 L82.0 0.0 Z M108.0 26.0 L134.0 26.0 L134.0 74.0 L108.0 74.0 Z M164.0 26.0 L164.0 74.0 L164.0 100.0 L190.0 100.0 L216.0 100.0 L220.0 100.0 L242.0 100.0 L242.0 0.0 L220.0 0.0 L216.0 0.0 L190.0 0.0 L164.0 0.0 Z M190.0 26.0 L216.0 26.0 L216.0 74.0 L190.0 74.0 Z M310.0 0.0 L246.0 0.0 L246.0 26.0 L286.4 26.0 L247.6 74.0 L246.0 74.0 L246.0 76.0 L246.0 100.0 L310.0 100.0 L310.0 74.0 L269.6 74.0 L308.4 26.0 L310.0 26.0 L310.0 24.0 Z M314.0 0.0 L340.0 0.0 L340.0 100.0 L314.0 100.0 Z M370.0 0.0 L344.0 0.0 L344.0 74.0 L344.0 100.0 L370.0 100.0 L402.0 100.0 L402.0 74.0 L370.0 74.0 Z M432.0 0.0 L406.0 0.0 L406.0 74.0 L406.0 100.0 L432.0 100.0 L464.0 100.0 L464.0 74.0 L432.0 74.0 Z M520.0 100.0 L546.0 100.0 L520.0 0.0 L494.0 0.0 L468.0 100.0 L494.0 100.0 L501.0 70.0 L513.0 70.0 Z M502.0 56.0 L507.0 22.0 L512.0 56.0 Z" fill="url(#gzDeepB)" fill-rule="evenodd" transform="translate(0 6)"/>
+  <path d="M0.0 26.0 L0.0 74.0 L0.0 100.0 L26.0 100.0 L52.0 100.0 L78.0 100.0 L78.0 74.0 L78.0 48.0 L52.0 48.0 L40.0 48.0 L40.0 74.0 L26.0 74.0 L26.0 26.0 L78.0 26.0 L78.0 0.0 L26.0 0.0 L0.0 0.0 Z M82.0 26.0 L82.0 74.0 L82.0 100.0 L108.0 100.0 L134.0 100.0 L160.0 100.0 L160.0 74.0 L160.0 26.0 L160.0 0.0 L134.0 0.0 L108.0 0.0 L82.0 0.0 Z M108.0 26.0 L134.0 26.0 L134.0 74.0 L108.0 74.0 Z M164.0 26.0 L164.0 74.0 L164.0 100.0 L190.0 100.0 L216.0 100.0 L220.0 100.0 L242.0 100.0 L242.0 0.0 L220.0 0.0 L216.0 0.0 L190.0 0.0 L164.0 0.0 Z M190.0 26.0 L216.0 26.0 L216.0 74.0 L190.0 74.0 Z M310.0 0.0 L246.0 0.0 L246.0 26.0 L286.4 26.0 L247.6 74.0 L246.0 74.0 L246.0 76.0 L246.0 100.0 L310.0 100.0 L310.0 74.0 L269.6 74.0 L308.4 26.0 L310.0 26.0 L310.0 24.0 Z M314.0 0.0 L340.0 0.0 L340.0 100.0 L314.0 100.0 Z M370.0 0.0 L344.0 0.0 L344.0 74.0 L344.0 100.0 L370.0 100.0 L402.0 100.0 L402.0 74.0 L370.0 74.0 Z M432.0 0.0 L406.0 0.0 L406.0 74.0 L406.0 100.0 L432.0 100.0 L464.0 100.0 L464.0 74.0 L432.0 74.0 Z M520.0 100.0 L546.0 100.0 L520.0 0.0 L494.0 0.0 L468.0 100.0 L494.0 100.0 L501.0 70.0 L513.0 70.0 Z M502.0 56.0 L507.0 22.0 L512.0 56.0 Z" fill="url(#gzFaceB)" fill-rule="evenodd" stroke="#062437" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/>
+</svg></span></div>
     </div>
 
     <div class="energy">
@@ -732,7 +802,7 @@
         </div>
       </div>
     </div>
-    <div class="clear-banner" id="banner">🎉 고질라 레고 소환 성공! 최고야! 🎉</div>
+    <div class="clear-banner" id="banner">🎉 GODZILLA 소환 성공! 최고야! 🎉</div>
   </section>
 
   <!-- ===== TABS ===== -->
@@ -1156,7 +1226,7 @@
     var bothBefore = before.y >= KIDS.yeha.goal && before.u >= KIDS.yuha.goal;
     var bothAfter = after.y >= KIDS.yeha.goal && after.u >= KIDS.yuha.goal;
     if(bothAfter && !bothBefore){
-      toast("🎉 둘 다 해냈다! 고질라 레고 소환!");
+      toast("🎉 둘 다 해냈다! GODZILLA 소환!");
     }else if(b < g && a >= g){
       toast("🏆 " + KIDS[state.kid].name + " 목표 달성! 대단해!");
     }else{
