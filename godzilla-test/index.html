@@ -154,7 +154,9 @@
   .scene.cinema .stage3d{opacity:0}
   .scene.cinema .turntable{opacity:.25}
   .cine{
-    position:absolute; left:0; right:0; top:2px; bottom:34px; z-index:3;
+    position:absolute; left:50%; top:2px; bottom:34px; z-index:3;
+    transform:translateX(-50%);
+    aspect-ratio:16 / 9; max-width:100%;
     display:flex; align-items:center; justify-content:center;
     border-radius:16px; overflow:hidden;
     background:radial-gradient(120% 120% at 50% 40%, #08131f 0%, #03070d 78%);
