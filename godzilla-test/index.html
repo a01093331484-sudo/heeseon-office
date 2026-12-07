@@ -1541,6 +1541,14 @@
     try{ introEl.pause(); }catch(e){}
     if(soundOn){ startBgm(); }
   }
+  /* 영상 프레임은 16:9 비율로 스테이지 높이에 맞춘다 (넓은 화면에서 좌우 여백 없이) */
+  function fitCine(){
+    var fr = document.querySelector(".cine-frame");
+    if(!fr || !fr.parentNode) return;
+    var h = fr.parentNode.clientHeight, w = fr.parentNode.clientWidth;
+    if(!h || !w) return;
+    fr.style.width = Math.min(w, Math.round(h * 16 / 9)) + "px";
+  }
   function replayIntro(){
     try{
       introEl.muted = !soundOn;
@@ -1776,7 +1784,10 @@
   requestAnimationFrame(frame);
   setTimeout(hideHint, 9000);
 
+  fitCine();
+
   window.addEventListener("resize", function(){
+    fitCine();
     if(cv.classList.contains("on")){
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = innerWidth*dpr; cv.height = innerHeight*dpr;
