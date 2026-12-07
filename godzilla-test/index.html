@@ -1452,9 +1452,13 @@
     b.addEventListener("click", function(){
       var i = +b.dataset.i;
       userPicked = true;
-      if(i === V.i) return;
+      if(i === V.i){
+        if(i === 0 && soundOn) replayIntro();   /* 오프닝을 다시 누르면 소리와 함께 */
+        return;
+      }
       var dir = (i > V.i) ? 1 : -1;
       setSlide(i);
+      if(i === 0 && soundOn) replayIntro();     /* 고른 김에 오프닝은 소리까지 */
       spin(dir);
       hideHint();
       V.resumeAt = Date.now() + 15000;
@@ -1630,9 +1634,10 @@
   });
 
   /* 페이지가 가려지면 BGM 정지, 돌아오면 재개 */
-  document.addEventListener("pointerdown", function(){
+  document.addEventListener("pointerdown", function(e){
+    var inStage = sceneEl.contains(e.target);
     if(V.i === 0){                           /* 오프닝 중에는 BGM 대신 영상 소리를 */
-      if(soundOn && introEl.muted){ introEl.muted = false; replayIntro(); }
+      if(inStage && soundOn && introEl.muted){ introEl.muted = false; replayIntro(); }
       return;
     }
     if(soundOn && AUD.bgm.paused) startBgm();
