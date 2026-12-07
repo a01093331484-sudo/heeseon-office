@@ -57,7 +57,7 @@
   /* ---------- HERO / boss stage ---------- */
   .hero{
     position:relative; overflow:hidden; border-radius:26px;
-    padding:13px 14px 16px;
+    padding:12px 14px 14px;
     background:
       radial-gradient(108% 64% at 62% 22%, #13273f 0%, #0b1829 42%, #070e1b 74%, #050a13 100%);
     border:1px solid rgba(56,189,248,.24);
@@ -97,7 +97,7 @@
 
   /* --- 3D showcase --- */
   .scene{
-    position:relative; height:342px; margin:2px -6px 0; z-index:1;
+    position:relative; height:252px; margin:2px -6px 0; z-index:1;
     perspective:900px; perspective-origin:50% 46%;
     touch-action:pan-y; -webkit-user-select:none; user-select:none; cursor:grab;
   }
@@ -114,7 +114,7 @@
     opacity:.5; pointer-events:none;
   }
   .aura{
-    position:absolute; left:50%; top:44%; width:360px; height:330px;    transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+    position:absolute; left:50%; top:44%; width:296px; height:270px;    transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
     background:radial-gradient(closest-side, rgba(56,189,248,.42), rgba(14,165,233,.16) 46%, rgba(8,22,40,.35) 72%, transparent 100%);
     filter:blur(18px); mix-blend-mode:screen;
     animation:auraPulse 6s ease-in-out infinite;
@@ -125,12 +125,12 @@
   }
 
   .halo{
-    position:absolute; left:50%; top:42%; width:252px; height:292px; transform:translate(-50%,-50%);
+    position:absolute; left:50%; top:42%; width:206px; height:240px; transform:translate(-50%,-50%);
     border-radius:50%; pointer-events:none; z-index:0;
     background:radial-gradient(closest-side, rgba(104,140,182,.42), rgba(52,86,128,.2) 56%, transparent 100%);
     filter:blur(24px);
   }
-  .turntable{position:absolute; left:50%; bottom:4px; width:300px; height:89px; transform:translateX(-50%); pointer-events:none; z-index:1}
+  .turntable{position:absolute; left:50%; bottom:2px; width:256px; height:76px; transform:translateX(-50%); pointer-events:none; z-index:1}
   .turntable svg{width:100%; height:100%; overflow:visible; display:block}
   .tt-r{
     fill:none; stroke:rgba(125,211,252,.9); stroke-width:1.7;
@@ -146,8 +146,53 @@
   @keyframes ttSpin{to{stroke-dashoffset:-560}}
 
   .stage3d{
-    position:absolute; left:0; right:0; top:2px; bottom:40px; z-index:2;
+    position:absolute; left:0; right:0; top:2px; bottom:34px; z-index:2;
     perspective:1100px; perspective-origin:50% 62%; pointer-events:none;
+    transition:opacity .4s ease;
+  }
+  /* 영화 오프닝 슬라이드가 켜지면 레고 스테이지는 뒤로 물러난다 */
+  .scene.cinema .stage3d{opacity:0}
+  .scene.cinema .turntable{opacity:.25}
+  .cine{
+    position:absolute; left:0; right:0; top:2px; bottom:34px; z-index:3;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .5s ease, visibility .5s;
+  }
+  .cine.on{opacity:1; visibility:visible}
+  .cine-frame{
+    position:relative; height:100%; aspect-ratio:16 / 9; max-width:100%;
+    border-radius:16px; overflow:hidden;
+    background:radial-gradient(120% 120% at 50% 40%, #08131f 0%, #03070d 78%);
+    border:1px solid rgba(56,189,248,.30);
+    box-shadow:0 22px 46px -26px rgba(0,0,0,.95), inset 0 0 60px -20px rgba(56,189,248,.35);
+  }
+  .cine video{
+    display:block; width:100%; height:100%;
+    object-fit:contain; object-position:50% 50%;
+    -webkit-user-drag:none;
+  }
+  .cine::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(115% 92% at 50% 50%, transparent 52%, rgba(2,5,12,.62) 100%),
+      linear-gradient(0deg, rgba(3,7,14,.55), transparent 34%);
+  }
+  .cine-tag{
+    position:absolute; left:10px; top:9px; z-index:2;
+    display:inline-flex; align-items:center; gap:5px;
+    padding:4px 9px; border-radius:99px;
+    font-family:'Press Start 2P',monospace; font-size:7.5px; letter-spacing:.08em;
+    color:#fde68a; background:rgba(3,9,18,.66);
+    border:1px solid rgba(251,191,36,.42);
+    box-shadow:0 0 16px -6px rgba(251,191,36,.8);
+  }
+  .cine-snd{
+    position:absolute; right:10px; bottom:9px; z-index:2;
+    display:inline-flex; align-items:center; gap:4px;
+    padding:4px 9px; border-radius:99px;
+    font-size:9.5px; font-weight:800; letter-spacing:.01em; color:#bcd7f2;
+    background:rgba(3,9,18,.62); border:1px solid rgba(86,140,196,.36);
   }
   .stage3d.pop{animation:pop .52s cubic-bezier(.2,.9,.25,1)}
   @keyframes pop{0%{transform:scale(1)}28%{transform:scale(1.04)}100%{transform:scale(1)}}
@@ -278,7 +323,7 @@
   .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
     clip:rect(0 0 0 0); white-space:nowrap; border:0}
   .logo-lockup{
-    display:flex; align-items:flex-end; gap:9px; margin-top:9px;
+    display:flex; align-items:flex-end; gap:9px; margin-top:8px;
     filter:drop-shadow(0 5px 16px rgba(2,8,18,.85));
   }
   .logo-lockup .lego-badge{
@@ -300,7 +345,7 @@
   }
   .hero-sub b{color:var(--gold-l);font-weight:700}
   .reward{
-    display:inline-flex; align-items:center; gap:6px; margin-top:14px;
+    display:inline-flex; align-items:center; gap:6px; margin-top:11px;
     padding:6px 12px; border-radius:99px; font-size:11.5px; font-weight:700;
     color:#fde68a; background:rgba(251,191,36,.1);
     border:1px solid rgba(251,191,36,.42);
@@ -308,7 +353,7 @@
   }
   .reward b{color:#fff}
 
-  .energy{margin-top:15px; position:relative; z-index:3}
+  .energy{margin-top:12px; position:relative; z-index:3}
   .energy-top{
     display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin-bottom:7px;
   }
@@ -629,9 +674,9 @@
     .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media (min-width:560px){
-    .scene{height:390px}
-    .aura{width:400px; height:360px}
-    .turntable{width:340px; height:100px}
+    .scene{height:288px}
+    .aura{width:330px; height:302px}
+    .turntable{width:290px; height:86px}
     .logo-lockup .lego-badge{width:58px; height:58px}
     .logo-lockup .gz-mark{height:50px}
   }
@@ -684,27 +729,38 @@
 
       <div class="stage3d" id="stage3d">
         <div class="gspin" id="gspin">
-          <div class="gslide photo" data-i="0" data-mx="50%" data-my="26%">
+          <div class="gslide photo" data-i="1" data-mx="50%" data-my="26%">
             <img src="img/gz-1-boxset.jpg" alt="레고 아이디어 고질라 21375 박스와 완성 모델" draggable="false">
           </div>
-          <div class="gslide" data-i="1" data-mx="31%" data-my="14%">
+          <div class="gslide" data-i="2" data-mx="31%" data-my="14%">
             <img src="img/gz-2-breath-front.webp" alt="정면에서 방사열선을 쏘아 올리는 레고 고질라" draggable="false">
           </div>
-          <div class="gslide card" data-i="2" data-mx="42%" data-my="22%">
+          <div class="gslide card" data-i="3" data-mx="42%" data-my="22%">
             <img src="img/gz-3-breath-side.jpg" alt="측면에서 본 레고 고질라 방사열선 자세" draggable="false">
           </div>
-          <div class="gslide" data-i="3" data-mx="24%" data-my="12%">
+          <div class="gslide" data-i="4" data-mx="24%" data-my="12%">
             <img src="img/gz-4-stand-left.webp" alt="왼쪽을 바라보는 레고 고질라 전신" draggable="false">
           </div>
-          <div class="gslide" data-i="4" data-mx="50%" data-my="9%">
+          <div class="gslide" data-i="5" data-mx="50%" data-my="9%">
             <img src="img/gz-5-stand-back.webp" alt="뒷면에서 본 레고 고질라 전신과 등지느러미" draggable="false">
           </div>
-          <div class="gslide" data-i="5" data-mx="40%" data-my="12%">
+          <div class="gslide" data-i="6" data-mx="40%" data-my="12%">
             <img src="img/gz-6-roar.webp" alt="입을 크게 벌리고 포효하는 레고 고질라" draggable="false">
           </div>
-          <div class="gslide card" data-i="6" data-mx="34%" data-my="42%">
+          <div class="gslide card" data-i="7" data-mx="34%" data-my="42%">
             <img src="img/gz-7-breath-part.jpg" alt="고질라 입과 방사열선 부품 교체" draggable="false">
           </div>
+        </div>
+      </div>
+
+      <!-- 5초 영화 오프닝: 페이지를 열면 무음 자동재생, 탭하거나 사운드 ON이면 소리까지 -->
+      <div class="cine" id="cine" aria-label="고질라 영화 오프닝 5초 영상">
+        <div class="cine-frame">
+          <video id="intro" src="video/godzilla-intro.mp4" poster="video/godzilla-intro-poster.jpg"
+                 autoplay loop muted playsinline preload="auto" disablepictureinpicture
+                 aria-label="파란 방사열선을 하늘로 쏘아 올리는 고질라 영화 오프닝"></video>
+          <span class="cine-tag">MOVIE OPENING</span>
+          <span class="cine-snd" id="cine-snd">🔊 탭하면 사운드</span>
         </div>
       </div>
 
@@ -715,13 +771,14 @@
     </div>
 
     <div class="angles" id="angles" role="tablist" aria-label="고질라 각도">
-      <button class="ang on" data-i="0" role="tab" aria-selected="true"><b>①</b>전시장</button>
-      <button class="ang" data-i="1" role="tab" aria-selected="false"><b>②</b>브레스 정면</button>
-      <button class="ang" data-i="2" role="tab" aria-selected="false"><b>③</b>브레스 측면</button>
-      <button class="ang" data-i="3" role="tab" aria-selected="false"><b>④</b>좌측 전신</button>
-      <button class="ang" data-i="4" role="tab" aria-selected="false"><b>⑤</b>뒷면 전신</button>
-      <button class="ang" data-i="5" role="tab" aria-selected="false"><b>⑥</b>포효</button>
-      <button class="ang" data-i="6" role="tab" aria-selected="false"><b>⑦</b>브레스 조립</button>
+      <button class="ang on" data-i="0" role="tab" aria-selected="true"><b>🎬</b>영화 오프닝</button>
+      <button class="ang" data-i="1" role="tab" aria-selected="false"><b>①</b>전시장</button>
+      <button class="ang" data-i="2" role="tab" aria-selected="false"><b>②</b>브레스 정면</button>
+      <button class="ang" data-i="3" role="tab" aria-selected="false"><b>③</b>브레스 측면</button>
+      <button class="ang" data-i="4" role="tab" aria-selected="false"><b>④</b>좌측 전신</button>
+      <button class="ang" data-i="5" role="tab" aria-selected="false"><b>⑤</b>뒷면 전신</button>
+      <button class="ang" data-i="6" role="tab" aria-selected="false"><b>⑥</b>포효</button>
+      <button class="ang" data-i="7" role="tab" aria-selected="false"><b>⑦</b>브레스 조립</button>
     </div>
 
     <div class="info">
@@ -1321,7 +1378,7 @@
   var hintEl = $("hint"), anglesEl = $("angles");
   var slides = [].slice.call(gspin.querySelectorAll(".gslide"));
   var angBtns = [].slice.call(anglesEl.querySelectorAll(".ang"));
-  var N = slides.length;
+  var N = slides.length + 1;   /* 0 = 영화 오프닝, 1~7 = 레고 7각도 */
 
   var V = {
     i: 0, ang: 0, drag: false, startX: 0, moved: 0, downAt: 0, stepAcc: 0,
@@ -1340,7 +1397,16 @@
       b.classList.toggle("on", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    var s = slides[i], mx = s.dataset.mx || "54%", my = s.dataset.my || "26%";
+    var isMovie = (i === 0);
+    sceneEl.classList.toggle("cinema", isMovie);
+    $("cine").classList.toggle("on", isMovie);
+    if(isMovie){ startIntro(); } else { stopIntro(); }
+    hintEl.textContent = isMovie
+      ? "🎬 5초 영화 오프닝 · 탭하면 사운드와 함께 다시 재생"
+      : "좌우로 넘겨 7각도 구경 · 탭하면 포효!";
+    var s = null;
+    for(var k=0;k<slides.length;k++){ if((+slides[k].dataset.i) === i){ s = slides[k]; break; } }
+    var mx = (s && s.dataset.mx) || "54%", my = (s && s.dataset.my) || "26%";
     sceneEl.style.setProperty("--mx", mx); sceneEl.style.setProperty("--my", my);
     var br = $("breath");
     br.style.setProperty("--mx", mx); br.style.setProperty("--my", my);
@@ -1385,9 +1451,14 @@
   angBtns.forEach(function(b){
     b.addEventListener("click", function(){
       var i = +b.dataset.i;
-      if(i === V.i) return;
+      userPicked = true;
+      if(i === V.i){
+        if(i === 0 && soundOn) replayIntro();   /* 오프닝을 다시 누르면 소리와 함께 */
+        return;
+      }
       var dir = (i > V.i) ? 1 : -1;
       setSlide(i);
+      if(i === 0 && soundOn) replayIntro();     /* 고른 김에 오프닝은 소리까지 */
       spin(dir);
       hideHint();
       V.resumeAt = Date.now() + 15000;
@@ -1398,7 +1469,10 @@
   setInterval(function(){
     if(V.drag || V.spinning || document.hidden) return;
     if(Date.now() < V.resumeAt) return;
-    setSlide(V.i + 1);
+    if(V.i === 0) return;                 /* 오프닝 영상이 도는 동안은 각도 회전을 잠시 멈춘다 */
+    var next = V.i + 1;
+    if(next >= N) next = 1;               /* 한 바퀴 돌면 오프닝은 건너뛰고 ①부터 */
+    setSlide(next);
     spin(1);
   }, 7000);
 
@@ -1429,7 +1503,9 @@
     soundOn = !!on; soundChosen = true;
     if(remember !== false){ try{ localStorage.setItem("gm_sound", soundOn ? "1" : "0"); }catch(e){} }
     paintSound();
-    if(soundOn){ startBgm(); }
+    if(introEl) introEl.muted = !soundOn;
+    paintIntroTag();
+    if(soundOn){ if(!(V && V.i === 0)) startBgm(); }
     else { try{ AUD.bgm.pause(); }catch(e){} }
   }
   function sfx(name){
@@ -1446,8 +1522,58 @@
     setSound(!soundOn, true);
   });
 
+  /* --- 영화 오프닝 영상 (5초 · 무음 자동재생, 탭하거나 사운드 ON이면 소리까지) --- */
+  var introEl = $("intro"), cineSndEl = $("cine-snd");
+  var userPicked = false, introTimer = null;
+
+  function paintIntroTag(){
+    if(!cineSndEl) return;
+    cineSndEl.textContent = soundOn ? "🔊 사운드 ON" : "🔇 탭하면 사운드";
+  }
+  function startIntro(){
+    try{
+      introEl.muted = true;              /* 자동재생은 무음부터: 소리는 첫 터치 뒤에만 */
+      introEl.currentTime = 0;
+      var p = introEl.play();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+    try{ AUD.bgm.pause(); }catch(e){}    /* 오프닝 영상 소리와 BGM은 겹치지 않게 */
+    paintIntroTag();
+  }
+  function stopIntro(){
+    try{ introEl.pause(); }catch(e){}
+    if(soundOn){ startBgm(); }
+  }
+  /* 영상 프레임은 16:9 비율로 스테이지 높이에 맞춘다 (넓은 화면에서 좌우 여백 없이) */
+  function fitCine(){
+    var fr = document.querySelector(".cine-frame");
+    if(!fr || !fr.parentNode) return;
+    var h = fr.parentNode.clientHeight, w = fr.parentNode.clientWidth;
+    if(!h || !w) return;
+    fr.style.width = Math.min(w, Math.round(h * 16 / 9)) + "px";
+  }
+  function replayIntro(){
+    try{
+      introEl.muted = !soundOn;
+      introEl.currentTime = 0;
+      var p = introEl.play();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+    paintIntroTag();
+  }
+  /* 첫 화면에서 오프닝이 한 번 흐르면(영상 끝 페이드아웃과 함께) 레고 ① 전시장으로 넘긴다 */
+  introTimer = setTimeout(function(){
+    if(!userPicked && V.i === 0){ setSlide(1); spin(1); }
+  }, 5400);
+
   /* --- 고질라 탭 → 방사능 브레스 + 포효 --- */
   function atomicPulse(){
+    if(V.i === 0){                            /* 오프닝 영상: 탭하면 소리 켜고 처음부터 다시 */
+      userPicked = true;
+      setSound(true, true);
+      replayIntro();
+      return;
+    }
     if(!soundChosen) setSound(true, true);   // 첫 탭이 곧 사운드 언락 (iOS 자동재생 차단 우회)
     sfx("roar");
     var b = $("breath");
@@ -1465,6 +1591,7 @@
   /* --- 드래그로 각도 넘기기 + 턴테이블 회전 --- */
   sceneEl.addEventListener("pointerdown", function(e){
     if(e.button && e.button !== 0) return;
+    userPicked = true;
     V.drag = true; V.moved = 0; V.stepAcc = 0;
     V.startX = e.clientX; V.lastX = e.clientX; V.downAt = Date.now();
     sceneEl.classList.add("dragging");
@@ -1507,12 +1634,21 @@
   });
 
   /* 페이지가 가려지면 BGM 정지, 돌아오면 재개 */
-  document.addEventListener("pointerdown", function(){
+  document.addEventListener("pointerdown", function(e){
+    var inStage = sceneEl.contains(e.target);
+    if(V.i === 0){                           /* 오프닝 중에는 BGM 대신 영상 소리를 */
+      if(inStage && soundOn && introEl.muted){ introEl.muted = false; replayIntro(); }
+      return;
+    }
     if(soundOn && AUD.bgm.paused) startBgm();
   }, {passive:true});
 
   document.addEventListener("visibilitychange", function(){
-    if(document.hidden){ try{ AUD.bgm.pause(); }catch(e){} }
+    if(document.hidden){
+      try{ AUD.bgm.pause(); }catch(e){}
+      try{ introEl.pause(); }catch(e){}
+    }
+    else if(V.i === 0){ replayIntro(); }
     else if(soundOn){ startBgm(); }
   });
 
@@ -1655,7 +1791,10 @@
   requestAnimationFrame(frame);
   setTimeout(hideHint, 9000);
 
+  fitCine();
+
   window.addEventListener("resize", function(){
+    fitCine();
     if(cv.classList.contains("on")){
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = innerWidth*dpr; cv.height = innerHeight*dpr;
