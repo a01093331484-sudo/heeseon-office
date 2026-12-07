@@ -1528,11 +1528,10 @@
   }
   function startIntro(){
     try{
-      introEl.muted = true;              /* iOS 자동재생은 무음부터 시작해야 한다 */
+      introEl.muted = true;              /* 자동재생은 무음부터: 소리는 첫 터치 뒤에만 */
       introEl.currentTime = 0;
       var p = introEl.play();
       if(p && p.catch) p.catch(function(){});
-      if(soundOn) introEl.muted = false; /* 사운드를 켜 둔 사용자면 소리까지 */
     }catch(e){}
     try{ AUD.bgm.pause(); }catch(e){}    /* 오프닝 영상 소리와 BGM은 겹치지 않게 */
     paintIntroTag();
@@ -1632,7 +1631,10 @@
 
   /* 페이지가 가려지면 BGM 정지, 돌아오면 재개 */
   document.addEventListener("pointerdown", function(){
-    if(V.i === 0) return;                    /* 오프닝 중에는 BGM을 올리지 않는다 */
+    if(V.i === 0){                           /* 오프닝 중에는 BGM 대신 영상 소리를 */
+      if(soundOn && introEl.muted){ introEl.muted = false; replayIntro(); }
+      return;
+    }
     if(soundOn && AUD.bgm.paused) startBgm();
   }, {passive:true});
 
