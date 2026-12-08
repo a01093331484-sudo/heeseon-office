@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f2e4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="6급 한자">
+<meta name="application-name" content="6급 한자">
+<title>어문회 6급 한자 마스터</title>
+<style>
+:root{
+  --paper:#f6efdd; --paper2:#fffdf6; --card:#fffdf6; --ink:#241f18; --ink2:#6d6355;
+  --line:#e0d4bc; --line2:#cdbf9f; --indigo:#2f4a7a; --indigo2:#44659c; --teal:#187a67;
+  --red:#b03a2e; --gold:#b58a1c; --shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px rgba(90,70,40,.08);
+  --grid:#d9cdb4;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#1b1916; --paper2:#232019; --card:#252118; --ink:#f0e8d8; --ink2:#b3a894;
+    --line:#3b3529; --line2:#4b4435; --indigo:#9db6e0; --indigo2:#b9cbea; --teal:#63c0ad;
+    --red:#e07b68; --gold:#e0bb55; --shadow:0 1px 0 rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);
+    --grid:#4a4436; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px; line-height:1.5; overflow-x:hidden; word-break:keep-all; overflow-wrap:anywhere;
+  background-image:radial-gradient(circle at 12px 12px, rgba(160,140,100,.07) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+.hj{font-family:Hahmlet,"Apple SD Gothic Neo",serif;font-weight:600}
+button{font-family:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+@media (min-width:820px){ .wrap{max-width:920px} }
+
+/* ---------- 상단 상태바 ---------- */
+header{position:sticky;top:0;z-index:30;background:linear-gradient(var(--paper) 78%,rgba(246,239,221,0))}
+@media (prefers-color-scheme: dark){header{background:linear-gradient(var(--paper) 78%,rgba(27,25,22,0))}}
+.head-in{max-width:920px;margin:0 auto;padding:10px 14px 4px}
+.brand{display:flex;align-items:baseline;gap:8px}
+.brand b{font-size:17px;letter-spacing:-.3px}
+.brand span{font-size:11px;color:var(--ink2);border:1px solid var(--line2);border-radius:99px;padding:1px 7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 9px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:17px;line-height:1.15;letter-spacing:-.4px}
+.stat span{display:block;font-size:10.5px;color:var(--ink2);margin-top:1px}
+.stat.ok b{color:var(--teal)} .stat.gold b{color:var(--gold)} .stat.dday b{color:var(--indigo)}
+
+/* ---------- 탭 ---------- */
+main{padding-bottom:96px}
+section.tab{display:none;padding-top:10px}
+section.tab.on{display:block}
+nav#tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav#tabs button{
+  flex:1;background:none;border:0;padding:9px 2px 8px;font-size:11px;color:var(--ink2);
+  display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer
+}
+nav#tabs button i{font-style:normal;font-size:19px;line-height:1}
+nav#tabs button.on{color:var(--indigo);font-weight:700}
+nav#tabs button.on i{transform:translateY(-1px)}
+
+/* ---------- 공통 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.h{font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.06em;margin:0 0 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.chip.teal.on{background:var(--teal);border-color:var(--teal)}
+.btn{border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 10px;font-size:12.5px;border-radius:10px}
+.row{display:flex;gap:8px;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{color:var(--ink2);font-size:12.5px}
+.hr{height:1px;background:var(--line);margin:12px 0}
+
+/* ---------- 기출 ---------- */
+.roundcard{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:8px}
+.roundcard .l b{font-size:16px}
+.roundcard .l span{display:block;font-size:12px;color:var(--ink2)}
+.badge{font-size:11px;border-radius:99px;padding:3px 8px;border:1px solid var(--line2)}
+.badge.pass{background:var(--teal);border-color:var(--teal);color:#fff}
+.exambar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink2);margin-bottom:8px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--indigo)}
+.timer.warn{color:var(--red)}
+.qnav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}
+.navrow{display:flex;align-items:center;gap:10px}
+.mprog{font-size:12px;font-weight:700;color:var(--indigo);font-variant-numeric:tabular-nums}
+.pbar{flex:1;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .2s}
+.qnav button{aspect-ratio:1;border-radius:6px;border:1px solid var(--line);background:var(--card);font-size:10.5px;padding:0;cursor:pointer;color:var(--ink2)}
+.qnav button.done{background:color-mix(in srgb,var(--indigo) 14%,var(--card));border-color:var(--indigo2);color:var(--indigo)}
+.qnav button.cur{outline:2px solid var(--indigo);outline-offset:1px;font-weight:700;color:var(--indigo)}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.qno{background:var(--indigo);color:#fff;border-radius:8px;font-size:12px;padding:2px 8px;font-weight:700}
+.qtype{font-size:11.5px;color:var(--ink2)}
+.prompt{font-size:16px;line-height:1.75;margin:6px 0 12px}
+.prompt .hj{font-size:1.12em;color:var(--indigo);border-bottom:2px solid color-mix(in srgb,var(--indigo) 45%,transparent);padding-bottom:1px}
+.prompt u{text-decoration-color:var(--indigo);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+.inp{width:100%;font-size:17px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--paper2);color:var(--ink);font-family:inherit}
+.inp:focus{outline:none;border-color:var(--indigo)}
+.inp.small{font-size:15px;padding:9px 10px}
+.hchar{font-family:Hahmlet,serif;font-size:56px;text-align:center;margin:6px 0 10px;letter-spacing:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.opt{border:1.5px solid var(--line2);background:var(--paper2);border-radius:12px;padding:9px 6px;font-size:16px;cursor:pointer;text-align:center;line-height:1.35;min-height:44px}
+.opt .hj,.opt .m{display:block;font-size:19px}
+.opt .m{font-size:11px;color:var(--ink2)}
+.opt.on{border-color:var(--indigo);background:color-mix(in srgb,var(--indigo) 12%,var(--paper2));font-weight:700}
+.opt.right{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper2))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 13%,var(--paper2))}
+.strokebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}
+.strokebox img{width:180px;max-width:100%;height:auto;display:inline-block}
+.grinum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grinum button{padding:9px 0;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper2);font-size:14px;cursor:pointer}
+.grinum button.on{border-color:var(--indigo);background:color-mix(in srgb,var(--indigo) 12%,var(--paper2));font-weight:700}
+.tip{font-size:12px;color:var(--ink2);line-height:1.6;padding:10px 4px 0;min-height:44px}
+.examfoot{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--paper) 40%);padding:10px 0 4px;display:flex;gap:8px}
+.examfoot .btn{flex:1}
+
+/* ---------- 기출 · 유형별 짧은 연습 ---------- */
+.segtog{display:flex;gap:4px;background:color-mix(in srgb,var(--ink) 6%,var(--paper));border:1px solid var(--line);border-radius:14px;padding:4px;margin:2px 0 10px}
+.segtog button{flex:1;border:0;background:none;border-radius:11px;padding:9px 6px;font-size:13.5px;font-weight:700;color:var(--ink2);cursor:pointer;transition:background .15s}
+.segtog button.on{background:var(--card);color:var(--indigo);box-shadow:var(--shadow)}
+.sethint{display:flex;flex-direction:column;gap:1px;background:color-mix(in srgb,var(--teal) 9%,var(--card));border:1px solid color-mix(in srgb,var(--teal) 30%,var(--line));border-radius:13px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:var(--ink2);line-height:1.5}
+.sethint b{color:var(--teal);font-size:12.5px}
+.sethint span b{color:var(--ink)}
+.typecard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 12px;margin-bottom:9px;box-shadow:var(--shadow)}
+.typecard.last{border-color:color-mix(in srgb,var(--seal) 34%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--seal) 5%,var(--card)),var(--card))}
+.tc-head{display:flex;align-items:center;gap:9px}
+.tc-num{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--indigo) 12%,var(--card));color:var(--indigo);border:1px solid color-mix(in srgb,var(--indigo) 30%,var(--line))}
+.typecard.last .tc-num{background:var(--seal);color:#fff;border-color:var(--seal);font-size:9.5px;letter-spacing:-.03em}
+.tc-emoji{font-size:19px;line-height:1;flex:0 0 auto}
+.tc-txt{flex:1;min-width:0}
+.tc-txt b{display:block;font-size:14.5px;letter-spacing:-.2px}
+.tc-txt span{display:block;font-size:11px;color:var(--ink2)}
+.lv{flex:0 0 auto;font-size:10px;font-weight:800;border-radius:99px;padding:2px 7px;border:1px solid var(--line2);color:var(--ink2)}
+.lv.easy{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 45%,var(--line));background:color-mix(in srgb,var(--teal) 8%,transparent)}
+.lv.hard{color:var(--seal);border-color:color-mix(in srgb,var(--seal) 45%,var(--line));background:color-mix(in srgb,var(--seal) 8%,transparent)}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:9px}
+.setb{border:1px solid var(--line2);background:var(--paper2);border-radius:11px;padding:7px 4px 6px;cursor:pointer;text-align:center;line-height:1.25}
+.setb b{display:block;font-size:13px;font-weight:700}
+.setb small{display:block;font-size:10px;color:var(--ink2);margin-top:1px}
+.setb.done{border-color:color-mix(in srgb,var(--teal) 45%,var(--line2))}
+.setb.done small{color:var(--teal);font-weight:700}
+.setb.tried small{color:var(--ink2);font-weight:700}
+#typeResume .btn{width:100%;margin-bottom:10px}
+
+/* ---------- 필기 캔버스 ---------- */
+.pad{position:relative;width:100%;aspect-ratio:1/1;background:var(--paper2);border:1.5px solid var(--line2);border-radius:14px;overflow:hidden;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pad .ans{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;font-family:Hahmlet,serif;color:color-mix(in srgb,var(--indigo) 46%,transparent);pointer-events:none;user-select:none;transition:opacity .18s;opacity:0;line-height:1}
+.pad .ans.show{opacity:1}
+.pad.guide .ans{opacity:.42;color:color-mix(in srgb,var(--indigo) 72%,transparent)}
+.padlab{font-size:11px;color:var(--ink2);display:flex;justify-content:space-between;margin:6px 2px 0}
+body.cardview .stats{display:none}
+#writeCard{max-width:560px;margin:0 auto}
+.padtrace{max-width:288px;margin:0 auto}
+@media (max-height:760px){ .padtrace{max-width:250px} }
+@media (min-width:700px){ #writeCard{max-width:620px} .padtrace{max-width:340px} }
+.markbar{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;align-items:center;
+  margin-top:10px;padding:10px 0 2px;background:linear-gradient(var(--card) 62%,var(--card));border-radius:0 0 12px 12px;
+  box-shadow:0 -10px 14px -10px rgba(60,40,20,.35)}
+.markbar::before{content:'';position:absolute;left:-2px;right:-2px;top:-14px;height:14px;background:linear-gradient(rgba(0,0,0,0),var(--card));pointer-events:none}
+@media (max-height:790px){ .markbar{position:static;box-shadow:none;padding-top:10px} .markbar::before{display:none} }
+
+/* ---------- 쓰기 카드 ---------- */
+.grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (min-width:700px){
+  .qnav{grid-template-columns:repeat(15,1fr)}
+  .qnav button{aspect-ratio:auto;height:30px}
+  .grid10{grid-template-columns:repeat(10,1fr)}
+  .gcell .ch{font-size:26px}
+  .grinum{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));max-width:680px}
+}
+.gcell{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 2px 7px;text-align:center;cursor:pointer}
+.gcell .ch{font-family:Hahmlet,serif;font-size:30px;line-height:1.15}
+.gcell .md{font-size:9.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcell.o{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
+.gcell.x{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}
+.gcell .dot{position:absolute;top:4px;right:5px;font-size:10px}
+.cardTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.bigchar{font-family:Hahmlet,serif;font-size:66px;line-height:1;letter-spacing:2px}
+.cardTop .lead{display:flex;align-items:center;gap:12px;min-width:0}
+.cardTop .leadinfo{min-width:0}
+.hunum{font-size:15px;margin-top:6px}
+.hunum b{font-size:19px}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:10.5px;border:1px solid var(--line2);border-radius:99px;padding:2px 7px;color:var(--ink2)}
+.word{background:color-mix(in srgb,var(--gold) 12%,var(--paper2));border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:12px;padding:9px 12px;font-size:15px}
+.fb{font-size:13px;margin-top:8px;min-height:20px}
+.fb.ok{color:var(--teal);font-weight:700}
+.fb.no{color:var(--red);font-weight:700}
+
+/* ---------- 한자표 ---------- */
+.search{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.search input{flex:1}
+.list{display:flex;flex-direction:column;gap:0}
+.item{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.item .ch{font-family:Hahmlet,serif;font-size:30px;width:40px;text-align:center;line-height:1}
+.item .info{flex:1;min-width:0}
+.item .info b{font-size:14.5px;font-weight:600}
+.item .info span{display:block;font-size:11px;color:var(--ink2)}
+.mem{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line2);background:var(--paper2);font-size:14px;cursor:pointer;color:var(--line2)}
+.mem.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.emptylab{text-align:center;color:var(--ink2);font-size:13px;padding:26px 0}
+
+/* ---------- 결과 ---------- */
+.score{text-align:center;padding:6px 0 2px}
+.score .n{font-size:54px;font-weight:800;letter-spacing:-2px;line-height:1}
+.score .n small{font-size:18px;color:var(--ink2);font-weight:600}
+.passbadge{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:700}
+.failbadge{display:inline-block;margin-top:8px;border:1.5px solid var(--red);color:var(--red);border-radius:99px;padding:4px 13px;font-size:13px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl td{padding:6px 2px;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.tbl tr.tot td{font-weight:800;border-bottom:0}
+.note{font-size:11.5px;color:var(--ink2);line-height:1.6}
+.sub2{font-size:12px;color:var(--ink2);margin-top:2px}
+
+/* ================= 삼국통일 대장정 · 사극 레이어 ================= */
+:root{ --seal:#a8322a; --seal2:#8a2721; --night:#1c1813; --goldsoft:#f1dfb4; --gold2:#d8ab3f }
+@media (prefers-color-scheme: dark){ :root{ --seal:#dd7a6b; --seal2:#c4604f; --gold2:#e6c169 } }
+.brandmark{font-size:10px;font-weight:800;color:var(--seal);border:1px solid color-mix(in srgb,var(--seal) 38%,var(--line2));
+  border-radius:99px;padding:1px 7px;white-space:nowrap;background:color-mix(in srgb,var(--seal) 7%,transparent);letter-spacing:.01em}
+
+/* ---- 오프닝 카드 ---- */
+.op{position:relative;display:grid;grid-template-columns:40% 1fr;max-width:580px;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#241d16,#16130f 70%,#100e0b);color:#f6efdd;
+  box-shadow:0 10px 26px rgba(60,40,20,.22),inset 0 0 0 1px rgba(255,255,255,.06);cursor:pointer;isolation:isolate;margin-bottom:12px}
+.op .shot{position:relative;display:block;overflow:hidden;background:#141110;
+  -webkit-mask-image:linear-gradient(90deg,#000 72%,rgba(0,0,0,.6) 90%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 72%,rgba(0,0,0,.6) 90%,transparent 100%)}
+.op .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
+.op .seal{position:absolute;top:9px;left:9px;width:42px;height:42px;border-radius:9px;background:linear-gradient(160deg,#a8322a,#8a2721);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-7deg);z-index:2;
+  box-shadow:0 5px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(255,235,225,.45)}
+.op .seal b{font-family:Hahmlet,serif;font-size:17px;line-height:1;font-weight:700}
+.op .seal span{font-size:7.5px;letter-spacing:.12em;opacity:.92;margin-top:1px}
+.op .in{position:relative;padding:12px 13px 12px 8px;display:flex;flex-direction:column;min-width:0}
+.op .ch{font-size:9.5px;letter-spacing:.12em;color:var(--goldsoft);opacity:.9;font-weight:700}
+.op h3{font-family:Hahmlet,serif;font-size:17px;margin:3px 0 5px;letter-spacing:-.2px;color:#fff8e6;line-height:1.3}
+.op p{font-size:11.5px;line-height:1.55;color:#ddd0b6;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.op .foot{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:9px}
+.op .foot .more{font-size:10px;color:var(--goldsoft);border:1px solid rgba(241,223,180,.38);border-radius:99px;padding:2px 7px;white-space:nowrap;flex:0 0 auto}
+.gauge{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.gauge .bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.gauge .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b9822a,#f4d78b);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.gauge .lb{font-size:9.5px;color:var(--goldsoft);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.op .donebadge{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:center;gap:4px;
+  background:linear-gradient(160deg,#a8322a,#8a2721);color:#fff;
+  font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:99px;
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,235,225,.35);transform:rotate(-4deg)}
+#dayOpening{scroll-margin-top:126px}
+@media (min-width:820px){ .op{grid-template-columns:220px 1fr} .op .shot{min-height:216px} .op h3{font-size:19px} .op p{font-size:12.5px;-webkit-line-clamp:4} }
+
+/* ---- 하루 완주 도장 (day chips) ---- */
+.chip .st{font-size:10px;margin-left:2px}
+.chip.done{border-color:color-mix(in srgb,var(--seal) 45%,var(--line2))}
+.chip.done.on{background:var(--seal);border-color:var(--seal)}
+
+/* ---- 승리 도장판 ---- */
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:430px}
+.stm{aspect-ratio:1/1;border-radius:9px;border:1.5px dashed var(--line2);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;color:var(--line2);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.stm b{font-family:Hahmlet,serif;font-size:16px;line-height:1}
+.stm span{font-size:8px;font-weight:700}
+.stm.on{border:0;color:#fff;background:radial-gradient(circle at 50% 40%,#c0453b,#8a2721);
+  box-shadow:inset 0 0 0 2px rgba(255,238,230,.28),0 3px 8px rgba(120,40,30,.22);transform:rotate(-3deg)}
+.stm.on b{font-size:15px} .stm.on span{opacity:.9}
+.stm.today{border-color:var(--seal);border-style:solid;color:var(--seal)}
+
+/* ---- 장군 도감 ---- */
+.codex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cx{position:relative;border-radius:14px;overflow:hidden;background:var(--night);cursor:pointer;aspect-ratio:3/4;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08)}
+.cx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.cx .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,10,0) 34%,rgba(18,14,10,.86) 88%)}
+.cx .txt{position:absolute;left:0;right:0;bottom:0;padding:8px 9px 9px;color:#f4e9d3}
+.cx .txt b{display:block;font-family:Hahmlet,serif;font-size:15px;line-height:1.2}
+.cx .txt span{display:block;font-size:9.5px;opacity:.82;margin-top:2px}
+.cx .dayb{position:absolute;top:7px;left:7px;font-size:9px;font-weight:800;color:#2a2118;background:var(--goldsoft);
+  border-radius:99px;padding:1px 6px;letter-spacing:.02em}
+.cx.locked img{filter:grayscale(1) brightness(.34) blur(2px)}
+.cx.locked .txt b{opacity:.55}
+.cx .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:#efe2c8;text-align:center;padding:0 10px;font-size:10.5px;font-weight:700;line-height:1.45}
+.cx .lk .ic{font-size:19px;opacity:.8}
+.cx.new::after{content:'NEW';position:absolute;top:7px;right:7px;font-size:8.5px;font-weight:800;letter-spacing:.06em;
+  background:var(--seal);color:#fff;border-radius:99px;padding:1px 6px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.endcard{position:relative;border-radius:16px;overflow:hidden;background:var(--night);cursor:pointer;aspect-ratio:16/10;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);margin-top:10px}
+.endcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.endcard .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,10,.02) 40%,rgba(18,14,10,.82) 100%)}
+.endcard .txt{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;color:#fff6e2}
+.endcard .txt b{display:block;font-family:Hahmlet,serif;font-size:16px}
+.endcard .txt span{font-size:10px;opacity:.9}
+.endcard.locked img{filter:grayscale(1) brightness(.36) blur(2px)}
+.endcard .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#efe2c8;font-size:11px;font-weight:700}
+.endcard .lk .ic{font-size:22px}
+
+.battle{display:flex;align-items:center;gap:8px;background:linear-gradient(150deg,#241d16,#16130f);color:#f3e6c9;
+  border-radius:12px;padding:8px 11px;margin-bottom:9px;box-shadow:0 4px 12px rgba(60,40,20,.14)}
+.battle .bl{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;color:#d9cbb0}
+.battle .bl b{font-family:Hahmlet,serif;font-size:12.5px;color:var(--goldsoft);margin-right:4px}
+.battle .bar{width:72px;height:5px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;flex:0 0 auto}
+.battle .bar i{display:block;height:100%;background:linear-gradient(90deg,#b9822a,#f4d78b);border-radius:99px;transition:width .45s}
+.battle .num{font-size:10px;color:var(--goldsoft);font-weight:800;white-space:nowrap;flex:0 0 auto}
+
+/* ---- SD 미니 캐릭터 말풍선 ---- */
+#toastHost{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:70;padding:0 12px;
+  display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
+.toast{display:flex;gap:8px;align-items:flex-end;max-width:min(340px,92%);
+  animation:toastIn .34s cubic-bezier(.2,1.15,.35,1) both;filter:drop-shadow(0 8px 18px rgba(40,26,12,.18))}
+.toast.out{animation:toastOut .26s ease forwards}
+.toast .av{width:54px;height:54px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#f6efdd;
+  border:2px solid var(--goldsoft);box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.toast .av img{width:100%;height:100%;object-fit:cover;display:block}
+.toast .bb{background:var(--paper2);color:var(--ink);border:1px solid var(--line2);border-radius:14px 14px 14px 3px;
+  padding:8px 11px 9px;position:relative;box-shadow:0 4px 14px rgba(60,40,20,.14)}
+.toast .bb .nm{display:block;font-size:9.5px;font-weight:800;color:var(--seal);letter-spacing:.03em;margin-bottom:2px}
+.toast .bb p{margin:0;font-size:13px;line-height:1.45;font-weight:700;letter-spacing:-.1px}
+.toast.no .av{border-color:color-mix(in srgb,var(--red) 55%,var(--line2))}
+.toast.no .bb{border-color:color-mix(in srgb,var(--red) 32%,var(--line2))}
+.toast.yes .bb{border-color:color-mix(in srgb,var(--teal) 42%,var(--line2))}
+.toast.yes .bb .nm{color:var(--teal)}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+
+/* ---- 시트/모달 ---- */
+#modalHost{position:fixed;inset:0;z-index:80;display:none}
+#modalHost.on{display:block}
+.mask{position:absolute;inset:0;background:rgba(16,12,8,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fadeIn .22s ease both}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;max-height:90vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:22px 22px 0 0;padding:8px 14px calc(20px + env(safe-area-inset-bottom));
+  animation:sheetIn .3s cubic-bezier(.2,1,.32,1) both;box-shadow:0 -12px 40px rgba(0,0,0,.3)}
+.sheet .grab{width:38px;height:4px;border-radius:99px;background:var(--line2);margin:4px auto 10px;opacity:.7}
+.sheet .x{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);
+  background:var(--paper2);color:var(--ink2);font-size:15px;line-height:1;cursor:pointer;z-index:2}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetIn{from{transform:translateY(26px);opacity:.5}to{transform:none;opacity:1}}
+.hero{position:relative;border-radius:14px;overflow:hidden;background:var(--night);margin-top:4px}
+.hero img{display:block;width:100%;max-height:52vh;object-fit:cover;object-position:50% 22%}
+.hero.hero-s img{max-height:40vh}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,10,.0) 55%,rgba(18,14,10,.85) 100%)}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:12px 13px;color:#fff6e4}
+.hero .cap span{font-size:9.5px;letter-spacing:.14em;color:var(--goldsoft);font-weight:700}
+.hero .cap b{display:block;font-family:Hahmlet,serif;font-size:19px;margin-top:2px;line-height:1.25}
+.storyp{font-size:13.5px;line-height:1.78;margin:11px 2px 0;color:var(--ink)}
+.storyp b{color:var(--seal)}
+.qcodex{font-family:Hahmlet,serif;font-size:14px;color:var(--seal);border-left:3px solid var(--seal);padding-left:9px;margin:12px 2px 0;line-height:1.6}
+.todaychars{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.todaychars .tc{border:1px solid var(--line2);background:var(--paper2);border-radius:8px;padding:3px 6px;font-size:10.5px;color:var(--ink2);text-align:center;min-width:44px}
+.todaychars .tc b{display:block;font-family:Hahmlet,serif;font-size:16px;color:var(--ink);line-height:1.15}
+
+/* ---- 보상 / 엔딩 연출 ---- */
+.reward{text-align:center}
+.reward .rib{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--seal);margin:2px 0 6px}
+.reward .frame{position:relative;border-radius:16px;overflow:hidden;background:var(--night);box-shadow:0 12px 30px rgba(50,30,10,.28)}
+.reward .frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 12%;animation:reveal 1s ease both}
+@keyframes reveal{from{opacity:0;transform:scale(1.06);filter:brightness(.6)}to{opacity:1;transform:none;filter:none}}
+.reward .frame .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,10,0) 42%,rgba(18,14,10,.9) 100%)}
+.reward .frame .nm{position:absolute;left:0;right:0;bottom:0;padding:12px;color:#fff6e4;text-align:left}
+.reward .frame .nm b{display:block;font-family:Hahmlet,serif;font-size:22px}
+.reward .frame .nm span{font-size:11px;color:var(--goldsoft)}
+.reward .sealbig{position:absolute;top:12px;right:12px;width:56px;height:56px;border-radius:10px;background:linear-gradient(160deg,#a8322a,#8a2721);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-family:Hahmlet,serif;font-size:26px;transform:rotate(-8deg);
+  box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,235,225,.4);animation:stampIn .5s cubic-bezier(.2,1.4,.4,1) .25s both}
+@keyframes stampIn{from{opacity:0;transform:rotate(-8deg) scale(2.4)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+.reward .endframe img{aspect-ratio:16/10;object-position:50% 32%}
+
+/* ---- 기출 확인 버튼 ---- */
+.qcheck{margin-left:auto;font-size:11.5px;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.leadbar{display:flex;gap:9px;align-items:flex-end;margin-top:10px}
+.leadbar .av{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--goldsoft);background:#f6efdd;flex:0 0 auto}
+.leadbar .av img{width:100%;height:100%;object-fit:cover;display:block}
+.leadbar .bb{flex:1;min-width:0;background:var(--paper2);border:1px solid var(--line2);border-radius:13px 13px 13px 3px;padding:7px 10px 8px}
+.leadbar .bb .nm{display:block;font-size:9.5px;font-weight:800;color:var(--seal);margin-bottom:1px}
+.leadbar .bb p{margin:0;font-size:12.5px;line-height:1.45;font-weight:600}
+@media (prefers-color-scheme: dark){
+  .btn.primary,.chip.on,.chip.teal.on,.badge.pass,.passbadge{color:#141a20}
+  .segtog button.on{color:var(--indigo)}
+}
+@media (max-width:360px){ .op .shot{height:210px} .op h3{font-size:16.5px} }
+
+/* ================= 📅 플랜 · 80일 3회독 ================= */
+body[data-tab="plan"] .stats{display:none}
+body[data-tab="plan"] header{padding-bottom:2px}
+.plan-hero{position:relative;overflow:hidden;border-radius:18px;color:#f6efdd;padding:12px 14px 13px;isolation:isolate;
+  background:radial-gradient(125% 95% at 88% -10%,#3b2d1c 0%,#241d16 44%,#131110 100%);
+  box-shadow:0 10px 26px rgba(60,40,20,.22),inset 0 0 0 1px rgba(241,223,180,.15)}
+.plan-hero::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.55;
+  background-image:linear-gradient(rgba(241,223,180,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(241,223,180,.045) 1px,transparent 1px);
+  background-size:22px 22px}
+.plan-hero::after{content:'';position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle,rgba(216,171,63,.22),transparent 68%);z-index:-1}
+.ph-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dd{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.dd .k{font-size:8.5px;letter-spacing:.1em;color:var(--goldsoft);opacity:.82;font-weight:800}
+.dd b{display:flex;align-items:flex-start;font-family:Hahmlet,serif;font-size:34px;line-height:1.02;letter-spacing:-1.4px;color:#fff8e6;margin-top:1px;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.dd b i{font-style:normal;font-size:12.5px;color:var(--gold2);margin:5px -2px 0 0;letter-spacing:0}
+.ph-r{text-align:right;padding-top:2px}
+.ph-r .l1{font-size:9.5px;color:var(--goldsoft);letter-spacing:.05em;opacity:.85}
+.ph-r .l2{font-family:Hahmlet,serif;font-size:13.5px;color:#fff8e6;margin-top:2px;letter-spacing:-.2px}
+.who{display:flex;gap:6px;margin-top:10px}
+.whobtn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 4px 7px;border-radius:11px;
+  border:1px solid rgba(241,223,180,.24);background:rgba(255,255,255,.05);color:#e8dcc4;cursor:pointer;font-size:12.5px;transition:background .15s}
+.whobtn b{font-weight:800;letter-spacing:-.2px}
+.whobtn span{font-size:9.5px;opacity:.68;font-variant-numeric:tabular-nums}
+.whobtn.on{background:linear-gradient(150deg,#b03a2e,#8a2721);border-color:rgba(255,235,225,.5);color:#fff;
+  box-shadow:0 3px 10px rgba(120,40,30,.42),inset 0 0 0 1px rgba(255,255,255,.12)}
+.whobtn.on span{opacity:.95}
+.p3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.seg .tr{height:5px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.seg .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b9822a,#f4d78b);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.seg.done .tr i{background:linear-gradient(90deg,#3d9b7f,#8fe0c4)}
+.seg .lb{display:flex;justify-content:center;align-items:baseline;gap:4px;margin-top:3px;font-size:9px;color:#c9baa0;letter-spacing:.02em}
+.seg .lb b{color:var(--goldsoft);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* --- 오늘의 회차 --- */
+.today{position:relative;display:flex;margin-top:11px;border-radius:15px;overflow:hidden;
+  background:linear-gradient(158deg,#fffdf6,#f5ead1);border:1px solid var(--line2);
+  box-shadow:0 6px 18px rgba(90,70,40,.1)}
+@media (prefers-color-scheme: dark){ .today{background:linear-gradient(158deg,#2c2619,#211c15);border-color:#4b4435} }
+.tstamp{flex:0 0 57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:linear-gradient(165deg,#b03a2e,#8a2721);color:#fff;box-shadow:inset -1px 0 0 rgba(255,255,255,.14)}
+.tstamp b{font-family:Hahmlet,serif;font-size:25px;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.28)}
+.tstamp span{font-size:8.5px;letter-spacing:.05em;opacity:.92;font-weight:800}
+.today .tbody{flex:1;min-width:0;padding:10px 12px 11px}
+.today .tk{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--seal)}
+.today .tt{font-family:Hahmlet,serif;font-size:22px;line-height:1.15;letter-spacing:-.5px;margin-top:1px}
+.today .tt em{font-style:normal;font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:0;margin-left:7px}
+.today .tm{font-size:11.5px;color:var(--ink2);margin-top:3px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today .tn{font-size:10.5px;font-weight:800;color:var(--gold);margin-top:5px}
+.today .tn.late{color:var(--red)}
+.today .tn.ahead{color:var(--teal)}
+.today.all{display:block}
+.today.all .tbody{padding:14px}
+.startbtn{width:100%;margin-top:9px;padding:13px 16px 14px;border-radius:14px;border:0;cursor:pointer;
+  background:linear-gradient(150deg,#3a5788,#2a4066);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:0 7px 18px rgba(28,42,74,.3),inset 0 0 0 1px rgba(255,255,255,.14)}
+.startbtn:active{transform:translateY(1px)}
+.startbtn i{font-style:normal;font-size:14px;opacity:.85;margin-left:4px}
+
+/* --- 이야기 띠 --- */
+.sstrip{display:flex;width:100%;border:0;padding:0;margin-top:10px;border-radius:14px;overflow:hidden;
+  background:var(--night);cursor:pointer;box-shadow:var(--shadow);text-align:left;align-items:stretch}
+.sstrip .ss-img{flex:0 0 92px;position:relative;overflow:hidden}
+.sstrip .ss-img img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
+.sstrip .ss-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,10,0) 38%,rgba(18,14,10,.9) 100%)}
+.sstrip .sb{flex:1;min-width:0;padding:9px 11px 9px 3px;color:#f4e9d3}
+.sstrip .sb span{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--goldsoft);font-weight:800}
+.sstrip .sb b{display:block;font-family:Hahmlet,serif;font-size:14.5px;margin-top:2px;letter-spacing:-.2px}
+.sstrip .sb em{display:block;font-style:normal;font-size:10px;color:#c8b99d;margin-top:3px;line-height:1.35}
+
+/* --- 회차 보드 --- */
+.rd{background:var(--card);border:1px solid var(--line);border-radius:15px;margin-top:9px;box-shadow:var(--shadow);overflow:hidden}
+.rd>summary{list-style:none;display:flex;align-items:center;gap:9px;padding:11px 12px;cursor:pointer}
+.rd>summary::-webkit-details-marker{display:none}
+.rd .rno{width:27px;height:27px;border-radius:8px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  font-family:Hahmlet,serif;font-size:15px;color:var(--seal);background:color-mix(in srgb,var(--seal) 10%,var(--card));
+  border:1px solid color-mix(in srgb,var(--seal) 26%,var(--line))}
+.rd .rtt{flex:1;min-width:0}
+.rd .rtt b{display:block;font-size:13.5px;letter-spacing:-.2px}
+.rd .rtt span{display:block;font-size:10px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd .rp{font-size:11.5px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.rd .arw{font-size:9px;color:var(--ink2);transition:transform .2s;flex:0 0 auto}
+.rd[open] .arw{transform:rotate(180deg)}
+.rdgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 11px 12px}
+.rdc{position:relative;border:1px solid var(--line);background:var(--paper2);border-radius:9px;padding:6px 2px 5px;cursor:pointer;text-align:center;line-height:1.15;min-height:45px}
+.rdc b{display:block;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.rdc span{display:block;font-size:8.5px;color:var(--ink2);margin-top:1px}
+.rdc.done{border:0;background:radial-gradient(circle at 50% 36%,#c0453b,#8a2721);color:#fff;
+  box-shadow:inset 0 0 0 1.5px rgba(255,238,230,.3),0 2px 6px rgba(120,40,30,.18)}
+.rdc.done b{font-family:Hahmlet,serif;font-size:14px}
+.rdc.done span{color:rgba(255,240,232,.85)}
+.rdc.next{border:1.5px solid var(--indigo);box-shadow:0 0 0 3px color-mix(in srgb,var(--indigo) 15%,transparent)}
+.rdc.tod:not(.done){background:color-mix(in srgb,var(--gold) 11%,var(--paper2))}
+.rdc.tod span{color:var(--gold);font-weight:800}
+.rdc.done.tod span{color:#f4d78b}
+.rdc .rc{position:absolute;top:-3px;right:-2px;font-size:8.5px;font-style:normal;color:var(--teal);font-weight:900}
+.rdc.done .rc{color:#bfe8d8}
+.rd-note{font-size:10.5px;color:var(--ink2);padding:0 12px 11px;margin-top:-4px;line-height:1.5}
+
+/* --- 플랜 결과 --- */
+.planres .scorebar{display:flex;align-items:baseline;gap:6px;justify-content:center}
+.revbadge{font-size:9.5px;font-weight:800;color:var(--seal);border:1px solid color-mix(in srgb,var(--seal) 34%,var(--line2));
+  border-radius:99px;padding:1px 6px;background:color-mix(in srgb,var(--seal) 6%,transparent);margin-left:4px}
+.badge.rev{background:color-mix(in srgb,var(--seal) 12%,transparent);border-color:color-mix(in srgb,var(--seal) 32%,var(--line2));color:var(--seal);font-weight:800}
+.tchip{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--line2);border-radius:8px;padding:3px 7px;font-size:11px;color:var(--ink2);background:var(--paper2)}
+.tchip b{font-size:12px;color:var(--ink);font-weight:800}
+
+/* --- 하단 5탭 --- */
+nav#tabs button{padding:8px 1px 7px;font-size:10px;letter-spacing:-.3px;white-space:nowrap;gap:1px}
+nav#tabs button i{font-size:18px;line-height:1.1}
+</style>
+<style>
+/* ================= v2 · 한자 코스 ================= */
+header .head-in.v2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px 6px}
+.v2 .brand{display:flex;align-items:center;gap:6px}
+.v2 .brand b{font-size:18px;letter-spacing:-.55px}
+.v2 .brand .sep{font-style:normal;font-size:13px;color:var(--ink2);opacity:.7}
+.v2 .brand .lvl{font-size:12.5px;color:var(--ink2);letter-spacing:.01em;border:0;padding:0;background:none;border-radius:0}
+.ddaychip{flex:0 0 auto;background:#251b16;color:#f3dfb0;border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:700;
+  letter-spacing:-.1px;box-shadow:0 4px 12px rgba(60,40,20,.18);white-space:nowrap}
+.ddaychip b{color:#f0c869;font-variant-numeric:tabular-nums;font-weight:800;margin-left:2px}
+@media (prefers-color-scheme: dark){ .ddaychip{background:#2f2721;box-shadow:none} }
+
+/* ---- 배경음악 ON/OFF 토글 ---- */
+.bgmbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:99px;
+  border:1px solid var(--line2);background:var(--card);color:var(--ink2);font-family:inherit;
+  font-size:11px;font-weight:700;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.bgmbtn .bgmi{font-size:12px;line-height:1;display:inline-block;transition:opacity .2s}
+.bgmbtn:active{opacity:.7}
+.bgmbtn[data-on="1"]{background:linear-gradient(160deg,#2b2119,#221a14);border-color:#3d2f24;color:#f3dfb0;
+  box-shadow:0 4px 12px rgba(60,40,20,.2)}
+.bgmbtn[data-on="1"] .bgmi{animation:bgmBreathe 3.4s ease-in-out infinite}
+.bgmbtn.armed{border-color:color-mix(in srgb,var(--seal) 45%,var(--line2));color:var(--seal)}
+.bgmbtn.armed .bgmi{animation:bgmBreathe 1.6s ease-in-out infinite}
+@keyframes bgmBreathe{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-color-scheme: dark){ .bgmbtn[data-on="1"]{background:linear-gradient(160deg,#342a22,#2a221b);border-color:#4a3a2c} }
+@media (prefers-reduced-motion: reduce){ .bgmbtn .bgmi{animation:none !important} }
+@media (max-width:374px){
+  .v2 .brand b{font-size:16.5px}
+  .bgmbtn{padding:6px 8px;font-size:10.5px}
+  .ddaychip{padding:6px 10px;font-size:11px}
+}
+
+/* 프로필 토글 */
+.pfbar{display:flex;gap:8px;margin:1px 0 12px;max-width:560px;margin-left:auto;margin-right:auto}
+.pf{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;padding:10px 6px;border-radius:12px;
+  border:1px solid var(--line2);background:var(--card);cursor:pointer;font-size:14px;color:var(--ink2);transition:background .15s}
+.pf b{font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.pf span{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
+.pf.on{background:linear-gradient(160deg,#a8322a,#8a2721);border-color:#8a2721;color:#fff;
+  box-shadow:0 6px 16px rgba(120,40,30,.26),inset 0 0 0 1px rgba(255,235,225,.22)}
+.pf.on b{color:#fff} .pf.on span{color:#f6dccd}
+
+/* 오늘의 미션 히어로 */
+.hero-mission{max-width:520px;margin:0 auto;border-radius:18px;overflow:hidden;background:#1b1411;position:relative;
+  box-shadow:0 16px 34px rgba(52,32,14,.26),inset 0 0 0 1px rgba(255,236,190,.1)}
+.hm-shot{position:relative;height:clamp(228px,62vw,300px);overflow:hidden;background:#110d0a}
+.hm-shot img{width:100%;height:100%;object-fit:cover;display:block;object-position:50% 6%}
+.hm-shot::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,7,5,.18) 0%,rgba(10,7,5,0) 38%,rgba(20,14,11,.35) 82%,rgba(27,20,17,1) 100%)}
+.hm-badge{position:absolute;z-index:2;font-size:11px;font-weight:800;border-radius:99px;padding:5px 11px;letter-spacing:-.1px}
+.hm-badge.l{left:11px;top:11px;color:#fff;background:linear-gradient(160deg,#b03a2e,#8a2721);
+  box-shadow:0 5px 14px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,235,225,.2)}
+.hm-badge.r{right:11px;top:11px;color:#f4e6c8;background:rgba(22,15,11,.74);border:1px solid rgba(241,223,180,.3);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.hm-body{position:relative;padding:12px 14px 15px;background:linear-gradient(180deg,#261c18,#191310);color:#f6eeda}
+.hm-day{font-family:Hahmlet,serif;font-size:22px;letter-spacing:-.5px;color:#fff7e4;line-height:1.2;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.hm-day em{font-style:normal;font-family:Pretendard,sans-serif;font-size:12.5px;color:#c8b69a;letter-spacing:0;font-weight:600}
+.hm-ch{font-size:10.5px;color:#c9a45c;font-weight:800;letter-spacing:.12em;margin-top:7px}
+.hm-title{font-size:14.5px;color:#ecdfc1;margin-top:2px;letter-spacing:-.15px;line-height:1.35;font-weight:700}
+.hm-meta{font-size:11.5px;color:#a9997f;margin-top:6px}
+.hm-meta b{color:#e9d5a9;font-weight:700}
+.hm-cta{width:100%;margin-top:12px;border:0;border-radius:13px;padding:14px 12px;font-size:15.5px;font-weight:800;letter-spacing:-.3px;
+  color:#3a2408;cursor:pointer;background:linear-gradient(180deg,#f9db92,#e6aa3d 56%,#d8992b);
+  box-shadow:0 9px 20px rgba(218,158,44,.32),inset 0 1px 0 rgba(255,255,255,.6)}
+.hm-cta:active{transform:translateY(1px)}
+.hm-cta.soft{background:linear-gradient(180deg,#3f6a5c,#2f5449);color:#eafaf3;box-shadow:0 9px 20px rgba(30,70,58,.3)}
+
+/* 일차별 코스 */
+.roadhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;max-width:560px;margin:20px auto 9px}
+.roadhead b{font-family:Hahmlet,serif;font-size:16px;letter-spacing:-.35px}
+.roadhead span{font-size:10.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.daylist{display:flex;flex-direction:column;gap:7px;max-width:560px;margin:0 auto}
+.daycard{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;position:relative;box-shadow:var(--shadow)}
+.daycard:active{transform:translateY(1px)}
+.dc-thumb{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:0 0 auto;background:#1b1512;position:relative}
+.dc-thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 4%;display:block}
+.dc-body{flex:1;min-width:0}
+.dc-line{display:flex;align-items:baseline;gap:6px;line-height:1.25}
+.dc-line b{font-family:Hahmlet,serif;font-size:15.5px;letter-spacing:-.3px}
+.dc-line span{font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dc-title{display:block;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.dc-meta{display:block;font-size:10.5px;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-meta i{font-style:normal;color:var(--seal);font-weight:700}
+.dc-badge{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:99px;padding:4px 9px;letter-spacing:-.05em;white-space:nowrap}
+.dc-badge.done{background:#a8322a;color:#fff}
+.dc-badge.today{background:linear-gradient(160deg,#efc468,#dd9f2e);color:#3a2408}
+.dc-badge.todo{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink2)}
+.daycard.done{background:color-mix(in srgb,var(--seal) 4%,var(--card));border-color:color-mix(in srgb,var(--seal) 20%,var(--line))}
+.daycard.today{border:1.5px solid #d8ab3f;background:linear-gradient(180deg,#fffdf5,#fdf2d8);
+  box-shadow:0 0 0 3px rgba(216,171,63,.16),0 8px 18px rgba(120,85,20,.12)}
+@media (prefers-color-scheme: dark){ .daycard.today{background:linear-gradient(180deg,#2e2618,#282013)} }
+.daycard.far{opacity:.92}
+
+/* 하단 3탭 */
+nav#tabs button{font-size:11px;padding:9px 2px 8px;letter-spacing:-.2px}
+nav#tabs button i{font-size:19px}
+
+/* ================= 쓰기 단계 ================= */
+#writeFlow{display:none}
+#examSolve.writing #writeFlow{display:block}
+#examSolve.writing #qcard,#examSolve.writing #qtip,#examSolve.writing .examfoot,
+#examSolve.writing .navrow,#examSolve.writing #qnav{display:none!important}
+#examResult .wsum{display:flex;gap:8px;justify-content:center;margin-top:10px}
+#examResult .wsum div{flex:1;background:var(--paper2);border:1px solid var(--line2);border-radius:11px;padding:8px 6px;text-align:center}
+#examResult .wsum b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+#examResult .wsum span{font-size:10px;color:var(--ink2)}
+.wstepbar{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 0;font-size:11.5px;color:var(--ink2)}
+.wstepbar b{color:var(--seal);font-weight:800;font-size:12px}
+.wstepbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wlead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.wbig{font-size:54px;line-height:1;color:var(--seal);font-family:Hahmlet,serif}
+.wtxt{flex:1;min-width:0}
+.wtxt b{display:block;font-size:16px;letter-spacing:-.2px}
+.wtxt span{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.wcount{font-size:11px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.wcard .padtrace{max-width:248px}
+@media (max-height:700px){ .wcard .padtrace{max-width:206px} }
+.wstart{text-align:center;font-size:12.5px;font-weight:700;color:var(--gold);margin:0 0 10px}
+
+/* ================= SSR 장군 카드 해금 ================= */
+#modalHost.ssr-on{display:block}
+.ssr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  background:radial-gradient(circle at 50% 42%,#35240f 0%,#1a1108 46%,#060505 100%)}
+.ssr-rays{position:absolute;left:50%;top:43%;width:200vmax;height:200vmax;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(255,206,110,.34) 0deg 1.5deg,rgba(255,206,110,0) 1.5deg 9deg);
+  -webkit-mask-image:radial-gradient(circle,#000 6%,rgba(0,0,0,.72) 32%,transparent 64%);
+  mask-image:radial-gradient(circle,#000 6%,rgba(0,0,0,.72) 32%,transparent 64%);
+  animation:ssrSpin 18s linear infinite;opacity:.9;pointer-events:none}
+.ssr-rays.b{animation-direction:reverse;animation-duration:28s;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(255,238,186,.26) 0deg 3deg,rgba(255,238,186,0) 3deg 18deg)}
+@keyframes ssrSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.ssr-glow{position:absolute;left:50%;top:42%;width:min(94vw,430px);height:min(94vw,430px);transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,214,120,.5),rgba(255,176,54,.16) 46%,transparent 68%);
+  animation:ssrPulse 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes ssrPulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.93)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+.ssr-sp{position:absolute;color:#ffe6a3;text-shadow:0 0 8px #ffb64a;animation:ssrSpark 2.4s linear infinite;opacity:0;pointer-events:none;line-height:1}
+@keyframes ssrSpark{0%{opacity:0;transform:translateY(24px) scale(.35) rotate(0deg)}
+  16%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(1.15) rotate(150deg)}}
+.ssr-in{position:relative;z-index:3;width:100%;max-width:342px;text-align:center;color:#f7eed8}
+.ssr-tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.22em;color:#ffd97e;
+  border:1px solid rgba(255,217,126,.42);border-radius:99px;padding:4px 12px;background:rgba(38,24,9,.55)}
+.flip{perspective:1400px;margin:13px auto 0;width:min(70vw,258px);aspect-ratio:3/4}
+.flipin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.22,.9,.2,1)}
+.flip.open .flipin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,231,180,.36)}
+.face.back{display:flex;align-items:center;justify-content:center;background:#241809;
+  background-image:radial-gradient(circle at 50% 42%,#3d2a10,#1a1208 72%),repeating-linear-gradient(45deg,rgba(255,214,130,.06) 0 6px,transparent 6px 12px)}
+.face.back .seal{width:84px;height:84px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:Hahmlet,serif;font-size:40px;color:#ffe9b8;border:2px solid rgba(255,214,130,.6);
+  box-shadow:0 0 26px rgba(255,190,80,.4),inset 0 0 18px rgba(255,190,80,.28)}
+.face.front{transform:rotateY(180deg);background:#0f0b08}
+.face.front img{width:100%;height:100%;object-fit:cover;object-position:50% 4%;display:block}
+.face.front .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(12,8,5,.94) 100%)}
+.face.front .nm{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;text-align:left;color:#fff6e2}
+.face.front .nm b{display:block;font-family:Hahmlet,serif;font-size:20px;letter-spacing:-.3px}
+.face.front .nm span{font-size:10.5px;color:#ffd97e}
+.ssr-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.ssr-flash.on{animation:ssrFlash .72s ease-out}
+@keyframes ssrFlash{0%{opacity:0}10%{opacity:.94}100%{opacity:0}}
+.ssr-name{margin-top:11px;font-family:Hahmlet,serif;font-size:23px;color:#fff8e6;letter-spacing:-.4px;
+  opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.ssr-name.on{opacity:1;transform:none}
+.ssr-quote{margin:6px 4px 0;font-size:12px;color:#d9c9a8;line-height:1.6;opacity:0;transition:opacity .45s ease}
+.ssr-quote.on{opacity:1}
+.ssr-btns{display:flex;gap:8px;margin-top:13px;opacity:0;transition:opacity .45s ease}
+.ssr-btns.on{opacity:1}
+.ssr-btns .btn{flex:1;border-radius:12px}
+.ssr-btns .btn.primary{background:linear-gradient(180deg,#f9db92,#e6aa3d);border:0;color:#3a2408;font-weight:800}
+.ssr-btns .btn:not(.primary){background:rgba(255,255,255,.08);border:1px solid rgba(255,214,130,.35);color:#f4e6c8}
+@media (max-height:640px){ .ssr{align-items:flex-start;overflow-y:auto} }
+@media (max-height:700px){
+  .flip{width:min(56vw,205px)}
+  .ssr-name{font-size:20px;margin-top:8px}
+  .ssr-quote{font-size:11px}
+}
+
+/* ================= 엔딩 영상 ================= */
+.endstage{position:relative;border-radius:14px;overflow:hidden;background:#000;
+  box-shadow:0 14px 34px rgba(0,0,0,.40);margin-bottom:4px}
+.endstill{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.endplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);cursor:pointer;
+  border:1px solid rgba(255,214,130,.5);border-radius:99px;padding:12px 20px;
+  background:rgba(16,11,7,.74);color:#ffe6a8;font-size:14px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:0 8px 22px rgba(0,0,0,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.endplay:active{transform:translate(-50%,-50%) scale(.97)}
+.endplay.mini{left:auto;right:10px;top:auto;bottom:10px;transform:none;padding:7px 12px;font-size:11.5px;font-weight:700}
+.endplay.mini:active{transform:scale(.97)}
+.endcap{position:absolute;left:10px;top:10px;font-size:10px;font-weight:800;letter-spacing:.02em;
+  background:rgba(12,9,6,.7);color:#ffe1a1;border:1px solid rgba(255,214,130,.4);border-radius:99px;padding:3px 9px}
+.endcard .vidbadge{position:absolute;top:9px;right:9px;z-index:2;font-size:9.5px;font-weight:800;
+  background:rgba(12,9,6,.72);color:#ffe1a1;border:1px solid rgba(255,214,130,.45);border-radius:99px;padding:2px 8px}
+.vidnote{display:flex;align-items:center;gap:6px;justify-content:center;font-size:11px;color:var(--ink2);margin-top:6px}
+
+</style>
+</head>
+<header>
+  <div class="head-in v2">
+    <div class="brand"><b>한자 마스터</b><i class="sep">·</i><span class="lvl">6급</span></div>
+    <button type="button" class="bgmbtn" id="bgmBtn" data-on="0" aria-pressed="false" aria-label="배경음악 켜기"><span class="bgmi" aria-hidden="true">🔇</span><span class="bgmt">배경음</span></button>
+    <div class="ddaychip" id="ddayChip">2/27 시험 D-81</div>
+  </div>
+</header>
+<audio id="bgmAudio" src="assets/bgm-samguk.m4a" loop preload="none"></audio>
+
+<main>
+<!-- ============ 한자 코스 ============ -->
+<section class="tab on" id="tab-course">
+  <div class="wrap">
+    <div id="pfBar" class="pfbar"></div>
+    <div id="courseHero"></div>
+    <div class="roadhead"><b>일차별 삼국통일 대장정</b><span>1일차 → 45일차</span></div>
+    <div id="courseList" class="daylist"></div>
+    <p class="note" style="margin:14px 2px 0">이틀에 한 번 한 일차씩, 45일차까지 <b>하나의 순서</b>로 이어져요. 하루 = <b>기출 10~12문제 + 쓰기 3~4자 (약 10분)</b>. 날짜가 지나도 막히지 않고, 컨디션 좋은 날은 두 일차까지 먼저 나가도 돼요.</p>
+  </div>
+</section>
+
+<!-- ============ 실전 90문항 ============ -->
+<section class="tab" id="tab-exam">
+  <div class="wrap">
+    <div id="examPicker">
+      <div id="examModeTog" class="segtog">
+        <button data-mode="full" class="on">실전 90문항</button>
+        <button data-mode="type">유형별 짧게</button>
+      </div>
+
+      <div id="typeMode" style="display:none">
+        <div class="sethint">
+          <b>한 번에 10~15문제만!</b>
+          <span>쉬운 유형부터 하고, <b>한자쓰기는 맨 마지막</b>에 해요.</span>
+        </div>
+        <div id="typeResume"></div>
+        <div id="typeList"></div>
+      </div>
+
+      <div id="fullMode">
+        <p class="h">기출 모의고사 · 90문항 50분</p>
+        <div id="roundList"></div>
+        <p class="note" style="margin-top:10px">한국어문회 공식 기출 제112·113·114회 6급 문제지 원문과 답안지입니다. 63문항 이상이면 합격입니다.</p>
+      </div>
+    </div>
+
+    <div id="examSolve" style="display:none">
+      <div class="exambar">
+        <span id="exLabel"></span>
+        <span class="row" style="gap:6px">
+          <span id="timerWrap" class="row" style="gap:6px">
+            <button class="btn sm ghost" id="timerBtn">⏱ 50분</button>
+            <span class="timer" id="timerVal">50:00</span>
+          </span>
+          <button class="btn sm ghost" id="backToList">목록</button>
+        </span>
+      </div>
+      <div class="navrow" id="navrow">
+        <span class="mprog" id="mprog">1 / 90</span>
+        <span class="pbar"><i id="pbar"></i></span>
+        <button class="btn sm ghost" id="navToggle">번호</button>
+      </div>
+      <div class="qnav" id="qnav" style="display:none"></div>
+      <div class="card" id="qcard"></div>
+      <div class="tip" id="qtip"></div>
+      <div class="examfoot" id="examfoot">
+        <button class="btn" id="prevBtn">← 이전</button>
+        <button class="btn" id="nextBtn">다음 →</button>
+        <button class="btn primary" id="submitBtn">채점</button>
+      </div>
+      <div id="writeFlow"></div>
+    </div>
+
+    <div id="examResult" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ============ 도감 · 엔딩 ============ -->
+<section class="tab" id="tab-codex">
+  <div class="wrap" id="codexBody"></div>
+</section>
+</main>
+
+<nav id="tabs">
+  <button data-tab="course" class="on"><i>🗺️</i>한자 코스</button>
+  <button data-tab="exam"><i>📝</i>실전 90문항</button>
+  <button data-tab="codex"><i>🏯</i>도감 · 엔딩</button>
+</nav>
+
+<div id="toastHost"></div>
+<div id="modalHost"></div>
+
+<script>
+const DATA = {"rounds":[{"round":"제112회","date":"2026.02.28","strokeMax":10,"questions":[{"no":1,"answer":"대화","type":"독음","prompt":"그는 영어가 능숙하여 외국인과 영어로 對話를 합니다.","target":"對話"},{"no":2,"answer":"각도","type":"독음","prompt":"그는 선생님께 90도 角度로 허리를 굽혀 인사합니다.","target":"角度"},{"no":3,"answer":"발병","type":"독음","prompt":"여름철에는 전염병의 發病이 우려됩니다.","target":"發病"},{"no":4,"answer":"신문","type":"독음","prompt":"마땅한 포장지가 없어서 新聞으로 포장을 했습니다.","target":"新聞"},{"no":5,"answer":"과수","type":"독음","prompt":"우리 마을에서는 果樹를 재배하여 농가 소득을 올립니다.","target":"果樹"},{"no":6,"answer":"의복","type":"독음","prompt":"각 나라에는 그 나라 고유의 衣服 제도가 있습니다.","target":"衣服"},{"no":7,"answer":"합계","type":"독음","prompt":"선생님은 반 평균을 내기 위해 모든 학생의 점수를 合計합니다.","target":"合計"},{"no":8,"answer":"모친","type":"독음","prompt":"그는 母親이 위독하시다는 연락을 받고 급히 고향으로 내려갔습니다.","target":"母親"},{"no":9,"answer":"교전","type":"독음","prompt":"아군은 적과 交戰하다가 네 명의 부상자를 냈습니다.","target":"交戰"},{"no":10,"answer":"작별","type":"독음","prompt":"아쉽지만 우리는 손을 흔들며 친구와 作別했습니다.","target":"作別"},{"no":11,"answer":"고급","type":"독음","prompt":"우리가 묵게 될 곳은 무궁화 네 개의 高級 호텔입니다.","target":"高級"},{"no":12,"answer":"농약","type":"독음","prompt":"그의 농장에서는 農藥을 절대로 사용하지 않는다고 합니다.","target":"農藥"},{"no":13,"answer":"소감","type":"독음","prompt":"새로 추대된 김 회장은 취임 所感을 발표할 예정입니다.","target":"所感"},{"no":14,"answer":"직선","type":"독음","prompt":"시청을 가려면 앞에서 유턴한 뒤 直線 방향으로 가십시오.","target":"直線"},{"no":15,"answer":"황토","type":"독음","prompt":"이곳은 黃土 땅이라 고구마 심기에 아주 좋습니다.","target":"黃土"},{"no":16,"answer":"현지","type":"독음","prompt":"학생들은 사투리를 조사하기 위하여 現地답사를 떠났습니다.","target":"現地"},{"no":17,"answer":"통용","type":"독음","prompt":"외국에서는 도장 대신에 사인이 주로 通用됩니다.","target":"通用"},{"no":18,"answer":"북풍","type":"독음","prompt":"우리 집은 뒤편의 소나무 숲이 차가운 北風을 막아 줍니다.","target":"北風"},{"no":19,"answer":"평등","type":"독음","prompt":"고용 기회는 성별에 관계없이 平等하게 주어져야 합니다.","target":"平等"},{"no":20,"answer":"녹색","type":"독음","prompt":"아이는 綠色 물감으로 나뭇잎을 색칠하였습니다.","target":"綠色"},{"no":21,"answer":"주목","type":"독음","prompt":"이 분은 요즘 注目을 받고 있는 신예 소설가이십니다.","target":"注目"},{"no":22,"answer":"실족","type":"독음","prompt":"그녀는 계단에서 失足하여 다리가 부러졌습니다.","target":"失足"},{"no":23,"answer":"태양","type":"독음","prompt":"太陽이 수평선 위로 쑥 솟아올랐습니다.","target":"太陽"},{"no":24,"answer":"번호","type":"독음","prompt":"갑자기 내 집 전화番號가 생각나지 않을 때가 있습니다.","target":"番號"},{"no":25,"answer":"반성","type":"독음","prompt":"그는 지난날의 과오를 진심으로 反省하고 회개하였습니다.","target":"反省"},{"no":26,"answer":"승리","type":"독음","prompt":"오늘의 勝利로 결승 진출에 파란불이 켜졌습니다.","target":"勝利"},{"no":27,"answer":"용기","type":"독음","prompt":"지민이는 참 슬기로운데 勇氣는 부족한 것 같습니다.","target":"勇氣"},{"no":28,"answer":"수온","type":"독음","prompt":"미역과 다시마는 水溫이 낮은 곳에서 잘 자랍니다.","target":"水溫"},{"no":29,"answer":"개방","type":"독음","prompt":"우리 학교 미래도서관은 24시간 開放입니다.","target":"開放"},{"no":30,"answer":"작년","type":"독음","prompt":"올해의 도시가스 사용 가구가 昨年보다 증가하였습니다.","target":"昨年"},{"no":31,"answer":"영특","type":"독음","prompt":"그 집 아들은 벌써 구구법을 외울 정도로 英特합니다.","target":"英特"},{"no":32,"answer":"급속","type":"독음","prompt":"우리 아파트는 자동차 수가 急速하게 늘어가고 있습니다.","target":"急速"},{"no":33,"answer":"행운","type":"독음","prompt":"그는 복권에 당첨되는 幸運을 잡았습니다.","target":"幸運"},{"no":34,"answer":"많을 다","type":"훈음","hanja":"多"},{"no":35,"answer":"쌀 미","type":"훈음","hanja":"米"},{"no":36,"answer":"돌 석","type":"훈음","hanja":"石"},{"no":37,"answer":"멀 원","type":"훈음","hanja":"遠"},{"no":38,"answer":"머리 두","type":"훈음","hanja":"頭"},{"no":39,"answer":"서울 경","type":"훈음","hanja":"京"},{"no":40,"answer":"향할 향","type":"훈음","hanja":"向"},{"no":41,"answer":"들 야","type":"훈음","hanja":"野"},{"no":42,"answer":"손자 손","type":"훈음","hanja":"孫"},{"no":43,"answer":"기다릴 대","type":"훈음","hanja":"待"},{"no":44,"answer":"눈 설","type":"훈음","hanja":"雪"},{"no":45,"answer":"겨레 족","type":"훈음","hanja":"族"},{"no":46,"answer":"고을 군","type":"훈음","hanja":"郡"},{"no":47,"answer":"아름다울 미","type":"훈음","hanja":"美"},{"no":48,"answer":"기름 유","type":"훈음","hanja":"油"},{"no":49,"answer":"집 당","type":"훈음","hanja":"堂"},{"no":50,"answer":"나눌 분","type":"훈음","hanja":"分"},{"no":51,"answer":"법 식","type":"훈음","hanja":"式"},{"no":52,"answer":"법식 례","type":"훈음","hanja":"例"},{"no":53,"answer":"정할 정","type":"훈음","hanja":"定"},{"no":54,"answer":"뿌리 근","type":"훈음","hanja":"根"},{"no":55,"answer":"뜰 정","type":"훈음","hanja":"庭"},{"no":56,"answer":"④","answer_text":"","type":"반의어","options":[{"mark":"①","text":"界"},{"mark":"②","text":"村"},{"mark":"③","text":"後"},{"mark":"④","text":"短"}],"head":"長"},{"no":57,"answer":"①","answer_text":"","type":"반의어","options":[{"mark":"①","text":"活"},{"mark":"②","text":"由"},{"mark":"③","text":"植"},{"mark":"④","text":"班"}],"head":"死"},{"no":58,"answer":"③","answer_text":"","type":"반의어","options":[{"mark":"①","text":"南"},{"mark":"②","text":"代"},{"mark":"③","text":"夜"},{"mark":"④","text":"里"}],"head":"晝"},{"no":59,"answer":"②","answer_text":"","type":"동의어","options":[{"mark":"①","text":"圖"},{"mark":"②","text":"路"},{"mark":"③","text":"窓"},{"mark":"④","text":"表"}],"head":"道"},{"no":60,"answer":"④","answer_text":"","type":"동의어","options":[{"mark":"①","text":"形"},{"mark":"②","text":"紙"},{"mark":"③","text":"前"},{"mark":"④","text":"洋"}],"head":"海"},{"no":61,"answer":"①","answer_text":"","type":"동음이의어","options":[{"mark":"①","text":"才"},{"mark":"②","text":"弟"},{"mark":"③","text":"題"},{"mark":"④","text":"第"}],"head":"在"},{"no":62,"answer":"③","answer_text":"","type":"동음이의어","options":[{"mark":"①","text":"來"},{"mark":"②","text":"每"},{"mark":"③","text":"畫"},{"mark":"④","text":"東"}],"head":"和"},{"no":63,"answer":"⑧","answer_text":"","type":"완성형","options":[{"mark":"①","text":"飮"},{"mark":"②","text":"家"},{"mark":"③","text":"老"},{"mark":"④","text":"生"},{"mark":"⑤","text":"習"},{"mark":"⑥","text":"禮"},{"mark":"⑦","text":"術"},{"mark":"⑧","text":"正"}],"head":"公明( )大","def":"하는 일이나 태도가 사사로움이나 그릇됨이 없이 아주 정당하고 떳떳함."},{"no":64,"answer":"④","answer_text":"","type":"완성형","options":[{"mark":"①","text":"飮"},{"mark":"②","text":"家"},{"mark":"③","text":"老"},{"mark":"④","text":"生"},{"mark":"⑤","text":"習"},{"mark":"⑥","text":"禮"},{"mark":"⑦","text":"術"},{"mark":"⑧","text":"正"}],"head":"白面書( )","def":"한갓 글만 읽고 세상일에는 전혀 경험이 없는 사람."},{"no":65,"answer":"②","answer_text":"","type":"완성형","options":[{"mark":"①","text":"飮"},{"mark":"②","text":"家"},{"mark":"③","text":"老"},{"mark":"④","text":"生"},{"mark":"⑤","text":"習"},{"mark":"⑥","text":"禮"},{"mark":"⑦","text":"術"},{"mark":"⑧","text":"正"}],"head":"自手成( )","def":"물려받은 재산이 없이 자기 혼자의 힘으로 집안을 일으키고 재산을 모음."},{"no":66,"answer":"②","answer_text":"","type":"뜻풀이","options":[{"mark":"①","text":"事業"},{"mark":"②","text":"消火"},{"mark":"③","text":"空席"},{"mark":"④","text":"神童"},{"mark":"⑤","text":"登記"},{"mark":"⑥","text":"立冬"}],"head":"불을 끔."},{"no":67,"answer":"③","answer_text":"","type":"뜻풀이","options":[{"mark":"①","text":"事業"},{"mark":"②","text":"消火"},{"mark":"③","text":"空席"},{"mark":"④","text":"神童"},{"mark":"⑤","text":"登記"},{"mark":"⑥","text":"立冬"}],"head":"사람이 앉지 아니하여 비어 있는 자리."},{"no":68,"answer":"時間","type":"한자쓰기","prompt":"태호는 수업 시간 동안 계속 졸았습니다.","target":"시간"},{"no":69,"answer":"校歌","type":"한자쓰기","prompt":"동창회 모임은 마지막 순서로 교가를 제창하였습니다.","target":"교가"},{"no":70,"answer":"少女","alts":["少女","小女"],"type":"한자쓰기","prompt":"그녀는 어린 동생들을 잘 돌보는 착한 소녀입니다.","target":"소녀"},{"no":71,"answer":"安住","type":"한자쓰기","prompt":"그는 고향을 떠나 멀리 타국에 안주하였습니다.","target":"안주"},{"no":72,"answer":"全然","type":"한자쓰기","prompt":"시험에서 전연 예상 밖의 문제가 나와서 당황했습니다.","target":"전연"},{"no":73,"answer":"不便","type":"한자쓰기","prompt":"발바닥에 돋아난 종기 때문에 걷기가 불편합니다.","target":"불편"},{"no":74,"answer":"心算","type":"한자쓰기","prompt":"너, 나를 골탕 먹일 심산으로 그런 소릴 했지?","target":"심산"},{"no":75,"answer":"同門","type":"한자쓰기","prompt":"그와 나는 같은 고등학교를 나온 동문입니다.","target":"동문"},{"no":76,"answer":"先祖","type":"한자쓰기","prompt":"우리 옛 음식들을 보면 선조들의 지혜가 돋보입니다.","target":"선조"},{"no":77,"answer":"百姓","type":"한자쓰기","prompt":"식민지의 백성들은 나라의 독립을 힘을 다해 외칩니다.","target":"백성"},{"no":78,"answer":"中食","type":"한자쓰기","prompt":"오늘 견학의 교통편과 중식은 회사에서 제공됩니다.","target":"중식"},{"no":79,"answer":"靑春","type":"한자쓰기","prompt":"그녀는 고아들을 돌보는 일에 청춘을 다 바쳤습니다.","target":"청춘"},{"no":80,"answer":"有名","type":"한자쓰기","prompt":"울릉도는 오징어 명산지로 유명합니다.","target":"유명"},{"no":81,"answer":"邑內","type":"한자쓰기","prompt":"어머니는 지금 읍내에 나가셔서 안 계십니다.","target":"읍내"},{"no":82,"answer":"人夫","type":"한자쓰기","prompt":"현장 감독이 직접 인부들에게 작업을 시킵니다.","target":"인부"},{"no":83,"answer":"數萬","type":"한자쓰기","prompt":"수만 톤 급의 배가 저 항구로 자유로이 드나듭니다.","target":"수만"},{"no":84,"answer":"入金","type":"한자쓰기","prompt":"돈이 계좌에 입금되면 저에게 전화를 걸어 주세요.","target":"입금"},{"no":85,"answer":"休日","type":"한자쓰기","prompt":"휴일에는 청소, 빨래 따위를 하며 조용히 보냅니다.","target":"휴일"},{"no":86,"answer":"秋夕","type":"한자쓰기","prompt":"아버지는 추석인데도 약국의 문을 열었습니다.","target":"추석"},{"no":87,"answer":"市場","type":"한자쓰기","prompt":"어머니는 시장에 과일을 사러 가셨습니다.","target":"시장"},{"no":88,"answer":"⑨","answer_text":"","type":"필순","prompt":"","img":"stroke112_88.png"},{"no":89,"answer":"⑥","answer_text":"","type":"필순","prompt":"","img":"stroke112_89.png"},{"no":90,"answer":"⑨","answer_text":"","type":"필순","prompt":"","img":"stroke112_90.png"}]},{"round":"제113회","date":"2026.05.23","strokeMax":13,"questions":[{"no":1,"answer":"통풍","type":"독음","prompt":"이곳은 창문이 좌우로 나 있어서 通風이 잘 됩니다.","target":"通風"},{"no":2,"answer":"속도","type":"독음","prompt":"깊은 산속에서는 핸드폰 速度가 느립니다.","target":"速度"},{"no":3,"answer":"구호","type":"독음","prompt":"응원단이 큰 소리로 응원 口號를 외쳤습니다.","target":"口號"},{"no":4,"answer":"일부","type":"독음","prompt":"서류에 一部 내용이 빠져 있으니 검토를 부탁합니다.","target":"一部"},{"no":5,"answer":"대화","type":"독음","prompt":"친구와 갈등이 생겼지만 對話를 통해 잘 해결했습니다.","target":"對話"},{"no":6,"answer":"정립","type":"독음","prompt":"회장님은 앞으로 회사가 나아갈 새로운 방향을 定立했습니다.","target":"定立"},{"no":7,"answer":"화합","type":"독음","prompt":"우리 팀은 팀원 간의 和合이 잘 됩니다.","target":"和合"},{"no":8,"answer":"교감","type":"독음","prompt":"이 카페에서는 강아지들과 交感을 나눌 수 있습니다.","target":"交感"},{"no":9,"answer":"현재","type":"독음","prompt":"이 구간은 現在 공사 중이라서 교통 정체가 심합니다.","target":"現在"},{"no":10,"answer":"답례","type":"독음","prompt":"그녀는 그의 선물에 대한 答禮로 손편지를 썼습니다.","target":"答禮"},{"no":11,"answer":"승산","type":"독음","prompt":"우리가 조금 불리하지만 충분히 勝算이 있는 상황입니다.","target":"勝算"},{"no":12,"answer":"수은","type":"독음","prompt":"호수의 표면이 水銀처럼 반짝였습니다.","target":"水銀"},{"no":13,"answer":"예외","type":"독음","prompt":"어린 동생도 함께 놀이에 낄 수 있게끔 例外 규칙을 만들었습니다.","target":"例外"},{"no":14,"answer":"시작","type":"독음","prompt":"연극 공연은 오후 8시부터 始作합니다.","target":"始作"},{"no":15,"answer":"방향","type":"독음","prompt":"날이 어두워서 方向을 찾기가 어렵습니다.","target":"方向"},{"no":16,"answer":"근대","type":"독음","prompt":"누나는 대학교에서 近代 철학을 배우고 있습니다.","target":"近代"},{"no":17,"answer":"행운","type":"독음","prompt":"제가 이 자리에 서 있을 수 있는 이유는 幸運이 따라준 덕분입니다.","target":"幸運"},{"no":18,"answer":"등급","type":"독음","prompt":"별의 밝기는 여러 等級으로 나눌 수 있습니다.","target":"等級"},{"no":19,"answer":"공식","type":"독음","prompt":"미국의 대통령이 公式 행사를 위해 서울에 방문했습니다.","target":"公式"},{"no":20,"answer":"성공","type":"독음","prompt":"재영이는 목표를 위해 열심히 노력해서 큰 成功을 거뒀습니다.","target":"成功"},{"no":21,"answer":"태양","type":"독음","prompt":"지리산의 정상에서 떠오르는 太陽을 바라보았습니다.","target":"太陽"},{"no":22,"answer":"월별","type":"독음","prompt":"어머니는 매년 새해가 되면 月別로 지출 계획을 세웁니다.","target":"月別"},{"no":23,"answer":"형제","type":"독음","prompt":"우리 兄弟는 주말마다 축구 교실을 갑니다.","target":"兄弟"},{"no":24,"answer":"구분","type":"독음","prompt":"과학 시간에 식물 잎의 특징에 따라 區分하는 활동을 했습니다.","target":"區分"},{"no":25,"answer":"업계","type":"독음","prompt":"최근 자동차 業界가 빠르게 성장하고 있습니다.","target":"業界"},{"no":26,"answer":"하복","type":"독음","prompt":"내일부터는 夏服을 입고 등교할 예정입니다.","target":"夏服"},{"no":27,"answer":"애용","type":"독음","prompt":"제가 가장 愛用하는 샤프를 친구에게 빌려주었습니다.","target":"愛用"},{"no":28,"answer":"상경","type":"독음","prompt":"아버지는 17살의 젊은 나이에 上京을 하셨습니다.","target":"上京"},{"no":29,"answer":"고서","type":"독음","prompt":"우리 할아버지는 古書를 수집하는 취미가 있습니다.","target":"古書"},{"no":30,"answer":"북행","type":"독음","prompt":"이곳에서 탑승하는 열차는 北行 열차입니다.","target":"北行"},{"no":31,"answer":"특명","type":"독음","prompt":"장군은 왕의 特命을 받은 즉시 목적지로 출발했습니다.","target":"特命"},{"no":32,"answer":"기온","type":"독음","prompt":"어제 비가 오고 나서 氣溫이 많이 떨어졌습니다.","target":"氣溫"},{"no":33,"answer":"공간","type":"독음","prompt":"새로운 집의 거실 空間이 넓어서 좋습니다.","target":"空間"},{"no":34,"answer":"뿌리 근","type":"훈음","hanja":"根"},{"no":35,"answer":"높을 고","type":"훈음","hanja":"高"},{"no":36,"answer":"귀신 신","type":"훈음","hanja":"神"},{"no":37,"answer":"강할 강","type":"훈음","hanja":"強"},{"no":38,"answer":"약 약","type":"훈음","hanja":"藥"},{"no":39,"answer":"푸를 록","type":"훈음","hanja":"綠"},{"no":40,"answer":"그림 도","type":"훈음","hanja":"圖"},{"no":41,"answer":"싸움 전","type":"훈음","hanja":"戰"},{"no":42,"answer":"몸 신","type":"훈음","hanja":"身"},{"no":43,"answer":"친할 친","type":"훈음","hanja":"親"},{"no":44,"answer":"나무 수","type":"훈음","hanja":"樹"},{"no":45,"answer":"돌 석","type":"훈음","hanja":"石"},{"no":46,"answer":"죽을 사","type":"훈음","hanja":"死"},{"no":47,"answer":"모을 집","type":"훈음","hanja":"集"},{"no":48,"answer":"쌀 미","type":"훈음","hanja":"米"},{"no":49,"answer":"공 구","type":"훈음","hanja":"球"},{"no":50,"answer":"말씀 언","type":"훈음","hanja":"言"},{"no":51,"answer":"병 병","type":"훈음","hanja":"病"},{"no":52,"answer":"마실 음","type":"훈음","hanja":"飮"},{"no":53,"answer":"익힐 습","type":"훈음","hanja":"習"},{"no":54,"answer":"고을 군","type":"훈음","hanja":"郡"},{"no":55,"answer":"어제 작","type":"훈음","hanja":"昨"},{"no":56,"answer":"④","answer_text":"孫","type":"반의어","options":[{"mark":"①","text":"由"},{"mark":"②","text":"席"},{"mark":"③","text":"畫"},{"mark":"④","text":"孫"}],"head":"祖"},{"no":57,"answer":"①","answer_text":"夜","type":"반의어","options":[{"mark":"①","text":"夜"},{"mark":"②","text":"黃"},{"mark":"③","text":"使"},{"mark":"④","text":"待"}],"head":"晝"},{"no":58,"answer":"④","answer_text":"樂","type":"반의어","options":[{"mark":"①","text":"朝"},{"mark":"②","text":"美"},{"mark":"③","text":"醫"},{"mark":"④","text":"樂"}],"head":"苦"},{"no":59,"answer":"②","answer_text":"洋","type":"동의어","options":[{"mark":"①","text":"油"},{"mark":"②","text":"洋"},{"mark":"③","text":"英"},{"mark":"④","text":"族"}],"head":"海"},{"no":60,"answer":"③","answer_text":"遠","type":"동의어","options":[{"mark":"①","text":"番"},{"mark":"②","text":"李"},{"mark":"③","text":"遠"},{"mark":"④","text":"路"}],"head":"永"},{"no":61,"answer":"④","answer_text":"反","type":"동음이의어","options":[{"mark":"①","text":"數"},{"mark":"②","text":"工"},{"mark":"③","text":"術"},{"mark":"④","text":"反"}],"head":"班"},{"no":62,"answer":"①","answer_text":"消","type":"동음이의어","options":[{"mark":"①","text":"消"},{"mark":"②","text":"邑"},{"mark":"③","text":"秋"},{"mark":"④","text":"第"}],"head":"所"},{"no":63,"answer":"⑧","answer_text":"生","type":"완성형","options":[{"mark":"①","text":"里"},{"mark":"②","text":"者"},{"mark":"③","text":"歌"},{"mark":"④","text":"多"},{"mark":"⑤","text":"市"},{"mark":"⑥","text":"道"},{"mark":"⑦","text":"門"},{"mark":"⑧","text":"生"}],"head":"野( )動物","def":"산과 들에서 사는 동물."},{"no":64,"answer":"④","answer_text":"多","type":"완성형","options":[{"mark":"①","text":"里"},{"mark":"②","text":"者"},{"mark":"③","text":"歌"},{"mark":"④","text":"多"},{"mark":"⑤","text":"市"},{"mark":"⑥","text":"道"},{"mark":"⑦","text":"門"},{"mark":"⑧","text":"生"}],"head":"同時( )發","def":"같은 시기에 여러 가지가 발생함."},{"no":65,"answer":"②","answer_text":"者","type":"완성형","options":[{"mark":"①","text":"里"},{"mark":"②","text":"者"},{"mark":"③","text":"歌"},{"mark":"④","text":"多"},{"mark":"⑤","text":"市"},{"mark":"⑥","text":"道"},{"mark":"⑦","text":"門"},{"mark":"⑧","text":"生"}],"head":"百萬長( )","def":"재산이 매우 많은 사람."},{"no":66,"answer":"③","answer_text":"失意","type":"뜻풀이","options":[{"mark":"①","text":"本主"},{"mark":"②","text":"園頭"},{"mark":"③","text":"失意"},{"mark":"④","text":"開社"},{"mark":"⑤","text":"注目"},{"mark":"⑥","text":"信衣"}],"head":"뜻이나 의욕을 잃음."},{"no":67,"answer":"⑤","answer_text":"注目","type":"뜻풀이","options":[{"mark":"①","text":"本主"},{"mark":"②","text":"園頭"},{"mark":"③","text":"失意"},{"mark":"④","text":"開社"},{"mark":"⑤","text":"注目"},{"mark":"⑥","text":"信衣"}],"head":"관심을 가지고 주의 깊게 살핌."},{"no":68,"answer":"自然","type":"한자쓰기","prompt":"그는 은퇴하면 자연 속에서 살기로 결심했습니다.","target":"자연"},{"no":69,"answer":"重力","type":"한자쓰기","prompt":"달은 지구보다 중력이 약하게 작용합니다.","target":"중력"},{"no":70,"answer":"後面","type":"한자쓰기","prompt":"건물 후면에 공사를 위한 자재들이 쌓여있습니다.","target":"후면"},{"no":71,"answer":"家出","type":"한자쓰기","prompt":"가출 청소년이 사회적으로 문제가 되고 있습니다.","target":"가출"},{"no":72,"answer":"老母","type":"한자쓰기","prompt":"옆집 아저씨는 칠순 노모를 모시고 삽니다.","target":"노모"},{"no":73,"answer":"來日","type":"한자쓰기","prompt":"내일 극장에서 새로운 영화를 개봉합니다.","target":"내일"},{"no":74,"answer":"學年","type":"한자쓰기","prompt":"삼촌은 대학교 1학년 때 여자 친구를 처음 만났습니다.","target":"학년"},{"no":75,"answer":"花草","type":"한자쓰기","prompt":"할머니는 마당에서 예쁜 화초들을 가꾸십니다.","target":"화초"},{"no":76,"answer":"入山","type":"한자쓰기","prompt":"비가 내려서 설악산의 입산이 금지되었습니다.","target":"입산"},{"no":77,"answer":"有名","type":"한자쓰기","prompt":"우리 동네 빵집 사장님은 친절하기로 유명합니다.","target":"유명"},{"no":78,"answer":"白色","type":"한자쓰기","prompt":"사진 속의 그녀는 백색의 드레스를 입고 있었습니다.","target":"백색"},{"no":79,"answer":"休校","type":"한자쓰기","prompt":"오늘은 개교기념일이라 휴교를 합니다.","target":"휴교"},{"no":80,"answer":"人心","type":"한자쓰기","prompt":"시골 마을 사람들의 인심이 좋습니다.","target":"인심"},{"no":81,"answer":"正直","type":"한자쓰기","prompt":"상현이는 매사에 정직한 사람입니다.","target":"정직"},{"no":82,"answer":"不足","type":"한자쓰기","prompt":"몸에 산소가 부족하면 두통을 느낄 수 있습니다.","target":"부족"},{"no":83,"answer":"住民","type":"한자쓰기","prompt":"아이들의 등굣길 안전을 위해 주민들이 나섰습니다.","target":"주민"},{"no":84,"answer":"敎育","type":"한자쓰기","prompt":"우진이는 주 2회 학원에서 영어 회화 교육을 받습니다.","target":"교육"},{"no":85,"answer":"平地","type":"한자쓰기","prompt":"이 언덕만 넘어가면 평지가 나옵니다.","target":"평지"},{"no":86,"answer":"食事","type":"한자쓰기","prompt":"매일 저녁 가족들과 함께 식사를 합니다.","target":"식사"},{"no":87,"answer":"天下","type":"한자쓰기","prompt":"왕은 죽기 전에 자신의 손으로 천하를 통일하고자 했습니다.","target":"천하"},{"no":88,"answer":"⑨","answer_text":"","type":"필순","prompt":"","img":"stroke113_88.png"},{"no":89,"answer":"⑩","answer_text":"","type":"필순","prompt":"","img":"stroke113_89.png"},{"no":90,"answer":"⑧","answer_text":"","type":"필순","prompt":"","img":"stroke113_90.png"}]},{"round":"제114회","date":"2026.08.22","strokeMax":12,"questions":[{"no":1,"answer":"신통","type":"독음","prompt":"아무리 생각해도 神通한 방법이 떠오르질 않았습니다.","target":"神通"},{"no":2,"answer":"약물","type":"독음","prompt":"과다한 藥物 복용이 병세를 더욱 악화시켰습니다.","target":"藥物"},{"no":3,"answer":"고급","type":"독음","prompt":"새로 개업한 저 식당은 실내 분위기가 高級스럽습니다.","target":"高級"},{"no":4,"answer":"신록","type":"독음","prompt":"오월은 新綠의 계절입니다.","target":"新綠"},{"no":5,"answer":"전공","type":"독음","prompt":"삼촌은 월남전에서 혁혁한 戰功을 세웠습니다.","target":"戰功"},{"no":6,"answer":"대신","type":"독음","prompt":"못난 자식을 代身해서 제가 사과드리겠습니다.","target":"代身"},{"no":7,"answer":"강행","type":"독음","prompt":"비 오는 날에도 우리는 등산을 強行하기로 했습니다.","target":"強行"},{"no":8,"answer":"친정","type":"독음","prompt":"그녀는 시집온 후 처음으로 親庭 나들이를 갔습니다.","target":"親庭"},{"no":9,"answer":"식수","type":"독음","prompt":"개교 100주년을 기념하는 植樹 행사가 있습니다.","target":"植樹"},{"no":10,"answer":"근본","type":"독음","prompt":"술과 담배는 각종 질환을 유발하는 根本적인 원인입니다.","target":"根本"},{"no":11,"answer":"석유","type":"독음","prompt":"중동 지역은 세계적인 石油 생산 지역입니다.","target":"石油"},{"no":12,"answer":"사선","type":"독음","prompt":"그는 수많은 死線을 넘어서 자유를 찾아왔습니다.","target":"死線"},{"no":13,"answer":"백미","type":"독음","prompt":"우리 집은 흑미와 白米를 섞어서 밥을 짓습니다.","target":"白米"},{"no":14,"answer":"야구","type":"독음","prompt":"올해 들어 프로野球 인기가 점점 올라갑니다.","target":"野球"},{"no":15,"answer":"명언","type":"독음","prompt":"‘아는 것이 힘이다.’는 베이컨이 한 名言입니다.","target":"名言"},{"no":16,"answer":"해양","type":"독음","prompt":"오늘도 海洋 경찰은 해상 범죄의 예방에 힘쓰고 있다.","target":"海洋"},{"no":17,"answer":"음용","type":"독음","prompt":"태수는 둥굴레차를 매일 飮用하고 있습니다.","target":"飮用"},{"no":18,"answer":"주의","type":"독음","prompt":"아이들이 이 약에 손이 가지 않도록 注意해라.","target":"注意"},{"no":19,"answer":"시동","type":"독음","prompt":"자동차의 始動이 부드럽게 걸립니다.","target":"始動"},{"no":20,"answer":"승리","type":"독음","prompt":"그는 우리 팀이 반드시 勝利하리라고 예측했습니다.","target":"勝利"},{"no":21,"answer":"목례","type":"독음","prompt":"그들은 서로 간단히 目禮를 하였습니다.","target":"目禮"},{"no":22,"answer":"개업","type":"독음","prompt":"우리 가족은 이모의 開業을 축하했습니다.","target":"開業"},{"no":23,"answer":"운명","type":"독음","prompt":"그에게 예상치 못한 運命이 들이닥쳤습니다.","target":"運命"},{"no":24,"answer":"농원","type":"독음","prompt":"그는 이곳에 대규모 화훼 農園을 조성했습니다.","target":"農園"},{"no":25,"answer":"차창","type":"독음","prompt":"車窓에 김이 서려 밖이 잘 안 보입니다.","target":"車窓"},{"no":26,"answer":"황토","type":"독음","prompt":"이곳은 黃土 땅이라 고구마 심기에 좋습니다.","target":"黃土"},{"no":27,"answer":"전부","type":"독음","prompt":"그는 집의 벽 全部를 책꽂이로 만들었습니다.","target":"全部"},{"no":28,"answer":"반대","type":"독음","prompt":"그것은 우리 주장과 反對되는 의견입니다.","target":"反對"},{"no":29,"answer":"선례","type":"독음","prompt":"그런 일은 先例를 따라 결정하는 것이 좋겠습니다.","target":"先例"},{"no":30,"answer":"서당","type":"독음","prompt":"그는 書堂에서 훈장 노릇을 하며 여생을 보냈습니다.","target":"書堂"},{"no":31,"answer":"과연","type":"독음","prompt":"그녀는 果然 선배를 뛰어넘는 연기를 펼칠 수 있을까?","target":"果然"},{"no":32,"answer":"온실","type":"독음","prompt":"이 화초는 溫室에서 재배되었습니다.","target":"溫室"},{"no":33,"answer":"영재","type":"독음","prompt":"우리 딸은 英才 교육원에 다니고 있어요.","target":"英才"},{"no":34,"answer":"어제 작","type":"훈음","hanja":"昨"},{"no":35,"answer":"과목 과","type":"훈음","hanja":"科"},{"no":36,"answer":"합할 합","type":"훈음","hanja":"合"},{"no":37,"answer":"기다릴 대","type":"훈음","hanja":"待"},{"no":38,"answer":"아침 조","type":"훈음","hanja":"朝"},{"no":39,"answer":"모일 사","type":"훈음","hanja":"社"},{"no":40,"answer":"길 영","type":"훈음","hanja":"永"},{"no":41,"answer":"나눌 반","type":"훈음","hanja":"班"},{"no":42,"answer":"고을 군","type":"훈음","hanja":"郡"},{"no":43,"answer":"눈 설","type":"훈음","hanja":"雪"},{"no":44,"answer":"말미암을 유","type":"훈음","hanja":"由"},{"no":45,"answer":"셀 계","type":"훈음","hanja":"計"},{"no":46,"answer":"날랠 용","type":"훈음","hanja":"勇"},{"no":47,"answer":"클 태","type":"훈음","hanja":"太"},{"no":48,"answer":"사귈 교","type":"훈음","hanja":"交"},{"no":49,"answer":"빛 광","type":"훈음","hanja":"光"},{"no":50,"answer":"믿을 신","type":"훈음","hanja":"信"},{"no":51,"answer":"마을 촌","type":"훈음","hanja":"村"},{"no":52,"answer":"겨레 족","type":"훈음","hanja":"族"},{"no":53,"answer":"한가지 공","type":"훈음","hanja":"共"},{"no":54,"answer":"아우 제","type":"훈음","hanja":"弟"},{"no":55,"answer":"차례 제","type":"훈음","hanja":"第"},{"no":56,"answer":"③","answer_text":"","type":"반의어","options":[{"mark":"①","text":"校"},{"mark":"②","text":"育"},{"mark":"③","text":"近"},{"mark":"④","text":"向"}],"head":"遠"},{"no":57,"answer":"④","answer_text":"","type":"반의어","options":[{"mark":"①","text":"放"},{"mark":"②","text":"席"},{"mark":"③","text":"區"},{"mark":"④","text":"少"}],"head":"老"},{"no":58,"answer":"②","answer_text":"","type":"반의어","options":[{"mark":"①","text":"有"},{"mark":"②","text":"地"},{"mark":"③","text":"春"},{"mark":"④","text":"形"}],"head":"天"},{"no":59,"answer":"①","answer_text":"","type":"동의어","options":[{"mark":"①","text":"服"},{"mark":"②","text":"陽"},{"mark":"③","text":"孫"},{"mark":"④","text":"銀"}],"head":"衣"},{"no":60,"answer":"②","answer_text":"","type":"동의어","options":[{"mark":"①","text":"式"},{"mark":"②","text":"別"},{"mark":"③","text":"弱"},{"mark":"④","text":"百"}],"head":"分"},{"no":61,"answer":"②","answer_text":"","type":"동음이의어","options":[{"mark":"①","text":"路"},{"mark":"②","text":"度"},{"mark":"③","text":"童"},{"mark":"④","text":"頭"}],"head":"道"},{"no":62,"answer":"④","answer_text":"","type":"동음이의어","options":[{"mark":"①","text":"幸"},{"mark":"②","text":"活"},{"mark":"③","text":"下"},{"mark":"④","text":"和"}],"head":"話"},{"no":63,"answer":"①","answer_text":"","type":"완성형","options":[{"mark":"①","text":"自"},{"mark":"②","text":"者"},{"mark":"③","text":"世"},{"mark":"④","text":"月"},{"mark":"⑤","text":"心"},{"mark":"⑥","text":"理"},{"mark":"⑦","text":"番"},{"mark":"⑧","text":"夜"}],"head":"各( )圖生","def":"제각기 살아 나갈 방법을 꾀함."},{"no":64,"answer":"⑤","answer_text":"","type":"완성형","options":[{"mark":"①","text":"自"},{"mark":"②","text":"者"},{"mark":"③","text":"世"},{"mark":"④","text":"月"},{"mark":"⑤","text":"心"},{"mark":"⑥","text":"理"},{"mark":"⑦","text":"番"},{"mark":"⑧","text":"夜"}],"head":"作( )三日","def":"단단히 먹은 마음이 사흘을 가지 못함"},{"no":65,"answer":"④","answer_text":"","type":"완성형","options":[{"mark":"①","text":"自"},{"mark":"②","text":"者"},{"mark":"③","text":"世"},{"mark":"④","text":"月"},{"mark":"⑤","text":"心"},{"mark":"⑥","text":"理"},{"mark":"⑦","text":"番"},{"mark":"⑧","text":"夜"}],"head":"淸風明( )","def":"맑은 바람과 밝은 달."},{"no":66,"answer":"⑥","answer_text":"","type":"뜻풀이","options":[{"mark":"①","text":"特等"},{"mark":"②","text":"立冬"},{"mark":"③","text":"醫術"},{"mark":"④","text":"發表"},{"mark":"⑤","text":"消失"},{"mark":"⑥","text":"速記"}],"head":"꽤 빨리 적음."},{"no":67,"answer":"⑤","answer_text":"","type":"뜻풀이","options":[{"mark":"①","text":"特等"},{"mark":"②","text":"立冬"},{"mark":"③","text":"醫術"},{"mark":"④","text":"發表"},{"mark":"⑤","text":"消失"},{"mark":"⑥","text":"速記"}],"head":"사라져 없어짐. 또는 그렇게 잃어버림."},{"no":68,"answer":"秋夕","type":"한자쓰기","prompt":"나는 추석 선물로 어머니께 굴비를 선물했습니다.","target":"추석"},{"no":69,"answer":"每事","type":"한자쓰기","prompt":"그는 매사에 치밀하고 정확합니다.","target":"매사"},{"no":70,"answer":"兄夫","type":"한자쓰기","prompt":"언니와 형부는 벌써 오 년째 주말부부로 삽니다.","target":"형부"},{"no":71,"answer":"歌手","type":"한자쓰기","prompt":"너의 노래 실력은 가수가 되기엔 아직 멀었어.","target":"가수"},{"no":72,"answer":"時間","type":"한자쓰기","prompt":"영수는 수업 시간 내내 계속 졸았습니다.","target":"시간"},{"no":73,"answer":"空氣","type":"한자쓰기","prompt":"나는 바람 빠진 자전거 바퀴에 공기를 넣었습니다.","target":"공기"},{"no":74,"answer":"登場","type":"한자쓰기","prompt":"우리나라 전래 동화에는 도깨비가 자주 등장합니다.","target":"등장"},{"no":75,"answer":"方面","type":"한자쓰기","prompt":"그는 여러 방면에 재주가 있는 사람입니다.","target":"방면"},{"no":76,"answer":"食後","type":"한자쓰기","prompt":"하루 세 번 식후 30분마다 약을 드십시오.","target":"식후"},{"no":77,"answer":"安住","type":"한자쓰기","prompt":"저는 말년에 농촌에서 안주할 생각입니다.","target":"안주"},{"no":78,"answer":"靑色","type":"한자쓰기","prompt":"심판은 청색 깃발을 들어 청군의 승리를 알렸습니다.","target":"청색"},{"no":79,"answer":"休紙","type":"한자쓰기","prompt":"휴지는 반드시 쓰레기통에 버려주세요.","target":"휴지"},{"no":80,"answer":"入學","type":"한자쓰기","prompt":"강아지를 좋아하는 누나는 수의대에 입학했습니다.","target":"입학"},{"no":81,"answer":"來年","type":"한자쓰기","prompt":"우리 아이는 내년이면 중학생이 돼요.","target":"내년"},{"no":82,"answer":"家門","type":"한자쓰기","prompt":"그녀는 훌륭한 가문에서 태어나 좋은 교육을 받고 자랐습니다.","target":"가문"},{"no":83,"answer":"祖上","type":"한자쓰기","prompt":"마을 뒤 선산에는 수많은 조상의 묘소가 있습니다.","target":"조상"},{"no":84,"answer":"外出","type":"한자쓰기","prompt":"어머니는 새로 지은 옷을 입고 외출하셨습니다.","target":"외출"},{"no":85,"answer":"里長","type":"한자쓰기","prompt":"오늘 마을 회의는 이장 집에서 열렸습니다.","target":"이장"},{"no":86,"answer":"花草","type":"한자쓰기","prompt":"날씨가 추워져 화초를 거실로 들여왔습니다.","target":"화초"},{"no":87,"answer":"所重","type":"한자쓰기","prompt":"가정은 참으로 소중하고 안락한 보금자리입니다.","target":"소중"},{"no":88,"answer":"⑧","answer_text":"","type":"필순","prompt":"","img":"stroke114_88.png"},{"no":89,"answer":"⑩","answer_text":"","type":"필순","prompt":"","img":"stroke114_89.png"},{"no":90,"answer":"⑦","answer_text":"","type":"필순","prompt":"","img":"stroke114_90.png"}]}],"hanja":[{"h":"家","hun":"집","eum":"가","lv":"7급Ⅱ","bu":"宀","st":10,"w":true,"word":"가정","parts":["宀","豕"]},{"h":"歌","hun":"노래","eum":"가","lv":"7급","bu":"欠","st":14,"w":true,"word":"가요","parts":["哥","欠"]},{"h":"各","hun":"각각","eum":"각","lv":"6급Ⅱ","bu":"口","st":6,"w":false},{"h":"角","hun":"뿔","eum":"각","lv":"6급Ⅱ","bu":"角","st":7,"w":false},{"h":"間","hun":"사이","eum":"간","lv":"7급Ⅱ","bu":"門","st":12,"w":true,"word":"인간","parts":["門","日"]},{"h":"感","hun":"느낄","eum":"감","lv":"6급","bu":"心","st":13,"w":false},{"h":"江","hun":"강","eum":"강","lv":"7급Ⅱ","bu":"水","st":6,"w":true,"word":"한강","parts":["氵","工"]},{"h":"強","hun":"강할","eum":"강","lv":"6급","bu":"弓","st":11,"w":false},{"h":"開","hun":"열","eum":"개","lv":"6급","bu":"門","st":12,"w":false},{"h":"車","hun":"수레/수레","eum":"거","lv":"7급Ⅱ","bu":"車","st":7,"w":true,"word":"자동차"},{"h":"京","hun":"서울","eum":"경","lv":"6급","bu":"亠","st":8,"w":false},{"h":"界","hun":"지경","eum":"계","lv":"6급Ⅱ","bu":"田","st":9,"w":false},{"h":"計","hun":"셀","eum":"계","lv":"6급Ⅱ","bu":"言","st":9,"w":false},{"h":"高","hun":"높을","eum":"고","lv":"6급Ⅱ","bu":"高","st":10,"w":false},{"h":"古","hun":"예","eum":"고","lv":"6급","bu":"口","st":5,"w":false},{"h":"苦","hun":"쓸[味覺]","eum":"고","lv":"6급","bu":"艸","st":9,"w":false},{"h":"工","hun":"장인","eum":"공","lv":"7급Ⅱ","bu":"工","st":3,"w":true,"word":"공장"},{"h":"空","hun":"빌","eum":"공","lv":"7급Ⅱ","bu":"穴","st":8,"w":true,"word":"공기","parts":["穴","工"]},{"h":"公","hun":"공평할","eum":"공","lv":"6급Ⅱ","bu":"八","st":4,"w":false},{"h":"共","hun":"한가지","eum":"공","lv":"6급Ⅱ","bu":"八","st":6,"w":false},{"h":"功","hun":"공[勳]","eum":"공","lv":"6급Ⅱ","bu":"力","st":5,"w":false},{"h":"果","hun":"실과","eum":"과","lv":"6급Ⅱ","bu":"木","st":8,"w":false},{"h":"科","hun":"과목","eum":"과","lv":"6급Ⅱ","bu":"禾","st":9,"w":false},{"h":"光","hun":"빛","eum":"광","lv":"6급Ⅱ","bu":"儿","st":6,"w":false},{"h":"校","hun":"학교","eum":"교","lv":"8급","bu":"木","st":10,"w":true,"word":"학교","parts":["木","交"]},{"h":"敎","hun":"가르칠","eum":"교","lv":"8급","bu":"攴","st":11,"w":true,"word":"교육","parts":["爻","子","攵"]},{"h":"交","hun":"사귈","eum":"교","lv":"6급","bu":"亠","st":6,"w":false},{"h":"九","hun":"아홉","eum":"구","lv":"8급","bu":"乙","st":2,"w":true,"word":"구월"},{"h":"口","hun":"입","eum":"구","lv":"7급","bu":"口","st":3,"w":true,"word":"식구"},{"h":"球","hun":"공","eum":"구","lv":"6급Ⅱ","bu":"玉","st":11,"w":false},{"h":"區","hun":"구분할","eum":"구","lv":"6급","bu":"匸","st":11,"w":false},{"h":"國","hun":"나라","eum":"국","lv":"8급","bu":"囗","st":11,"w":true,"word":"국가","parts":["囗","或"]},{"h":"軍","hun":"군사","eum":"군","lv":"8급","bu":"車","st":9,"w":true,"word":"군대","parts":["冖","車"]},{"h":"郡","hun":"고을","eum":"군","lv":"6급","bu":"邑","st":10,"w":false},{"h":"根","hun":"뿌리","eum":"근","lv":"6급","bu":"木","st":10,"w":false},{"h":"近","hun":"가까울","eum":"근","lv":"6급","bu":"辵","st":8,"w":false},{"h":"金","hun":"쇠/성(姓)","eum":"금","lv":"8급","bu":"金","st":8,"w":true,"word":"금요일"},{"h":"今","hun":"이제","eum":"금","lv":"6급Ⅱ","bu":"人","st":4,"w":false},{"h":"急","hun":"급할","eum":"급","lv":"6급Ⅱ","bu":"心","st":9,"w":false},{"h":"級","hun":"등급","eum":"급","lv":"6급","bu":"糸","st":10,"w":false},{"h":"氣","hun":"기운","eum":"기","lv":"7급Ⅱ","bu":"气","st":10,"w":true,"word":"인기","parts":["气","米"]},{"h":"記","hun":"기록할","eum":"기","lv":"7급Ⅱ","bu":"言","st":10,"w":true,"word":"기록","parts":["言","己"]},{"h":"旗","hun":"기","eum":"기","lv":"7급","bu":"方","st":14,"w":true,"word":"국기"},{"h":"南","hun":"남녘","eum":"남","lv":"8급","bu":"十","st":9,"w":true,"word":"남산"},{"h":"男","hun":"사내","eum":"남","lv":"7급Ⅱ","bu":"田","st":7,"w":true,"word":"남자","parts":["田","力"]},{"h":"內","hun":"안","eum":"내","lv":"7급Ⅱ","bu":"入","st":4,"w":true,"word":"안내"},{"h":"女","hun":"계집","eum":"녀","lv":"8급","bu":"女","st":3,"w":true,"word":"여자"},{"h":"年","hun":"해","eum":"년","lv":"8급","bu":"干","st":6,"w":true,"word":"작년"},{"h":"農","hun":"농사","eum":"농","lv":"7급Ⅱ","bu":"辰","st":13,"w":true,"word":"농사"},{"h":"多","hun":"많을","eum":"다","lv":"6급","bu":"夕","st":6,"w":false},{"h":"短","hun":"짧을","eum":"단","lv":"6급Ⅱ","bu":"矢","st":12,"w":false},{"h":"答","hun":"대답","eum":"답","lv":"7급Ⅱ","bu":"竹","st":12,"w":true,"word":"대답","parts":["竹","合"]},{"h":"堂","hun":"집","eum":"당","lv":"6급Ⅱ","bu":"土","st":11,"w":false},{"h":"大","hun":"큰","eum":"대","lv":"8급","bu":"大","st":3,"w":true,"word":"대통령"},{"h":"代","hun":"대신할","eum":"대","lv":"6급Ⅱ","bu":"人","st":5,"w":false},{"h":"對","hun":"대할","eum":"대","lv":"6급Ⅱ","bu":"寸","st":14,"w":false},{"h":"待","hun":"기다릴","eum":"대","lv":"6급","bu":"彳","st":9,"w":false},{"h":"道","hun":"길","eum":"도","lv":"7급Ⅱ","bu":"辵","st":13,"w":true,"word":"도로","parts":["首","辶"]},{"h":"圖","hun":"그림","eum":"도","lv":"6급Ⅱ","bu":"囗","st":14,"w":false},{"h":"度","hun":"법도/헤아릴","eum":"도","lv":"6급","bu":"广","st":9,"w":false},{"h":"讀","hun":"읽을/구절","eum":"독","lv":"6급Ⅱ","bu":"言","st":22,"w":false},{"h":"東","hun":"동녘","eum":"동","lv":"8급","bu":"木","st":8,"w":true,"word":"동대문","parts":["木","日"]},{"h":"動","hun":"움직일","eum":"동","lv":"7급Ⅱ","bu":"力","st":11,"w":true,"word":"운동","parts":["重","力"]},{"h":"同","hun":"한가지","eum":"동","lv":"7급","bu":"口","st":6,"w":true,"word":"동생","parts":["冂","一","口"]},{"h":"洞","hun":"골/밝을","eum":"동","lv":"7급","bu":"水","st":9,"w":true,"word":"동굴","parts":["氵","同"]},{"h":"冬","hun":"겨울","eum":"동","lv":"7급","bu":"冫","st":5,"w":true,"word":"동지","parts":["夂","冫"]},{"h":"童","hun":"아이","eum":"동","lv":"6급Ⅱ","bu":"立","st":12,"w":false},{"h":"頭","hun":"머리","eum":"두","lv":"6급","bu":"頁","st":16,"w":false},{"h":"登","hun":"오를","eum":"등","lv":"7급","bu":"癶","st":12,"w":true,"word":"등산","parts":["癶","豆"]},{"h":"等","hun":"무리","eum":"등","lv":"6급Ⅱ","bu":"竹","st":12,"w":false},{"h":"樂","hun":"즐길/노래/좋아할","eum":"락","lv":"6급Ⅱ","bu":"木","st":15,"w":false},{"h":"來","hun":"올","eum":"래","lv":"7급","bu":"人","st":8,"w":true,"word":"미래"},{"h":"力","hun":"힘","eum":"력","lv":"7급Ⅱ","bu":"力","st":2,"w":true,"word":"노력"},{"h":"例","hun":"법식","eum":"례","lv":"6급","bu":"人","st":8,"w":false},{"h":"禮","hun":"예도","eum":"례","lv":"6급","bu":"示","st":18,"w":false},{"h":"老","hun":"늙을","eum":"로","lv":"7급","bu":"老","st":6,"w":true,"word":"노인","parts":["耂","匕"]},{"h":"路","hun":"길","eum":"로","lv":"6급","bu":"足","st":13,"w":false},{"h":"綠","hun":"푸를","eum":"록","lv":"6급","bu":"糸","st":14,"w":false},{"h":"六","hun":"여섯","eum":"륙","lv":"8급","bu":"八","st":4,"w":true,"word":"유월","parts":["亠","八"]},{"h":"里","hun":"마을","eum":"리","lv":"7급","bu":"里","st":7,"w":true,"word":"천리","parts":["田","土"]},{"h":"利","hun":"이할","eum":"리","lv":"6급Ⅱ","bu":"刀","st":7,"w":false},{"h":"理","hun":"다스릴","eum":"리","lv":"6급Ⅱ","bu":"玉","st":11,"w":false},{"h":"李","hun":"오얏","eum":"리","lv":"6급","bu":"木","st":7,"w":false},{"h":"林","hun":"수풀","eum":"림","lv":"7급","bu":"木","st":8,"w":true,"word":"산림","parts":["木","木"]},{"h":"立","hun":"설","eum":"립","lv":"7급Ⅱ","bu":"立","st":5,"w":true,"word":"독립"},{"h":"萬","hun":"일만","eum":"만","lv":"8급","bu":"艸","st":13,"w":true,"word":"만세","parts":["艹","禺"]},{"h":"每","hun":"매양","eum":"매","lv":"7급Ⅱ","bu":"毋","st":7,"w":true,"word":"매일"},{"h":"面","hun":"낯","eum":"면","lv":"7급","bu":"面","st":9,"w":true,"word":"면회"},{"h":"名","hun":"이름","eum":"명","lv":"7급Ⅱ","bu":"口","st":6,"w":true,"word":"명언","parts":["夕","口"]},{"h":"命","hun":"목숨","eum":"명","lv":"7급","bu":"口","st":8,"w":true,"word":"생명"},{"h":"明","hun":"밝을","eum":"명","lv":"6급Ⅱ","bu":"日","st":8,"w":false},{"h":"母","hun":"어미","eum":"모","lv":"8급","bu":"毋","st":5,"w":true,"word":"모친"},{"h":"木","hun":"나무","eum":"목","lv":"8급","bu":"木","st":4,"w":true,"word":"목요일"},{"h":"目","hun":"눈","eum":"목","lv":"6급","bu":"目","st":5,"w":false},{"h":"門","hun":"문","eum":"문","lv":"8급","bu":"門","st":8,"w":true,"word":"대문"},{"h":"文","hun":"글월","eum":"문","lv":"7급","bu":"文","st":4,"w":true,"word":"문학","parts":["亠","乂"]},{"h":"問","hun":"물을","eum":"문","lv":"7급","bu":"口","st":11,"w":true,"word":"질문","parts":["門","口"]},{"h":"聞","hun":"들을","eum":"문","lv":"6급Ⅱ","bu":"耳","st":14,"w":false},{"h":"物","hun":"물건","eum":"물","lv":"7급Ⅱ","bu":"牛","st":8,"w":true,"word":"동물","parts":["牛","勿"]},{"h":"美","hun":"아름다울","eum":"미","lv":"6급","bu":"羊","st":9,"w":false},{"h":"米","hun":"쌀","eum":"미","lv":"6급","bu":"米","st":6,"w":false},{"h":"民","hun":"백성","eum":"민","lv":"8급","bu":"氏","st":5,"w":true,"word":"시민"},{"h":"朴","hun":"성(姓)","eum":"박","lv":"6급","bu":"木","st":6,"w":false},{"h":"半","hun":"반(半)","eum":"반","lv":"6급Ⅱ","bu":"十","st":5,"w":false},{"h":"反","hun":"돌이킬","eum":"반","lv":"6급Ⅱ","bu":"又","st":4,"w":false},{"h":"班","hun":"나눌","eum":"반","lv":"6급Ⅱ","bu":"玉","st":10,"w":false},{"h":"發","hun":"필","eum":"발","lv":"6급Ⅱ","bu":"癶","st":12,"w":false},{"h":"方","hun":"모[棱]","eum":"방","lv":"7급Ⅱ","bu":"方","st":4,"w":true,"word":"사방"},{"h":"放","hun":"놓을","eum":"방","lv":"6급Ⅱ","bu":"攴","st":8,"w":false},{"h":"白","hun":"흰","eum":"백","lv":"8급","bu":"白","st":5,"w":true,"word":"백지"},{"h":"百","hun":"일백","eum":"백","lv":"7급","bu":"白","st":6,"w":true,"word":"백성","parts":["一","白"]},{"h":"番","hun":"차례","eum":"번","lv":"6급","bu":"田","st":12,"w":false},{"h":"別","hun":"다를","eum":"별","lv":"6급","bu":"刀","st":7,"w":false},{"h":"病","hun":"병","eum":"병","lv":"6급","bu":"疒","st":10,"w":false},{"h":"服","hun":"옷","eum":"복","lv":"6급","bu":"月","st":8,"w":false},{"h":"本","hun":"근본","eum":"본","lv":"6급","bu":"木","st":5,"w":false},{"h":"父","hun":"아비","eum":"부","lv":"8급","bu":"父","st":4,"w":true,"word":"부친","parts":["八","乂"]},{"h":"夫","hun":"지아비","eum":"부","lv":"7급","bu":"大","st":4,"w":true,"word":"부부","parts":["一","大"]},{"h":"部","hun":"떼","eum":"부","lv":"6급Ⅱ","bu":"邑","st":11,"w":false},{"h":"北","hun":"북녘/달아날","eum":"북","lv":"8급","bu":"匕","st":5,"w":true,"word":"북한"},{"h":"分","hun":"나눌","eum":"분","lv":"6급Ⅱ","bu":"刀","st":4,"w":false},{"h":"不","hun":"아닐","eum":"불","lv":"7급Ⅱ","bu":"一","st":4,"w":true,"word":"부족"},{"h":"四","hun":"넉","eum":"사","lv":"8급","bu":"囗","st":5,"w":true,"word":"사월","parts":["囗","儿"]},{"h":"事","hun":"일","eum":"사","lv":"7급Ⅱ","bu":"亅","st":8,"w":true,"word":"공사"},{"h":"社","hun":"모일","eum":"사","lv":"6급Ⅱ","bu":"示","st":8,"w":false},{"h":"使","hun":"하여금","eum":"사","lv":"6급","bu":"人","st":8,"w":false},{"h":"死","hun":"죽을","eum":"사","lv":"6급","bu":"歹","st":6,"w":false},{"h":"山","hun":"메","eum":"산","lv":"8급","bu":"山","st":3,"w":true,"word":"명산"},{"h":"算","hun":"셈","eum":"산","lv":"7급","bu":"竹","st":14,"w":true,"word":"계산"},{"h":"三","hun":"석","eum":"삼","lv":"8급","bu":"一","st":3,"w":true,"word":"삼월","parts":["一","一","一"]},{"h":"上","hun":"윗","eum":"상","lv":"7급Ⅱ","bu":"一","st":3,"w":true,"word":"상하"},{"h":"色","hun":"빛","eum":"색","lv":"7급","bu":"色","st":6,"w":true,"word":"백색"},{"h":"生","hun":"날","eum":"생","lv":"8급","bu":"生","st":5,"w":true,"word":"학생"},{"h":"西","hun":"서녘","eum":"서","lv":"8급","bu":"襾","st":6,"w":true,"word":"서양"},{"h":"書","hun":"글","eum":"서","lv":"6급Ⅱ","bu":"曰","st":10,"w":false},{"h":"夕","hun":"저녁","eum":"석","lv":"7급","bu":"夕","st":3,"w":true,"word":"추석"},{"h":"席","hun":"자리","eum":"석","lv":"6급","bu":"巾","st":10,"w":false},{"h":"石","hun":"돌","eum":"석","lv":"6급","bu":"石","st":5,"w":false},{"h":"先","hun":"먼저","eum":"선","lv":"8급","bu":"儿","st":6,"w":true,"word":"선생"},{"h":"線","hun":"줄","eum":"선","lv":"6급Ⅱ","bu":"糸","st":15,"w":false},{"h":"雪","hun":"눈","eum":"설","lv":"6급Ⅱ","bu":"雨","st":11,"w":false},{"h":"姓","hun":"성","eum":"성","lv":"7급Ⅱ","bu":"女","st":8,"w":true,"word":"성명"},{"h":"成","hun":"이룰","eum":"성","lv":"6급Ⅱ","bu":"戈","st":7,"w":false},{"h":"省","hun":"살필/덜","eum":"성","lv":"6급Ⅱ","bu":"目","st":9,"w":false},{"h":"世","hun":"인간","eum":"세","lv":"7급Ⅱ","bu":"一","st":5,"w":true,"word":"세계"},{"h":"小","hun":"작을","eum":"소","lv":"8급","bu":"小","st":3,"w":true,"word":"소녀"},{"h":"少","hun":"적을","eum":"소","lv":"7급","bu":"小","st":4,"w":true,"word":"소년","parts":["小","丿"]},{"h":"所","hun":"바","eum":"소","lv":"7급","bu":"戶","st":8,"w":true,"word":"장소","parts":["戶","斤"]},{"h":"消","hun":"사라질","eum":"소","lv":"6급Ⅱ","bu":"水","st":10,"w":false},{"h":"速","hun":"빠를","eum":"속","lv":"6급","bu":"辵","st":11,"w":false},{"h":"孫","hun":"손자","eum":"손","lv":"6급","bu":"子","st":10,"w":false},{"h":"水","hun":"물","eum":"수","lv":"8급","bu":"水","st":4,"w":true,"word":"수요일"},{"h":"手","hun":"손","eum":"수","lv":"7급Ⅱ","bu":"手","st":4,"w":true,"word":"세수"},{"h":"數","hun":"셈","eum":"수","lv":"7급","bu":"攴","st":15,"w":true,"word":"수학","parts":["婁","攵"]},{"h":"樹","hun":"나무","eum":"수","lv":"6급","bu":"木","st":16,"w":false},{"h":"術","hun":"재주","eum":"술","lv":"6급Ⅱ","bu":"行","st":11,"w":false},{"h":"習","hun":"익힐","eum":"습","lv":"6급","bu":"羽","st":11,"w":false},{"h":"勝","hun":"이길","eum":"승","lv":"6급","bu":"力","st":12,"w":false},{"h":"時","hun":"때","eum":"시","lv":"7급Ⅱ","bu":"日","st":10,"w":true,"word":"시간","parts":["日","寺"]},{"h":"市","hun":"저자","eum":"시","lv":"7급Ⅱ","bu":"巾","st":5,"w":true,"word":"시장","parts":["亠","巾"]},{"h":"始","hun":"비로소","eum":"시","lv":"6급Ⅱ","bu":"女","st":8,"w":false},{"h":"食","hun":"밥","eum":"식","lv":"7급Ⅱ","bu":"食","st":9,"w":true,"word":"식사"},{"h":"植","hun":"심을","eum":"식","lv":"7급","bu":"木","st":12,"w":true,"word":"식물","parts":["木","直"]},{"h":"式","hun":"법","eum":"식","lv":"6급","bu":"弋","st":6,"w":false},{"h":"身","hun":"몸","eum":"신","lv":"6급Ⅱ","bu":"身","st":7,"w":false},{"h":"神","hun":"귀신","eum":"신","lv":"6급Ⅱ","bu":"示","st":10,"w":false},{"h":"信","hun":"믿을","eum":"신","lv":"6급Ⅱ","bu":"人","st":9,"w":false},{"h":"新","hun":"새","eum":"신","lv":"6급Ⅱ","bu":"斤","st":13,"w":false},{"h":"室","hun":"집","eum":"실","lv":"8급","bu":"宀","st":9,"w":true,"word":"교실","parts":["宀","至"]},{"h":"失","hun":"잃을","eum":"실","lv":"6급","bu":"大","st":5,"w":false},{"h":"心","hun":"마음","eum":"심","lv":"7급","bu":"心","st":4,"w":true,"word":"중심"},{"h":"十","hun":"열","eum":"십","lv":"8급","bu":"十","st":2,"w":true,"word":"십월"},{"h":"安","hun":"편안","eum":"안","lv":"7급Ⅱ","bu":"宀","st":6,"w":true,"word":"안심","parts":["宀","女"]},{"h":"愛","hun":"사랑","eum":"애","lv":"6급","bu":"心","st":13,"w":false},{"h":"夜","hun":"밤","eum":"야","lv":"6급","bu":"夕","st":8,"w":false},{"h":"野","hun":"들[坪]","eum":"야","lv":"6급","bu":"里","st":11,"w":false},{"h":"弱","hun":"약할","eum":"약","lv":"6급Ⅱ","bu":"弓","st":10,"w":false},{"h":"藥","hun":"약","eum":"약","lv":"6급Ⅱ","bu":"艸","st":19,"w":false},{"h":"陽","hun":"볕","eum":"양","lv":"6급","bu":"阜","st":12,"w":false},{"h":"洋","hun":"큰바다","eum":"양","lv":"6급","bu":"水","st":9,"w":false},{"h":"語","hun":"말씀","eum":"어","lv":"7급","bu":"言","st":14,"w":true,"word":"한국어","parts":["言","吾"]},{"h":"言","hun":"말씀","eum":"언","lv":"6급","bu":"言","st":7,"w":false},{"h":"業","hun":"업","eum":"업","lv":"6급Ⅱ","bu":"木","st":13,"w":false},{"h":"然","hun":"그럴","eum":"연","lv":"7급","bu":"火","st":12,"w":true,"word":"자연","parts":["月","犬","灬"]},{"h":"英","hun":"꽃부리","eum":"영","lv":"6급","bu":"艸","st":9,"w":false},{"h":"永","hun":"길","eum":"영","lv":"6급","bu":"水","st":5,"w":false},{"h":"五","hun":"다섯","eum":"오","lv":"8급","bu":"二","st":4,"w":true,"word":"오월"},{"h":"午","hun":"낮","eum":"오","lv":"7급Ⅱ","bu":"十","st":4,"w":true,"word":"오전"},{"h":"溫","hun":"따뜻할","eum":"온","lv":"6급","bu":"水","st":13,"w":false},{"h":"王","hun":"임금","eum":"왕","lv":"8급","bu":"玉","st":4,"w":true,"word":"왕자"},{"h":"外","hun":"바깥","eum":"외","lv":"8급","bu":"夕","st":5,"w":true,"word":"외국","parts":["夕","卜"]},{"h":"勇","hun":"날랠","eum":"용","lv":"6급Ⅱ","bu":"力","st":9,"w":false},{"h":"用","hun":"쓸","eum":"용","lv":"6급Ⅱ","bu":"用","st":5,"w":false},{"h":"右","hun":"오를","eum":"우","lv":"7급Ⅱ","bu":"口","st":5,"w":true,"word":"우측"},{"h":"運","hun":"옮길","eum":"운","lv":"6급Ⅱ","bu":"辵","st":13,"w":false},{"h":"園","hun":"동산","eum":"원","lv":"6급","bu":"囗","st":13,"w":false},{"h":"遠","hun":"멀","eum":"원","lv":"6급","bu":"辵","st":14,"w":false},{"h":"月","hun":"달","eum":"월","lv":"8급","bu":"月","st":4,"w":true,"word":"월요일"},{"h":"有","hun":"있을","eum":"유","lv":"7급","bu":"月","st":6,"w":true,"word":"유명"},{"h":"由","hun":"말미암을","eum":"유","lv":"6급","bu":"田","st":5,"w":false},{"h":"油","hun":"기름","eum":"유","lv":"6급","bu":"水","st":8,"w":false},{"h":"育","hun":"기를","eum":"육","lv":"7급","bu":"肉","st":8,"w":true,"word":"체육","parts":["亠","厶","月"]},{"h":"銀","hun":"은","eum":"은","lv":"6급","bu":"金","st":14,"w":false},{"h":"音","hun":"소리","eum":"음","lv":"6급Ⅱ","bu":"音","st":9,"w":false},{"h":"飮","hun":"마실","eum":"음","lv":"6급Ⅱ","bu":"食","st":13,"w":false},{"h":"邑","hun":"고을","eum":"읍","lv":"7급","bu":"邑","st":7,"w":true,"word":"읍내","parts":["口","巴"]},{"h":"意","hun":"뜻","eum":"의","lv":"6급Ⅱ","bu":"心","st":13,"w":false},{"h":"醫","hun":"의원","eum":"의","lv":"6급","bu":"酉","st":18,"w":false},{"h":"衣","hun":"옷","eum":"의","lv":"6급","bu":"衣","st":6,"w":false},{"h":"二","hun":"두","eum":"이","lv":"8급","bu":"二","st":2,"w":true,"word":"이월","parts":["一","一"]},{"h":"人","hun":"사람","eum":"인","lv":"8급","bu":"人","st":2,"w":true,"word":"인사"},{"h":"一","hun":"한","eum":"일","lv":"8급","bu":"一","st":1,"w":true,"word":"일월"},{"h":"日","hun":"날","eum":"일","lv":"8급","bu":"日","st":4,"w":true,"word":"일요일"},{"h":"入","hun":"들","eum":"입","lv":"7급","bu":"入","st":2,"w":true,"word":"입학"},{"h":"子","hun":"아들","eum":"자","lv":"7급Ⅱ","bu":"子","st":3,"w":true,"word":"자녀"},{"h":"自","hun":"스스로","eum":"자","lv":"7급Ⅱ","bu":"自","st":6,"w":true,"word":"자신"},{"h":"字","hun":"글자","eum":"자","lv":"7급","bu":"子","st":6,"w":true,"word":"한자","parts":["宀","子"]},{"h":"者","hun":"놈","eum":"자","lv":"6급","bu":"老","st":9,"w":false},{"h":"作","hun":"지을","eum":"작","lv":"6급Ⅱ","bu":"人","st":7,"w":false},{"h":"昨","hun":"어제","eum":"작","lv":"6급Ⅱ","bu":"日","st":9,"w":false},{"h":"長","hun":"긴","eum":"장","lv":"8급","bu":"長","st":8,"w":true,"word":"성장"},{"h":"場","hun":"마당","eum":"장","lv":"7급Ⅱ","bu":"土","st":12,"w":true,"word":"운동장","parts":["土","昜"]},{"h":"章","hun":"글","eum":"장","lv":"6급","bu":"立","st":11,"w":false},{"h":"才","hun":"재주","eum":"재","lv":"6급Ⅱ","bu":"手","st":3,"w":false},{"h":"在","hun":"있을","eum":"재","lv":"6급","bu":"土","st":6,"w":false},{"h":"電","hun":"번개","eum":"전","lv":"7급Ⅱ","bu":"雨","st":13,"w":true,"word":"전화","parts":["雨","田"]},{"h":"前","hun":"앞","eum":"전","lv":"7급Ⅱ","bu":"刀","st":9,"w":true,"word":"전방"},{"h":"全","hun":"온전","eum":"전","lv":"7급Ⅱ","bu":"入","st":6,"w":true,"word":"전체","parts":["人","王"]},{"h":"戰","hun":"싸움","eum":"전","lv":"6급Ⅱ","bu":"戈","st":16,"w":false},{"h":"正","hun":"바를","eum":"정","lv":"7급Ⅱ","bu":"止","st":5,"w":true,"word":"정직","parts":["一","止"]},{"h":"庭","hun":"뜰","eum":"정","lv":"6급Ⅱ","bu":"广","st":10,"w":false},{"h":"定","hun":"정할","eum":"정","lv":"6급","bu":"宀","st":8,"w":false},{"h":"弟","hun":"아우","eum":"제","lv":"8급","bu":"弓","st":7,"w":true,"word":"제자"},{"h":"第","hun":"차례","eum":"제","lv":"6급Ⅱ","bu":"竹","st":11,"w":false},{"h":"題","hun":"제목","eum":"제","lv":"6급Ⅱ","bu":"頁","st":18,"w":false},{"h":"祖","hun":"할아비","eum":"조","lv":"7급","bu":"示","st":10,"w":true,"word":"조상","parts":["示","且"]},{"h":"朝","hun":"아침","eum":"조","lv":"6급","bu":"月","st":12,"w":false},{"h":"足","hun":"발","eum":"족","lv":"7급Ⅱ","bu":"足","st":7,"w":true,"word":"족보"},{"h":"族","hun":"겨레","eum":"족","lv":"6급","bu":"方","st":11,"w":false},{"h":"左","hun":"왼","eum":"좌","lv":"7급Ⅱ","bu":"工","st":5,"w":true,"word":"좌회전"},{"h":"住","hun":"살","eum":"주","lv":"7급","bu":"人","st":7,"w":true,"word":"주소","parts":["亻","主"]},{"h":"主","hun":"임금","eum":"주","lv":"7급","bu":"丶","st":5,"w":true,"word":"주인","parts":["丶","王"]},{"h":"注","hun":"부을","eum":"주","lv":"6급Ⅱ","bu":"水","st":8,"w":false},{"h":"晝","hun":"낮","eum":"주","lv":"6급","bu":"日","st":11,"w":false},{"h":"中","hun":"가운데","eum":"중","lv":"8급","bu":"丨","st":4,"w":true,"word":"중국"},{"h":"重","hun":"무거울","eum":"중","lv":"7급","bu":"里","st":9,"w":true,"word":"중요","parts":["千","里"]},{"h":"紙","hun":"종이","eum":"지","lv":"7급","bu":"糸","st":10,"w":true,"word":"휴지","parts":["糸","氏"]},{"h":"地","hun":"따","eum":"지","lv":"7급","bu":"土","st":6,"w":true,"word":"지구","parts":["土","也"]},{"h":"直","hun":"곧을","eum":"직","lv":"7급Ⅱ","bu":"目","st":8,"w":true,"word":"직선","parts":["十","目"]},{"h":"集","hun":"모을","eum":"집","lv":"6급Ⅱ","bu":"隹","st":12,"w":false},{"h":"窓","hun":"창","eum":"창","lv":"6급Ⅱ","bu":"穴","st":11,"w":false},{"h":"千","hun":"일천","eum":"천","lv":"7급","bu":"十","st":3,"w":true,"word":"천만","parts":["丿","十"]},{"h":"天","hun":"하늘","eum":"천","lv":"7급","bu":"大","st":4,"w":true,"word":"천지","parts":["一","大"]},{"h":"川","hun":"내","eum":"천","lv":"7급","bu":"巛","st":3,"w":true,"word":"하천"},{"h":"靑","hun":"푸를","eum":"청","lv":"8급","bu":"靑","st":8,"w":true,"word":"청춘"},{"h":"淸","hun":"맑을","eum":"청","lv":"6급Ⅱ","bu":"水","st":11,"w":false},{"h":"體","hun":"몸","eum":"체","lv":"6급Ⅱ","bu":"骨","st":23,"w":false},{"h":"草","hun":"풀","eum":"초","lv":"7급","bu":"艸","st":10,"w":true,"word":"초원","parts":["艹","早"]},{"h":"寸","hun":"마디","eum":"촌","lv":"8급","bu":"寸","st":3,"w":true,"word":"삼촌"},{"h":"村","hun":"마을","eum":"촌","lv":"7급","bu":"木","st":7,"w":true,"word":"농촌","parts":["木","寸"]},{"h":"秋","hun":"가을","eum":"추","lv":"7급","bu":"禾","st":9,"w":true,"word":"추수","parts":["禾","火"]},{"h":"春","hun":"봄","eum":"춘","lv":"7급","bu":"日","st":9,"w":true,"word":"입춘"},{"h":"出","hun":"날[生]","eum":"출","lv":"7급","bu":"凵","st":5,"w":true,"word":"출구","parts":["山","山"]},{"h":"親","hun":"친할","eum":"친","lv":"6급","bu":"見","st":16,"w":false},{"h":"七","hun":"일곱","eum":"칠","lv":"8급","bu":"一","st":2,"w":true,"word":"칠월"},{"h":"太","hun":"클","eum":"태","lv":"6급","bu":"大","st":4,"w":false},{"h":"土","hun":"흙","eum":"토","lv":"8급","bu":"土","st":3,"w":true,"word":"황토"},{"h":"通","hun":"통할","eum":"통","lv":"6급","bu":"辵","st":11,"w":false},{"h":"特","hun":"특별할","eum":"특","lv":"6급","bu":"牛","st":10,"w":false},{"h":"八","hun":"여덟","eum":"팔","lv":"8급","bu":"八","st":2,"w":true,"word":"팔월"},{"h":"便","hun":"편할/똥오줌","eum":"편","lv":"7급","bu":"人","st":9,"w":true,"word":"편지","parts":["亻","更"]},{"h":"平","hun":"평평할","eum":"평","lv":"7급Ⅱ","bu":"干","st":5,"w":true,"word":"평화"},{"h":"表","hun":"겉","eum":"표","lv":"6급Ⅱ","bu":"衣","st":8,"w":false},{"h":"風","hun":"바람","eum":"풍","lv":"6급Ⅱ","bu":"風","st":9,"w":false},{"h":"下","hun":"아래","eum":"하","lv":"7급Ⅱ","bu":"一","st":3,"w":true,"word":"지하","parts":["一","卜"]},{"h":"夏","hun":"여름","eum":"하","lv":"7급","bu":"夊","st":10,"w":true,"word":"하복","parts":["一","自","夂"]},{"h":"學","hun":"배울","eum":"학","lv":"8급","bu":"子","st":16,"w":true,"word":"학습","parts":["臼","爻","冖","子"]},{"h":"韓","hun":"한국","eum":"한","lv":"8급","bu":"韋","st":17,"w":true,"word":"한국"},{"h":"漢","hun":"한수","eum":"한","lv":"7급Ⅱ","bu":"水","st":14,"w":true,"word":"한문"},{"h":"合","hun":"합할","eum":"합","lv":"6급","bu":"口","st":6,"w":false},{"h":"海","hun":"바다","eum":"해","lv":"7급Ⅱ","bu":"水","st":10,"w":true,"word":"해양","parts":["氵","每"]},{"h":"幸","hun":"다행","eum":"행","lv":"6급Ⅱ","bu":"干","st":8,"w":false},{"h":"行","hun":"다닐/항렬","eum":"행","lv":"6급","bu":"行","st":6,"w":false},{"h":"向","hun":"향할","eum":"향","lv":"6급","bu":"口","st":6,"w":false},{"h":"現","hun":"나타날","eum":"현","lv":"6급Ⅱ","bu":"玉","st":11,"w":false},{"h":"兄","hun":"형","eum":"형","lv":"8급","bu":"儿","st":5,"w":true,"word":"형제","parts":["口","儿"]},{"h":"形","hun":"모양","eum":"형","lv":"6급Ⅱ","bu":"彡","st":7,"w":false},{"h":"號","hun":"이름","eum":"호","lv":"6급","bu":"虍","st":13,"w":false},{"h":"火","hun":"불","eum":"화","lv":"8급","bu":"火","st":4,"w":true,"word":"화요일"},{"h":"話","hun":"말씀","eum":"화","lv":"7급Ⅱ","bu":"言","st":13,"w":true,"word":"대화","parts":["言","舌"]},{"h":"花","hun":"꽃","eum":"화","lv":"7급","bu":"艸","st":8,"w":true,"word":"화초","parts":["艹","化"]},{"h":"和","hun":"화할","eum":"화","lv":"6급Ⅱ","bu":"口","st":8,"w":false},{"h":"畫","hun":"그림/그을","eum":"화","lv":"6급","bu":"田","st":12,"w":false},{"h":"活","hun":"살","eum":"활","lv":"7급Ⅱ","bu":"水","st":9,"w":true,"word":"생활","parts":["氵","舌"]},{"h":"黃","hun":"누를","eum":"황","lv":"6급","bu":"黃","st":12,"w":false},{"h":"會","hun":"모일","eum":"회","lv":"6급Ⅱ","bu":"曰","st":13,"w":false},{"h":"孝","hun":"효도","eum":"효","lv":"7급Ⅱ","bu":"子","st":7,"w":true,"word":"효자","parts":["老","子"]},{"h":"後","hun":"뒤","eum":"후","lv":"7급Ⅱ","bu":"彳","st":9,"w":true,"word":"이후","parts":["彳","幺","夂"]},{"h":"訓","hun":"가르칠","eum":"훈","lv":"6급","bu":"言","st":10,"w":false},{"h":"休","hun":"쉴","eum":"휴","lv":"7급","bu":"人","st":6,"w":true,"word":"휴일","parts":["亻","木"]}]};
+/* ---------------- 저장소 ---------------- */
+const LS = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const SS = {
+  get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+};
+const WKEY = h => 'hj6:write:'+h;
+const MKEY = h => 'hj6:mem:'+h;
+const BKEY = r => 'hj6:best:'+r;
+
+/* ---------------- 공통 ---------------- */
+const HAN = /[\u4e00-\u9fff\u3400-\u4dbf]/;
+const isHan = c => HAN.test(c);
+const QTYPE_ORDER = ['독음','훈음','한자쓰기','반의어','완성형','동의어','동음이의어','뜻풀이','필순'];
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hlHanja(s){
+  return esc(s).replace(/[\u4e00-\u9fff]+/g, m => '<span class="hj">'+m+'</span>');
+}
+function ulTarget(s, t){
+  if(!t) return hlHanja(s);
+  let out = '', i = 0, base = esc(s), tt = esc(t);
+  while(true){
+    const j = base.indexOf(tt, i);
+    if(j < 0){ out += base.slice(i); break; }
+    out += base.slice(i, j) + '<u>' + tt + '</u>';
+    i = j + tt.length;
+  }
+  return out;
+}
+const norm = s => (s||'').replace(/[\s·.,·\-–—()[\]]/g,'').trim();
+const stripBr = s => (s||'').replace(/\[[^\]]*\]/g,'');
+
+/* ---------------- 접속 링크 (?kid=yeha | ?kid=yuha) ---------------- */
+/* 각자 기기 즐겨찾기·홈화면 링크로 열면 자기 진도가 바로 잡히게 */
+const KID_PARAM = (() => {
+  try {
+    const v = new URLSearchParams(location.search).get('kid');
+    return (v === 'yeha' || v === 'yuha') ? v : null;
+  } catch(e){ return null; }
+})();
+if (KID_PARAM) LS.set('hj6:kid', KID_PARAM);   /* 파라미터 없이 다시 열어도 유지 */
+
+/* ---------------- 상태 ---------------- */
+const state = {
+  tab: 'plan',
+  who: (KID_PARAM || SS.get('hj6:plan:who') || LS.get('hj6:kid') || 'yeha'),
+  solveFrom: 'exam',
+  exam: null,          // {ri, idx, ans:{}, override:{}, timerOn, left}
+  result: null,
+  wFilter: 'day15', wDay: 1, wChar: null,
+  tFilter: 'all', tQuery: ''
+};
+
+/* ---------------- D-day & 상태바 ---------------- */
+function refreshHeader(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = Math.round((EXAM_DAY - today)/86400000);
+  const chip = document.getElementById('ddayChip');
+  if(chip) chip.innerHTML = '2/27 시험 <b>D-' + (d>=0 ? d : '+'+(-d)) + '</b>';
+}
+
+/* ================= 탭1 · 기출 ================= */
+/* ---- 유형별 짧은 연습 (10~15문제 단위) ---- */
+const TYPE_DEFS = [
+  {t:'훈음', emoji:'📖', sub:'한자를 보고 뜻·소리 쓰기', lv:'쉬움'},
+  {t:'독음', emoji:'🔊', sub:'한자어를 소리로 읽기', lv:'쉬움'},
+  {t:'반의어', emoji:'↔️', sub:'반대 뜻의 한자 고르기', lv:'쉬움'},
+  {t:'동의어', emoji:'🟰', sub:'같은 뜻의 한자 고르기', lv:'보통'},
+  {t:'뜻풀이', emoji:'💬', sub:'뜻에 맞는 한자어 고르기', lv:'보통'},
+  {t:'완성형', emoji:'🧩', sub:'사자성어 빈 곳 채우기', lv:'보통'},
+  {t:'동음이의어', emoji:'🎵', sub:'소리가 같은 한자 고르기', lv:'보통'},
+  {t:'필순', emoji:'✏️', sub:'몇 번째로 쓰는 획일까', lv:'보통'},
+  {t:'한자쓰기', emoji:'🖌️', sub:'손으로 직접 써 보기', lv:'어려움'}
+];
+const SET_MAX = 15;
+const SBKEY = (t,s) => 'hj6:set:'+t+':'+s;
+
+function typePool(t){
+  const out = [];
+  DATA.rounds.forEach(r => {
+    r.questions.filter(q => q.type===t).forEach(q => {
+      out.push(Object.assign({}, q, {round: r.round, srcNo: q.no, strokeMax: r.strokeMax}));
+    });
+  });
+  return out;
+}
+function splitSets(pool){
+  const n = pool.length; if(!n) return [];
+  const k = Math.ceil(n/SET_MAX), base = Math.floor(n/k), rem = n%k;
+  const sets = []; let at = 0;
+  for(let s=0; s<k; s++){
+    const size = base + (s<rem?1:0);
+    sets.push(pool.slice(at, at+size).map((q,j) => Object.assign({}, q, {no: j+1})));
+    at += size;
+  }
+  return sets;
+}
+function setDone(t, si){ return LS.get(SBKEY(t, si+1)) !== null; }
+function setBest(t, si){
+  const v = LS.get(SBKEY(t, si+1));
+  return v===null ? null : parseInt(v,10);
+}
+function setClear(t, si, len){
+  const b = setBest(t, si);
+  return b!==null && b >= Math.ceil(len*0.7);
+}
+function nextOpenSet(){
+  for(const d of TYPE_DEFS){
+    const sets = splitSets(typePool(d.t));
+    for(let si=0; si<sets.length; si++){
+      if(!setClear(d.t, si, sets[si].length)) return {d, si, set: sets[si], sets};
+    }
+  }
+  return null;
+}
+
+function renderTypes(){
+  const box = document.getElementById('typeList');
+  const res = document.getElementById('typeResume');
+  if(!box) return;
+  box.innerHTML = TYPE_DEFS.map((d,di) => {
+    const sets = splitSets(typePool(d.t));
+    if(!sets.length) return '';
+    const total = sets.reduce((a,s) => a+s.length, 0);
+    const doneN = sets.filter((s,si) => setClear(d.t, si, s.length)).length;
+    const last = d.t==='한자쓰기';
+    const btns = sets.map((s,si) => {
+      const best = setBest(d.t, si);
+      const ok = setClear(d.t, si, s.length);
+      const lb = sets.length>1 ? (si+1)+'단계' : '풀기';
+      return `<button class="setb ${ok?'done':best!==null?'tried':''}" data-t="${d.t}" data-s="${si}">
+        <b>${lb}</b><small>${best!==null ? (ok?'✓ ':'')+best+'/'+s.length : s.length+'문제'}</small>
+      </button>`;
+    }).join('');
+    return `<div class="typecard ${last?'last':''}">
+      <div class="tc-head">
+        <span class="tc-num">${last?'끝':di+1}</span>
+        <span class="tc-emoji">${d.emoji}</span>
+        <div class="tc-txt"><b>${d.t}</b><span>${d.sub} · ${total}문제${sets.length>1?' · '+sets.length+'단계':''}${doneN?' · '+doneN+'/'+sets.length+' 완료':''}</span></div>
+        <span class="lv ${d.lv==='쉬움'?'easy':d.lv==='어려움'?'hard':''}">${d.lv}</span>
+      </div>
+      <div class="setgrid">${btns}</div>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => startSet(b.dataset.t, +b.dataset.s)));
+
+  if(res){
+    const nx = nextOpenSet();
+    if(nx){
+      const lb = nx.sets.length>1 ? (nx.si+1)+'단계' : '연습';
+      res.innerHTML = `<button class="btn primary" id="resumeBtn">▶ 이어서 · ${nx.d.t} ${lb} · ${nx.set.length}문제</button>`;
+      document.getElementById('resumeBtn').addEventListener('click', () => startSet(nx.d.t, nx.si));
+    } else {
+      res.innerHTML = `<div class="sethint" style="background:color-mix(in srgb,var(--gold) 12%,var(--card));border-color:color-mix(in srgb,var(--gold) 40%,var(--line))"><b style="color:var(--gold)">모든 유형을 다 풀었어요!</b><span>이제 <b>실전 90문항</b>에 도전해 볼까요?</span></div>`;
+    }
+  }
+}
+
+function startSet(type, si){
+  const sets = splitSets(typePool(type));
+  const pool = sets[si]; if(!pool || !pool.length) return;
+  state.exam = {mode:'type', type, setIdx:si, setCount:sets.length, pool,
+    idx:0, ans:{}, override:{}, timerOn:false, left:0, submitted:false, onlyWrong:null};
+  stopTimer();
+  document.getElementById('examPicker').style.display='none';
+  document.getElementById('examResult').style.display='none';
+  document.getElementById('examSolve').style.display='';
+  document.getElementById('exLabel').textContent = type + ' · ' + (sets.length>1 ? (si+1)+'단계' : '연습') + ' · ' + pool.length + '문제';
+  document.getElementById('timerWrap').style.display = 'none';
+  document.getElementById('submitBtn').textContent = '채점';
+  document.getElementById('qnav').style.display = 'none';
+  document.getElementById('navToggle').textContent = '번호';
+  showSolveLayer();
+  renderQnav(); renderQuestion();
+  window.scrollTo({top:0});
+}
+
+function setExamMode(mode){
+  const full = mode === 'full';
+  document.querySelectorAll('#examModeTog button').forEach(x => x.classList.toggle('on', x.dataset.mode===mode));
+  document.getElementById('typeMode').style.display = full ? 'none' : '';
+  document.getElementById('fullMode').style.display = full ? '' : 'none';
+}
+
+document.querySelectorAll('#examModeTog button').forEach(b => {
+  b.addEventListener('click', () => {
+    setExamMode(b.dataset.mode);
+    if(b.dataset.mode==='full') renderRounds(); else renderTypes();
+    window.scrollTo({top:0});
+  });
+});
+
+document.getElementById('backToList').addEventListener('click', () => {
+  const ex = state.exam;
+  const fromPlan = !!(ex && ex.mode==='plan');
+  const wasType = !!(ex && ex.mode==='type');
+  resetSolve();
+  if(fromPlan){ showSection('course'); renderCourseHome(); }
+  else { showSection('exam'); if(wasType) renderTypes(); else renderRounds(); }
+  window.scrollTo({top:0});
+});
+
+function renderRounds(){
+  const box = document.getElementById('roundList');
+  box.innerHTML = DATA.rounds.map((r,i) => {
+    const best = LS.get(BKEY(r.round));
+    return `<div class="card roundcard" data-ri="${i}">
+      <div class="l"><b>${r.round} 6급</b><span>${r.date} 시행 · 90문항</span></div>
+      <div class="row">
+        ${best?`<span class="badge ${+best>=63?'pass':''}">최고 ${best}점</span>`:''}
+        <button class="btn sm primary" data-start="${i}">풀기</button>
+      </div>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); startExam(+b.dataset.start);
+  }));
+  box.querySelectorAll('.roundcard').forEach(c => c.addEventListener('click', () => startExam(+c.dataset.ri)));
+}
+
+function startExam(ri){
+  const saved = SS.get('hj6:draft:'+DATA.rounds[ri].round);
+  let draft = null;
+  if(saved){ try{ draft = JSON.parse(saved); }catch(e){} }
+  state.exam = Object.assign({
+    mode:'full', ri, idx:0, ans:{}, override:{}, timerOn:false, left:50*60, submitted:false, onlyWrong:null, pool:null
+  }, draft||{});
+  state.exam.mode = 'full';
+  state.exam.pool = null;
+  state.exam.ri = ri;
+  state.exam.timerOn = false;
+  document.getElementById('timerWrap').style.display = '';
+  document.getElementById('submitBtn').textContent = '채점';
+  document.getElementById('examPicker').style.display='none';
+  document.getElementById('examResult').style.display='none';
+  document.getElementById('examSolve').style.display='';
+  document.getElementById('exLabel').textContent = DATA.rounds[ri].round + ' 6급';
+  document.getElementById('qnav').style.display = 'none';
+  document.getElementById('navToggle').textContent = '번호';
+  showSolveLayer();
+  renderQnav(); renderQuestion();
+  stopTimer();
+  paintTimer();
+}
+
+let timerId = null;
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function startTimer(){
+  stopTimer();
+  timerId = setInterval(() => {
+    if(!state.exam) return;
+    state.exam.left--;
+    paintTimer();
+    if(state.exam.left<=0){ stopTimer(); submitExam(true); }
+  }, 1000);
+}
+function paintTimer(){
+  const el = document.getElementById('timerVal');
+  const t = Math.max(0, state.exam.left);
+  el.textContent = String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  el.classList.toggle('warn', t<=5*60);
+}
+document.getElementById('timerBtn').addEventListener('click', e => {
+  const ex = state.exam; if(!ex) return;
+  ex.timerOn = !ex.timerOn;
+  e.currentTarget.textContent = ex.timerOn ? '⏸ 타이머' : '⏱ 50분';
+  if(ex.timerOn) startTimer(); else stopTimer();
+  paintTimer();
+});
+
+function curQs(){
+  const ex = state.exam;
+  if(ex.pool) return ex.pool;
+  const all = DATA.rounds[ex.ri].questions;
+  return ex.onlyWrong ? all.filter(q => ex.onlyWrong.includes(q.no)) : all;
+}
+
+function renderQnav(){
+  const ex = state.exam, qs = curQs();
+  const nav = document.getElementById('qnav');
+  nav.innerHTML = qs.map((q,i) => {
+    const done = isAnswered(q);
+    return `<button data-i="${i}" class="${done?'done':''} ${i===ex.idx?'cur':''}">${q.no}</button>`;
+  }).join('');
+  nav.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    ex.idx = +b.dataset.i; renderQuestion();
+  }));
+  const doneN = qs.filter(isAnswered).length;
+  document.getElementById('mprog').textContent = `${ex.idx+1} / ${qs.length}`;
+  const pbar = document.getElementById('pbar');
+  if(pbar) pbar.style.width = Math.round(doneN/qs.length*100)+'%';
+  saveDraft();
+}
+function saveDraft(){
+  const ex = state.exam; if(!ex) return;
+  if(ex.mode!=='full') return;
+  SS.set('hj6:draft:'+DATA.rounds[ex.ri].round, JSON.stringify({ans:ex.ans, idx:ex.idx, left:ex.left}));
+}
+document.getElementById('navToggle').addEventListener('click', e => {
+  const nav = document.getElementById('qnav');
+  const open = nav.style.display !== 'none';
+  nav.style.display = open ? 'none' : 'grid';
+  e.currentTarget.textContent = open ? '번호' : '접기';
+});
+function isAnswered(q){
+  const a = state.exam.ans[q.no];
+  if(q.type==='한자쓰기') return a==='o'||a==='x';
+  return a!==undefined && a!=='' && !(Array.isArray(a)&&a.every(x=>!x));
+}
+
+function optButtons(q){
+  return `<div class="opts">` + q.options.map(o => {
+    const sel = state.exam.ans[q.no]===o.mark;
+    const txt = isHan(o.text[0]) ? `<span class="hj">${esc(o.text)}</span>` : `<span>${esc(o.text)}</span>`;
+    return `<button class="opt ${sel?'on':''}" data-mark="${o.mark}"><span class="m">${o.mark}</span>${txt}</button>`;
+  }).join('') + `</div>`;
+}
+
+function renderQuestion(){
+  const ex = state.exam, qs = curQs();
+  if(ex.idx >= qs.length) ex.idx = qs.length-1;
+  const q = qs[ex.idx];
+  const card = document.getElementById('qcard');
+  const a = ex.ans[q.no];
+  let inner = `<div class="qhead"><span class="qno">${q.no}</span><span class="qtype">${q.type}</span>
+      ${(ex.mode==='type'||ex.mode==='plan')&&q.round?`<span class="muted" style="font-size:10.5px">${esc(q.round)}</span>`:''}
+      ${q.review?'<span class="badge rev">오답 복습</span>':''}
+      ${ex.onlyWrong?'<span class="badge">틀린 문제</span>':''}
+      ${q.type==='한자쓰기'?'':'<button class="btn sm ghost qcheck" id="checkBtn">⚔ 확인</button>'}</div>`;
+
+  if(q.type==='독음'){
+    inner += `<p class="prompt">${hlHanja(q.prompt)}</p>
+      <input class="inp" id="ansText" inputmode="text" autocomplete="off" placeholder="뜻을 소리로 쓰세요 (예: 대화)" value="${esc(a||'')}">
+      <div class="row" style="margin-top:8px"><button class="btn sm ghost" id="hintBtn">보기 보조</button><span class="muted" id="hintTxt"></span></div>`;
+  } else if(q.type==='훈음'){
+    const v = Array.isArray(a)? a : ['',''];
+    inner += `<div class="hchar">${esc(q.hanja)}</div>
+      <div class="row" style="gap:8px">
+        <input class="inp small" id="ansHun" placeholder="훈 (뜻)" value="${esc(v[0]||'')}">
+        <input class="inp small" id="ansEum" placeholder="음 (소리)" value="${esc(v[1]||'')}">
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn sm ghost" id="hintBtn">보기 보조</button><span class="muted" id="hintTxt"></span></div>`;
+  } else if(q.type==='한자쓰기'){
+    inner += `<p class="prompt">${ulTarget(q.prompt, q.target)}</p>
+      <div class="pad" id="pad" style="max-width:330px;margin:0 auto">
+        <canvas id="padCanvas"></canvas>
+        <div class="ans" id="padAns">${esc(q.answer)}</div>
+      </div>
+      <div class="padlab"><span>손가락·펜으로 써 보세요</span><span id="padHint">정답 ${q.answer.length}자</span></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm" id="revealBtn">정답 겹쳐 확인</button>
+        <button class="btn sm ghost" id="clearPad">지우기</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn teal sm" id="markO" style="flex:1">⭕ 맞았어요</button>
+        <button class="btn sm" id="markX" style="flex:1">❌ 틀렸어요</button>
+      </div>`;
+  } else if(q.type==='필순'){
+    const r = DATA.rounds[ex.ri] || {};
+    const maxN = q.strokeMax || r.strokeMax || 10;
+    inner += `<p class="prompt">진하게 표시한 획은 몇 번째로 쓸까요?</p>
+      <div class="strokebox"><img src="${q.img}" alt="필순 문제 ${q.no}"></div>
+      <div class="grinum" style="margin-top:10px">` +
+      Array.from({length:maxN}, (_,i) => `<button data-n="${i+1}" class="${a===String(i+1)?'on':''}">${i+1}</button>`).join('') +
+      `</div>`;
+  } else {
+    // 반의어·동의어·동음이의어·완성형·뜻풀이
+    let head = '';
+    if(q.type==='완성형'){
+      head = `<p class="prompt"><span class="hj" style="font-size:1.4em">${esc(q.head)}</span><br><span class="muted">${esc(q.def||'')}</span></p>`;
+    } else if(q.type==='뜻풀이'){
+      head = `<p class="prompt">${esc(q.head)}</p>`;
+    } else {
+      head = `<p class="prompt"><span class="hj" style="font-size:1.6em">${esc(q.head)}</span></p>`;
+    }
+    inner += head + optButtons(q);
+  }
+  card.innerHTML = inner;
+
+  const ansText = document.getElementById('ansText');
+  if(ansText) ansText.addEventListener('input', e => { ex.ans[q.no] = e.target.value; renderQnav(); });
+  const hun = document.getElementById('ansHun'), eum = document.getElementById('ansEum');
+  if(hun && eum){
+    const upd = () => { ex.ans[q.no] = [hun.value, eum.value]; renderQnav(); };
+    hun.addEventListener('input', upd); eum.addEventListener('input', upd);
+  }
+  const hintBtn = document.getElementById('hintBtn');
+  if(hintBtn) hintBtn.addEventListener('click', () => {
+    const t = document.getElementById('hintTxt');
+    let ans = q.answer;
+    if(q.type==='훈음'){ const m = ans.split(' '); t.textContent = `${m[0].length}글자 훈 · 음은 「${m[1][0]}」로 시작`; }
+    else t.textContent = `${ans.replace(/\s/g,'').length}글자 · 첫 소리 「${ans.replace(/\s/g,'')[0]}」`;
+  });
+  card.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+    ex.ans[q.no] = b.dataset.mark;
+    card.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x===b));
+    renderQnav();
+  }));
+  card.querySelectorAll('.grinum button').forEach(b => b.addEventListener('click', () => {
+    ex.ans[q.no] = b.dataset.n;
+    card.querySelectorAll('.grinum button').forEach(x => x.classList.toggle('on', x===b));
+    renderQnav();
+  }));
+  const chk = document.getElementById('checkBtn');
+  if(chk) chk.addEventListener('click', checkMyAnswer);
+
+  if(q.type==='한자쓰기'){
+    setupPad(q);
+    document.getElementById('revealBtn').addEventListener('click', () => {
+      const p = document.getElementById('padAns');
+      p.classList.toggle('show');
+      document.getElementById('revealBtn').textContent = p.classList.contains('show') ? '정답 가리기' : '정답 겹쳐 확인';
+    });
+    document.getElementById('clearPad').addEventListener('click', () => clearPad());
+    document.getElementById('markO').addEventListener('click', () => { ex.ans[q.no]='o'; flashMark('o'); renderQnav(); react('yushin', true); });
+    document.getElementById('markX').addEventListener('click', () => { ex.ans[q.no]='x'; flashMark('x'); renderQnav(); react('yeon', false); });
+    if(ex.ans[q.no]==='o') flashMark('o'); else if(ex.ans[q.no]==='x') flashMark('x');
+  }
+  const TIPS = {
+    '독음':'💡 밑줄 친 한자어를 소리 내어 읽어 보세요. 답은 띄어 쓰지 않아도 돼요.',
+    '훈음':'💡 훈은 뜻, 음은 소리예요. 예) 字 → 글자 자',
+    '한자쓰기':'💡 연습칸에 쓴 뒤 [정답 겹쳐 확인]으로 겹쳐 보고 ⭕/❌를 눌러요.',
+    '필순':'💡 진하게 칠한 획이 몇 번째인지 세어 보세요.',
+    '완성형':'💡 사자성어의 빈 곳에 들어갈 한자를 아래 보기에서 골라요.',
+    '뜻풀이':'💡 뜻에 맞는 한자어를 아래 보기에서 골라요.'
+  };
+  const tip = document.getElementById('qtip');
+  if(tip) tip.textContent = (TIPS[q.type] || '💡 보기 번호를 누르면 바로 저장돼요.') + (q.type==='한자쓰기'?'':' ⚔ 확인을 누르면 장수가 답을 봐 줘요.');
+  document.getElementById('prevBtn').disabled = ex.idx===0;
+  document.getElementById('nextBtn').disabled = ex.idx>=qs.length-1;
+  document.getElementById('qcard').scrollIntoView({block:'nearest'});
+}
+function flashMark(k){
+  const o = document.getElementById('markO'), x = document.getElementById('markX');
+  if(!o) return;
+  o.classList.toggle('teal', k==='o'); x.classList.toggle('ghost', k!=='x');
+  o.style.fontWeight = k==='o'?800:600; x.style.fontWeight = k==='x'?800:600;
+  o.style.borderColor = k==='o'?'var(--teal)':'';
+  x.style.borderColor = k==='x'?'var(--red)':'';
+}
+document.getElementById('prevBtn').addEventListener('click', () => { if(state.exam && state.exam.idx>0){ state.exam.idx--; renderQuestion(); } });
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if(!state.exam) return;
+  const qs = curQs(); if(state.exam.idx < qs.length-1){ state.exam.idx++; renderQuestion(); }
+});
+
+/* ---- 필기 패드 ---- */
+let padCtx = null, drawing = false;
+function setupPad(q){
+  const pad = document.getElementById('pad');
+  const cv = document.getElementById('padCanvas');
+  const rect = pad.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(rect.width*dpr); cv.height = Math.round(rect.height*dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols = q.cols || Math.max(2, (q.answer||'').length);
+  padCtx = {ctx, cv, rect, cols};
+  const ans = document.getElementById('padAns');
+  ans.style.height = '100%';
+  ans.style.fontSize = Math.round(rect.width/cols*0.72)+'px';
+  ans.style.letterSpacing = Math.round(rect.width*0.02)+'px';
+  drawGrid(ctx, rect.width, rect.height, cols);
+  ctx.lineWidth = 3.2; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#241f18';
+  cv.style.touchAction='none';
+  const pos = e => {
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return {x:(t.clientX-r.left), y:(t.clientY-r.top)};
+  };
+  const down = e => { e.preventDefault(); drawing=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); };
+  const move = e => { if(!drawing) return; e.preventDefault(); const p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); };
+  const up = e => { drawing=false; };
+  cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  cv.addEventListener('touchstart', down, {passive:false});
+  cv.addEventListener('touchmove', move, {passive:false});
+  cv.addEventListener('touchend', up);
+}
+function drawGrid(ctx, w, h, n){
+  const g = getComputedStyle(document.documentElement).getPropertyValue('--grid').trim() || '#d9cdb4';
+  ctx.save();
+  ctx.strokeStyle = g; ctx.lineWidth = 1;
+  const cw = w/n;
+  for(let i=0;i<n;i++){
+    const x0 = i*cw;
+    ctx.setLineDash([]);
+    ctx.strokeRect(x0+0.5, 0.5, cw-1, h-1);
+    ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.moveTo(x0+cw/2, 0); ctx.lineTo(x0+cw/2, h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0, h/2); ctx.lineTo(x0+cw, h/2); ctx.stroke();
+  }
+  ctx.restore();
+}
+function clearPad(){
+  if(!padCtx) return;
+  const {ctx, cv, rect} = padCtx;
+  ctx.clearRect(0,0,rect.width,rect.height);
+  const n = (document.getElementById('padAns').textContent||'').length;
+  drawGrid(ctx, rect.width, rect.height, padCtx.cols || Math.max(2,n));
+  ctx.lineWidth = 3.2; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#241f18';
+}
+
+/* ---- 채점 ---- */
+function gradeQ(q){
+  const a = state.exam.ans[q.no];
+  if(q.type==='한자쓰기') return a==='o';
+  if(q.type==='필순') return a===String(['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬'].indexOf(q.answer)+1);
+  if(q.type==='훈음'){
+    if(!Array.isArray(a)) return false;
+    const [hun, eum] = (q.answer||'').split(' ');
+    return norm(a[0])===norm(hun) && norm(a[1])===norm(eum);
+  }
+  if(q.type==='독음'){
+    const cands = [q.answer, ...(q.alts||[])].map(norm);
+    return cands.includes(norm(a));
+  }
+  // 선택형
+  return a === q.answer;
+}
+
+function checkMyAnswer(){
+  const ex = state.exam; if(!ex) return;
+  const q = curQs()[ex.idx]; if(!q) return;
+  const plan = ex.mode==='plan';
+  if(!isAnswered(q)){ react(plan ? stageCharFor(ex.g) : 'yushin', null); return; }
+  if(gradeQ(q)) react(plan ? stageCharFor(ex.g) : 'yushin', true);
+  else react(plan ? foeCharFor(ex.g) : 'yeon', false);
+}
+
+function submitExam(auto){
+  const ex = state.exam; if(!ex) return;
+  if(ex.mode==='plan') return submitPlan();
+  if(ex.mode==='type') return submitSet();
+  const qs = DATA.rounds[ex.ri].questions;
+  const byType = {};
+  let right = 0;
+  qs.forEach(q => {
+    const ok = gradeQ(q);
+    byType[q.type] = byType[q.type] || {n:0, c:0};
+    byType[q.type].n++; if(ok){ byType[q.type].c++; right++; }
+  });
+  const wrong = qs.filter(q => !gradeQ(q)).map(q => q.no);
+  const best = Math.max(parseInt(LS.get(BKEY(DATA.rounds[ex.ri].round))||'0',10), right);
+  LS.set(BKEY(DATA.rounds[ex.ri].round), String(best));
+  SS.del('hj6:draft:'+DATA.rounds[ex.ri].round);
+  state.result = {right, wrong, byType, round:DATA.rounds[ex.ri].round, auto:!!auto};
+  stopTimer();
+  renderResult();
+  refreshHeader();
+}
+
+function answerLabel(q){
+  if(q.type==='필순') return '제'+['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬'].indexOf(q.answer)+1+'번째 획';
+  if(q.type==='한자쓰기') return '<span class="hj">'+esc(q.answer)+'</span>';
+  if(q.type==='훈음') return '<span class="hj">'+esc(q.hanja||'')+'</span> '+esc(q.answer);
+  if(q.options && q.options.length) return q.answer+' '+esc(((q.options.find(o=>o.mark===q.answer)||{}).text||''));
+  return esc(q.answer);
+}
+
+function submitSet(){
+  const ex = state.exam;
+  const qs = ex.pool;
+  let right = 0;
+  qs.forEach(q => { if(gradeQ(q)) right++; });
+  const wrongQs = qs.filter(q => !gradeQ(q));
+  const prev = parseInt(LS.get(SBKEY(ex.type, ex.setIdx+1))||'-1',10);
+  if(right > prev) LS.set(SBKEY(ex.type, ex.setIdx+1), String(right));
+  state.result = {mode:'set', right, total: qs.length, wrongQs,
+    type: ex.type, setIdx: ex.setIdx, setCount: ex.setCount, auto: false};
+  stopTimer();
+  renderSetResult();
+  refreshHeader();
+  renderTypes();
+  const pct = qs.length ? Math.round(right/qs.length*100) : 0;
+  react(pct>=80 ? 'yushin' : pct>=50 ? 'jinchunchu' : 'yeon', pct>=80);
+}
+
+function renderSetResult(){
+  const r = state.result;
+  const box = document.getElementById('examResult');
+  document.getElementById('examSolve').style.display='none';
+  document.getElementById('examPicker').style.display='none';
+  box.style.display='';
+  const pct = r.total ? Math.round(r.right/r.total*100) : 0;
+  const who = pct>=80 ? 'yushin' : pct>=50 ? 'jinchunchu' : 'yeon';
+  const c = codex(who);
+  const line = pct>=80 ? '훌륭하다! 이 기세로 다음 단계도 올라 보자!'
+             : pct>=50 ? '절반을 넘었소. 한 고개만 더 넘으면 되오. 그 한 고개를 오늘 넘읍시다.'
+             : '아직 내 벽은 높다. 틀린 문제부터 다시 보거라!';
+  const canNext = r.setIdx+1 < r.setCount;
+  const need = Math.max(0, Math.ceil(r.total*0.8) - r.right);
+  box.innerHTML = `
+    <div class="card">
+      <p class="h" style="text-align:center;margin-bottom:2px">${esc(r.type)} · ${r.setCount>1 ? (r.setIdx+1)+'단계' : '연습'}</p>
+      <div class="score">
+        <div class="n">${r.right}<small> / ${r.total}</small></div>
+        ${pct>=80 ? '<div class="passbadge">잘했어요 · '+pct+'%</div>'
+                  : '<div class="failbadge">'+pct+'% · '+need+'문제 더 맞히면 80%</div>'}
+      </div>
+      <div class="leadbar">
+        <div class="av"><img src="assets/${c.sd}" alt="장수"></div>
+        <div class="bb"><span class="nm">${esc(c.name)} · ${esc(c.shortT)}</span><p>${esc(line)}</p></div>
+      </div>
+      <div class="hr"></div>
+      <table class="tbl"><tr><td>${esc(r.type)} <span class="muted">${r.total}문항</span></td><td>${r.right} / ${r.total}</td></tr></table>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="againBtn" style="flex:1">같은 단계 다시</button>
+      ${canNext ? `<button class="btn primary" id="nextSetBtn" style="flex:1">${r.setIdx+2}단계 →</button>`
+                : `<button class="btn primary" id="nextTypeBtn" style="flex:1">다음 유형 →</button>`}
+    </div>
+    <button class="btn ghost" id="backBtn" style="width:100%;margin-top:8px">유형 목록으로</button>
+    ${r.wrongQs.length ? `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">틀린 문제 정답 보기 (${r.wrongQs.length}문항)</summary>
+      <div class="card" style="margin-top:8px">${r.wrongQs.map(q => `
+        <div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px">
+          <b style="color:var(--indigo);min-width:22px">${q.no}</b>
+          <span class="muted" style="min-width:52px">${esc(q.type)}</span>
+          <span>${answerLabel(q)}${q.target && q.type!=='훈음' ? ` <span class="muted">(${esc(q.target)})</span>` : ''}</span>
+        </div>`).join('')}</div></details>` : ''}
+    <p class="note" style="margin-top:12px">한자쓰기는 직접 ⭕/❌를 누른 결과로 계산해요. 같은 단계를 다시 풀면 최고 점수로 남습니다.</p>`;
+  document.getElementById('againBtn').addEventListener('click', () => startSet(r.type, r.setIdx));
+  if(canNext){
+    document.getElementById('nextSetBtn').addEventListener('click', () => startSet(r.type, r.setIdx+1));
+  } else {
+    document.getElementById('nextTypeBtn').addEventListener('click', () => {
+      const i = TYPE_DEFS.findIndex(d => d.t===r.type);
+      const nx = TYPE_DEFS.slice(i+1).find(d => splitSets(typePool(d.t)).length);
+      if(nx) startSet(nx.t, 0); else backToTypeList(box);
+    });
+  }
+  document.getElementById('backBtn').addEventListener('click', () => backToTypeList(box));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function backToTypeList(box){
+  state.exam = null;
+  box.style.display='none';
+  document.getElementById('examSolve').style.display='none';
+  document.getElementById('examPicker').style.display='';
+  showSection('exam');
+  setExamMode('type');
+  renderTypes(); refreshHeader();
+  window.scrollTo({top:0});
+}
+
+function renderResult(){
+  const r = state.result, ex = state.exam;
+  const box = document.getElementById('examResult');
+  document.getElementById('examSolve').style.display='none';
+  document.getElementById('examPicker').style.display='none';
+  box.style.display='';
+  let rows = '';
+  QTYPE_ORDER.forEach(t => {
+    const b = r.byType[t]; if(!b) return;
+    rows += `<tr><td>${t} <span class="muted">${b.n}문항</span></td><td>${b.c} / ${b.n}</td></tr>`;
+  });
+  box.innerHTML = `
+    <div class="card">
+      <div class="score">
+        <div class="n">${r.right}<small> / 90</small></div>
+        ${r.right>=63 ? '<div class="passbadge">합격 · 63문항 이상</div>' : `<div class="failbadge">${63-r.right}문항 더 맞히면 합격</div>`}
+      </div>
+      ${r.auto?'<p class="note" style="text-align:center;color:var(--red)">시간이 끝나 자동 채점했어요.</p>':''}
+      <div class="leadbar">
+        <div class="av"><img src="assets/${codex(r.right>=63?'yushin':r.right>=45?'jinchunchu':'yeon').sd}" alt="장수"></div>
+        <div class="bb"><span class="nm">${esc(codex(r.right>=63?'yushin':r.right>=45?'jinchunchu':'yeon').name)} · ${esc(codex(r.right>=63?'yushin':r.right>=45?'jinchunchu':'yeon').shortT)}</span>
+          <p>${esc(r.right>=63 ? '합격이다! 신라의 깃발이 하늘을 덮겠구나!' : r.right>=45 ? r.right+'문항, 한 고개만 더 넘으면 되오. 그 한 고개를 오늘 넘읍시다.' : r.right+'문항이라니. 아직 내 벽은 높다. 기초부터 다시 쌓아라.')}</p></div>
+      </div>
+      <div class="hr"></div>
+      <table class="tbl">
+        ${rows}
+        <tr class="tot"><td>합계</td><td>${r.right} / 90</td></tr>
+      </table>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary" id="againBtn" style="flex:1">같은 회차 다시</button>
+      <button class="btn" id="wrongBtn" style="flex:1" ${r.wrong.length?'':'disabled'}>틀린 ${r.wrong.length}문항</button>
+    </div>
+    <button class="btn ghost" id="backBtn" style="width:100%;margin-top:8px">회차 목록으로</button>
+    ${r.wrong.length ? `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">오답 정답 보기 (${r.wrong.length}문항)</summary>
+      <div class="card" style="margin-top:8px">${r.wrong.map(n => {
+        const q = DATA.rounds[ex.ri].questions.find(x=>x.no===n);
+        const ans = q.type==='필순' ? '제'+['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬'].indexOf(q.answer)+1+'번째 획'
+                  : q.type==='한자쓰기' ? '<span class="hj">'+q.answer+'</span>'
+                  : q.type==='훈음' ? q.answer
+                  : (q.options&&q.options.length) ? q.answer+' '+((q.options.find(o=>o.mark===q.answer)||{}).text||'')
+                  : q.answer;
+        return `<div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px">
+          <b style="color:var(--indigo);min-width:22px">${n}</b><span class="muted" style="min-width:56px">${q.type}</span><span>${ans}</span></div>`;
+      }).join('')}</div></details>` : ''}
+    <p class="note" style="margin-top:12px">채점은 입력한 답안을 자동으로 비교해요. 한자쓰기는 직접 ⭕/❌를 누른 결과로 계산됩니다. 채점 후에도 「틀린 문제」로 다시 풀면 점수가 다시 계산돼요.</p>`;
+  document.getElementById('againBtn').addEventListener('click', () => startExam(ex.ri));
+  document.getElementById('wrongBtn').addEventListener('click', () => {
+    ex.onlyWrong = r.wrong; ex.idx = 0;
+    box.style.display='none';
+    document.getElementById('examSolve').style.display='';
+    document.getElementById('exLabel').textContent = DATA.rounds[ex.ri].round + ' · 틀린 문제';
+    renderQnav(); renderQuestion();
+  });
+  document.getElementById('backBtn').addEventListener('click', () => {
+    box.style.display='none';
+    document.getElementById('examSolve').style.display='none';
+    document.getElementById('examPicker').style.display='';
+    showSection('exam');
+    setExamMode('full');
+    renderRounds(); refreshHeader();
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('submitBtn').addEventListener('click', () => submitExam(false));
+
+/* ========================================================================
+   v2 · 삼국통일 45일차 원정대
+   ======================================================================== */
+const WDAY = ['일','월','화','수','목','금','토'];
+const pad2 = n => (n < 10 ? '0' : '') + n;
+const md = d => (d.getMonth()+1)+'/'+d.getDate();
+const mdz = d => pad2(d.getMonth()+1)+'/'+pad2(d.getDate());
+const mdw = d => mdz(d)+' ('+WDAY[d.getDay()]+')';
+const dkor = d => (d.getMonth()+1)+'월 '+d.getDate()+'일('+WDAY[d.getDay()]+')';
+const EXAM_DAY = new Date(2027,1,27);
+const PROFILES = [{id:'yeha',name:'예하'},{id:'yuha',name:'유하'}];
+const PLAN_ROUNDS = [
+  {n:1, name:'1회독', kind:'기본 다지기', from:'2026-12-08', to:'2027-01-01', sub:'훈음·독음·반의어·동의어·뜻풀이'},
+  {n:2, name:'2회독', kind:'실전 감각', from:'2027-01-02', to:'2027-01-26', sub:'기출 유형 섞기 + 오답'},
+  {n:3, name:'3회독', kind:'완성 & 파이널', from:'2027-01-27', to:'2027-02-20', sub:'실전 10 + 한자쓰기·필순'}
+];
+
+/* ---- 삼국통일 15장 이야기 ---- */
+const STORY = [
+  {d:1, ch:'제1장 · 신라의 위기', t:'국경에 모인 군사', img:'story-day1.jpg', bimg:'story-day1-cut.jpg',
+   s:'백제와 고구려의 군사가 신라 국경에 모였다. 國(나라 국)·軍(군사 군) — 나라를 지키는 것은 결국 사람이다.',
+   long:'밤마다 국경의 봉수가 잇달아 올랐다. 백제의 군사와 고구려의 군사가 신라 성 아래까지 내려온 것이다. 조정은 하루 종일 말이 없었고, 김춘추는 지도 위에 손을 얹은 채 밤을 새웠다. 오늘의 열 글자로 나라를 지키는 힘이 어디서 오는지 새겨 보자.'},
+  {d:2, ch:'제1장 · 신라의 위기', t:'당으로 가는 길', img:'story-jinchunchu.jpg',
+   s:'김춘추가 위험을 무릅쓰고 먼 길을 떠났다. 道(길 도)·來(올 래) — 오는 길이 있어야 나라도 산다.',
+   long:'“신라를 구할 길은 오직 한 가지, 당에 가서 군사를 빌리는 것입니다.” 김춘추는 말을 달려 국경을 넘었다. 적진 한가운데를 지나는 길이었지만, 그는 한 번도 고개를 숙이지 않았다. 오늘의 글자 道·來를 쓰며 그가 걸어간 길을 따라가 보자.'},
+  {d:3, ch:'제1장 · 신라의 위기', t:'김춘추, 돌아오다', img:'story-jinchunchu.jpg', reward:true,
+   s:'당의 약속을 받아 신라로 돌아온 김춘추. 오늘 하루를 마치면 장군 도감에 그가 해금된다.',
+   long:'긴 세월 끝에 김춘추가 돌아왔다. 손에는 당의 약조가 들려 있었다. “이제 신라에는 지도가 생겼습니다.” 오늘 열 글자를 모두 외우면, 신라의 지략가 김춘추가 장군 도감에 합류한다.'},
+  {d:4, ch:'제2장 · 고구려의 벽', t:'겨울 성벽', img:'story-yeon.jpg',
+   s:'冬(겨울 동)·登(오를 등) — 얼어붙은 성벽을 오르는 일은 글자를 쌓는 일과 같다.',
+   long:'고구려의 성벽은 겨울이면 더 높아 보였다. 신라의 군사들은 얼음 위에서 몇 번이나 미끄러졌지만, 성벽을 오르는 법을 포기하지 않았다. 冬(겨울 동)과 登(오를 등), 오늘의 열 글자는 그 성벽의 계단이 된다.'},
+  {d:5, ch:'제2장 · 고구려의 벽', t:'군문을 두드리다', img:'story-yeon.jpg',
+   s:'門(문 문)·問(물을 문) — 성문을 두드리고, 묻고, 다시 묻는다.',
+   long:'장수는 성문 앞에서 소리쳤다. “문을 열어라!” 그러나 대답은 없었다. 門(문 문)과 問(물을 문)은 한 끗 차이다. 문을 두드리는 일이 곧 묻는 일이다. 오늘은 그 두 글자를 또박또박 써 보자.'},
+  {d:6, ch:'제2장 · 고구려의 벽', t:'백제의 백성들', img:'story-uija.jpg',
+   s:'民(백성 민)·百(일백 백) — 나라는 땅이 아니라 백성 위에 서 있다.',
+   long:'성을 넘어가면 백성들이 살고 있었다. 굶주린 아이, 지붕 없는 집. 民(백성 민)과 百(일백 백)을 쓸 때마다 그 얼굴들이 떠올랐다. 통일은 땅을 합치는 일이 아니라 사람을 한 식탁에 앉히는 일이다.'},
+  {d:7, ch:'제2장 · 고구려의 벽', t:'연개소문의 벽을 넘어', img:'story-yeon.jpg', reward:true,
+   s:'고구려의 강적 연개소문. 오늘 하루를 마치면 그의 카드가 도감에 해금된다.',
+   long:'“내 벽을 넘어보겠느냐.” 연개소문은 검을 내려놓지 않았다. 그 벽을 넘어야 신라의 길이 열린다. 오늘 열 글자를 모두 외우면, 고구려의 최강 장군 연개소문이 적장으로서 도감에 기록된다.'},
+  {d:8, ch:'제3장 · 백제의 마지막', t:'물길을 따라', img:'story-yushin.jpg',
+   s:'水(물 수)·市(저자 시) — 군사는 물길을 따라 움직이고, 사람은 저자에서 모인다.',
+   long:'김유신의 군대가 물길을 따라 내려갔다. 배 위에서도 손에서 글자를 놓지 않았다. 水(물 수)와 市(저자 시), 물과 사람이 모이는 곳에 나라의 살림이 있었다. 오늘의 글자는 그 강을 따라간다.'},
+  {d:9, ch:'제3장 · 백제의 마지막', t:'왕의 마음', img:'story-uija.jpg',
+   s:'心(마음 심)·王(임금 왕)·安(편안 안) — 왕의 마음이 편해야 백성이 편하다.',
+   long:'사비성의 궁에는 밤낮으로 풍류 소리가 그치지 않았다. 그러나 王(임금 왕)의 心(마음 심)은 安(편안 안)하지 못했다. 왕이 잠 못 드는 밤, 성문 밖에서는 이미 군사들이 움직이고 있었다.'},
+  {d:10, ch:'제3장 · 백제의 마지막', t:'사비성의 달', img:'story-uija.jpg',
+   s:'月(달 월)·有(있을 유) — 삼천 궁녀의 노래가 성 밖까지 새어 나갔다.',
+   long:'달이 밝은 밤이었다. 月(달 월)빛 아래 사비성은 아직 有(있을 유)했다. 그러나 성벽을 오르는 신라의 군사들 그림자가 달빛에 길게 늘어졌다. 오늘 열 글자를 다 쓰면, 성은 그 날 밤에 닿는다.'},
+  {d:11, ch:'제3장 · 백제의 마지막', t:'의자왕, 왕관을 내려놓다', img:'story-uija.jpg', reward:true,
+   s:'백제의 마지막 왕. 오늘 하루를 마치면 의자왕의 카드가 도감에 해금된다.',
+   long:'의자왕은 왕관을 벗어 내려놓았다. “백제는 오늘로 끝이지만, 이 땅의 노래는 끝나지 않을 것이다.” 오늘 열 글자를 모두 외우면, 백제의 마지막 왕 의자왕이 도감에 남는다.'},
+  {d:12, ch:'제4장 · 삼국통일', t:'긴 길을 재다', img:'story-yushin.jpg',
+   s:'長(긴 장)·場(마당 장)·前(앞 전) — 마지막 전장이 눈앞에 있다.',
+   long:'남은 것은 고구려 하나. 김유신은 지도 위에 長(긴 장) 자를 그었다. 열다섯 날 중 열두째 날, 마지막 場(마당 장)이 前(앞 전)에 있다. 오늘의 글자를 다 쓰면 군대는 북으로 향한다.'},
+  {d:13, ch:'제4장 · 삼국통일', t:'하늘 아래 한 강', img:'story-yushin.jpg',
+   s:'天(하늘 천)·川(내 천) — 하늘 아래 모든 물이 한 강으로 모이듯.',
+   long:'天(하늘 천) 아래 川(내 천)이 흐른다. 백제의 물, 고구려의 물, 신라의 물이 결국 한 줄기가 된다. 오늘의 열 글자는 그 물줄기를 잇는 돌이 된다.'},
+  {d:14, ch:'제4장 · 삼국통일', t:'평지에서 만나다', img:'story-day1-cut.jpg',
+   s:'平(평평할 평)·學(배울 학) — 평평한 땅에서야 사람이 배우고 살 수 있다.',
+   long:'모든 전투는 평평한 땅에서 끝났다. 平(평평할 평)한 들판에 서면, 그동안 무엇을 學(배울 학)했는지 알게 된다. 오늘 하루만 더 지나면 대장정의 마지막 날이다.'},
+  {d:15, ch:'제4장 · 삼국통일', t:'신라 삼국통일 완성!', img:'story-yushin.jpg', reward:true,
+   s:'海(바다 해)·韓(한국 한) — 열다섯 날의 글이 하나의 나라가 되었다.',
+   long:'바다처럼 넓은 땅 위에 하나의 이름이 섰다. 海(바다 해)와 韓(한국 한), 그리고 孝(효도 효)와 休(쉴 휴). 오늘 열 글자를 마치면 삼국통일이 완성되고, 마지막 엔딩 영상이 열린다.'}
+];
+const STORY_FACE = {1:'50% 0%',2:'50% 10%',3:'50% 10%',4:'50% 4%',5:'50% 4%',6:'50% 0%',7:'50% 0%',
+  8:'50% 0%',9:'50% 0%',10:'50% 0%',11:'50% 0%',12:'50% 0%',13:'50% 0%',14:'50% 0%',15:'50% 0%'};
+const REWARDS = {3:'jinchunchu', 7:'yeon', 11:'uija', 15:'yushin'};
+const CODEX = [
+  {id:'jinchunchu', name:'김춘추', title:'신라의 지략가 · 태종 무열왕', shortT:'신라의 지략가', day:3,
+   img:'story-jinchunchu.jpg', sd:'sd-jinchunchu.jpg', hint:'3일차에 만나는 인물',
+   quote:'적을 이기는 것보다, 이웃을 내 편으로 만드는 것이 먼저요.',
+   bio:'당으로 건너가 외교로 군사를 빌려 온 신라의 왕. 한 글자를 익힐 때마다 성 하나를 얻는 셈이라 했습니다.',
+   right:['과연 명장이로구나!','이 기세로 진격하자!','탁월한 지략이오!','그대와 함께라면 삼국을 통일하겠소.','한 획 한 획이 성벽이 되는구나.'],
+   wrong:['허허, 방심했느냐? 부수부터 다시 보거라!','아깝구나, 다시 생각해 보자.','한 걸음 물러섬은 다음 진격을 위함이오.','서두르지 마오. 한 획부터 다시.'],
+   ask:'아직 답을 쓰지 않았소. 천천히 적어 보시오.',
+   stamp:'오늘의 성을 함락했구려! 승리 도장을 받으시오.'},
+  {id:'yeon', name:'연개소문', title:'고구려를 지킨 최강의 장군', shortT:'고구려의 최강 장군', day:7,
+   img:'story-yeon.jpg', sd:'sd-yeon.jpg', hint:'7일차에 만나는 인물',
+   quote:'내 칼을 피하려거든, 한 획도 틀리지 마라.',
+   bio:'당의 대군도 함부로 넘보지 못한 고구려의 벽. 그의 벽을 넘어야 삼국통일이 보입니다.',
+   right:['흥, 제법이군! 그 정도면 나와 겨룰 만하다.','그 눈빛, 마음에 들었다.','칼날이 아직 무뎌지지 않았군.','좋다. 그 기세로 성문을 두드려라!'],
+   wrong:['칼을 다시 가다듬고 도전하시오!','고작 그 정도냐? 적은 웃고 있다.','방심이 곧 패배다. 다시 써라.','으음, 아직은 내 벽을 넘지 못한다.'],
+   ask:'빈칼로 어찌 성을 치겠나. 답부터 적어라.',
+   stamp:'오늘 하루는 내가 인정하지. 승리 도장을 가져가라.'},
+  {id:'uija', name:'의자왕', title:'백제의 마지막 왕', shortT:'백제의 마지막 왕', day:11,
+   img:'story-uija.jpg', sd:'sd-uija.jpg', hint:'11일차에 만나는 인물',
+   quote:'왕관은 가벼워 보여도, 쓰는 자의 어깨는 무겁다.',
+   bio:'삼천 궁녀의 노래로 기억되지만, 마지막에는 왕관을 내려놓고 성을 비운 왕. 사비성의 달이 그를 기억합니다.',
+   right:['오호, 제법이군. 내 보물 창고에 넣고 싶을 만하구나.','훌륭하군. 그 재주, 왕도 탐내겠어.','이 정도라니, 백제의 장수도 울겠구나.'],
+   wrong:['사비성은 그렇게 무너지지 않는다. 다시 새겨라.','아직 사치를 부리기엔 이르구나. 다시 보거라.','음, 한 글자가 흔들렸군. 다시!'],
+   ask:'내 앞에서 빈손이라니. 먼저 답을 적으려무나.',
+   stamp:'오늘은 네가 이겼다. 승리 도장을 받으려무나.'},
+  {id:'yushin', name:'김유신', title:'삼국통일의 대장군', shortT:'삼국통일의 대장군', day:15,
+   img:'story-yushin.jpg', sd:'sd-yushin.jpg', hint:'15일차에 만나는 인물',
+   quote:'천 년이 지나도, 이 검은 신라를 지킨다.',
+   bio:'황산벌과 평양성, 마지막 전장까지 앞장선 신라의 대장군. 45일차를 모두 지나면 그와 함께 통일의 문 앞에 섭니다.',
+   right:['과연 명장이로구나!','이 기세로 진격하자!','탁월한 지략이오!','좋다, 그 창끝처럼 곧구나!','이 기세면 평양성도 무너지겠다!'],
+   wrong:['전장에서는 한 획이 생사를 가른다. 다시!','넘어졌으면 일어나면 된다. 한 번 더.','아깝구나. 부수부터 다시 조립해 보자.'],
+   ask:'아직 검을 뽑지 않았구나. 답을 적어라.',
+   stamp:'오늘의 전장을 점령했다! 승리 도장이다!'}
+];
+const codex = id => CODEX.find(c => c.id === id) || CODEX[0];
+const storyDayOf = g => ((g-1) % 15) + 1;
+
+/* ---- 45일차 코스 · 날짜 ---- */
+const PLAN_SESSIONS = (function(){
+  const out = [];
+  PLAN_ROUNDS.forEach((r, ri) => {
+    const d0 = new Date(r.from+'T00:00:00'), d1 = new Date(r.to+'T00:00:00');
+    const span = Math.round((d1-d0)/86400000);
+    for(let i=0;i<15;i++){
+      out.push({g: ri*15+i+1, ri:ri, i:i+1, rn:r.n, round:r,
+        date: new Date(d0.getTime() + Math.round(i*span/14)*86400000)});
+    }
+  });
+  return out;
+})();
+const sessionOf = g => PLAN_SESSIONS[g-1];
+
+/* ---- 쓰기 150자 · 일차 배분 (3~4자) ---- */
+const WCHARS = DATA.hanja.filter(x => x.w);
+const WRITE_DAY_OF = i => Math.floor(i * 45 / WCHARS.length) + 1;
+const dayWrite = g => WCHARS.filter((x,i) => WRITE_DAY_OF(i) === g);
+const WORDS = {}; WCHARS.forEach(x => { WORDS[x.h] = x.word; });
+
+/* ---- 기출 270문항 덱 ---- */
+const ALLQ = (function(){
+  const out = [];
+  DATA.rounds.forEach((r,ri) => r.questions.forEach(q =>
+    out.push(Object.assign({}, q, {round:r.round, ri:ri, strokeMax:r.strokeMax, key:r.round+'#'+q.no}))));
+  return out;
+})();
+const ALLQ_BY_KEY = {}; ALLQ.forEach(q => { ALLQ_BY_KEY[q.key] = q; });
+const TYPE_RANK = {'훈음':1,'독음':2,'반의어':3,'동의어':4,'동음이의어':5,'뜻풀이':6,'완성형':7,'한자쓰기':8,'필순':9};
+const PLAN_DECK = (function(){
+  const by = t => ALLQ.filter(q => q.type === t);
+  const alternate = (a,b) => { const o=[], n=Math.max(a.length,b.length);
+    for(let i=0;i<n;i++){ if(i<a.length)o.push(a[i]); if(i<b.length)o.push(b[i]); } return o; };
+  const cycle = lists => { const cp = lists.map(l => l.slice()), o=[]; let more=true;
+    while(more){ more=false; cp.forEach(p => { if(p.length){ o.push(p.shift()); more=true; } }); } return o; };
+  const spread = (base, sp) => {
+    const total = base.length + sp.length, o=[]; let bi=0, si=0;
+    for(let i=0;i<total;i++){
+      if(si<sp.length && Math.floor(i*sp.length/total) > Math.floor((i-1)*sp.length/total)) o.push(sp[si++]);
+      else if(bi<base.length) o.push(base[bi++]);
+      else o.push(sp[si++]);
+    }
+    while(bi<base.length) o.push(base[bi++]);
+    while(si<sp.length) o.push(sp[si++]);
+    return o;
+  };
+  const base1 = alternate(by('훈음'), ALLQ.filter(q => q.type==='독음' && q.ri<2));
+  const sp1 = cycle([by('반의어'),by('동의어'),by('동음이의어'),by('뜻풀이'),by('완성형')]);
+  return {deck1: spread(base1, sp1), deck2: cycle([by('훈음'),by('독음'),by('반의어'),by('동의어'),by('동음이의어'),by('뜻풀이'),by('완성형')]),
+    deckW: by('한자쓰기'), deckS: by('필순')};
+})();
+(function buildCores(){
+  const chunk = (deck, start, n) => { const o=[]; for(let k=0;k<n;k++) o.push(Object.assign({}, deck[((start+k)%deck.length+deck.length)%deck.length])); return o; };
+  const s0 = PLAN_SESSIONS.slice(0,15), s1 = PLAN_SESSIONS.slice(15,30), s2 = PLAN_SESSIONS.slice(30,45);
+  s0.forEach((s,i) => { s.core = chunk(PLAN_DECK.deck1, i*12, 12); });
+  s1.forEach((s,i) => { s.core = chunk(PLAN_DECK.deck2, i*12, 12); });
+  s2.forEach((s,i) => {
+    s.core = chunk(PLAN_DECK.deck2, 150 + i*10, 10)
+      .concat([PLAN_DECK.deckW[(i*3) % PLAN_DECK.deckW.length]], [PLAN_DECK.deckS[i % PLAN_DECK.deckS.length]]);
+  });
+  PLAN_SESSIONS.forEach(s => {
+    const seen = {}, arr = [];
+    s.core.forEach(q => { if(q && q.key && !seen[q.key]){ seen[q.key]=1; arr.push(q); } });
+    if(s.ri === 2) arr.sort((a,b) => (TYPE_RANK[a.type]||9) - (TYPE_RANK[b.type]||9));
+    s.core = arr; s.count = arr.length;
+  });
+})();
+
+/* ---- 진도 저장 ---- */
+const gKey = (who,g) => 'hj6:plan:done:'+who+':'+g;
+const wKey = (who,k) => 'hj6:plan:w:'+who+':'+k;
+const pkKey = (who,d) => 'hj6:plan:stamp:'+who+':'+d;
+function planRec(who,g){ const v = LS.get(gKey(who,g)); if(!v) return null; try{ return JSON.parse(v); }catch(e){ return {}; } }
+function planDoneN(who){ let n=0; for(let g=1; g<=45; g++) if(LS.get(gKey(who,g))) n++; return n; }
+function planRoundDone(who,ri){ let n=0; for(let g=ri*15+1; g<=ri*15+15; g++) if(LS.get(gKey(who,g))) n++; return n; }
+function planNext(who){ for(let g=1; g<=45; g++) if(!LS.get(gKey(who,g))) return g; return null; }
+function hasPlanStamp(who,d){
+  if(LS.get(pkKey(who,d)) === '1') return true;
+  return !!(planRec(who,d) || planRec(who,d+15) || planRec(who,d+30));
+}
+function wrongKeys(who){
+  const p = 'hj6:plan:w:'+who+':', out = [];
+  try{ for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf(p)===0) out.push(k.slice(p.length)); } }catch(e){}
+  return out.sort();
+}
+function stageCharFor(g){ const d = storyDayOf(g); return d<=3?'jinchunchu':d<=7?'yeon':d<=11?'uija':'yushin'; }
+function foeCharFor(g){ const d = storyDayOf(g); return (d>=8 && d<=11) ? 'uija' : 'yeon'; }
+function stageChar(){ return stageCharFor(planNext(state.who) || 45); }
+
+/* ---- 하루 문제 조립 ---- */
+function buildDayRun(g, who){
+  const s = sessionOf(g);
+  const core = s.core.map(q => Object.assign({}, q));
+  const used = {}; core.forEach(q => { used[q.key] = 1; });
+  const rev = [];
+  const wk = wrongKeys(who).reverse();
+  for(let i=0;i<wk.length && rev.length<2;i++){
+    const q = ALLQ_BY_KEY[wk[i]];
+    if(q && !used[q.key]){ used[q.key] = 1; rev.push(Object.assign({}, q, {review:true})); }
+  }
+  const all = rev.concat(core).slice(0,12);
+  all.forEach((q,i) => { q.no = i+1; });
+  return all;
+}
+
+/* ========================================================================
+   화면 · 코스
+   ======================================================================== */
+function renderCourseHome(){
+  renderProfileBar();
+  renderHero();
+  renderDayList();
+}
+function renderProfileBar(){
+  const box = document.getElementById('pfBar'); if(!box) return;
+  box.innerHTML = PROFILES.map(p =>
+    `<button class="pf ${p.id===state.who?'on':''}" data-who="${p.id}"><b>${p.name}</b><span>${planDoneN(p.id)}/45</span></button>`).join('');
+  box.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => {
+    if(b.dataset.who === state.who) return;
+    state.who = b.dataset.who; SS.set('hj6:plan:who', state.who); LS.set('hj6:kid', state.who);
+    renderCourseHome(); refreshHeader();
+  }));
+}
+function renderHero(){
+  const box = document.getElementById('courseHero'); if(!box) return;
+  const who = state.who;
+  const g = planNext(who);
+  if(!g){
+    const done = planDoneN(who) >= 45;
+    box.innerHTML = `
+    <div class="hero-mission">
+      <div class="hm-shot"><img src="assets/story-ending.jpg" alt="삼국통일" style="object-position:50% 32%">
+        <span class="hm-badge l">45일차 완주</span><span class="hm-badge r">2/27 시험</span></div>
+      <div class="hm-body">
+        <div class="hm-day">대장정 완주 <em>${done?'45 / 45일차':'오늘 몫까지 끝'}</em></div>
+        <div class="hm-ch">제4장 · 삼국통일</div>
+        <div class="hm-title">신라 삼국통일 완성!</div>
+        <div class="hm-meta">이제 남은 건 <b>실전 90문항</b>과 오답 정리예요.</div>
+        <button class="hm-cta" id="heroEndBtn">🏯 삼국통일 엔딩 영상 보기</button>
+      </div>
+    </div>`;
+    document.getElementById('heroEndBtn').addEventListener('click', openEnding);
+    return;
+  }
+  const s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
+  const wc = dayWrite(g).length;
+  const img = st.bimg || st.img;
+  const face = STORY_FACE[sd] || '50% 6%';
+  box.innerHTML = `
+  <div class="hero-mission">
+    <div class="hm-shot">
+      <img src="assets/${img}" alt="${esc(st.t)}" style="object-position:${face}">
+      <span class="hm-badge l">오늘의 미션 · ${g}일차</span>
+      <span class="hm-badge r">${dkor(s.date)}</span>
+    </div>
+    <div class="hm-body">
+      <div class="hm-day">${g}일차 <em>${mdz(s.date)} (${WDAY[s.date.getDay()]})</em></div>
+      <div class="hm-ch">${s.rn}회독 · ${esc(st.ch)}</div>
+      <div class="hm-title">${esc(st.t)}</div>
+      <div class="hm-meta">기출 <b>${s.count}문제</b> + 쓰기 <b>${wc}자</b> · 약 10분</div>
+      <button class="hm-cta" id="heroStart">${g}일차 미션 시작하기</button>
+    </div>
+  </div>`;
+  document.getElementById('heroStart').addEventListener('click', () => startDayMission(g));
+}
+function renderDayList(){
+  const box = document.getElementById('courseList'); if(!box) return;
+  const who = state.who, nx = planNext(who);
+  box.innerHTML = PLAN_SESSIONS.map(s => {
+    const rec = planRec(who,s.g);
+    const cls = rec ? 'done' : (s.g===nx ? 'today' : '');
+    const badge = rec ? '<span class="dc-badge done">완료</span>'
+                : s.g===nx ? '<span class="dc-badge today">오늘</span>'
+                : '<span class="dc-badge todo">예정</span>';
+    const sd = storyDayOf(s.g), st = STORY[sd-1];
+    const wc = dayWrite(s.g).length;
+    const rw = REWARDS[sd] && s.g===sd ? ' · <i>'+esc(codex(REWARDS[sd]).name)+' 해금</i>' : '';
+    const score = rec && rec.s!==undefined ? ' · '+rec.s+'/'+rec.t : '';
+    return `<button class="daycard ${cls}" data-g="${s.g}">
+      <span class="dc-thumb"><img src="assets/${st.bimg||st.img}" alt="" style="object-position:${STORY_FACE[sd]||'50% 6%'}"></span>
+      <span class="dc-body">
+        <span class="dc-line"><b>${s.g}일차</b><span>${mdz(s.date)} (${WDAY[s.date.getDay()]})</span></span>
+        <span class="dc-title">${esc(st.ch.split(' · ')[0])} · ${esc(st.t)}</span>
+        <span class="dc-meta">${s.rn}회독 · 기출 ${s.count} + 쓰기 ${wc}자${score}${rw}</span>
+      </span>
+      ${badge}
+    </button>`;
+  }).join('');
+  box.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => openDaySheet(+b.dataset.g)));
+}
+
+/* ---- 일차 미션 시트 ---- */
+function openDaySheet(g){
+  const who = state.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
+  const rec = planRec(who,g), wc = dayWrite(g).length;
+  const rw = REWARDS[sd] ? codex(REWARDS[sd]) : null;
+  const face = STORY_FACE[sd] || '50% 6%';
+  openModal(`
+    <div class="hero hero-s"><img src="assets/${st.img}" alt="" style="object-position:${face}">
+      <div class="scrim"></div>
+      <div class="cap"><span>${s.rn}회독 ${s.i}일차 · ${mdw(s.date)}</span><b>${esc(st.t)}</b></div></div>
+    <div class="row" style="margin-top:11px;gap:5px;flex-wrap:wrap">
+      <span class="badge">기출 ${s.count}문제</span><span class="badge">쓰기 ${wc}자</span>
+      ${rec ? `<span class="badge pass">완료 ${rec.s}/${rec.t}</span>` : ''}
+    </div>
+    <p class="storyp">${esc(st.long)}</p>
+    ${rw && !hasPlanStamp(who,rw.day) ? `<p class="note" style="margin-top:8px">🎖 이 일차를 마치면 <b>${esc(rw.name)}</b> 카드가 해금돼요.</p>` : ''}
+    <button class="btn primary" id="dayStart" style="width:100%;margin-top:14px">${rec?'이 일차 다시 풀기':'이 일차 시작하기'} · ${s.count+wc}문제</button>`);
+  document.getElementById('dayStart').addEventListener('click', () => { closeModal(); startDayMission(g); });
+}
+
+/* ========================================================================
+   하루 미션 풀이 → 쓰기 → 완료
+   ======================================================================== */
+function startDayMission(g){
+  const who = state.who;
+  const qs = buildDayRun(g, who);
+  const s = sessionOf(g), wc = dayWrite(g).length;
+  unlockAudio();
+  state.exam = {mode:'plan', g:g, who:who, pool:qs, idx:0, ans:{}, override:{}, timerOn:false, left:0,
+    phase:'quiz', wIdx:0, wMark:{}, score:null};
+  state.solveFrom = 'plan';
+  stopTimer();
+  document.getElementById('examPicker').style.display = 'none';
+  document.getElementById('examResult').style.display = 'none';
+  document.getElementById('examSolve').style.display = '';
+  document.getElementById('exLabel').textContent = g+'일차 · 기출 '+qs.length+'문제';
+  document.getElementById('timerWrap').style.display = 'none';
+  document.getElementById('submitBtn').textContent = '채점';
+  document.getElementById('qnav').style.display = 'none';
+  document.getElementById('navToggle').textContent = '번호';
+  showSolveLayer();
+  renderQnav(); renderQuestion();
+  window.scrollTo({top:0});
+}
+
+function submitPlan(){
+  const ex = state.exam; if(!ex || ex.mode!=='plan') return;
+  const qs = ex.pool, who = ex.who;
+  let right = 0; const wrongQs = [], byType = {};
+  qs.forEach(q => {
+    const ok = gradeQ(q);
+    byType[q.type] = byType[q.type] || {n:0, c:0};
+    byType[q.type].n++;
+    if(ok){ right++; byType[q.type].c++; LS.del(wKey(who,q.key)); }
+    else { wrongQs.push(q); LS.set(wKey(who,q.key),'1'); }
+  });
+  ex.score = {right:right, total:qs.length, wrongQs:wrongQs, byType:byType};
+  startWritePhase();
+}
+
+function startWritePhase(){
+  const ex = state.exam; if(!ex) return;
+  const list = dayWrite(ex.g);
+  if(!list.length){ finishDay(); return; }
+  ex.phase = 'write'; ex.wIdx = 0; ex.wMark = {};
+  document.getElementById('examSolve').classList.add('writing');
+  document.getElementById('exLabel').textContent = ex.g+'일차 · 쓰기 '+list.length+'자';
+  document.getElementById('writeFlow').innerHTML = '';
+  renderWriteStep();
+  window.scrollTo({top:0});
+}
+
+function renderWriteStep(){
+  const ex = state.exam, list = dayWrite(ex.g), x = list[ex.wIdx];
+  const host = document.getElementById('writeFlow');
+  if(!x){ finishDay(); return; }
+  const st = STORY[storyDayOf(ex.g)-1];
+  host.innerHTML = `
+  <div class="wstep">
+    <div class="wstepbar"><b>쓰기 ${ex.wIdx+1} / ${list.length}</b><span>${esc(st.ch)} · ${esc(st.t)}</span></div>
+    <div class="pbar" style="margin:7px 0 11px"><i style="width:${Math.round(ex.wIdx/Math.max(1,list.length)*100)}%"></i></div>
+    <div class="card wcard">
+      <div class="wlead">
+        <div class="wbig">${x.h}</div>
+        <div class="wtxt"><b>${esc((x.hun||'').split('/')[0])} ${esc(x.eum)}</b>
+          <span>${x.word?esc(x.word):'대표 한자어 없음'} · ${x.st}획 · ${x.lv}</span></div>
+        <span class="wcount">${ex.wIdx+1}/${list.length}</span>
+      </div>
+      <div class="pad guide padtrace" id="pad"><canvas id="padCanvas"></canvas><div class="ans" id="padAns">${x.h}</div></div>
+      <div class="padlab"><span id="padMode">흐린 본보기 따라 쓰기</span><span>${x.st}획</span></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm" id="modeBtn" style="flex:1">본보기 끄기</button>
+        <button class="btn sm ghost" id="clearPad" style="flex:1">지우기</button>
+      </div>
+      <div class="markbar">
+        <button class="btn teal sm" id="markO" style="flex:1">외움 ⭕</button>
+        <button class="btn sm" id="markX" style="flex:1">다시 ❌</button>
+      </div>
+    </div>
+    <p class="note" style="text-align:center;margin-top:9px">연습칸에 한 번 써 보고 <b>외움 ⭕</b>을 누르면 다음 글자로 넘어가요.</p>
+  </div>`;
+  setupPad({answer:x.h, cols:1});
+  const padEl = document.getElementById('pad');
+  const sync = () => {
+    const gd = padEl.classList.contains('guide');
+    document.getElementById('modeBtn').textContent = gd ? '본보기 끄기' : '본보기 켜기';
+    document.getElementById('padMode').textContent = gd ? '흐린 본보기 따라 쓰기' : '혼자 쓰기';
+  };
+  sync();
+  document.getElementById('modeBtn').addEventListener('click', () => { unlockAudio(); padEl.classList.toggle('guide'); sync(); });
+  document.getElementById('clearPad').addEventListener('click', () => clearPad());
+  const mark = v => {
+    unlockAudio();
+    LS.set(WKEY(x.h), v);
+    ex.wMark[x.h] = v;
+    ex.wIdx++;
+    if(ex.wIdx >= list.length){
+      if(willUnlockOnFinish(ex.g, ex.who)){ playFanfare(); }
+      finishDay();
+    } else {
+      renderWriteStep();
+    }
+  };
+  document.getElementById('markO').addEventListener('click', () => mark('o'));
+  document.getElementById('markX').addEventListener('click', () => mark('x'));
+}
+
+function willUnlockOnFinish(g, who){
+  if(g === 45) return false;
+  const sd = storyDayOf(g), rid = REWARDS[sd];
+  if(!rid) return false;
+  return !hasPlanStamp(who, sd);
+}
+
+function finishDay(){
+  const ex = state.exam;
+  if(!ex || ex.phase === 'done') return;
+  ex.phase = 'done';
+  const who = ex.who, g = ex.g, sc = ex.score || {right:0,total:0,byType:{},wrongQs:[]};
+  const firstStamp = !hasPlanStamp(who, storyDayOf(g));
+  const prev = planRec(who,g);
+  const rec = {s:sc.right, t:sc.total, at:Date.now(), w:Object.keys(ex.wMark||{}).length};
+  if(!prev || rec.s >= (prev.s||0)) LS.set(gKey(who,g), JSON.stringify(rec));
+  LS.set(pkKey(who, storyDayOf(g)), '1');
+  state.result = {mode:'plan', right:sc.right, total:sc.total, wrongQs:sc.wrongQs, byType:sc.byType,
+    g:g, who:who, first:!prev, w:rec.w};
+  document.getElementById('examSolve').classList.remove('writing');
+  document.getElementById('writeFlow').innerHTML = '';
+  renderDayResult();
+  refreshHeader();
+  state.exam = null;
+  const sd = storyDayOf(g), rid = REWARDS[sd];
+  if(g === 45){ setTimeout(openEnding, 650); }
+  else if(firstStamp && rid){ setTimeout(() => showUnlock(codex(rid), g), 480); }
+}
+
+function renderDayResult(){
+  const r = state.result; if(!r) return;
+  const s = sessionOf(r.g), pct = r.total ? Math.round(r.right/r.total*100) : 0;
+  const c = codex(pct>=80 ? stageCharFor(r.g) : foeCharFor(r.g));
+  const line = pct>=90 ? '완벽하다! 오늘 성 하나를 통째로 얻었구나.'
+    : pct>=70 ? '좋다. 틀린 것만 다시 보면 다음 날은 더 쉽다.'
+    : pct>=40 ? '절반을 넘었소. 한 고개만 더 넘으면 되오.'
+    : '아직 내 벽은 높다. 오답부터 다시 보거라!';
+  const nx = planNext(r.who);
+  const box = document.getElementById('examResult');
+  document.getElementById('examSolve').style.display = 'none';
+  document.getElementById('examPicker').style.display = 'none';
+  box.style.display = '';
+  box.innerHTML = `
+  <div class="card planres">
+    <p class="h" style="text-align:center;margin-bottom:2px">${r.g}일차 · ${s.rn}회독 · ${mdw(s.date)}</p>
+    <div class="score">
+      <div class="n">${r.right}<small> / ${r.total}</small></div>
+      ${pct>=80 ? '<div class="passbadge">통과 '+pct+'%</div>' : '<div class="failbadge">'+pct+'% · '+Math.max(0,Math.ceil(r.total*0.8)-r.right)+'문제 더</div>'}
+    </div>
+    <div class="wsum">
+      <div><b>${r.total}</b><span>기출 문항</span></div>
+      <div><b>${r.w||0}</b><span>쓴 글자</span></div>
+      <div><b>${planDoneN(r.who)}</b><span>/45 일차</span></div>
+    </div>
+    <div class="leadbar">
+      <div class="av"><img src="assets/${c.sd}" alt=""></div>
+      <div class="bb"><span class="nm">${esc(c.name)} · ${esc(c.shortT)}</span><p>${esc(line)}</p></div>
+    </div>
+    <div class="hr"></div>
+    <table class="tbl">
+      ${Object.keys(r.byType).sort((a,b) => TYPE_RANK[a]-TYPE_RANK[b]).map(t => {
+        const b = r.byType[t];
+        return `<tr><td>${t} <span class="muted">${b.n}문항</span></td><td>${b.c} / ${b.n}</td></tr>`;
+      }).join('')}
+      <tr class="tot"><td>합계</td><td>${r.right} / ${r.total}</td></tr>
+    </table>
+  </div>
+  <div class="row" style="margin-top:12px">
+    ${nx ? `<button class="btn primary" id="nextDay" style="flex:1.4">다음 · ${nx}일차</button>` : ''}
+    <button class="btn" id="againDay" style="flex:1">이 일차 다시</button>
+  </div>
+  <button class="btn ghost" id="backCourse" style="width:100%;margin-top:8px">한자 코스로</button>
+  ${r.wrongQs.length ? `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">틀린 문제 정답 보기 (${r.wrongQs.length}문항)</summary>
+    <div class="card" style="margin-top:8px">${r.wrongQs.map(q => `
+      <div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px">
+        <b style="color:var(--indigo);min-width:20px">${q.no}</b>
+        <span class="muted" style="min-width:52px">${esc(q.type)}</span>
+        <span>${answerLabel(q)}${q.target && q.type!=='훈음' ? ` <span class="muted">(${esc(q.target)})</span>` : ''}</span>
+      </div>`).join('')}</div></details>` : ''}
+  <p class="note" style="margin-top:12px">틀린 문제는 다음 일차 <b>오답 복습</b>으로 먼저 나와요. 쓰기는 글자마다 ⭕/❌로 남겨요.</p>`;
+  if(nx) document.getElementById('nextDay').addEventListener('click', () => startDayMission(nx));
+  document.getElementById('againDay').addEventListener('click', () => startDayMission(r.g));
+  document.getElementById('backCourse').addEventListener('click', () => {
+    resetSolve(); showSection('course'); renderCourseHome(); window.scrollTo({top:0});
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(() => { react(pct>=60 ? stageCharFor(r.g) : foeCharFor(r.g), pct>=60); }, 120);
+}
+
+/* ========================================================================
+   배경음악 · 삼국시대 BGM (ON/OFF)
+   ======================================================================== */
+const BGM_KEY = 'hj6:bgm', BGM_VOL = 0.32;
+let bgmOn = false, bgmArmed = false, bgmEl = null, bgmFadeT = null, bgmArmFn = null, bgmSwallow = false;
+const bgmHolds = {}, bgmHoldTimers = {};
+
+function bgmAudioEl(){ if(!bgmEl) bgmEl = document.getElementById('bgmAudio'); return bgmEl; }
+function bgmIsHeld(){ for(const k in bgmHolds){ return true; } return false; }
+function bgmFailed(){ const a = bgmAudioEl(); return !!(a && a.error); }
+
+function bgmFadeTo(v, ms, done){
+  const a = bgmAudioEl(); if(!a) return;
+  clearInterval(bgmFadeT); bgmFadeT = null;
+  const from = Math.max(0, Math.min(1, a.volume || 0));
+  const dur = Math.max(0, ms || 0), t0 = Date.now();
+  if(dur < 80){ a.volume = v; if(done) done(); return; }
+  bgmFadeT = setInterval(() => {
+    const k = Math.min(1, (Date.now()-t0)/dur);
+    a.volume = Math.max(0, Math.min(1, from + (v-from)*k));
+    if(k >= 1){ clearInterval(bgmFadeT); bgmFadeT = null; if(done) done(); }
+  }, 45);
+}
+function bgmSetUI(){
+  const b = document.getElementById('bgmBtn'); if(!b) return;
+  b.dataset.on = bgmOn ? '1' : '0';
+  b.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+  b.classList.toggle('armed', !!(bgmOn && bgmArmed));
+  const ic = b.querySelector('.bgmi'); if(ic) ic.textContent = bgmOn ? '🔊' : '🔇';
+  b.title = bgmArmed ? '배경음악 켜짐 · 화면을 한 번 탭하면 재생돼요'
+          : (bgmOn ? '배경음악 끄기' : '배경음악 켜기');
+  b.setAttribute('aria-label', bgmOn ? '배경음악 끄기' : '배경음악 켜기');
+}
+/* 켜기: 바로 재생을 시도하고, 브라우저가 막으면 첫 탭을 기다린다 */
+function bgmStart(){
+  const a = bgmAudioEl(); if(!a) return;
+  if(bgmFailed()){ bgmArmed = false; bgmSetUI(); return; }
+  bgmArmed = false;
+  a.volume = 0;
+  let p = null;
+  try{ p = a.play(); }catch(e){ p = null; }
+  const ok = () => { if(!bgmOn) return; bgmArmed = false; bgmUnarm(); bgmFadeTo(BGM_VOL, 800); bgmSetUI(); };
+  const blocked = () => {
+    if(!bgmOn) return;
+    bgmArmed = true; bgmArm(); bgmSetUI();
+  };
+  if(p && p.then) p.then(ok).catch(blocked);
+  else if(p === undefined) ok();
+  else blocked();
+}
+function bgmStop(){
+  const a = bgmAudioEl(); if(!a) return;
+  bgmArmed = false; bgmUnarm();
+  bgmFadeTo(0, 320, () => { if(!bgmOn && !bgmIsHeld()){ try{ a.pause(); }catch(e){} } });
+  bgmSetUI();
+}
+function bgmResume(){
+  const a = bgmAudioEl(); if(!a) return;
+  if(!bgmOn || bgmArmed || bgmIsHeld() || bgmFailed()) return;
+  if(!a.paused && a.volume >= BGM_VOL - 0.02) return;   /* 이미 제대로 재생 중 */
+  if(a.ended) a.currentTime = 0;
+  a.volume = 0.04;
+  try{ const p = a.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){ return; }
+  bgmFadeTo(BGM_VOL, 600);
+}
+/* 연출음(장군 해금·엔딩) 동안 잠시 비켜 두기 */
+function bgmDuck(reason, maxMs){
+  bgmHolds[reason] = 1;
+  if(bgmHoldTimers[reason]) clearTimeout(bgmHoldTimers[reason]);
+  if(maxMs) bgmHoldTimers[reason] = setTimeout(() => bgmUnduck(reason), maxMs);
+  const a = bgmAudioEl();
+  if(a && !a.paused) bgmFadeTo(0.03, 280, () => { if(bgmIsHeld()){ try{ a.pause(); }catch(e){} } });
+}
+function bgmUnduck(reason){
+  if(bgmHoldTimers[reason]){ clearTimeout(bgmHoldTimers[reason]); delete bgmHoldTimers[reason]; }
+  delete bgmHolds[reason];
+  if(!bgmIsHeld()) bgmResume();
+}
+/* 첫 사용자 탭에서 재생 시작 (모바일 자동재생 차단 대응) */
+function bgmArm(){
+  if(bgmArmFn) return;
+  bgmArmFn = () => {
+    if(!bgmArmed){ bgmUnarm(); return; }
+    bgmUnarm();
+    bgmSwallow = true;
+    setTimeout(() => { bgmSwallow = false; }, 500);
+    bgmStart();
+  };
+  ['pointerdown','touchstart','keydown','click'].forEach(ev => document.addEventListener(ev, bgmArmFn, true));
+}
+function bgmUnarm(){
+  if(!bgmArmFn) return;
+  ['pointerdown','touchstart','keydown','click'].forEach(ev => document.removeEventListener(ev, bgmArmFn, true));
+  bgmArmFn = null;
+}
+function bgmToggle(){
+  if(bgmSwallow){ bgmSwallow = false; return; }   /* 이 탭은 '재생 시작'을 맡았다 */
+  if(bgmOn){ bgmOn = false; LS.set(BGM_KEY, 'off'); bgmStop(); }
+  else { bgmOn = true; LS.set(BGM_KEY, 'on'); bgmStart(); }
+}
+function bgmInit(){
+  const btn = document.getElementById('bgmBtn');
+  if(btn) btn.addEventListener('click', e => { e.preventDefault(); bgmToggle(); });
+  const a = bgmAudioEl();
+  if(a){
+    a.volume = 0;
+    a.addEventListener('playing', () => { if(bgmOn){ bgmArmed = false; bgmUnarm(); bgmSetUI(); } });
+    a.addEventListener('error', () => { bgmArmed = false; bgmSetUI(); });
+  }
+  bgmOn = (LS.get(BGM_KEY) === 'on');
+  bgmSetUI();
+  if(bgmOn) bgmStart();   /* 지난번에 켜 뒀다면 이어서 — 막히면 첫 탭 대기 */
+}
+
+/* ========================================================================
+   SSR 장군 카드 해금 · 소리
+   ======================================================================== */
+let AC = null, fanfareEl = null;
+function unlockAudio(){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(C){ if(!AC) AC = new C(); if(AC.state === 'suspended') AC.resume(); }
+  }catch(e){}
+}
+function synthFanfare(){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext; if(!C) return;
+    if(!AC) AC = new C();
+    if(AC.state === 'suspended') AC.resume();
+    const t0 = AC.currentTime + 0.03;
+    const master = AC.createGain(); master.gain.value = 0.2; master.connect(AC.destination);
+    const bell = (f, st, amp) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0+st);
+      g.gain.exponentialRampToValueAtTime(amp, t0+st+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+st+0.9);
+      o.connect(g); g.connect(master); o.start(t0+st); o.stop(t0+st+1.0);
+    };
+    [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f,i) => bell(f, i*0.11, 0.5));
+    [261.63, 329.63, 392.00, 523.25, 659.25].forEach(f => {
+      const o = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter();
+      o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 2600;
+      g.gain.setValueAtTime(0.0001, t0+0.62);
+      g.gain.exponentialRampToValueAtTime(0.15, t0+0.72);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+2.2);
+      o.connect(lp); lp.connect(g); g.connect(master); o.start(t0+0.6); o.stop(t0+2.3);
+    });
+  }catch(e){}
+}
+function playFanfare(){
+  bgmDuck('fanfare', 9000);
+  try{
+    if(!fanfareEl){
+      fanfareEl = new Audio('assets/fanfare.m4a'); fanfareEl.preload = 'auto'; fanfareEl.volume = 0.9;
+      fanfareEl.addEventListener('ended', () => bgmUnduck('fanfare'));
+    }
+    fanfareEl.currentTime = 0;
+    const p = fanfareEl.play();
+    if(p && p.catch) p.catch(() => { synthFanfare(); setTimeout(() => bgmUnduck('fanfare'), 2600); });
+  }catch(e){ synthFanfare(); setTimeout(() => bgmUnduck('fanfare'), 2600); }
+}
+function showUnlock(c, g){
+  unlockAudio();
+  const host = document.getElementById('modalHost');
+  host.classList.add('on','ssr-on');
+  document.body.style.overflow = 'hidden';
+  let sparks = '';
+  for(let i=0;i<24;i++){
+    const l = (i*37+11) % 100, t = 34 + ((i*53) % 56), sz = 9 + (i%4)*4;
+    sparks += '<span class="ssr-sp" style="left:'+l+'%;top:'+t+'%;font-size:'+sz+'px;animation-delay:'+((i%9)*0.23).toFixed(2)+'s">✦</span>';
+  }
+  host.innerHTML = `
+  <div class="ssr">
+    <div class="ssr-rays"></div><div class="ssr-rays b"></div><div class="ssr-glow"></div>
+    ${sparks}
+    <div class="ssr-in">
+      <div class="ssr-tag">장군 해금 · ${g}일차</div>
+      <div class="flip" id="ssrFlip"><div class="flipin">
+        <div class="face back"><div class="seal">統</div></div>
+        <div class="face front"><img src="assets/${c.img}" alt="${esc(c.name)}">
+          <div class="veil"></div><div class="nm"><b>${esc(c.name)}</b><span>${esc(c.title)}</span></div></div>
+      </div></div>
+      <div class="ssr-name" id="ssrName">${esc(c.name)}</div>
+      <p class="ssr-quote" id="ssrQuote">“${esc(c.quote)}”</p>
+      <div class="ssr-btns" id="ssrBtns">
+        <button class="btn primary" id="ssrGo">도감에서 보기</button>
+        <button class="btn" id="ssrStay">계속하기</button>
+      </div>
+    </div>
+    <div class="ssr-flash" id="ssrFlash"></div>
+  </div>`;
+  setTimeout(() => { const f = document.getElementById('ssrFlip'); if(f) f.classList.add('open'); }, 620);
+  setTimeout(() => { const f = document.getElementById('ssrFlash'); if(f) f.classList.add('on'); }, 1060);
+  setTimeout(() => {
+    ['ssrName','ssrQuote','ssrBtns'].forEach(id => { const el = document.getElementById(id); if(el) el.classList.add('on'); });
+  }, 1320);
+  const close = () => { closeModal(); renderCourseHome(); };
+  document.getElementById('ssrStay').addEventListener('click', close);
+  document.getElementById('ssrGo').addEventListener('click', () => { closeModal(); goTab('codex'); });
+}
+
+/* ========================================================================
+   말풍선 · 모달
+   ======================================================================== */
+let toastTimer = null;
+function showToast(c, line, ok){
+  const host = document.getElementById('toastHost'); if(!host) return;
+  host.innerHTML = '';
+  const el = document.createElement('div');
+  el.className = 'toast ' + (ok===true?'yes':ok===false?'no':'');
+  el.innerHTML = '<div class="av"><img src="assets/'+c.sd+'" alt="'+esc(c.name)+'"></div>'
+    + '<div class="bb"><span class="nm">'+esc(c.name)+' · '+esc(c.shortT)+'</span><p>'+esc(line)+'</p></div>';
+  host.appendChild(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.classList.add('out'); setTimeout(() => { if(el.parentNode) el.remove(); }, 280); }, 2900);
+}
+const lastLine = {};
+function react(who, ok){
+  const c = codex(who);
+  if(ok===null || ok===undefined){ showToast(c, c.ask, null); return; }
+  const pool = ok ? c.right : c.wrong;
+  const key = c.id + (ok?'+':'-');
+  let i = Math.floor(Math.random()*pool.length);
+  if(pool.length>1 && i===lastLine[key]) i = (i+1)%pool.length;
+  lastLine[key] = i;
+  showToast(c, pool[i], ok);
+}
+function openModal(html){
+  const host = document.getElementById('modalHost');
+  host.classList.remove('ssr-on');
+  host.innerHTML = '<div class="mask" data-close="1"></div><div class="sheet"><div class="grab"></div>'
+    + '<button class="x" data-close="1" aria-label="닫기">✕</button>' + html + '</div>';
+  host.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  host.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
+  const sh = host.querySelector('.sheet'); if(sh) sh.scrollTop = 0;
+}
+function closeModal(){
+  const ea = document.getElementById('endAudio');
+  if(ea && !ea.paused){ try{ ea.pause(); }catch(e){} }
+  if(fanfareEl && !fanfareEl.paused){ try{ fanfareEl.pause(); }catch(e){} }
+  bgmUnduck('ending'); bgmUnduck('fanfare');
+  const host = document.getElementById('modalHost');
+  host.classList.remove('on','ssr-on'); host.innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+function goTab(name){ const b = document.querySelector('#tabs button[data-tab="'+name+'"]'); if(b) b.click(); }
+
+/* ========================================================================
+   도감 · 엔딩
+   ======================================================================== */
+function renderCodex(){
+  const body = document.getElementById('codexBody'); if(!body) return;
+  const who = state.who, total = planDoneN(who);
+  const pf = PROFILES.find(p => p.id===who) || PROFILES[0];
+  const cards = CODEX.map(c => {
+    const un = hasPlanStamp(who, c.day);
+    return `<div class="cx ${un?'':'locked'}" data-cx="${c.id}" role="button" tabindex="0">
+      <img src="assets/${c.img}" alt="${esc(c.name)}">
+      <div class="veil"></div>
+      <span class="dayb">${c.day}일차</span>
+      ${un ? '' : `<div class="lk"><span class="ic">🔒</span>${c.day}일차 완주하면<br>해금</div>`}
+      <div class="txt"><b>${un?esc(c.name):'???'}</b><span>${un?esc(c.title):esc(c.hint)}</span></div>
+    </div>`;
+  }).join('');
+  const stampGroups = PLAN_ROUNDS.map((r,ri) => {
+    const cells = PLAN_SESSIONS.slice(ri*15, ri*15+15).map(s => {
+      const on = !!planRec(who,s.g);
+      return `<div class="stm ${on?'on':''}"><b>${on?'勝':s.g}</b><span>${on?s.g+'일':'‒'}</span></div>`;
+    }).join('');
+    return `<p class="h" style="margin-top:14px">${r.name} · ${r.kind} <span style="font-weight:400;letter-spacing:0">${planRoundDone(who,ri)}/15</span></p>
+      <div class="stamps">${cells}</div>`;
+  }).join('');
+  const endUn = !!planRec(who,45);
+  body.innerHTML = `
+    <div class="card" style="margin-bottom:10px">
+      <div class="spread">
+        <div>
+          <p class="h" style="margin:0">삼국통일 45일차 대장정 · ${pf.name} 기준</p>
+          <b style="font-family:Hahmlet,serif;font-size:20px">${total}일 <span style="font-size:13px;color:var(--ink2);font-weight:600">/ 45일차 완주</span></b>
+        </div>
+        <div style="text-align:right">
+          <div class="muted" style="font-size:11px">익힌 글자</div>
+          <div style="font-size:15px;font-weight:800;color:var(--teal)">${WCHARS.filter(x => LS.get(WKEY(x.h))==='o').length} / 150</div>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <p class="note">한 일차(기출 12 + 쓰기 3~4)를 끝내면 <b>승리 도장</b>이 찍혀요. 3·7·11·15일차를 마치면 장군이 도감에서 깨어나고, <b>45일차</b>를 마치면 삼국통일 엔딩 영상이 열립니다.</p>
+    </div>
+    <p class="h">장군 도감 <span style="font-weight:400;letter-spacing:0">— 완주한 날의 장수가 깨어납니다</span></p>
+    <div class="codex" id="codexGrid">${cards}</div>
+    ${stampGroups}
+    <p class="h" style="margin-top:18px">마지막 장면</p>
+    <div class="endcard ${endUn?'':'locked'}" data-end="1" role="button" tabindex="0">
+      <img src="assets/story-ending.jpg" alt="신라 삼국통일 엔딩">
+      <div class="veil"></div>
+      ${endUn ? '<span class="vidbadge">▶ 엔딩</span>' : '<div class="lk"><span class="ic">🔒</span>45일차 완주 시 해금</div>'}
+      <div class="txt"><b>신라 삼국통일 완성!</b><span>${endUn?'대사·음향이 들어간 삼국통일 엔딩 ›':'45일차 대장정의 마지막 장면'}</span></div>
+    </div>
+    <p class="note" style="margin-top:10px">그림은 희선님과 예하·유하를 위해 새로 그린 「문무」 사극 컷이에요.</p>`;
+  body.querySelectorAll('[data-cx]').forEach(el => {
+    el.addEventListener('click', () => openCodexSheet(el.dataset.cx));
+    el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCodexSheet(el.dataset.cx); } });
+  });
+  const end = body.querySelector('[data-end]');
+  if(end) end.addEventListener('click', () => { if(planRec(state.who,45)) openEnding(); else openLockedSheet(); });
+}
+function openCodexSheet(id){
+  const c = codex(id), un = hasPlanStamp(state.who, c.day);
+  if(!un){
+    openModal(`<div class="hero"><img src="assets/${c.img}" alt="잠긴 카드" style="filter:grayscale(1) brightness(.45) blur(3px);max-height:34vh"></div>
+      <p class="storyp" style="text-align:center;margin-top:16px"><b>${c.day}일차</b> 대장정을 완주하면<br>이 장수가 도감에서 깨어납니다.</p>
+      <button class="btn primary" data-close="1" style="width:100%;margin-top:14px">알겠어요</button>`);
+    return;
+  }
+  openModal(`
+    <div class="reward" style="text-align:left">
+      <div class="frame">
+        <img src="assets/${c.img}" alt="${esc(c.name)}" style="aspect-ratio:3/4;object-position:50% 6%">
+        <div class="veil"></div>
+        <div class="sealbig" style="font-size:22px">${c.day}</div>
+        <div class="nm"><b>${esc(c.name)}</b><span>${esc(c.title)}</span></div>
+      </div>
+    </div>
+    <p class="qcodex">“${esc(c.quote)}”</p>
+    <p class="storyp">${esc(c.bio)}</p>
+    <div class="leadbar" style="margin-top:12px">
+      <div class="av"><img src="assets/${c.sd}" alt="${esc(c.name)} 미니"></div>
+      <div class="bb"><span class="nm">${esc(c.name)}</span><p>${esc(c.right[0])}</p></div>
+    </div>`);
+}
+function openLockedSheet(){
+  openModal(`<p class="storyp" style="text-align:center;margin:10px 0 4px">아직 마지막 장면은 잠겨 있어요.<br><b>45일차</b>를 마치면 엔딩 영상이 열립니다.</p>
+    <button class="btn" data-close="1" style="width:100%;margin-top:14px">닫기</button>`);
+}
+function openEnding(){
+  const who = state.who, total = planDoneN(who);
+  openModal(`
+    <div class="reward">
+      <div class="rib">45일차 완주 · 삼국통일 엔딩</div>
+      <div class="endstage" id="endStage">
+        <img class="endstill" id="endStill" src="assets/ending-still.jpg" alt="신라 삼국통일 엔딩">
+        <span class="endcap">🔊 대사·음향효과</span>
+        <button class="endplay" id="endPlay">▶ 엔딩 영상 재생</button>
+      </div>
+      <audio id="endAudio" preload="auto" src="assets/ending-voice.m4a"></audio>
+      <p class="vidnote">소리를 켜고 재생해 보세요 · 대사와 음향효과가 들어 있어요</p>
+      <h2 style="font-family:Hahmlet,serif;font-size:22px;margin:12px 0 4px;letter-spacing:-.4px">삼국통일 완성!</h2>
+      <p class="storyp" style="text-align:center;margin-top:6px">겨울 내내, 45일차를 모두 지났다.<br>기출 270문항과 한자 150자가 하나의 이름 아래 모였다.<br><b>海 바다 해 · 韓 한국 한</b> — 이제 2월 27일, 시험지 위에서.</p>
+      <p class="note" style="text-align:center;margin-top:8px">${who==='yeha'?'예하':'유하'} · ${total}/45일차 완주</p>
+      <button class="btn primary" data-close="1" style="width:100%;margin-top:14px">대장정을 마치다</button>
+    </div>`);
+  const stage = document.getElementById('endStage');
+  const audio = document.getElementById('endAudio');
+  /* 다음에 열 때 바로 재생되도록 미리 받아 둔다 */
+  try{ const pre = new Image(); pre.src = 'assets/ending-anim.webp'; }catch(e){}
+  const start = () => {
+    const still = document.getElementById('endStill');
+    if(!still || !stage) return;
+    if(still.getAttribute('src') !== 'assets/ending-anim.webp'){
+      still.setAttribute('src','assets/ending-anim.webp');
+    } else {
+      const fresh = still.cloneNode(false);
+      fresh.setAttribute('src','assets/ending-anim.webp');
+      still.parentNode.replaceChild(fresh, still);
+    }
+    const btn = document.getElementById('endPlay');
+    if(btn){ btn.textContent = '↻ 다시 재생'; btn.classList.add('mini'); }
+    try{
+      const a = document.getElementById('endAudio');
+      if(a){
+        if(!a.dataset.bgmHold){
+          a.dataset.bgmHold = '1';
+          a.addEventListener('ended', () => bgmUnduck('ending'));
+          a.addEventListener('pause', () => bgmUnduck('ending'));
+        }
+        bgmDuck('ending', 12000);
+        a.currentTime = 0;
+        const p = a.play();
+        if(p && p.catch) p.catch(() => { bgmUnduck('ending'); });
+      }
+    }catch(e){ bgmUnduck('ending'); }
+  };
+  const btn = document.getElementById('endPlay');
+  if(btn) btn.addEventListener('click', start);
+}
+/* ========================================================================
+   탭 전환 · 시작
+   ======================================================================== */
+function showSection(id){
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab===id));
+  document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id==='tab-'+id));
+  state.tab = id; document.body.dataset.tab = id;
+}
+function showSolveLayer(){
+  document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id==='tab-exam'));
+  const sw = document.getElementById('examSolve'); if(sw) sw.classList.remove('writing');
+  window.scrollTo({top:0});
+}
+function resetSolve(){
+  stopTimer(); state.exam = null;
+  const sw = document.getElementById('examSolve');
+  if(sw) sw.classList.remove('writing');
+  const wf = document.getElementById('writeFlow'); if(wf) wf.innerHTML = '';
+  document.getElementById('examSolve').style.display = 'none';
+  document.getElementById('examResult').style.display = 'none';
+  document.getElementById('examPicker').style.display = '';
+}
+function enterMissionView(){
+  document.getElementById('examPicker').style.display = 'none';
+  document.getElementById('examResult').style.display = 'none';
+  document.getElementById('examSolve').style.display = '';
+  showSolveLayer();
+}
+document.querySelectorAll('#tabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    const tab = b.dataset.tab;
+    const inMission = !!(state.exam && state.exam.mode === 'plan');
+    if(tab === 'course' && inMission){
+      showSection('course');
+      state.tab = 'course'; document.body.dataset.tab = 'course';
+      enterMissionView();
+      return;
+    }
+    if(inMission){
+      /* 미션은 그대로 두고 화면만 잠시 비켜 둔다 */
+      document.getElementById('examSolve').style.display = 'none';
+      document.getElementById('examPicker').style.display = '';
+      document.getElementById('examResult').style.display = 'none';
+    } else {
+      resetSolve();
+    }
+    showSection(tab);
+    window.scrollTo({top:0});
+    if(tab === 'course') renderCourseHome();
+    if(tab === 'exam'){ setExamMode('full'); renderRounds(); renderTypes(); }
+    if(tab === 'codex') renderCodex();
+  });
+});
+function renderPlanHome(){ renderCourseHome(); }
+
+/* ---- 시작 ---- */
+showSection('course');
+renderCourseHome();
+refreshHeader();
+renderTypes();
+renderRounds();
+bgmInit();
+
+</script>
+</body>
+</html>
