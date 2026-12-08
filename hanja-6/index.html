@@ -34,7 +34,7 @@ body{
   background-image:radial-gradient(circle at 12px 12px, rgba(160,140,100,.07) 1px, transparent 1px);
   background-size:24px 24px;
 }
-.hj{font-family:Hahmlet,"Apple SD Gothic Neo",serif;font-weight:600}
+.hj{font-family:var(--hjfont);font-weight:400;font-feature-settings:'locl'}
 button{font-family:inherit;color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
 @media (min-width:820px){ .wrap{max-width:920px} }
@@ -111,15 +111,16 @@ nav#tabs button.on i{transform:translateY(-1px)}
 .qno{background:var(--indigo);color:#fff;border-radius:8px;font-size:12px;padding:2px 8px;font-weight:700}
 .qtype{font-size:11.5px;color:var(--ink2)}
 .prompt{font-size:16px;line-height:1.75;margin:6px 0 12px}
-.prompt .hj{font-size:1.12em;color:var(--indigo);border-bottom:2px solid color-mix(in srgb,var(--indigo) 45%,transparent);padding-bottom:1px}
+.prompt .hj{font-size:1.5em;color:var(--indigo);border-bottom:2px solid color-mix(in srgb,var(--indigo) 45%,transparent);padding-bottom:1px}
 .prompt u{text-decoration-color:var(--indigo);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
 .inp{width:100%;font-size:17px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--paper2);color:var(--ink);font-family:inherit}
 .inp:focus{outline:none;border-color:var(--indigo)}
 .inp.small{font-size:15px;padding:9px 10px}
-.hchar{font-family:Hahmlet,serif;font-size:56px;text-align:center;margin:6px 0 10px;letter-spacing:4px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.hchar{font-family:var(--hjfont);font-size:74px;text-align:center;margin:6px 0 12px;letter-spacing:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}
 .opt{border:1.5px solid var(--line2);background:var(--paper2);border-radius:12px;padding:9px 6px;font-size:16px;cursor:pointer;text-align:center;line-height:1.35;min-height:44px}
-.opt .hj,.opt .m{display:block;font-size:19px}
+.opt .hj{display:block;font-size:27px;line-height:1.25}
+.opt .m{display:block;font-size:11px}
 .opt .m{font-size:11px;color:var(--ink2)}
 .opt.on{border-color:var(--indigo);background:color-mix(in srgb,var(--indigo) 12%,var(--paper2));font-weight:700}
 .opt.right{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--paper2))}
@@ -164,7 +165,7 @@ nav#tabs button.on i{transform:translateY(-1px)}
 /* ---------- 필기 캔버스 ---------- */
 .pad{position:relative;width:100%;aspect-ratio:1/1;background:var(--paper2);border:1.5px solid var(--line2);border-radius:14px;overflow:hidden;touch-action:none}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.pad .ans{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;font-family:Hahmlet,serif;color:color-mix(in srgb,var(--indigo) 46%,transparent);pointer-events:none;user-select:none;transition:opacity .18s;opacity:0;line-height:1}
+.pad .ans{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;font-family:var(--hjfont);color:color-mix(in srgb,var(--indigo) 46%,transparent);pointer-events:none;user-select:none;transition:opacity .18s;opacity:0;line-height:1}
 .pad .ans.show{opacity:1}
 .pad.guide .ans{opacity:.42;color:color-mix(in srgb,var(--indigo) 72%,transparent)}
 .padlab{font-size:11px;color:var(--ink2);display:flex;justify-content:space-between;margin:6px 2px 0}
@@ -189,13 +190,13 @@ body.cardview .stats{display:none}
   .grinum{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));max-width:680px}
 }
 .gcell{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 2px 7px;text-align:center;cursor:pointer}
-.gcell .ch{font-family:Hahmlet,serif;font-size:30px;line-height:1.15}
+.gcell .ch{font-family:var(--hjfont);font-size:34px;line-height:1.15}
 .gcell .md{font-size:9.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcell.o{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
 .gcell.x{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}
 .gcell .dot{position:absolute;top:4px;right:5px;font-size:10px}
 .cardTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.bigchar{font-family:Hahmlet,serif;font-size:66px;line-height:1;letter-spacing:2px}
+.bigchar{font-family:var(--hjfont);font-size:86px;line-height:1;letter-spacing:2px}
 .cardTop .lead{display:flex;align-items:center;gap:12px;min-width:0}
 .cardTop .leadinfo{min-width:0}
 .hunum{font-size:15px;margin-top:6px}
@@ -365,7 +366,7 @@ body.cardview .stats{display:none}
 .qcodex{font-family:Hahmlet,serif;font-size:14px;color:var(--seal);border-left:3px solid var(--seal);padding-left:9px;margin:12px 2px 0;line-height:1.6}
 .todaychars{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .todaychars .tc{border:1px solid var(--line2);background:var(--paper2);border-radius:8px;padding:3px 6px;font-size:10.5px;color:var(--ink2);text-align:center;min-width:44px}
-.todaychars .tc b{display:block;font-family:Hahmlet,serif;font-size:16px;color:var(--ink);line-height:1.15}
+.todaychars .tc b{display:block;font-family:var(--hjfont);font-size:20px;color:var(--ink);line-height:1.15}
 
 /* ---- 보상 / 엔딩 연출 ---- */
 .reward{text-align:center}
@@ -620,7 +621,7 @@ nav#tabs button i{font-size:19px}
 .wstepbar b{color:var(--seal);font-weight:800;font-size:12px}
 .wstepbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wlead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.wbig{font-size:54px;line-height:1;color:var(--seal);font-family:Hahmlet,serif}
+.wbig{font-size:70px;line-height:1;color:var(--seal);font-family:var(--hjfont)}
 .wtxt{flex:1;min-width:0}
 .wtxt b{display:block;font-size:16px;letter-spacing:-.2px}
 .wtxt span{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
@@ -706,6 +707,68 @@ nav#tabs button i{font-size:19px}
 .vidnote{display:flex;align-items:center;gap:6px;justify-content:center;font-size:11px;color:var(--ink2);margin-top:6px}
 
 </style>
+<style>
+/* ================= 한자 정자(명조) 글꼴 ================= */
+/* 한국어문회 시험지와 같은 한국식 정자 명조 — Noto Serif CJK KR 부분집합(407자, 76KB) */
+@font-face{
+  font-family:'HJSerif';
+  src:url('assets/hj-serif.woff') format('woff');
+  font-weight:400;
+  font-style:normal;
+  font-display:block;
+}
+:root{ --hjfont:'HJSerif',Hahmlet,'AppleMyungjo','Apple SD Gothic Neo',Batang,'바탕','Noto Serif KR','NanumMyeongjo',Myungjo,serif; }
+
+/* ================= 한자 전체 · 6급 배정한자 300자 ================= */
+.hall-top{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px 11px;box-shadow:var(--shadow)}
+.hall-ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hall-ttl b{font-family:Hahmlet,serif;font-size:19px;letter-spacing:-.4px;line-height:1.2}
+.hall-ttl b small{font-family:Pretendard,sans-serif;font-size:11px;color:var(--ink2);font-weight:600;letter-spacing:0;margin-left:5px;vertical-align:2px}
+.hall-cnt{font-size:11px;color:var(--ink2);white-space:nowrap;flex:0 0 auto}
+.hall-cnt b{color:var(--indigo);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.hall-filters{display:flex;gap:6px;margin-top:9px}
+.hall-filters .chip{flex:1;text-align:center;padding:7px 4px;font-size:12.5px;letter-spacing:-.3px}
+.hall-search{position:relative;margin-top:8px}
+.hall-search input{width:100%;padding:10px 34px 10px 31px;border-radius:11px;border:1.5px solid var(--line2);background:var(--paper2);color:var(--ink);font-size:14px;font-family:inherit;letter-spacing:-.2px}
+.hall-search input::placeholder{color:var(--ink2);opacity:.75}
+.hall-search input:focus{outline:none;border-color:var(--indigo)}
+.hall-search .ic{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6;pointer-events:none}
+.hall-search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink2);font-size:11px;line-height:1;cursor:pointer;display:none;padding:0}
+.hall-search.hasq .clr{display:block}
+.hallgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px;margin-top:10px}
+@media (min-width:700px){ .hallgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px} }
+.hc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 3px 7px;text-align:center;cursor:pointer;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.03);font-family:inherit;color:inherit}
+.hc:active{transform:translateY(1px)}
+.hc .ch{display:block;font-family:var(--hjfont);font-size:41px;line-height:1.1;color:var(--ink);letter-spacing:0}
+.hc .hy{display:block;font-size:10.5px;color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.hc .hy i{font-style:normal;color:var(--ink);font-weight:700}
+.hc .wd{display:block;font-size:10px;color:var(--gold);margin-top:1px;height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.hc .wb{position:absolute;top:3px;right:3px;font-size:8px;font-weight:800;line-height:13px;padding:0 4px;border-radius:99px;
+  color:var(--seal);border:1px solid color-mix(in srgb,var(--seal) 38%,var(--line2));background:color-mix(in srgb,var(--seal) 7%,var(--paper2));letter-spacing:-.02em}
+.hc .ok{position:absolute;top:4px;left:5px;font-size:9px;line-height:1;color:var(--teal);font-weight:900}
+.hc.write{border-color:color-mix(in srgb,var(--seal) 24%,var(--line))}
+.hc.learned{background:color-mix(in srgb,var(--teal) 7%,var(--card));border-color:color-mix(in srgb,var(--teal) 34%,var(--line))}
+/* --- 한자 상세 시트 --- */
+.hdtl{text-align:center;padding:4px 2px 2px}
+.hdtl .big{font-family:var(--hjfont);font-size:104px;line-height:1;color:var(--ink)}
+.hdtl .hun{font-size:17px;margin-top:8px;letter-spacing:-.3px}
+.hdtl .hun b{color:var(--seal);font-weight:800;margin-left:3px}
+.hdtl .tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.hdtl .tags span{font-size:11px;border:1px solid var(--line2);border-radius:99px;padding:3px 9px;color:var(--ink2);background:var(--paper2)}
+.hdtl .tags span.w{color:var(--seal);border-color:color-mix(in srgb,var(--seal) 38%,var(--line2));font-weight:800}
+.hdtl .tags span.on{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 42%,var(--line2));font-weight:800}
+.hdtl .wbox{margin-top:14px;background:color-mix(in srgb,var(--gold) 11%,var(--paper2));border:1px dashed color-mix(in srgb,var(--gold) 52%,var(--line));border-radius:13px;padding:10px 12px;text-align:left}
+.hdtl .wbox span{display:block;font-size:10.5px;color:var(--ink2);letter-spacing:.02em}
+.hdtl .wbox b{display:block;font-size:18px;margin-top:1px;letter-spacing:-.2px}
+.hdtl .wbox b .hj{font-family:var(--hjfont)}
+.hdtl .parts{margin-top:12px;font-size:12px;color:var(--ink2)}
+.hdtl .parts b{font-family:var(--hjfont);font-size:19px;color:var(--ink);font-weight:400;margin-left:3px;letter-spacing:2px}
+@media (max-width:359px){
+  nav#tabs button{font-size:10px;letter-spacing:-.3px;padding-left:0;padding-right:0}
+  nav#tabs button i{font-size:17px}
+  .hc .ch{font-size:28px}
+}
+</style>
 </head>
 <header>
   <div class="head-in v2">
@@ -788,12 +851,36 @@ nav#tabs button i{font-size:19px}
 <section class="tab" id="tab-codex">
   <div class="wrap" id="codexBody"></div>
 </section>
+<!-- ============ 한자 전체 ============ -->
+<section class="tab" id="tab-all">
+  <div class="wrap">
+    <div class="hall-top">
+      <div class="hall-ttl">
+        <b>6급 배정한자<small>한국어문회 기준</small></b>
+        <span class="hall-cnt"><b id="hallShown">300</b>자 보임</span>
+      </div>
+      <div class="hall-filters" id="hallFilters">
+        <button type="button" class="chip on" data-af="all">전체 300자</button>
+        <button type="button" class="chip" data-af="write">쓰기 필수 150자</button>
+      </div>
+      <div class="hall-search" id="hallSearch">
+        <span class="ic" aria-hidden="true">🔍</span>
+        <input id="hallQ" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="한자·훈음·낱말 찾기 (예: 家, 집, 가정)" aria-label="한자 검색">
+        <button class="clr" id="hallClear" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+    <div class="hallgrid" id="hallGrid"></div>
+    <p class="emptylab" id="hallEmpty" style="display:none">찾는 한자가 없어요. 다른 글자로 찾아보세요.</p>
+    <p class="note" style="margin:12px 2px 0">6급 배정한자 <b>300자</b> 전체예요. 그중 시험에 손으로 써야 하는 <b>150자</b>에는 <span style="color:var(--seal);font-weight:800">쓰기</span> 표시가 붙어 있어요. 글자를 누르면 부수·획수까지 볼 수 있습니다.</p>
+  </div>
+</section>
 </main>
 
 <nav id="tabs">
   <button data-tab="course" class="on"><i>🗺️</i>한자 코스</button>
   <button data-tab="exam"><i>📝</i>실전 90문항</button>
   <button data-tab="codex"><i>🏯</i>도감 · 엔딩</button>
+  <button data-tab="all"><i>📖</i>한자 전체</button>
 </nav>
 
 <div id="toastHost"></div>
@@ -1175,11 +1262,11 @@ function renderQuestion(){
     // 반의어·동의어·동음이의어·완성형·뜻풀이
     let head = '';
     if(q.type==='완성형'){
-      head = `<p class="prompt"><span class="hj" style="font-size:1.4em">${esc(q.head)}</span><br><span class="muted">${esc(q.def||'')}</span></p>`;
+      head = `<p class="prompt"><span class="hj" style="font-size:1.8em">${esc(q.head)}</span><br><span class="muted">${esc(q.def||'')}</span></p>`;
     } else if(q.type==='뜻풀이'){
       head = `<p class="prompt">${esc(q.head)}</p>`;
     } else {
-      head = `<p class="prompt"><span class="hj" style="font-size:1.6em">${esc(q.head)}</span></p>`;
+      head = `<p class="prompt"><span class="hj" style="font-size:2em">${esc(q.head)}</span></p>`;
     }
     inner += head + optButtons(q);
   }
@@ -1362,9 +1449,12 @@ function submitExam(auto){
 
 function answerLabel(q){
   if(q.type==='필순') return '제'+['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬'].indexOf(q.answer)+1+'번째 획';
-  if(q.type==='한자쓰기') return '<span class="hj">'+esc(q.answer)+'</span>';
-  if(q.type==='훈음') return '<span class="hj">'+esc(q.hanja||'')+'</span> '+esc(q.answer);
-  if(q.options && q.options.length) return q.answer+' '+esc(((q.options.find(o=>o.mark===q.answer)||{}).text||''));
+  if(q.type==='한자쓰기') return '<span class="hj" style="font-size:1.5em">'+esc(q.answer)+'</span>';
+  if(q.type==='훈음') return '<span class="hj" style="font-size:1.5em">'+esc(q.hanja||'')+'</span> '+esc(q.answer);
+  if(q.options && q.options.length){
+    const txt = ((q.options.find(o=>o.mark===q.answer)||{}).text||'');
+    return q.answer+' '+(isHan(txt.charAt(0)) ? '<span class="hj" style="font-size:1.5em">'+esc(txt)+'</span>' : esc(txt));
+  }
   return esc(q.answer);
 }
 
@@ -2422,6 +2512,86 @@ function openEnding(){
   if(btn) btn.addEventListener('click', start);
 }
 /* ========================================================================
+   한자 전체 · 6급 배정한자 300자
+   ======================================================================== */
+const HALL = DATA.hanja.map(x => ({
+  x: x,
+  key: [x.h, x.hun || '', x.eum || '', x.word || ''].join('').toLowerCase()
+}));
+let hallFilter = 'all';
+let hallBuilt = false;
+function renderAll(){
+  const grid = document.getElementById('hallGrid'); if(!grid) return;
+  const qEl = document.getElementById('hallQ');
+  const q = (qEl ? qEl.value : '').replace(/\s+/g,'').toLowerCase();
+  const list = HALL.filter(r => (hallFilter === 'all' || !!r.x.w) && (!q || r.key.indexOf(q) > -1));
+  let html = '';
+  for(const r of list){
+    const x = r.x;
+    const learned = !!x.w && LS.get(WKEY(x.h)) === 'o';
+    html += `<button type="button" class="hc${x.w?' write':''}${learned?' learned':''}" data-h="${esc(x.h)}">`
+      + (learned ? '<span class="ok" aria-hidden="true">✓</span>' : '')
+      + (x.w ? '<span class="wb">쓰기</span>' : '')
+      + `<span class="ch">${esc(x.h)}</span>`
+      + `<span class="hy">${esc(stripBr(x.hun||''))} <i>${esc(x.eum||'')}</i></span>`
+      + `<span class="wd">${esc(x.word||'')}</span>`
+      + `</button>`;
+  }
+  grid.innerHTML = html;
+  const empty = document.getElementById('hallEmpty');
+  if(empty) empty.style.display = list.length ? 'none' : '';
+  const shown = document.getElementById('hallShown');
+  if(shown) shown.textContent = list.length;
+  hallBuilt = true;
+}
+function openHallSheet(h){
+  const x = DATA.hanja.find(v => v.h === h); if(!x) return;
+  const learned = !!x.w && LS.get(WKEY(x.h)) === 'o';
+  openModal(`<div class="hdtl">
+    <div class="big">${esc(x.h)}</div>
+    <div class="hun">${esc(stripBr(x.hun||''))} <b>${esc(x.eum||'')}</b></div>
+    <div class="tags">
+      <span>${esc(x.lv||'6급')}</span>
+      ${x.bu ? `<span>부수 ${esc(x.bu)}</span>` : ''}
+      ${x.st ? `<span>${x.st}획</span>` : ''}
+      ${x.w ? '<span class="w">쓰기 필수</span>' : '<span>읽기만</span>'}
+      ${learned ? '<span class="on">쓰기 통과</span>' : ''}
+    </div>
+    ${x.word ? `<div class="wbox"><span>대표 낱말</span><b>${esc(x.word)}</b></div>` : ''}
+    ${(x.parts && x.parts.length) ? `<div class="parts">글자 구성<b>${x.parts.map(p => esc(p)).join(' ')}</b></div>` : ''}
+    <button type="button" class="btn primary" data-close="1" style="width:100%;margin-top:16px">닫기</button>
+  </div>`);
+}
+function initHall(){
+  const box = document.getElementById('hallFilters');
+  if(box) box.addEventListener('click', e => {
+    const b = e.target.closest('[data-af]'); if(!b) return;
+    hallFilter = b.dataset.af;
+    box.querySelectorAll('[data-af]').forEach(x => x.classList.toggle('on', x === b));
+    renderAll();
+  });
+  const q = document.getElementById('hallQ');
+  const wrap = document.getElementById('hallSearch');
+  let t = null;
+  if(q){
+    q.addEventListener('input', () => {
+      if(wrap) wrap.classList.toggle('hasq', !!q.value);
+      clearTimeout(t); t = setTimeout(renderAll, 120);
+    });
+    q.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); renderAll(); q.blur(); } });
+  }
+  const clr = document.getElementById('hallClear');
+  if(clr) clr.addEventListener('click', () => {
+    if(!q) return;
+    q.value = ''; if(wrap) wrap.classList.remove('hasq'); renderAll(); q.focus();
+  });
+  const grid = document.getElementById('hallGrid');
+  if(grid) grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-h]'); if(b) openHallSheet(b.dataset.h);
+  });
+}
+
+/* ========================================================================
    탭 전환 · 시작
    ======================================================================== */
 function showSection(id){
@@ -2472,6 +2642,7 @@ document.querySelectorAll('#tabs button').forEach(b => {
     if(tab === 'course') renderCourseHome();
     if(tab === 'exam'){ setExamMode('full'); renderRounds(); renderTypes(); }
     if(tab === 'codex') renderCodex();
+    if(tab === 'all') renderAll();
   });
 });
 function renderPlanHome(){ renderCourseHome(); }
@@ -2482,6 +2653,7 @@ renderCourseHome();
 refreshHeader();
 renderTypes();
 renderRounds();
+initHall();
 bgmInit();
 
 </script>
