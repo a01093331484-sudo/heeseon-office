@@ -768,6 +768,73 @@ nav#tabs button i{font-size:19px}
   nav#tabs button i{font-size:17px}
   .hc .ch{font-size:28px}
 }
+
+/* ================= 일차 시작 전 · 오늘의 한자 미리보기 ================= */
+.dprev{max-width:560px;margin:0 auto}
+.dp-hero{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(155deg,#2a2118,#171310 70%,#100d0a);color:#f6efdd;
+  padding:16px 15px 15px;box-shadow:0 12px 28px rgba(50,32,14,.24),inset 0 0 0 1px rgba(255,236,190,.1)}
+.dp-kicker{font-size:10.5px;letter-spacing:.14em;color:#f1dfb4;font-weight:800}
+.dp-hero h2{font-family:Hahmlet,serif;font-size:23px;margin:5px 0 4px;color:#fff8e6;letter-spacing:-.4px;line-height:1.2}
+.dp-hero p{font-size:12px;color:#cbbda3;margin:0;line-height:1.55}
+.dp-hero p b{color:#f4d78b;font-weight:700}
+.dp-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 2px 7px}
+.dp-sec-h b{font-family:Hahmlet,serif;font-size:15.5px;letter-spacing:-.3px}
+.dp-sec-h span{font-size:10.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dp-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:7px}
+.dp-word{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 5px 7px;text-align:center;box-shadow:var(--shadow)}
+.dp-word b{display:block;font-family:var(--hjfont);font-size:31px;line-height:1.15;color:var(--ink);letter-spacing:0}
+.dp-word span{display:block;font-size:11px;color:var(--ink2);margin-top:2px;letter-spacing:-.2px}
+.dp-chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
+.dp-char{background:color-mix(in srgb,var(--seal) 5%,var(--card));border:1.5px solid color-mix(in srgb,var(--seal) 26%,var(--line));border-radius:13px;
+  padding:8px 4px 7px;text-align:center;box-shadow:var(--shadow)}
+.dp-char b{display:block;font-family:var(--hjfont);font-size:44px;line-height:1.1;color:var(--ink)}
+.dp-char span{display:block;font-size:11px;color:var(--ink);margin-top:1px;font-weight:600;letter-spacing:-.2px}
+.dp-char em{display:block;font-style:normal;font-size:10px;color:var(--gold);margin-top:1px;letter-spacing:-.2px}
+.dp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.dp-cell{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 2px 5px;text-align:center}
+.dp-cell b{display:block;font-family:var(--hjfont);font-size:27px;line-height:1.15;color:var(--ink)}
+.dp-cell span{display:block;font-size:9.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.dp-start{width:100%;margin-top:18px;padding:15px 12px;font-size:16.5px;border-radius:14px;font-weight:800;letter-spacing:-.3px}
+.dp-skip{width:100%;margin-top:8px;padding:13px 12px;border-radius:13px;font-size:14px}
+.dp-foot{text-align:center;font-size:11px;color:var(--ink2);margin-top:10px;line-height:1.5}
+
+/* ================= 문제 화면 · 💡 힌트 ================= */
+.hintrow{display:flex;gap:8px;align-items:flex-start;margin-top:9px;flex-wrap:wrap}
+.hintbtn{border-color:color-mix(in srgb,var(--gold) 48%,var(--line2));color:var(--gold);font-weight:800;background:color-mix(in srgb,var(--gold) 7%,var(--card))}
+.hintspan{font-size:11.5px;color:var(--ink2);line-height:1.65;flex:1;min-width:140px;display:none}
+.hintspan.on{display:block}
+.hintspan b{color:var(--ink);font-weight:800;font-family:var(--hjfont);font-size:15px}
+
+/* ================= 삼국 이야기 카드 ================= */
+.face.front .nm em{display:block;font-style:normal;font-size:10.5px;color:#ffe1a1;margin-top:2px;font-weight:700;letter-spacing:-.2px}
+.ssr-rank{position:absolute;top:8px;right:8px;z-index:2;font-size:9.5px;font-weight:800;letter-spacing:.02em;
+  background:rgba(18,12,7,.74);border:1px solid rgba(255,214,130,.5);color:#ffe1a1;border-radius:99px;padding:2px 7px}
+.ssr-event{font-family:Hahmlet,serif;font-size:18px;color:#fff3d8;margin:9px 0 0;letter-spacing:-.3px;line-height:1.25}
+.ssr-story{font-size:12px;line-height:1.7;color:#ddcfb4;margin:7px 3px 0}
+.ssr-saja{font-size:11px;color:#ffd97e;margin:8px 3px 0;line-height:1.5}
+.ssr-saja b{font-family:var(--hjfont);font-size:13px;letter-spacing:1px;color:#ffe9b8;font-weight:400}
+@media (max-height:740px){
+  .ssr{align-items:flex-start;overflow-y:auto}
+  .flip{width:min(50vw,168px)}
+  .ssr-event{font-size:15px;margin-top:6px}
+  .ssr-story{font-size:11px;line-height:1.55}
+}
+
+/* ================= 도감 · 45장 이야기 ================= */
+.hist-sum{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 9px}
+.hist-sum span{font-size:10.5px;border:1px solid var(--line2);border-radius:99px;padding:3px 8px;color:var(--ink2);background:var(--paper2)}
+.hist-sum span b{color:var(--ink);font-weight:800}
+.hist-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:520px}
+.hcell{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 2px 4px;text-align:center;cursor:pointer;overflow:hidden}
+.hcell .d{display:block;font-size:9px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.1}
+.hcell .ic{display:block;font-family:var(--hjfont);font-size:21px;line-height:1.15;color:var(--ink)}
+.hcell .tt{display:block;font-size:8px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px;line-height:1.2}
+.hcell.on{border-color:color-mix(in srgb,var(--seal) 34%,var(--line));background:color-mix(in srgb,var(--seal) 6%,var(--card))}
+.hcell.on .d{color:var(--seal);font-weight:800}
+.hcell.locked{opacity:.5}
+.hcell.locked .ic{color:var(--line2);font-family:inherit;font-size:15px}
+.hcell.today{box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent)}
+.hcell .st{position:absolute;top:2px;right:3px;font-size:7px;color:var(--gold);font-weight:900}
 </style>
 </head>
 <header>
@@ -794,6 +861,7 @@ nav#tabs button i{font-size:19px}
 <!-- ============ 실전 90문항 ============ -->
 <section class="tab" id="tab-exam">
   <div class="wrap">
+    <div id="dayPreview" style="display:none"></div>
     <div id="examPicker">
       <div id="examModeTog" class="segtog">
         <button data-mode="full" class="on">실전 90문항</button>
@@ -907,7 +975,7 @@ const BKEY = r => 'hj6:best:'+r;
 const HAN = /[\u4e00-\u9fff\u3400-\u4dbf]/;
 const isHan = c => HAN.test(c);
 const QTYPE_ORDER = ['독음','훈음','한자쓰기','반의어','완성형','동의어','동음이의어','뜻풀이','필순'];
-const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => (s==null?'':String(s)).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function hlHanja(s){
   return esc(s).replace(/[\u4e00-\u9fff]+/g, m => '<span class="hj">'+m+'</span>');
 }
@@ -1270,7 +1338,13 @@ function renderQuestion(){
     }
     inner += head + optButtons(q);
   }
+  const hintHTML = questionHintHTML(q);
+  if(hintHTML){
+    inner += `<div class="hintrow"><button type="button" class="btn sm hintbtn" id="hanHint">💡 힌트</button><span class="hintspan" id="hanHintTxt">${hintHTML}</span></div>`;
+  }
   card.innerHTML = inner;
+  const hb = document.getElementById('hanHint'), ht = document.getElementById('hanHintTxt');
+  if(hb && ht) hb.addEventListener('click', () => { ht.classList.toggle('on'); });
 
   const ansText = document.getElementById('ansText');
   if(ansText) ansText.addEventListener('input', e => { ex.ans[q.no] = e.target.value; renderQnav(); });
@@ -1680,7 +1754,7 @@ const STORY_FACE = {1:'50% 0%',2:'50% 10%',3:'50% 10%',4:'50% 4%',5:'50% 4%',6:'
 const REWARDS = {3:'jinchunchu', 7:'yeon', 11:'uija', 15:'yushin'};
 const CODEX = [
   {id:'jinchunchu', name:'김춘추', title:'신라의 지략가 · 태종 무열왕', shortT:'신라의 지략가', day:3,
-   img:'story-jinchunchu.jpg', sd:'sd-jinchunchu.jpg', hint:'3일차에 만나는 인물',
+   img:'story-jinchunchu.jpg', sd:'sd-jinchunchu.jpg', hint:'1일차에 만나는 인물',
    quote:'적을 이기는 것보다, 이웃을 내 편으로 만드는 것이 먼저요.',
    bio:'당으로 건너가 외교로 군사를 빌려 온 신라의 왕. 한 글자를 익힐 때마다 성 하나를 얻는 셈이라 했습니다.',
    right:['과연 명장이로구나!','이 기세로 진격하자!','탁월한 지략이오!','그대와 함께라면 삼국을 통일하겠소.','한 획 한 획이 성벽이 되는구나.'],
@@ -1688,7 +1762,7 @@ const CODEX = [
    ask:'아직 답을 쓰지 않았소. 천천히 적어 보시오.',
    stamp:'오늘의 성을 함락했구려! 승리 도장을 받으시오.'},
   {id:'yeon', name:'연개소문', title:'고구려를 지킨 최강의 장군', shortT:'고구려의 최강 장군', day:7,
-   img:'story-yeon.jpg', sd:'sd-yeon.jpg', hint:'7일차에 만나는 인물',
+   img:'story-yeon.jpg', sd:'sd-yeon.jpg', hint:'3일차에 만나는 인물',
    quote:'내 칼을 피하려거든, 한 획도 틀리지 마라.',
    bio:'당의 대군도 함부로 넘보지 못한 고구려의 벽. 그의 벽을 넘어야 삼국통일이 보입니다.',
    right:['흥, 제법이군! 그 정도면 나와 겨룰 만하다.','그 눈빛, 마음에 들었다.','칼날이 아직 무뎌지지 않았군.','좋다. 그 기세로 성문을 두드려라!'],
@@ -1696,7 +1770,7 @@ const CODEX = [
    ask:'빈칼로 어찌 성을 치겠나. 답부터 적어라.',
    stamp:'오늘 하루는 내가 인정하지. 승리 도장을 가져가라.'},
   {id:'uija', name:'의자왕', title:'백제의 마지막 왕', shortT:'백제의 마지막 왕', day:11,
-   img:'story-uija.jpg', sd:'sd-uija.jpg', hint:'11일차에 만나는 인물',
+   img:'story-uija.jpg', sd:'sd-uija.jpg', hint:'12일차에 만나는 인물',
    quote:'왕관은 가벼워 보여도, 쓰는 자의 어깨는 무겁다.',
    bio:'삼천 궁녀의 노래로 기억되지만, 마지막에는 왕관을 내려놓고 성을 비운 왕. 사비성의 달이 그를 기억합니다.',
    right:['오호, 제법이군. 내 보물 창고에 넣고 싶을 만하구나.','훌륭하군. 그 재주, 왕도 탐내겠어.','이 정도라니, 백제의 장수도 울겠구나.'],
@@ -1704,7 +1778,7 @@ const CODEX = [
    ask:'내 앞에서 빈손이라니. 먼저 답을 적으려무나.',
    stamp:'오늘은 네가 이겼다. 승리 도장을 받으려무나.'},
   {id:'yushin', name:'김유신', title:'삼국통일의 대장군', shortT:'삼국통일의 대장군', day:15,
-   img:'story-yushin.jpg', sd:'sd-yushin.jpg', hint:'15일차에 만나는 인물',
+   img:'story-yushin.jpg', sd:'sd-yushin.jpg', hint:'14일차에 만나는 인물',
    quote:'천 년이 지나도, 이 검은 신라를 지킨다.',
    bio:'황산벌과 평양성, 마지막 전장까지 앞장선 신라의 대장군. 45일차를 모두 지나면 그와 함께 통일의 문 앞에 섭니다.',
    right:['과연 명장이로구나!','이 기세로 진격하자!','탁월한 지략이오!','좋다, 그 창끝처럼 곧구나!','이 기세면 평양성도 무너지겠다!'],
@@ -1922,7 +1996,7 @@ function openDaySheet(g){
       ${rec ? `<span class="badge pass">완료 ${rec.s}/${rec.t}</span>` : ''}
     </div>
     <p class="storyp">${esc(st.long)}</p>
-    ${rw && !hasPlanStamp(who,rw.day) ? `<p class="note" style="margin-top:8px">🎖 이 일차를 마치면 <b>${esc(rw.name)}</b> 카드가 해금돼요.</p>` : ''}
+    ${rec ? '' : `<p class="note" style="margin-top:8px">🎴 이 일차를 마치면 <b>「${esc(histOf(g).t)}」</b> 카드가 열려요.${histFirstDay(histOf(g).who)===g ? ` <b>${esc(codex(histOf(g).who).name)}</b> 장군도 이날 도감에 깨어납니다.` : ''}</p>`}
     <button class="btn primary" id="dayStart" style="width:100%;margin-top:14px">${rec?'이 일차 다시 풀기':'이 일차 시작하기'} · ${s.count+wc}문제</button>`);
   document.getElementById('dayStart').addEventListener('click', () => { closeModal(); startDayMission(g); });
 }
@@ -1931,6 +2005,9 @@ function openDaySheet(g){
    하루 미션 풀이 → 쓰기 → 완료
    ======================================================================== */
 function startDayMission(g){
+  showDayPreview(g);
+}
+function enterDayMission(g){
   const who = state.who;
   const qs = buildDayRun(g, who);
   const s = sessionOf(g), wc = dayWrite(g).length;
@@ -2024,7 +2101,6 @@ function renderWriteStep(){
     ex.wMark[x.h] = v;
     ex.wIdx++;
     if(ex.wIdx >= list.length){
-      if(willUnlockOnFinish(ex.g, ex.who)){ playFanfare(); }
       finishDay();
     } else {
       renderWriteStep();
@@ -2035,10 +2111,7 @@ function renderWriteStep(){
 }
 
 function willUnlockOnFinish(g, who){
-  if(g === 45) return false;
-  const sd = storyDayOf(g), rid = REWARDS[sd];
-  if(!rid) return false;
-  return !hasPlanStamp(who, sd);
+  return !planRec(who, g);
 }
 
 function finishDay(){
@@ -2058,9 +2131,8 @@ function finishDay(){
   renderDayResult();
   refreshHeader();
   state.exam = null;
-  const sd = storyDayOf(g), rid = REWARDS[sd];
   if(g === 45){ setTimeout(openEnding, 650); }
-  else if(firstStamp && rid){ setTimeout(() => showUnlock(codex(rid), g), 480); }
+  else if(!prev){ setTimeout(() => showUnlock(g), 480); }
 }
 
 function renderDayResult(){
@@ -2106,6 +2178,7 @@ function renderDayResult(){
     <button class="btn" id="againDay" style="flex:1">이 일차 다시</button>
   </div>
   <button class="btn ghost" id="backCourse" style="width:100%;margin-top:8px">한자 코스로</button>
+  <button class="btn" id="cardBtn" style="width:100%;margin-top:8px">🎴 ${r.g}일차 삼국 이야기 카드</button>
   ${r.wrongQs.length ? `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">틀린 문제 정답 보기 (${r.wrongQs.length}문항)</summary>
     <div class="card" style="margin-top:8px">${r.wrongQs.map(q => `
       <div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px">
@@ -2116,6 +2189,8 @@ function renderDayResult(){
   <p class="note" style="margin-top:12px">틀린 문제는 다음 일차 <b>오답 복습</b>으로 먼저 나와요. 쓰기는 글자마다 ⭕/❌로 남겨요.</p>`;
   if(nx) document.getElementById('nextDay').addEventListener('click', () => startDayMission(nx));
   document.getElementById('againDay').addEventListener('click', () => startDayMission(r.g));
+  const cb = document.getElementById('cardBtn');
+  if(cb) cb.addEventListener('click', () => showUnlock(r.g));
   document.getElementById('backCourse').addEventListener('click', () => {
     resetSolve(); showSection('course'); renderCourseHome(); window.scrollTo({top:0});
   });
@@ -2285,8 +2360,10 @@ function playFanfare(){
     if(p && p.catch) p.catch(() => { synthFanfare(); setTimeout(() => bgmUnduck('fanfare'), 2600); });
   }catch(e){ synthFanfare(); setTimeout(() => bgmUnduck('fanfare'), 2600); }
 }
-function showUnlock(c, g){
-  unlockAudio();
+function showUnlock(g){
+  const hist = histOf(g), c = codex(hist.who), rk = rankName(g);
+  const sj = SAJA[(g-1) % SAJA.length];
+  unlockAudio(); playFanfare();
   const host = document.getElementById('modalHost');
   host.classList.add('on','ssr-on');
   document.body.style.overflow = 'hidden';
@@ -2300,14 +2377,15 @@ function showUnlock(c, g){
     <div class="ssr-rays"></div><div class="ssr-rays b"></div><div class="ssr-glow"></div>
     ${sparks}
     <div class="ssr-in">
-      <div class="ssr-tag">장군 해금 · ${g}일차</div>
+      <div class="ssr-tag">오늘의 삼국 이야기 · ${g}일차</div>
       <div class="flip" id="ssrFlip"><div class="flipin">
         <div class="face back"><div class="seal">統</div></div>
-        <div class="face front"><img src="assets/${c.img}" alt="${esc(c.name)}">
-          <div class="veil"></div><div class="nm"><b>${esc(c.name)}</b><span>${esc(c.title)}</span></div></div>
+        <div class="face front"><span class="ssr-rank">${rankOf(g)}성</span><img src="assets/${c.img}" alt="${esc(c.name)}">
+          <div class="veil"></div><div class="nm"><b>${esc(c.name)}</b><span>${esc(rk)}</span><em>${esc(hist.d)}</em></div></div>
       </div></div>
-      <div class="ssr-name" id="ssrName">${esc(c.name)}</div>
-      <p class="ssr-quote" id="ssrQuote">“${esc(c.quote)}”</p>
+      <div class="ssr-event" id="ssrName">${esc(hist.t)}</div>
+      <p class="ssr-story" id="ssrStory">${esc(hist.s)}</p>
+      <p class="ssr-saja" id="ssrQuote"><b>${esc(sj[0])}</b> ${esc(sj[1])}</p>
       <div class="ssr-btns" id="ssrBtns">
         <button class="btn primary" id="ssrGo">도감에서 보기</button>
         <button class="btn" id="ssrStay">계속하기</button>
@@ -2318,7 +2396,7 @@ function showUnlock(c, g){
   setTimeout(() => { const f = document.getElementById('ssrFlip'); if(f) f.classList.add('open'); }, 620);
   setTimeout(() => { const f = document.getElementById('ssrFlash'); if(f) f.classList.add('on'); }, 1060);
   setTimeout(() => {
-    ['ssrName','ssrQuote','ssrBtns'].forEach(id => { const el = document.getElementById(id); if(el) el.classList.add('on'); });
+    ['ssrName','ssrStory','ssrQuote','ssrBtns'].forEach(id => { const el = document.getElementById(id); if(el) el.classList.add('on'); });
   }, 1320);
   const close = () => { closeModal(); renderCourseHome(); };
   document.getElementById('ssrStay').addEventListener('click', close);
@@ -2380,15 +2458,32 @@ function renderCodex(){
   const body = document.getElementById('codexBody'); if(!body) return;
   const who = state.who, total = planDoneN(who);
   const pf = PROFILES.find(p => p.id===who) || PROFILES[0];
-  const cards = CODEX.map(c => {
-    const un = hasPlanStamp(who, c.day);
-    return `<div class="cx ${un?'':'locked'}" data-cx="${c.id}" role="button" tabindex="0">
-      <img src="assets/${c.img}" alt="${esc(c.name)}">
+  const nextG = planNext(who) || 45;
+  const done = HIST.filter((h, i) => !!planRec(who, i+1)).length;
+  const cards = CODEX.map(cn => {
+    const n = histCount(who, cn.id), top = histTopRank(who, cn.id), first = histFirstDay(cn.id);
+    const un = n > 0;
+    return `<div class="cx ${un?'':'locked'}" data-cx="${cn.id}" role="button" tabindex="0">
+      <img src="assets/${cn.img}" alt="${esc(cn.name)}">
       <div class="veil"></div>
-      <span class="dayb">${c.day}일차</span>
-      ${un ? '' : `<div class="lk"><span class="ic">🔒</span>${c.day}일차 완주하면<br>해금</div>`}
-      <div class="txt"><b>${un?esc(c.name):'???'}</b><span>${un?esc(c.title):esc(c.hint)}</span></div>
+      <span class="dayb">${first}일차부터</span>
+      ${un ? `<span class="dayb" style="left:auto;right:7px;background:var(--seal);color:#fff">${top}성</span>` : ''}
+      ${un ? '' : `<div class="lk"><span class="ic">🔒</span>${first}일차를 마치면<br>해금</div>`}
+      <div class="txt"><b>${un?esc(cn.name):'???'}</b><span>${un ? esc(cn.shortT)+' · '+n+'장 수집' : esc(cn.hint)}</span></div>
     </div>`;
+  }).join('');
+  const histCells = HIST.map((h, i) => {
+    const g = i+1, on = !!planRec(who, g);
+    return `<div class="hcell ${on?'on':'locked'}${g===nextG?' today':''}" data-hg="${g}" role="button" tabindex="0">
+      <span class="d">${g}일</span>
+      <span class="ic">${on ? esc(codex(h.who).name.charAt(0)) : '🔒'}</span>
+      <span class="tt">${on ? esc(h.t) : '???'}</span>
+      ${on ? `<span class="st">${rankOf(g)}★</span>` : ''}
+    </div>`;
+  }).join('');
+  const sums = CODEX.map(cn => {
+    const n = histCount(who, cn.id), top = histTopRank(who, cn.id);
+    return `<span><b>${esc(cn.name)}</b> ${n}장${top?' · 최고 '+top+'성':''}</span>`;
   }).join('');
   const stampGroups = PLAN_ROUNDS.map((r,ri) => {
     const cells = PLAN_SESSIONS.slice(ri*15, ri*15+15).map(s => {
@@ -2412,9 +2507,24 @@ function renderCodex(){
         </div>
       </div>
       <div class="hr"></div>
-      <p class="note">한 일차(기출 12 + 쓰기 3~4)를 끝내면 <b>승리 도장</b>이 찍혀요. 3·7·11·15일차를 마치면 장군이 도감에서 깨어나고, <b>45일차</b>를 마치면 삼국통일 엔딩 영상이 열립니다.</p>
+      <p class="note">한 일차(기출 12 + 쓰기 3~4)를 끝내면 <b>승리 도장</b>과 함께 <b>그날의 삼국 이야기 카드</b>가 열려요. 장군 카드는 그 장군이 처음 나오는 날(<b>김춘추 1일차 · 연개소문 3일차 · 의자왕 12일차 · 김유신 14일차</b>)에 도감에서 깨어나고, <b>45일차</b>를 마치면 삼국통일 엔딩 영상이 열립니다.</p>
     </div>
-    <p class="h">장군 도감 <span style="font-weight:400;letter-spacing:0">— 완주한 날의 장수가 깨어납니다</span></p>
+    <div class="card" style="margin-bottom:10px">
+      <div class="spread" style="align-items:flex-start">
+        <div>
+          <p class="h" style="margin:0">삼국 이야기 45장</p>
+          <b style="font-family:Hahmlet,serif;font-size:20px">${done}<span style="font-size:13px;color:var(--ink2);font-weight:600"> / 45장 모음</span></b>
+        </div>
+        <div style="text-align:right">
+          <div class="muted" style="font-size:11px">다음 카드</div>
+          <div style="font-size:13px;font-weight:800;color:var(--seal)">${nextG}일차</div>
+        </div>
+      </div>
+      <div class="hist-sum">${sums}</div>
+      <div class="hist-grid">${histCells}</div>
+      <p class="note" style="margin-top:10px">카드를 누르면 그날의 이야기를 다시 읽을 수 있어요. 이야기는 <b>642년 대야성</b>부터 <b>676년 삼국통일</b>까지 시대 순서로 이어집니다.</p>
+    </div>
+    <p class="h">장군 도감 <span style="font-weight:400;letter-spacing:0">— 이야기 카드로 만나는 네 장군</span></p>
     <div class="codex" id="codexGrid">${cards}</div>
     ${stampGroups}
     <p class="h" style="margin-top:18px">마지막 장면</p>
@@ -2429,14 +2539,18 @@ function renderCodex(){
     el.addEventListener('click', () => openCodexSheet(el.dataset.cx));
     el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCodexSheet(el.dataset.cx); } });
   });
+  body.querySelectorAll('[data-hg]').forEach(el => {
+    el.addEventListener('click', () => openHistSheet(+el.dataset.hg));
+    el.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openHistSheet(+el.dataset.hg); } });
+  });
   const end = body.querySelector('[data-end]');
   if(end) end.addEventListener('click', () => { if(planRec(state.who,45)) openEnding(); else openLockedSheet(); });
 }
 function openCodexSheet(id){
-  const c = codex(id), un = hasPlanStamp(state.who, c.day);
-  if(!un){
+  const c = codex(id), n = histCount(state.who, c.id), top = histTopRank(state.who, c.id), first = histFirstDay(c.id);
+  if(!n){
     openModal(`<div class="hero"><img src="assets/${c.img}" alt="잠긴 카드" style="filter:grayscale(1) brightness(.45) blur(3px);max-height:34vh"></div>
-      <p class="storyp" style="text-align:center;margin-top:16px"><b>${c.day}일차</b> 대장정을 완주하면<br>이 장수가 도감에서 깨어납니다.</p>
+      <p class="storyp" style="text-align:center;margin-top:16px"><b>${first}일차</b> 이야기 카드를 모으면<br>이 장수가 도감에서 깨어납니다.</p>
       <button class="btn primary" data-close="1" style="width:100%;margin-top:14px">알겠어요</button>`);
     return;
   }
@@ -2445,7 +2559,7 @@ function openCodexSheet(id){
       <div class="frame">
         <img src="assets/${c.img}" alt="${esc(c.name)}" style="aspect-ratio:3/4;object-position:50% 6%">
         <div class="veil"></div>
-        <div class="sealbig" style="font-size:22px">${c.day}</div>
+        <div class="sealbig" style="font-size:22px">${top}성</div>
         <div class="nm"><b>${esc(c.name)}</b><span>${esc(c.title)}</span></div>
       </div>
     </div>
@@ -2453,8 +2567,31 @@ function openCodexSheet(id){
     <p class="storyp">${esc(c.bio)}</p>
     <div class="leadbar" style="margin-top:12px">
       <div class="av"><img src="assets/${c.sd}" alt="${esc(c.name)} 미니"></div>
-      <div class="bb"><span class="nm">${esc(c.name)}</span><p>${esc(c.right[0])}</p></div>
+      <div class="bb"><span class="nm">${esc(c.name)} · ${n}장 수집 · 최고 ${top}성</span><p>${esc(c.right[0])}</p></div>
     </div>`);
+}
+function openHistSheet(g){
+  const h = histOf(g), c = codex(h.who), on = !!planRec(state.who, g), sj = SAJA[(g-1)%SAJA.length];
+  if(!on){
+    openModal(`<div class="hero"><img src="assets/${c.img}" alt="잠긴 카드" style="filter:grayscale(1) brightness(.45) blur(3px);max-height:34vh"></div>
+      <p class="storyp" style="text-align:center;margin-top:16px"><b>${g}일차</b> 미션을 마치면<br>이 이야기 카드가 열립니다.</p>
+      <button class="btn primary" data-close="1" style="width:100%;margin-top:14px">알겠어요</button>`);
+    return;
+  }
+  openModal(`
+    <div class="reward" style="text-align:left">
+      <div class="frame">
+        <img src="assets/${c.img}" alt="${esc(c.name)}" style="aspect-ratio:3/4;object-position:50% 6%">
+        <div class="veil"></div>
+        <div class="sealbig" style="font-size:19px">${rankOf(g)}성</div>
+        <div class="nm"><b>${esc(c.name)}</b><span>${esc(rankName(g))} · ${g}일차</span></div>
+      </div>
+    </div>
+    <p class="h" style="margin:12px 0 2px">${esc(h.d)} · ${g}일차 이야기</p>
+    <h2 style="font-family:Hahmlet,serif;font-size:22px;margin:0 0 6px;letter-spacing:-.4px">${esc(h.t)}</h2>
+    <p class="storyp">${esc(h.s)}</p>
+    <p class="qcodex" style="margin-top:12px"><b style="font-family:var(--hjfont);font-size:15px">${esc(sj[0])}</b> · ${esc(sj[1])}</p>
+    <button class="btn" data-close="1" style="width:100%;margin-top:14px">닫기</button>`);
 }
 function openLockedSheet(){
   openModal(`<p class="storyp" style="text-align:center;margin:10px 0 4px">아직 마지막 장면은 잠겨 있어요.<br><b>45일차</b>를 마치면 엔딩 영상이 열립니다.</p>
@@ -2592,6 +2729,203 @@ function initHall(){
 }
 
 /* ========================================================================
+   삼국 이야기 카드 · 1~45일차 타임라인
+   ======================================================================== */
+const HANJA_BY = {}; DATA.hanja.forEach(x => { HANJA_BY[x.h] = x; });
+const CARD_RANKS = ['견습','선봉','장군','대장군','천하대장군'];
+const rankOf = g => Math.min(5, Math.floor((g-1)/9) + 1);
+const rankName = g => rankOf(g)+'성 '+CARD_RANKS[rankOf(g)-1];
+const SAJA = [
+  ['苦盡甘來','고생 끝에 즐거운 날이 온다'],
+  ['有始有終','시작한 일은 끝까지 해낸다'],
+  ['一心不亂','한마음으로 흐트러짐이 없다'],
+  ['日日新又日新','나날이 새롭고 또 새롭다'],
+  ['積小成大','작은 것이 모여 큰 것을 이룬다'],
+  ['愚公移山','우보도 산을 옮긴다'],
+  ['磨斧作針','도끼를 갈아 바늘을 만든다'],
+  ['水滴石穿','물방울이 돌을 뚫는다'],
+  ['自强不息','스스로 힘써 쉬지 않는다'],
+  ['專心致志','마음을 한곳에 모아 뜻을 이룬다'],
+  ['初志一貫','처음 뜻을 끝까지 밀고 나간다'],
+  ['百折不屈','백 번 꺾여도 굽히지 않는다'],
+  ['溫故知新','옛것을 익혀 새것을 안다'],
+  ['切磋琢磨','갈고 닦아 빛을 낸다'],
+  ['大器晩成','큰 그릇은 늦게 이뤄진다'],
+  ['轉禍爲福','화가 바뀌어 복이 된다'],
+  ['同舟共濟','같은 배를 타고 함께 건넌다'],
+  ['衆志成城','여러 사람의 뜻이 성을 이룬다']
+];
+/* 1~45일차 · 시대순 삼국 이야기 (642 대야성 → 676 삼국통일 → 통일 이후) */
+const HIST = [
+  {who:'jinchunchu', d:'642', t:'대야성의 비보',
+   s:'백제의 군대가 신라의 대야성을 무너뜨렸어요. 성을 지키던 김춘추의 사위와 딸이 목숨을 잃었습니다. 김춘추의 마음에 큰 불이 붙었어요.'},
+  {who:'jinchunchu', d:'642', t:'고구려로 간 사신',
+   s:'김춘추는 고구려의 연개소문을 찾아가 “백제를 함께 치자”고 청했어요. 하지만 연개소문은 신라의 땅을 먼저 달라고 했습니다.'},
+  {who:'yeon', d:'642', t:'담판은 결렬되고',
+   s:'두 사람은 끝내 손을 잡지 못했어요. 김춘추는 목숨을 걸고 고구려를 빠져나와 신라로 돌아왔습니다. 이날의 만남은 오래 기억되었어요.'},
+  {who:'jinchunchu', d:'643', t:'위기의 신라',
+   s:'백제와 고구려가 손을 잡으면 신라는 남과 북에서 동시에 공격받게 됩니다. 신라는 멀리 당나라에 도움을 청했어요.'},
+  {who:'yeon', d:'644', t:'당 태종의 결심',
+   s:'당 태종은 고구려를 치려고 큰 군대를 모았어요. 동쪽의 강한 나라를 꺾으려는 큰 전쟁이 시작되려 했습니다.'},
+  {who:'yeon', d:'645', t:'안시성의 함성',
+   s:'당의 큰 군대가 고구려를 밀어붙였지만 안시성은 끝까지 버텼어요. 성 위의 함성에 당군은 돌아설 수밖에 없었습니다.'},
+  {who:'jinchunchu', d:'647', t:'여왕의 시대',
+   s:'선덕여왕이 세상을 떠나고 진덕여왕이 왕이 되었어요. 왕이 바뀌어도 신라의 위기는 계속되었습니다.'},
+  {who:'jinchunchu', d:'648', t:'김춘추, 당에 이르다',
+   s:'김춘추는 당 태종을 만나 백제와 고구려를 치게 해 달라고 했어요. 이날 두 나라는 나당동맹을 맺었습니다.'},
+  {who:'jinchunchu', d:'649', t:'바람이 바뀌다',
+   s:'당 태종이 세상을 떠나자 당의 군대는 고구려에서 물러났어요. 신라는 다시 숨을 고를 수 있었습니다.'},
+  {who:'jinchunchu', d:'650', t:'신라, 황제를 부르다',
+   s:'진덕여왕은 당에 보내는 글에서 스스로를 황제라 했어요. 작은 나라 신라가 당당히 이름을 세운 날이었습니다.'},
+  {who:'jinchunchu', d:'654', t:'김춘추, 왕이 되다',
+   s:'진덕여왕이 세상을 떠나자 김춘추가 왕위에 올랐어요. 이름은 태종 무열왕, 이제 그는 왕으로서 통일을 준비합니다.'},
+  {who:'uija', d:'655', t:'백제의 칼날',
+   s:'백제 의자왕은 신라의 성들을 공격했어요. 신라는 다시 당에 군대를 청했고, 나당연합군이 움직이기 시작했습니다.'},
+  {who:'uija', d:'659', t:'계백의 결심',
+   s:'백제의 장군 계백은 결사대를 이끌고 황산벌로 향했어요. “한 사람이 열을 당해 낼 각오로 싸우자”고 했지요.'},
+  {who:'yushin', d:'660', t:'황산벌의 다섯 싸움',
+   s:'김유신의 군대와 계백의 결사대가 다섯 번 맞붙었어요. 황산벌에는 꽃잎처럼 쓰러진 사람들이 가득했습니다.'},
+  {who:'uija', d:'660', t:'사비성의 달',
+   s:'김유신의 군대가 사비성에 이르자 의자왕은 더 버틸 수 없었어요. 백제의 마지막 밤, 성문이 열렸습니다.'},
+  {who:'uija', d:'660', t:'왕관을 내려놓다',
+   s:'의자왕은 왕관을 벗고 항복했어요. 백제는 오랜 역사를 남기고 사라졌습니다.'},
+  {who:'yushin', d:'660', t:'백제의 불꽃',
+   s:'백제 사람들은 복신과 도침을 중심으로 다시 일어났어요. 사라진 나라를 되살리려는 마지막 불꽃이었습니다.'},
+  {who:'yushin', d:'663', t:'백강의 물결',
+   s:'왜의 군대까지 모인 백제 부흥군은 백강에서 나당연합군과 맞붙었어요. 큰 물결이 지나간 뒤 백제의 꿈은 사라졌습니다.'},
+  {who:'yeon', d:'661', t:'당, 고구려로',
+   s:'당 고종은 신라와 함께 고구려를 침공했어요. 하지만 연개소문이 지키는 평양성은 쉽게 열리지 않았습니다.'},
+  {who:'yeon', d:'662', t:'평양성의 겨울',
+   s:'추위와 굶주림 속에서도 고구려 군사들은 성을 지켰어요. 당군은 결국 군대를 물렸습니다.'},
+  {who:'yeon', d:'666', t:'연개소문, 눈을 감다',
+   s:'고구려를 지키던 연개소문이 세상을 떠났어요. 그의 아들 삼형제가 나라를 나누려 하며 다툼이 시작됩니다.'},
+  {who:'yeon', d:'666', t:'세 형제의 다툼',
+   s:'남생, 남건, 남산이 서로 힘을 겨루는 사이 고구려는 힘을 잃었어요. 남생은 결국 당에 도움을 청하고 말았지요.'},
+  {who:'yushin', d:'667', t:'나당연합군, 북으로',
+   s:'김유신과 당의 군대가 고구려로 향했어요. 성들은 차례로 무너지고 평양성이 눈앞에 다가왔습니다.'},
+  {who:'yushin', d:'668', t:'평양성 함락',
+   s:'마침내 평양성이 열렸어요. 고구려 보장왕은 항복했고, 삼국 중 가장 강했던 나라가 무너졌습니다.'},
+  {who:'yeon', d:'668', t:'마지막 왕의 인사',
+   s:'보장왕은 백성들에게 고개 숙여 사과했어요. 고구려의 오랜 자취는 사람들의 기억 속에 남았습니다.'},
+  {who:'yushin', d:'669', t:'고구려를 다시 세우려',
+   s:'검모잠은 안승을 왕으로 세우고 고구려 부흥운동을 일으켰어요. 신라도 이 움직임을 지켜보았습니다.'},
+  {who:'yushin', d:'670', t:'동맹의 균열',
+   s:'고구려가 사라지자 당은 신라의 땅까지 차지하려 했어요. 나당동맹은 깨지고 나당전쟁이 시작되었습니다.'},
+  {who:'yushin', d:'671', t:'석문에서의 충돌',
+   s:'신라군과 당군이 석문에서 맞붙었어요. 신라군은 당군을 바다 쪽으로 밀어냈습니다.'},
+  {who:'yushin', d:'672', t:'바다를 지켜라',
+   s:'당의 군대가 바다로 신라를 공격해 왔어요. 신라의 장수들은 배 위에서도 물러서지 않았습니다.'},
+  {who:'yushin', d:'673', t:'김유신, 별이 되다',
+   s:'삼국통일의 대장군 김유신이 세상을 떠났어요. 신라의 하늘에서 가장 큰 별이 진 날이었습니다.'},
+  {who:'jinchunchu', d:'674', t:'문무왕의 결심',
+   s:'무열왕의 아들 문무왕은 “이 땅은 우리가 지킨다”고 다짐했어요. 아버지의 꿈을 이어받은 것입니다.'},
+  {who:'yushin', d:'675', t:'매소성의 대승',
+   s:'신라군은 매소성에서 당군을 크게 이겼어요. 이 싸움으로 전쟁의 흐름이 신라 쪽으로 기울었습니다.'},
+  {who:'yushin', d:'676', t:'기벌포의 마지막 불꽃',
+   s:'바다에서 당의 함대가 불탔어요. 신라의 배들이 기벌포의 물결을 가로질렀습니다.'},
+  {who:'yushin', d:'676', t:'삼국통일',
+   s:'백제, 고구려, 신라가 하나의 나라가 되었어요. 오랜 전쟁이 끝나고 삼국통일이 완성되었습니다.'},
+  {who:'jinchunchu', d:'677', t:'하나가 된 땅',
+   s:'세 나라 사람들이 한 마을에서 살게 되었어요. 처음엔 서로 어색했지만 조금씩 한 나라의 사람이 되어갔습니다.'},
+  {who:'yushin', d:'677', t:'보덕국의 안승',
+   s:'고구려의 안승은 신라의 도움으로 보덕국왕이 되었어요. 신라는 고구려 사람들의 마음을 품었습니다.'},
+  {who:'jinchunchu', d:'681', t:'문무왕의 유언',
+   s:'문무왕은 죽어서도 나라를 지키겠다며 동해에 묻히길 바랐어요. 그가 남긴 말은 오늘날까지 전해집니다.'},
+  {who:'jinchunchu', d:'681', t:'신문왕의 시작',
+   s:'신문왕은 나라의 힘을 하나로 모으기 시작했어요. 통일의 열매를 지키는 일이 남아 있었습니다.'},
+  {who:'jinchunchu', d:'682', t:'배움의 나라',
+   s:'나라에 국학을 세워 젊은이들이 글을 배우게 했어요. 한자가 나라를 다스리는 힘이 된 시대였습니다.'},
+  {who:'jinchunchu', d:'683', t:'흔들리는 왕권',
+   s:'큰 가문들의 다툼으로 나라가 흔들렸지만 왕은 중심을 잡았어요. 통일 뒤의 싸움은 조용하지만 치열했습니다.'},
+  {who:'yushin', d:'690', t:'김유신의 유산',
+   s:'김유신이 지킨 땅 위에 사람들이 마을을 이루고 살았어요. 그의 검은 이제 책과 글로 이어집니다.'},
+  {who:'jinchunchu', d:'700', t:'삼국의 사람들',
+   s:'백제의 노래, 고구려의 활, 신라의 글씨가 한 나라 안에서 만났어요. 서로 다른 것이 모여 더 넓은 나라가 되었습니다.'},
+  {who:'yushin', d:'오늘', t:'오늘도 이어지는 이야기',
+   s:'우리가 쓰는 한자 속에 삼국의 이야기가 남아 있어요. 王, 國, 民 같은 글자가 그날의 기억입니다.'},
+  {who:'jinchunchu', d:'44일', t:'45일의 여정',
+   s:'1일차의 대야성부터 오늘까지, 우리는 삼국의 시간을 함께 걸어왔어요. 이제 마지막 한 장이 남았습니다.'},
+  {who:'yushin', d:'45일', t:'마지막 카드 · 통일의 완성',
+   s:'오늘의 글자를 모두 익혔습니다. 삼국을 잇는 마지막 한 획을 그대가 그었어요. 이제 그대가 이 이야기의 주인공입니다.'}
+];
+const histOf = g => HIST[Math.min(45, Math.max(1, g|0)) - 1];
+function histCount(who, id){ let n = 0; for(let g=1; g<=45; g++){ if(histOf(g).who===id && planRec(who,g)) n++; } return n; }
+function histFirstDay(id){ for(let g=1; g<=45; g++){ if(histOf(g).who===id) return g; } return 1; }
+function histTopRank(who, id){ let r = 0; for(let g=1; g<=45; g++){ if(histOf(g).who===id && planRec(who,g)) r = Math.max(r, rankOf(g)); } return r; }
+
+/* ---- 오늘의 한자 미리보기 ---- */
+function dayHanjaList(g, who){
+  const qs = buildDayRun(g, who);
+  const words = [], seenW = {};
+  const pushW = (hj, read) => { if(!hj || !isHan(hj.charAt(0))) return; const k = hj+'|'+(read||''); if(seenW[k]) return; seenW[k]=1; words.push({hj:hj, read:read||''}); };
+  qs.forEach(q => {
+    if(q.type==='독음' && q.target) pushW(q.target, q.answer);
+    else if(q.type==='한자쓰기' && q.answer) pushW(q.answer, q.target||'');
+  });
+  const writes = dayWrite(g);
+  const chars = [], seenC = {};
+  const addC = h => { if(!h || seenC[h] || !isHan(h)) return; seenC[h]=1; chars.push(h); };
+  qs.forEach(q => {
+    const src = [q.target, q.hanja, q.head, q.answer].filter(Boolean).join(' ');
+    (src.match(/[\u4e00-\u9fff\u3400-\u4dbf]+/g) || []).join('').split('').forEach(addC);
+  });
+  writes.forEach(x => addC(x.h));
+  return {qs:qs, writes:writes, words:words, chars:chars};
+}
+function dayPreviewHTML(g, who){
+  const L = dayHanjaList(g, who), s = sessionOf(g);
+  const wordHtml = L.words.length ? `<div class="dp-sec-h"><b>오늘 나오는 한자어</b><span>${L.words.length}개</span></div>
+    <div class="dp-words">${L.words.map(w => `<div class="dp-word"><b>${esc(w.hj)}</b><span>${esc(w.read)}</span></div>`).join('')}</div>` : '';
+  const writeHtml = L.writes.length ? `<div class="dp-sec-h"><b>오늘 쓰는 한자</b><span>${L.writes.length}자</span></div>
+    <div class="dp-chars">${L.writes.map(x => `<div class="dp-char"><b>${esc(x.h)}</b><span>${esc((x.hun||'').split('/')[0])} ${esc(x.eum||'')}</span>${x.word?`<em>${esc(x.word)}</em>`:''}</div>`).join('')}</div>` : '';
+  const charHtml = L.chars.length ? `<div class="dp-sec-h"><b>한 자씩 훈음</b><span>${L.chars.length}자</span></div>
+    <div class="dp-grid">${L.chars.map(h => { const d = HANJA_BY[h]; return `<div class="dp-cell"><b>${esc(h)}</b><span>${d ? esc((d.hun||'').split('/')[0])+' '+esc(d.eum||'') : '—'}</span></div>`; }).join('')}</div>` : '';
+  return `<div class="dprev">
+    <div class="dp-hero">
+      <div class="dp-kicker">${g}일차 · ${esc(s.rn)}회독 · 시작 전 미리보기</div>
+      <h2>오늘 나올 한자</h2>
+      <p>기출 <b>${L.qs.length}문항</b> + 쓰기 <b>${L.writes.length}자</b>에 나오는 글자예요. 먼저 한 번 읽어 보고 시작해요.</p>
+    </div>
+    ${writeHtml}
+    ${wordHtml}
+    ${charHtml}
+    <button type="button" class="btn primary dp-start" id="dpStart">외웠어요! 문제 풀기 시작</button>
+    <button type="button" class="btn ghost dp-skip" id="dpSkip">건너뛰고 바로 풀기</button>
+    <p class="dp-foot">확인한 글자는 다음 날 오답 복습에도 다시 나와요.</p>
+  </div>`;
+}
+function showDayPreview(g){
+  const host = document.getElementById('dayPreview'); if(!host) return;
+  host.innerHTML = dayPreviewHTML(g, state.who);
+  host.style.display = '';
+  document.getElementById('examPicker').style.display = 'none';
+  document.getElementById('examSolve').style.display = 'none';
+  document.getElementById('examResult').style.display = 'none';
+  showSection('exam');
+  window.scrollTo({top:0});
+  const start = () => { host.style.display = 'none'; enterDayMission(g); };
+  document.getElementById('dpStart').addEventListener('click', start);
+  document.getElementById('dpSkip').addEventListener('click', start);
+}
+/* ---- 문제 화면 · 힌트 ---- */
+function questionHintHTML(q){
+  const take = s => { const m = (s||'').match(/[\u4e00-\u9fff\u3400-\u4dbf]+/g); return m ? m.join('').split('') : []; };
+  let chars = [], withWord = false;
+  if(q.type==='훈음'){ chars = take(q.hanja); withWord = true; }
+  else if(q.type==='독음'){ chars = take(q.target); withWord = true; }
+  else if(q.type==='한자쓰기'){ chars = take(q.answer); }
+  else if(q.type==='반의어'||q.type==='동의어'||q.type==='동음이의어'||q.type==='완성형'){ chars = take(q.head); }
+  else return null;
+  const out = [], seen = {};
+  chars.forEach(ch => {
+    if(seen[ch]) return; seen[ch] = 1;
+    const d = HANJA_BY[ch]; if(!d) return;
+    out.push(`<b>${esc(ch)}</b> 부수 ${esc(d.bu||'-')} · ${d.st||'?'}획${withWord && d.word ? ` · 대표 낱말 「${esc(d.word)}」` : ''}`);
+  });
+  return out.length ? out.join('<br>') : null;
+}
+
+/* ========================================================================
    탭 전환 · 시작
    ======================================================================== */
 function showSection(id){
@@ -2606,6 +2940,8 @@ function showSolveLayer(){
 }
 function resetSolve(){
   stopTimer(); state.exam = null;
+  const dp = document.getElementById('dayPreview');
+  if(dp){ dp.style.display = 'none'; dp.innerHTML = ''; }
   const sw = document.getElementById('examSolve');
   if(sw) sw.classList.remove('writing');
   const wf = document.getElementById('writeFlow'); if(wf) wf.innerHTML = '';
