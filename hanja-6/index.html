@@ -797,6 +797,9 @@ nav#tabs button i{font-size:19px}
 .dp-start{width:100%;margin-top:18px;padding:15px 12px;font-size:16.5px;border-radius:14px;font-weight:800;letter-spacing:-.3px}
 .dp-skip{width:100%;margin-top:8px;padding:13px 12px;border-radius:13px;font-size:14px}
 .dp-foot{text-align:center;font-size:11px;color:var(--ink2);margin-top:10px;line-height:1.5}
+.dp-resume{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--seal) 7%,var(--card));
+  border:1px solid color-mix(in srgb,var(--seal) 26%,var(--line));font-size:12px;line-height:1.55;color:var(--ink);letter-spacing:-.2px}
+.dp-resume b{color:var(--seal)}
 
 /* ================= 문제 화면 · 💡 힌트 ================= */
 .hintrow{display:flex;gap:8px;align-items:flex-start;margin-top:9px;flex-wrap:wrap}
@@ -1233,7 +1236,7 @@ document.getElementById('timerBtn').addEventListener('click', e => {
 
 function curQs(){
   const ex = state.exam;
-  if(ex.pool) return ex.pool;
+  if(ex.pool) return ex.view || ex.pool;
   const all = DATA.rounds[ex.ri].questions;
   return ex.onlyWrong ? all.filter(q => ex.onlyWrong.includes(q.no)) : all;
 }
@@ -1347,10 +1350,10 @@ function renderQuestion(){
   if(hb && ht) hb.addEventListener('click', () => { ht.classList.toggle('on'); });
 
   const ansText = document.getElementById('ansText');
-  if(ansText) ansText.addEventListener('input', e => { ex.ans[q.no] = e.target.value; renderQnav(); });
+  if(ansText) ansText.addEventListener('input', e => { ex.ans[q.no] = e.target.value; renderQnav(); recordAnswer(q); });
   const hun = document.getElementById('ansHun'), eum = document.getElementById('ansEum');
   if(hun && eum){
-    const upd = () => { ex.ans[q.no] = [hun.value, eum.value]; renderQnav(); };
+    const upd = () => { ex.ans[q.no] = [hun.value, eum.value]; renderQnav(); recordAnswer(q); };
     hun.addEventListener('input', upd); eum.addEventListener('input', upd);
   }
   const hintBtn = document.getElementById('hintBtn');
@@ -1363,12 +1366,12 @@ function renderQuestion(){
   card.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
     ex.ans[q.no] = b.dataset.mark;
     card.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x===b));
-    renderQnav();
+    renderQnav(); recordAnswer(q);
   }));
   card.querySelectorAll('.grinum button').forEach(b => b.addEventListener('click', () => {
     ex.ans[q.no] = b.dataset.n;
     card.querySelectorAll('.grinum button').forEach(x => x.classList.toggle('on', x===b));
-    renderQnav();
+    renderQnav(); recordAnswer(q);
   }));
   const chk = document.getElementById('checkBtn');
   if(chk) chk.addEventListener('click', checkMyAnswer);
@@ -1381,8 +1384,8 @@ function renderQuestion(){
       document.getElementById('revealBtn').textContent = p.classList.contains('show') ? '정답 가리기' : '정답 겹쳐 확인';
     });
     document.getElementById('clearPad').addEventListener('click', () => clearPad());
-    document.getElementById('markO').addEventListener('click', () => { ex.ans[q.no]='o'; flashMark('o'); renderQnav(); react('yushin', true); });
-    document.getElementById('markX').addEventListener('click', () => { ex.ans[q.no]='x'; flashMark('x'); renderQnav(); react('yeon', false); });
+    document.getElementById('markO').addEventListener('click', () => { ex.ans[q.no]='o'; flashMark('o'); renderQnav(); recordAnswer(q); react('yushin', true); });
+    document.getElementById('markX').addEventListener('click', () => { ex.ans[q.no]='x'; flashMark('x'); renderQnav(); recordAnswer(q); react('yeon', false); });
     if(ex.ans[q.no]==='o') flashMark('o'); else if(ex.ans[q.no]==='x') flashMark('x');
   }
   const TIPS = {
@@ -1848,7 +1851,7 @@ const PLAN_DECK = (function(){
   s1.forEach((s,i) => { s.core = chunk(PLAN_DECK.deck2, i*12, 12); });
   s2.forEach((s,i) => {
     s.core = chunk(PLAN_DECK.deck2, 150 + i*10, 10)
-      .concat([PLAN_DECK.deckW[(i*3) % PLAN_DECK.deckW.length]], [PLAN_DECK.deckS[i % PLAN_DECK.deckS.length]]);
+      .concat([PLAN_DECK.deckW[(i*3) % PLAN_DECK.deckW.length]], [PLAN_DECK.deckW[(i*3+7) % PLAN_DECK.deckW.length]]);
   });
   PLAN_SESSIONS.forEach(s => {
     const seen = {}, arr = [];
@@ -1875,6 +1878,32 @@ function wrongKeys(who){
   try{ for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf(p)===0) out.push(k.slice(p.length)); } }catch(e){}
   return out.sort();
 }
+
+/* ---- 일차 풀이 중간 저장 (앱을 껐다 켜도 이어서) ---- */
+const PROG_KEY = (who,g) => 'hj6:prog:'+who+':'+g;
+function loadProg(who,g){
+  const v = LS.get(PROG_KEY(who,g)); if(!v) return null;
+  try{ const o = JSON.parse(v); if(!o || !Array.isArray(o.pool) || !o.pool.length) return null; return o; }catch(e){ return null; }
+}
+function clearProg(who,g){ LS.del(PROG_KEY(who,g)); }
+function saveProg(){
+  const ex = state.exam; if(!ex || ex.mode !== 'plan' || !ex.g) return;
+  const rec = {pool: ex.pool.map(q => q.key), res: ex.res || {}, ans: ex.ans || {}, w: ex.w || {},
+    phase: ex.phase || 'quiz', at: Date.now()};
+  try{ LS.set(PROG_KEY(ex.who, ex.g), JSON.stringify(rec)); }catch(e){}
+}
+function recordAnswer(q){
+  const ex = state.exam; if(!ex || ex.mode !== 'plan' || !q) return;
+  if(!ex.res) ex.res = {};
+  if(isAnswered(q)) ex.res[q.key] = gradeQ(q) ? 'o' : 'x';
+  else delete ex.res[q.key];
+  saveProg();
+}
+function progInfo(who,g){
+  const p = loadProg(who,g); if(!p) return null;
+  const left = p.pool.filter(k => (p.res||{})[k] !== 'o').length;
+  return {left: left, total: p.pool.length, phase: p.phase, w: p.w || {}, res: p.res || {}, ans: p.ans || {}};
+}
 function stageCharFor(g){ const d = storyDayOf(g); return d<=3?'jinchunchu':d<=7?'yeon':d<=11?'uija':'yushin'; }
 function foeCharFor(g){ const d = storyDayOf(g); return (d>=8 && d<=11) ? 'uija' : 'yeon'; }
 function stageChar(){ return stageCharFor(planNext(state.who) || 45); }
@@ -1882,13 +1911,14 @@ function stageChar(){ return stageCharFor(planNext(state.who) || 45); }
 /* ---- 하루 문제 조립 ---- */
 function buildDayRun(g, who){
   const s = sessionOf(g);
-  const core = s.core.map(q => Object.assign({}, q));
+  /* 일차 코스에는 필순(몇 번째 획) 문제를 넣지 않는다 — 실전 90문항에만 남김 */
+  const core = s.core.filter(q => q.type !== '필순').map(q => Object.assign({}, q));
   const used = {}; core.forEach(q => { used[q.key] = 1; });
   const rev = [];
   const wk = wrongKeys(who).reverse();
   for(let i=0;i<wk.length && rev.length<2;i++){
     const q = ALLQ_BY_KEY[wk[i]];
-    if(q && !used[q.key]){ used[q.key] = 1; rev.push(Object.assign({}, q, {review:true})); }
+    if(q && q.type !== '필순' && !used[q.key]){ used[q.key] = 1; rev.push(Object.assign({}, q, {review:true})); }
   }
   const all = rev.concat(core).slice(0,12);
   all.forEach((q,i) => { q.no = i+1; });
@@ -1982,6 +2012,16 @@ function renderDayList(){
 }
 
 /* ---- 일차 미션 시트 ---- */
+function dayStartLabel(who,g){
+  const rec = planRec(who,g), p = progInfo(who,g);
+  if(rec) return (p && p.left > 0) ? '틀린 '+p.left+'문제만 다시 풀기' : '이 일차 다시 풀기';
+  if(p && p.phase === 'write'){
+    const left = dayWrite(g).filter(x => !((p.w||{})[x.h] === 'o')).length;
+    return left ? '이어서 쓰기 · '+left+'자 남음' : '이어서 풀기';
+  }
+  if(p && p.left < p.total) return '이어서 풀기 · '+p.left+'문제 남음';
+  return '이 일차 시작하기';
+}
 function openDaySheet(g){
   const who = state.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
   const rec = planRec(who,g), wc = dayWrite(g).length;
@@ -1997,67 +2037,99 @@ function openDaySheet(g){
     </div>
     <p class="storyp">${esc(st.long)}</p>
     ${rec ? '' : `<p class="note" style="margin-top:8px">🎴 이 일차를 마치면 <b>「${esc(histOf(g).t)}」</b> 카드가 열려요.${histFirstDay(histOf(g).who)===g ? ` <b>${esc(codex(histOf(g).who).name)}</b> 장군도 이날 도감에 깨어납니다.` : ''}</p>`}
-    <button class="btn primary" id="dayStart" style="width:100%;margin-top:14px">${rec?'이 일차 다시 풀기':'이 일차 시작하기'} · ${s.count+wc}문제</button>`);
-  document.getElementById('dayStart').addEventListener('click', () => { closeModal(); startDayMission(g); });
+    <button class="btn primary" id="dayStart" style="width:100%;margin-top:14px">${dayStartLabel(who,g)}${dayStartLabel(who,g)==='이 일차 시작하기' ? ' · '+(s.count+wc)+'문제' : ''}</button>`);
+  document.getElementById('dayStart').addEventListener('click', () => {
+    const pg2 = progInfo(who,g);
+    closeModal();
+    if(rec && pg2 && pg2.left > 0) startDayMission(g, 'wrong');
+    else if(rec) startDayMission(g, 'fresh');
+    else startDayMission(g);
+  });
 }
 
 /* ========================================================================
    하루 미션 풀이 → 쓰기 → 완료
    ======================================================================== */
-function startDayMission(g){
+function startDayMission(g, mode){
+  if(mode) return enterDayMission(g, mode);
   showDayPreview(g);
 }
-function enterDayMission(g){
+function enterDayMission(g, mode){
   const who = state.who;
-  const qs = buildDayRun(g, who);
-  const s = sessionOf(g), wc = dayWrite(g).length;
+  let prog = (mode === 'fresh') ? null : loadProg(who, g);
+  if(prog && prog.phase === 'done' && mode !== 'wrong') prog = null;
+  if(mode === 'fresh') clearProg(who, g);
+  if(prog && mode === 'wrong'){
+    const res = prog.res || {};
+    Object.keys(res).forEach(k => { if(res[k] !== 'o') delete res[k]; });
+    prog.res = res; prog.phase = 'quiz';
+  }
+  let qs;
+  if(prog && prog.pool){
+    const rebuilt = prog.pool.map(k => ALLQ_BY_KEY[k]).filter(Boolean).map(q => Object.assign({}, q));
+    qs = (rebuilt.length === prog.pool.length) ? rebuilt : buildDayRun(g, who);
+  } else {
+    qs = buildDayRun(g, who);
+  }
+  qs.forEach((q,i) => { q.no = i+1; });
+  const res = (prog && prog.res) ? prog.res : {};
+  const view = qs.filter(q => res[q.key] !== 'o');
   unlockAudio();
-  state.exam = {mode:'plan', g:g, who:who, pool:qs, idx:0, ans:{}, override:{}, timerOn:false, left:0,
-    phase:'quiz', wIdx:0, wMark:{}, score:null};
+  state.exam = {mode:'plan', g:g, who:who, pool:qs, view:view, res:res,
+    idx:0, ans:Object.assign({}, (prog && prog.ans) ? prog.ans : {}), override:{}, timerOn:false, left:0,
+    phase:'quiz', wIdx:0, wMark:{}, w:(prog && prog.w) ? prog.w : {}, score:null};
   state.solveFrom = 'plan';
   stopTimer();
+  const dpv = document.getElementById('dayPreview'); if(dpv) dpv.style.display = 'none';
   document.getElementById('examPicker').style.display = 'none';
   document.getElementById('examResult').style.display = 'none';
   document.getElementById('examSolve').style.display = '';
-  document.getElementById('exLabel').textContent = g+'일차 · 기출 '+qs.length+'문제';
+  document.getElementById('exLabel').textContent = g+'일차 · 기출 '+view.length+'문제';
   document.getElementById('timerWrap').style.display = 'none';
   document.getElementById('submitBtn').textContent = '채점';
   document.getElementById('qnav').style.display = 'none';
   document.getElementById('navToggle').textContent = '번호';
   showSolveLayer();
+  saveProg();
+  if(!view.length){ startWritePhase(); return; }
   renderQnav(); renderQuestion();
   window.scrollTo({top:0});
 }
 
-function submitPlan(){
-  const ex = state.exam; if(!ex || ex.mode!=='plan') return;
-  const qs = ex.pool, who = ex.who;
+function computeDayScore(ex){
+  const qs = ex.pool, who = ex.who, res = ex.res || {};
   let right = 0; const wrongQs = [], byType = {};
   qs.forEach(q => {
-    const ok = gradeQ(q);
+    const ok = res[q.key] === 'o';
     byType[q.type] = byType[q.type] || {n:0, c:0};
     byType[q.type].n++;
     if(ok){ right++; byType[q.type].c++; LS.del(wKey(who,q.key)); }
     else { wrongQs.push(q); LS.set(wKey(who,q.key),'1'); }
   });
-  ex.score = {right:right, total:qs.length, wrongQs:wrongQs, byType:byType};
+  return {right:right, total:qs.length, wrongQs:wrongQs, byType:byType};
+}
+function submitPlan(){
+  const ex = state.exam; if(!ex || ex.mode!=='plan') return;
+  ex.score = computeDayScore(ex);
   startWritePhase();
 }
 
 function startWritePhase(){
   const ex = state.exam; if(!ex) return;
-  const list = dayWrite(ex.g);
-  if(!list.length){ finishDay(); return; }
-  ex.phase = 'write'; ex.wIdx = 0; ex.wMark = {};
+  const all = dayWrite(ex.g);
+  const list = all.filter(x => !(ex.w && ex.w[x.h] === 'o'));
+  ex.phase = 'write'; ex.wlist = list; ex.wIdx = 0;
   document.getElementById('examSolve').classList.add('writing');
-  document.getElementById('exLabel').textContent = ex.g+'일차 · 쓰기 '+list.length+'자';
   document.getElementById('writeFlow').innerHTML = '';
+  if(!list.length){ saveProg(); finishDay(); return; }
+  saveProg();
+  document.getElementById('exLabel').textContent = ex.g+'일차 · 쓰기 '+list.length+'자';
   renderWriteStep();
   window.scrollTo({top:0});
 }
 
 function renderWriteStep(){
-  const ex = state.exam, list = dayWrite(ex.g), x = list[ex.wIdx];
+  const ex = state.exam, list = ex.wlist || dayWrite(ex.g), x = list[ex.wIdx];
   const host = document.getElementById('writeFlow');
   if(!x){ finishDay(); return; }
   const st = STORY[storyDayOf(ex.g)-1];
@@ -2099,7 +2171,10 @@ function renderWriteStep(){
     unlockAudio();
     LS.set(WKEY(x.h), v);
     ex.wMark[x.h] = v;
+    if(!ex.w) ex.w = {};
+    if(v === 'o') ex.w[x.h] = 'o'; else delete ex.w[x.h];
     ex.wIdx++;
+    saveProg();
     if(ex.wIdx >= list.length){
       finishDay();
     } else {
@@ -2118,10 +2193,10 @@ function finishDay(){
   const ex = state.exam;
   if(!ex || ex.phase === 'done') return;
   ex.phase = 'done';
-  const who = ex.who, g = ex.g, sc = ex.score || {right:0,total:0,byType:{},wrongQs:[]};
+  const who = ex.who, g = ex.g, sc = ex.score || computeDayScore(ex);
   const firstStamp = !hasPlanStamp(who, storyDayOf(g));
   const prev = planRec(who,g);
-  const rec = {s:sc.right, t:sc.total, at:Date.now(), w:Object.keys(ex.wMark||{}).length};
+  const rec = {s:sc.right, t:sc.total, at:Date.now(), w:(Object.keys(ex.w||{}).length || Object.keys(ex.wMark||{}).length)};
   if(!prev || rec.s >= (prev.s||0)) LS.set(gKey(who,g), JSON.stringify(rec));
   LS.set(pkKey(who, storyDayOf(g)), '1');
   state.result = {mode:'plan', right:sc.right, total:sc.total, wrongQs:sc.wrongQs, byType:sc.byType,
@@ -2130,6 +2205,7 @@ function finishDay(){
   document.getElementById('writeFlow').innerHTML = '';
   renderDayResult();
   refreshHeader();
+  saveProg();
   state.exam = null;
   if(g === 45){ setTimeout(openEnding, 650); }
   else if(!prev){ setTimeout(() => showUnlock(g), 480); }
@@ -2174,9 +2250,10 @@ function renderDayResult(){
     </table>
   </div>
   <div class="row" style="margin-top:12px">
-    ${nx ? `<button class="btn primary" id="nextDay" style="flex:1.4">다음 · ${nx}일차</button>` : ''}
-    <button class="btn" id="againDay" style="flex:1">이 일차 다시</button>
+    ${r.wrongQs.length ? `<button class="btn primary" id="wrongRetry" style="flex:1.4">틀린 ${r.wrongQs.length}문제만 다시 풀기</button>` : ''}
+    ${nx ? `<button class="btn${r.wrongQs.length?'':' primary'}" id="nextDay" style="flex:1">다음 · ${nx}일차</button>` : ''}
   </div>
+  <button class="btn" id="againDay" style="width:100%;margin-top:8px">${r.wrongQs.length ? '이 일차 전체 다시 풀기' : '이 일차 다시 풀기'}</button>
   <button class="btn ghost" id="backCourse" style="width:100%;margin-top:8px">한자 코스로</button>
   <button class="btn" id="cardBtn" style="width:100%;margin-top:8px">🎴 ${r.g}일차 삼국 이야기 카드</button>
   ${r.wrongQs.length ? `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">틀린 문제 정답 보기 (${r.wrongQs.length}문항)</summary>
@@ -2188,7 +2265,9 @@ function renderDayResult(){
       </div>`).join('')}</div></details>` : ''}
   <p class="note" style="margin-top:12px">틀린 문제는 다음 일차 <b>오답 복습</b>으로 먼저 나와요. 쓰기는 글자마다 ⭕/❌로 남겨요.</p>`;
   if(nx) document.getElementById('nextDay').addEventListener('click', () => startDayMission(nx));
-  document.getElementById('againDay').addEventListener('click', () => startDayMission(r.g));
+  const wr = document.getElementById('wrongRetry');
+  if(wr) wr.addEventListener('click', () => startDayMission(r.g, 'wrong'));
+  document.getElementById('againDay').addEventListener('click', () => startDayMission(r.g, 'fresh'));
   const cb = document.getElementById('cardBtn');
   if(cb) cb.addEventListener('click', () => showUnlock(r.g));
   document.getElementById('backCourse').addEventListener('click', () => {
@@ -2874,6 +2953,14 @@ function dayHanjaList(g, who){
 }
 function dayPreviewHTML(g, who){
   const L = dayHanjaList(g, who), s = sessionOf(g);
+  const p = progInfo(who, g), rec = planRec(who, g);
+  const resume = !!(p && !rec && p.left > 0 && p.left < p.total);
+  const doneN = p ? (p.total - p.left) : 0;
+  const writeLeft = (p && p.phase === 'write' && !rec) ? dayWrite(g).filter(x => !((p.w||{})[x.h] === 'o')).length : 0;
+  const startLabel = (p && p.phase === 'write' && !rec) ? `이어서 쓰기 · ${writeLeft}자 남음`
+    : resume ? `이어서 풀기 · ${p.left}문제 남음` : '외웠어요! 문제 풀기 시작';
+  const resumeNote = resume ? `<p class="dp-resume">이미 맞힌 <b>${doneN}문제</b>는 건너뛰고, 남은 <b>${p.left}문제</b>부터 이어서 풀어요.</p>`
+    : (p && p.phase === 'write' && !rec) ? `<p class="dp-resume">문제는 다 풀었어요. 남은 <b>쓰기 ${writeLeft}자</b>부터 이어서 해요.</p>` : '';
   const wordHtml = L.words.length ? `<div class="dp-sec-h"><b>오늘 나오는 한자어</b><span>${L.words.length}개</span></div>
     <div class="dp-words">${L.words.map(w => `<div class="dp-word"><b>${esc(w.hj)}</b><span>${esc(w.read)}</span></div>`).join('')}</div>` : '';
   const writeHtml = L.writes.length ? `<div class="dp-sec-h"><b>오늘 쓰는 한자</b><span>${L.writes.length}자</span></div>
@@ -2886,10 +2973,10 @@ function dayPreviewHTML(g, who){
       <h2>오늘 나올 한자</h2>
       <p>기출 <b>${L.qs.length}문항</b> + 쓰기 <b>${L.writes.length}자</b>에 나오는 글자예요. 먼저 한 번 읽어 보고 시작해요.</p>
     </div>
-    ${writeHtml}
+    ${resumeNote}
     ${wordHtml}
     ${charHtml}
-    <button type="button" class="btn primary dp-start" id="dpStart">외웠어요! 문제 풀기 시작</button>
+    <button type="button" class="btn primary dp-start" id="dpStart">${startLabel}</button>
     <button type="button" class="btn ghost dp-skip" id="dpSkip">건너뛰고 바로 풀기</button>
     <p class="dp-foot">확인한 글자는 다음 날 오답 복습에도 다시 나와요.</p>
   </div>`;
