@@ -1318,6 +1318,21 @@ function synthFanfare(){
     });
   }catch(e){}
 }
+/* ---- 정답 효과음: 사용자가 고른 북소리(m4a)를 <audio>로 재생 ---- */
+let sfxOkEl = null;
+function sfxCorrect(){
+  try{
+    if(!sfxOkEl){
+      sfxOkEl = new Audio('audio/sfx/correct.m4a');
+      sfxOkEl.preload = 'auto';
+      sfxOkEl.volume = 0.9;
+    }
+    bgmDuck('sfx', 2400);
+    sfxOkEl.currentTime = 0;
+    const p = sfxOkEl.play();
+    if(p && p.catch) p.catch(() => { bgmUnduck('sfx'); });
+  }catch(e){ bgmUnduck('sfx'); }
+}
 function playFanfare(){
   bgmDuck('fanfare', 8000);
   try{
@@ -2069,7 +2084,7 @@ function renderTrace(){
     const gp = cv.closest('.gridpad'); if(gp) gp.classList.toggle('okshape', r.ok);
     if(r.ok){
       LS.set(WKEY(x.h), 'o');
-      try{ playFanfare(); }catch(e){}
+      try{ sfxCorrect(); }catch(e){}
       setTimeout(() => { S.trIdx++; renderTrace(); }, 900);
     }
   });
@@ -2383,7 +2398,7 @@ function initWriteWidget(q, onMark, opts){
       out.innerHTML = shapeVerdictHTML(res);
       if(res.every(r => r.ok)){ res.forEach((r,i) => { const ch = chars[i]; if(ch && markShapeOK(ch)) {} }); }
     }
-    if(res.every(r => r.ok)){ try{ playFanfare(); }catch(e){} }
+    if(res.every(r => r.ok)){ try{ sfxCorrect(); }catch(e){} }
     const firstBad = res.findIndex(r => !r.ok);
     if(firstBad >= 0) showToast(codex('yeon'), (firstBad+1)+'번째 글자, 한 번 더 써 보자. 모양을 보고 다시!', false);
   }));
