@@ -2318,25 +2318,24 @@ function choOf(ch){
   return HINT_CHO[Math.floor(c / 588)];
 }
 function hintWord(txt){
+  /* 앞 1글자만 보여주고 나머지는 ○ · 한 글자짜리는 초성만 (답이 통째로 보이지 않게) */
   const t = (txt||'').replace(/[\s·]/g,'');
   if(!t) return '';
-  if(t.length === 1) return choOf(t);                     /* 한 글자면 첫소리만 */
-  return esc(t.charAt(0)) + '○'.repeat(t.length - 1);     /* 두 글자 이상이면 앞글자 + ○ */
+  if(t.length === 1) return choOf(t);
+  return esc(t.charAt(0)) + '○'.repeat(t.length - 1);
 }
 function hintRow(q){
   if(q.type === '훈음'){
     const ch = (q.hanja || '').trim();
     const d = HANJA_BY[ch] || {};
     const hun = stripBr(d.hun || '').split('/')[0].replace(/\([^)]*\)/g,'').trim();
-    const eum = (d.eum || '').trim();
-    if(!hun && !eum) return '';
-    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none">`
-      + (hun?`뜻 <b>${hintWord(hun)}</b>`:'') + (eum?` · 음 <b>${choOf(eum)}</b>`:'') + `</span></div>`;
+    if(!hun) return '';
+    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none"><b>${esc(ch)}</b> · <b>${hintWord(hun)} ○</b></span></div>`;
   }
   if(q.type === '독음'){
-    const a = (q.answer || '').trim();
+    const a = (q.answer || '').replace(/\s+/g,'');
     if(!a) return '';
-    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none">앞글자 <b>${hintWord(a)}</b></span></div>`;
+    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none"><b>${esc((q.target||'').trim())}</b> · <b>${hintWord(a)}</b></span></div>`;
   }
   return '';
 }
