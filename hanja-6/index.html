@@ -883,8 +883,15 @@ const CODEX = [
 ];
 const codex = id => CODEX.find(c => c.id === id) || CODEX[0];
 const storyDayOf = g => ((g-1) % 30) + 1;
-/* 5초 AI 영상 → 미니앱에서도 도는 애니메이션 WebP(무한 루프) */
+/* AI 영상(애니메이션 WebP)은 이야기 도입부 5초만 — 그 뒤에는 이야기에 맞는 일러스트 컷이 무빙툰으로 이어진다 */
 const STORY_MOTION = {1:'story-v01.webp', 3:'story-v03.webp', 15:'story-v15.webp', 30:'story-v30.webp'};
+const STORY_CUTS = {
+  1:['story-day1-cut.jpg','story-gate.jpg','story-jinchunchu.jpg'],
+  3:['story-yeon.jpg','story-gate.jpg','story-jinchunchu.jpg'],
+  15:['story-uija.jpg','story-sabi.jpg','story-palace.jpg'],
+  30:['story-daewangam.jpg','story-ships.jpg','story-ending.jpg']
+};
+const ALB_INTRO = 5;   /* AI 영상이 보이는 시간(초) */
 const SAJA_READ = ["고진감래","유시유종","일심불란","일일신우일신","적소성대","우공이산","마부작침","수적석천","자강불식","전심치지","초지일관","백절불굴","온고지신","절차탁마","대기만성","전화위복","동주공제","중지성성","새옹지마","와신상담","삼고초려","일명경인","지피지기","백문불여일견","천군만마","배수지진","금과옥조","죽마지우","등화가친","일거양득"];
 /* 30일차 이야기 나레이션 (assets/narr/dNN.m4a · 문장별 시작·길이) */
 const NARR = {"1":{"file":"narr/d01.m4a","total":24.196,"segs":[{"t":"첫째 날, 대야성의 비보.","start":0.0,"dur":3.312},{"t":"백제의 군대가 신라의 대야성을 무너뜨렸어요.","start":3.562,"dur":4.152},{"t":"성을 지키던 김춘추의 사위와 딸이 목숨을 잃었습니다.","start":7.964,"dur":4.68},{"t":"김춘추의 마음에 큰 불이 붙었어요.","start":12.894,"dur":3.432},{"t":"오늘의 사자성어는, 고진감래!","start":16.776,"dur":3.384},{"t":"뜻은, 고생 끝에 즐거운 날이 온다.","start":20.38,"dur":3.816}]},"2":{"file":"narr/d02.m4a","total":22.506,"segs":[{"t":"둘째 날, 고구려로 간 사신.","start":0.0,"dur":3.576},{"t":"김춘추는 고구려의 연개소문을 찾아가 “백제를 함께 치자”고 청했어요.","start":3.826,"dur":5.832},{"t":"하지만 연개소문은 신라의 땅을 먼저 달라고 했습니다.","start":9.908,"dur":4.68},{"t":"오늘의 사자성어는, 유시유종!","start":15.038,"dur":3.36},{"t":"뜻은, 시작한 일은 끝까지 해낸다.","start":18.618,"dur":3.888}]},"3":{"file":"narr/d03.m4a","total":24.652,"segs":[{"t":"셋째 날, 담판은 결렬되고.","start":0.0,"dur":3.6},{"t":"두 사람은 끝내 손을 잡지 못했어요.","start":3.85,"dur":3.576},{"t":"김춘추는 목숨을 걸고 고구려를 빠져나와 신라로 돌아왔습니다.","start":7.676,"dur":5.472},{"t":"이날의 만남은 오래 기억되었어요.","start":13.398,"dur":3.456},{"t":"오늘의 사자성어는, 일심불란!","start":17.304,"dur":3.384},{"t":"뜻은, 한마음으로 흐트러짐이 없다.","start":20.908,"dur":3.744}]},"4":{"file":"narr/d04.m4a","total":22.146,"segs":[{"t":"넷째 날, 위기의 신라.","start":0.0,"dur":3.168},{"t":"백제와 고구려가 손을 잡으면 신라는 남과 북에서 동시에 공격받게 됩니다.","start":3.418,"dur":6.408},{"t":"신라는 멀리 당나라에 도움을 청했어요.","start":10.076,"dur":3.84},{"t":"오늘의 사자성어는, 일일신우일신!","start":14.366,"dur":3.6},{"t":"뜻은, 나날이 새롭고 또 새롭다.","start":18.186,"dur":3.96}]},"5":{"file":"narr/d05.m4a","total":21.57,"segs":[{"t":"다섯째 날, 당 태종의 결심.","start":0.0,"dur":3.552},{"t":"당 태종은 고구려를 치려고 큰 군대를 모았어요.","start":3.802,"dur":4.368},{"t":"동쪽의 강한 나라를 꺾으려는 큰 전쟁이 시작되려 했습니다.","start":8.42,"dur":5.184},{"t":"오늘의 사자성어는, 적소성대!","start":14.054,"dur":3.336},{"t":"뜻은, 작은 것이 모여 큰 것을 이룬다.","start":17.61,"dur":3.96}]},"6":{"file":"narr/d06.m4a","total":21.522,"segs":[{"t":"여섯째 날, 안시성의 함성.","start":0.0,"dur":3.432},{"t":"당의 큰 군대가 고구려를 밀어붙였지만 안시성은 끝까지 버텼어요.","start":3.682,"dur":5.76},{"t":"성 위의 함성에 당군은 돌아설 수밖에 없었습니다.","start":9.692,"dur":4.392},{"t":"오늘의 사자성어는, 우공이산!","start":14.534,"dur":3.432},{"t":"뜻은, 우공이 산을 옮긴다.","start":18.186,"dur":3.336}]},"7":{"file":"narr/d07.m4a","total":20.61,"segs":[{"t":"일곱째 날, 여왕의 시대.","start":0.0,"dur":3.24},{"t":"선덕여왕이 세상을 떠나고 진덕여왕이 왕이 되었어요.","start":3.49,"dur":4.872},{"t":"왕이 바뀌어도 신라의 위기는 계속되었습니다.","start":8.612,"dur":4.152},{"t":"오늘의 사자성어는, 마부작침!","start":13.214,"dur":3.36},{"t":"뜻은, 도끼를 갈아 바늘을 만든다.","start":16.794,"dur":3.816}]},"8":{"file":"narr/d08.m4a","total":21.93,"segs":[{"t":"여덟째 날, 김춘추, 당에 이르다.","start":0.0,"dur":4.584},{"t":"김춘추는 당 태종을 만나 백제와 고구려를 치게 해 달라고 했어요.","start":4.834,"dur":5.568},{"t":"이날 두 나라는 나당동맹을 맺었습니다.","start":10.652,"dur":3.624},{"t":"오늘의 사자성어는, 수적석천!","start":14.726,"dur":3.456},{"t":"뜻은, 물방울이 돌을 뚫는다.","start":18.402,"dur":3.528}]},"9":{"file":"narr/d09.m4a","total":21.882,"segs":[{"t":"아홉째 날, 신라, 황제를 부르다.","start":0.0,"dur":4.224},{"t":"진덕여왕은 당에 보내는 글에서 스스로를 황제라 했어요.","start":4.474,"dur":4.968},{"t":"작은 나라 신라가 당당히 이름을 세운 날이었습니다.","start":9.692,"dur":4.368},{"t":"오늘의 사자성어는, 자강불식!","start":14.51,"dur":3.384},{"t":"뜻은, 스스로 힘써 쉬지 않는다.","start":18.114,"dur":3.768}]},"10":{"file":"narr/d10.m4a","total":23.082,"segs":[{"t":"열째 날, 김춘추, 왕이 되다.","start":0.0,"dur":4.128},{"t":"진덕여왕이 세상을 떠나자 김춘추가 왕위에 올랐어요.","start":4.378,"dur":4.872},{"t":"이름은 태종 무열왕, 이제 그는 왕으로서 통일을 준비합니다.","start":9.5,"dur":5.448},{"t":"오늘의 사자성어는, 전심치지!","start":15.398,"dur":3.432},{"t":"뜻은, 마음을 한곳에 모아 뜻을 이룬다.","start":19.05,"dur":4.032}]},"11":{"file":"narr/d11.m4a","total":22.602,"segs":[{"t":"열한째 날, 백제의 칼날.","start":0.0,"dur":3.48},{"t":"백제 의자왕은 신라의 성들을 공격했어요.","start":3.73,"dur":4.2},{"t":"신라는 다시 당에 군대를 청했고, 나당연합군이 움직이기 시작했습니다.","start":8.18,"dur":6.24},{"t":"오늘의 사자성어는, 초지일관!","start":14.87,"dur":3.408},{"t":"뜻은, 처음 뜻을 끝까지 밀고 나간다.","start":18.498,"dur":4.104}]},"12":{"file":"narr/d12.m4a","total":21.474,"segs":[{"t":"열두째 날, 계백의 결심.","start":0.0,"dur":3.408},{"t":"백제의 장군 계백은 결사대를 이끌고 황산벌로 향했어요.","start":3.658,"dur":5.4},{"t":"“한 사람이 열을 당해 낼 각오로 싸우자”고 했지요.","start":9.308,"dur":4.224},{"t":"오늘의 사자성어는, 백절불굴!","start":13.982,"dur":3.456},{"t":"뜻은, 백 번 꺾여도 굽히지 않는다.","start":17.658,"dur":3.816}]},"13":{"file":"narr/d13.m4a","total":21.834,"segs":[{"t":"열세째 날, 황산벌의 다섯 싸움.","start":0.0,"dur":3.888},{"t":"김유신의 군대와 계백의 결사대가 다섯 번 맞붙었어요.","start":4.138,"dur":4.968},{"t":"황산벌에는 꽃잎처럼 쓰러진 사람들이 가득했습니다.","start":9.356,"dur":4.656},{"t":"오늘의 사자성어는, 온고지신!","start":14.462,"dur":3.432},{"t":"뜻은, 옛것을 익혀 새것을 안다.","start":18.114,"dur":3.72}]},"14":{"file":"narr/d14.m4a","total":21.21,"segs":[{"t":"열네째 날, 사비성의 달.","start":0.0,"dur":3.48},{"t":"김유신의 군대가 사비성에 이르자 의자왕은 더 버틸 수 없었어요.","start":3.73,"dur":5.568},{"t":"백제의 마지막 밤, 성문이 열렸습니다.","start":9.548,"dur":3.96},{"t":"오늘의 사자성어는, 절차탁마!","start":13.958,"dur":3.48},{"t":"뜻은, 갈고 닦아 빛을 낸다.","start":17.658,"dur":3.552}]},"15":{"file":"narr/d15.m4a","total":19.674,"segs":[{"t":"열다섯째 날, 왕관을 내려놓다.","start":0.0,"dur":3.792},{"t":"의자왕은 왕관을 벗고 항복했어요.","start":4.042,"dur":3.624},{"t":"백제는 오랜 역사를 남기고 사라졌습니다.","start":7.916,"dur":3.912},{"t":"오늘의 사자성어는, 대기만성!","start":12.278,"dur":3.456},{"t":"뜻은, 큰 그릇은 늦게 이뤄진다.","start":15.954,"dur":3.72}]},"16":{"file":"narr/d16.m4a","total":20.898,"segs":[{"t":"열여섯째 날, 백제의 불꽃.","start":0.0,"dur":3.432},{"t":"백제 사람들은 복신과 도침을 중심으로 다시 일어났어요.","start":3.682,"dur":5.256},{"t":"사라진 나라를 되살리려는 마지막 불꽃이었습니다.","start":9.188,"dur":4.464},{"t":"오늘의 사자성어는, 전화위복!","start":14.102,"dur":3.216},{"t":"뜻은, 화가 바뀌어 복이 된다.","start":17.538,"dur":3.36}]},"17":{"file":"narr/d17.m4a","total":22.89,"segs":[{"t":"열일곱째 날, 백강의 물결.","start":0.0,"dur":3.576},{"t":"왜의 군대까지 모인 백제 부흥군은 백강에서 나당연합군과 맞붙었어요.","start":3.826,"dur":6.24},{"t":"큰 물결이 지나간 뒤 백제의 꿈은 사라졌습니다.","start":10.316,"dur":4.488},{"t":"오늘의 사자성어는, 동주공제!","start":15.254,"dur":3.408},{"t":"뜻은, 같은 배를 타고 함께 건넌다.","start":18.882,"dur":4.008}]},"18":{"file":"narr/d18.m4a","total":21.93,"segs":[{"t":"열여덟째 날, 당, 고구려로.","start":0.0,"dur":3.744},{"t":"당 고종은 신라와 함께 고구려를 침공했어요.","start":3.994,"dur":4.44},{"t":"하지만 연개소문이 지키는 평양성은 쉽게 열리지 않았습니다.","start":8.684,"dur":5.16},{"t":"오늘의 사자성어는, 중지성성!","start":14.294,"dur":3.504},{"t":"뜻은, 여러 사람의 뜻이 성을 이룬다.","start":18.018,"dur":3.912}]},"19":{"file":"narr/d19.m4a","total":21.474,"segs":[{"t":"열아홉째 날, 평양성의 겨울.","start":0.0,"dur":3.576},{"t":"추위와 굶주림 속에서도 고구려 군사들은 성을 지켰어요.","start":3.826,"dur":5.232},{"t":"당군은 결국 군대를 물렸습니다.","start":9.308,"dur":3.48},{"t":"오늘의 사자성어는, 새옹지마!","start":13.238,"dur":3.216},{"t":"뜻은, 새옹지마, 화와 복은 미리 알 수 없다.","start":16.674,"dur":4.8}]},"20":{"file":"narr/d20.m4a","total":22.866,"segs":[{"t":"스무째 날, 연개소문, 눈을 감다.","start":0.0,"dur":4.272},{"t":"고구려를 지키던 연개소문이 세상을 떠났어요.","start":4.522,"dur":4.272},{"t":"그의 아들 삼형제가 나라를 나누려 하며 다툼이 시작됩니다.","start":9.044,"dur":5.112},{"t":"오늘의 사자성어는, 와신상담!","start":14.606,"dur":3.456},{"t":"뜻은, 원수를 갚으려고 고생을 참고 견딘다.","start":18.282,"dur":4.584}]},"21":{"file":"narr/d21.m4a","total":22.362,"segs":[{"t":"스물한째 날, 나당연합군, 북으로.","start":0.0,"dur":4.32},{"t":"김유신과 당의 군대가 고구려로 향했어요.","start":4.57,"dur":4.08},{"t":"성들은 차례로 무너지고 평양성이 눈앞에 다가왔습니다.","start":8.9,"dur":4.944},{"t":"오늘의 사자성어는, 삼고초려!","start":14.294,"dur":3.312},{"t":"뜻은, 인재를 맞이하려고 여러 번 찾아간다.","start":17.826,"dur":4.536}]},"22":{"file":"narr/d22.m4a","total":21.138,"segs":[{"t":"스물두째 날, 평양성 함락.","start":0.0,"dur":3.456},{"t":"마침내 평양성이 열렸어요.","start":3.706,"dur":3.048},{"t":"고구려 보장왕은 항복했고, 삼국 중 가장 강했던 나라가 무너졌습니다.","start":7.004,"dur":6.048},{"t":"오늘의 사자성어는, 일명경인!","start":13.502,"dur":3.408},{"t":"뜻은, 한 번 울어 세상을 놀라게 한다.","start":17.13,"dur":4.008}]},"23":{"file":"narr/d23.m4a","total":22.386,"segs":[{"t":"스물세째 날, 마지막 왕의 인사.","start":0.0,"dur":3.792},{"t":"보장왕은 백성들에게 고개 숙여 사과했어요.","start":4.042,"dur":4.176},{"t":"고구려의 오랜 자취는 사람들의 기억 속에 남았습니다.","start":8.468,"dur":4.968},{"t":"오늘의 사자성어는, 지피지기!","start":13.886,"dur":3.384},{"t":"뜻은, 적을 알고 나를 알면 싸움에서 지지 않는다.","start":17.49,"dur":4.896}]},"24":{"file":"narr/d24.m4a","total":22.05,"segs":[{"t":"스물네째 날, 동맹의 균열.","start":0.0,"dur":3.48},{"t":"고구려가 사라지자 당은 신라의 땅까지 차지하려 했어요.","start":3.73,"dur":4.872},{"t":"나당동맹은 깨지고 나당전쟁이 시작되었습니다.","start":8.852,"dur":4.392},{"t":"오늘의 사자성어는, 백문불여일견!","start":13.694,"dur":3.672},{"t":"뜻은, 백 번 듣는 것보다 한 번 보는 것이 낫다.","start":17.586,"dur":4.464}]},"25":{"file":"narr/d25.m4a","total":20.274,"segs":[{"t":"스물다섯째 날, 석문에서의 충돌.","start":0.0,"dur":3.84},{"t":"신라군과 당군이 석문에서 맞붙었어요.","start":4.09,"dur":3.912},{"t":"신라군은 당군을 바다 쪽으로 밀어냈습니다.","start":8.252,"dur":3.96},{"t":"오늘의 사자성어는, 천군만마!","start":12.662,"dur":3.312},{"t":"뜻은, 매우 많고 힘센 군사와 말.","start":16.194,"dur":4.08}]},"26":{"file":"narr/d26.m4a","total":22.242,"segs":[{"t":"스물여섯째 날, 김유신, 별이 되다.","start":0.0,"dur":4.464},{"t":"삼국통일의 대장군 김유신이 세상을 떠났어요.","start":4.714,"dur":4.368},{"t":"신라의 하늘에서 가장 큰 별이 진 날이었습니다.","start":9.332,"dur":4.344},{"t":"오늘의 사자성어는, 배수지진!","start":14.126,"dur":3.336},{"t":"뜻은, 물러설 곳 없이 죽을 각오로 치는 진.","start":17.682,"dur":4.56}]},"27":{"file":"narr/d27.m4a","total":21.306,"segs":[{"t":"스물일곱째 날, 매소성의 대승.","start":0.0,"dur":3.84},{"t":"신라군은 매소성에서 당군을 크게 이겼어요.","start":4.09,"dur":4.296},{"t":"이 싸움으로 전쟁의 흐름이 신라 쪽으로 기울었습니다.","start":8.636,"dur":4.728},{"t":"오늘의 사자성어는, 금과옥조!","start":13.814,"dur":3.384},{"t":"뜻은, 소중히 여겨 지켜야 할 규범.","start":17.418,"dur":3.888}]},"28":{"file":"narr/d28.m4a","total":20.25,"segs":[{"t":"스물여덟째 날, 기벌포의 마지막 불꽃.","start":0.0,"dur":4.152},{"t":"바다에서 당의 함대가 불탔어요.","start":4.402,"dur":3.312},{"t":"신라의 배들이 기벌포의 물결을 가로질렀습니다.","start":7.964,"dur":4.248},{"t":"오늘의 사자성어는, 죽마지우!","start":12.662,"dur":3.264},{"t":"뜻은, 어릴 적부터 함께 놀던 친구.","start":16.146,"dur":4.104}]},"29":{"file":"narr/d29.m4a","total":22.122,"segs":[{"t":"스물아홉째 날, 삼국통일.","start":0.0,"dur":3.528},{"t":"백제, 고구려, 신라가 하나의 나라가 되었어요.","start":3.778,"dur":4.896},{"t":"오랜 전쟁이 끝나고 삼국통일이 완성되었습니다.","start":8.924,"dur":4.608},{"t":"오늘의 사자성어는, 등화가친!","start":13.982,"dur":3.456},{"t":"뜻은, 가을밤은 등불 곁에서 글 읽기 좋다.","start":17.658,"dur":4.464}]},"30":{"file":"narr/d30.m4a","total":21.762,"segs":[{"t":"서른째 날, 문무왕의 유언.","start":0.0,"dur":3.552},{"t":"문무왕은 죽어서도 나라를 지키겠다며 동해에 묻히길 바랐어요.","start":3.802,"dur":5.472},{"t":"대왕암이 되어 바다를 지키는 왕의 이야기로 남았습니다.","start":9.524,"dur":4.584},{"t":"오늘의 사자성어는, 일거양득!","start":14.558,"dur":3.192},{"t":"뜻은, 한 번에 두 가지 이익을 얻는다.","start":17.97,"dur":3.792}]}};
@@ -2667,9 +2674,11 @@ function openEnding(auto){
    삼국 이야기 앨범 · 무빙툰 플레이어
    ========================================================================= */
 const ALB = {g:0, playing:false, silent:false, done:false, t0:0, raf:0, total:0, segs:[], cuts:[],
-  hasVideo:false, capSeg:-1, cutSeg:-1, layer:0, capChars:[], audio:null};
+  hasVideo:false, vidUntil:ALB_INTRO, vidOff:false, cutN:0,
+  capSeg:-1, cutSeg:-1, layer:0, capChars:[], audio:null};
 
 function albCuts(sd){
+  if(STORY_CUTS[sd]) return STORY_CUTS[sd].slice();
   const pool = [STORY[sd-1].img];
   [sd % 30, (sd+27) % 30, (sd+1) % 30].forEach(k => {
     const im = STORY[k] && STORY[k].img;
@@ -2713,7 +2722,7 @@ function albumHTML(g){
       ${g < 30 ? `<button class="alb-arrow r" data-albgo="${g+1}" aria-label="다음 이야기">›</button>` : ''}
       <div class="alb-cap"><div class="k">${esc(c.name)} · ${esc(st.ch.split(' · ')[0])}</div><p id="albCapP">${esc(first)}</p></div>
       <button class="alb-play" id="albPlay">▶ 이야기 듣기</button>
-      ${vid && un ? `<span class="alb-aiv">AI 영상 · 루프</span>` : ''}
+      ${vid && un ? `<span class="alb-aiv">AI 영상 5초 → 무빙툰</span>` : ''}
       <div class="alb-prog"><i id="albProgI"></i></div>
       ${un ? '' : `<div class="alb-lock">🔒 ${g}일차 미션을 마치면<br>이야기가 열려요</div>`}
     </div>
@@ -2743,7 +2752,7 @@ function albVideoFallback(){
   if(l0 && !ALB.playing) l0.classList.add('idle');
   ALB.hasVideo = false;
   const b = document.querySelector('.alb-aiv');
-  if(b) b.textContent = '장면 애니메이션';
+  if(b) b.textContent = '무빙툰';
 }
 function albumWire(g){
   const stage = document.getElementById('albStage'); if(!stage) return;
@@ -2798,7 +2807,10 @@ function albumStart(auto){
   const btn = document.getElementById('albPlay');
   ALB.segs = tm.segs; ALB.total = tm.total; ALB.cuts = albCuts(sd);
   ALB.hasVideo = !!STORY_MOTION[sd] && !!document.getElementById('albVid') && !ALB.videoBroken;
+  ALB.vidUntil = ALB_INTRO; ALB.vidOff = !ALB.hasVideo; ALB.cutN = 0;
   ALB.capSeg = -1; ALB.cutSeg = -1;
+  const aiv = document.querySelector('.alb-aiv');
+  if(aiv) aiv.textContent = ALB.hasVideo ? 'AI 영상 5초 → 무빙툰' : '무빙툰';
   const l0 = document.getElementById('albL0'), l1 = document.getElementById('albL1');
   if(l0){ l0.classList.add('idle'); l0.style.animation = ''; l0.style.opacity = '1'; }
   if(l1){ l1.classList.remove('idle'); l1.style.animation = 'none'; l1.style.opacity = '0'; }
@@ -2819,7 +2831,10 @@ function albumStart(auto){
   if(btn) btn.textContent = '❚❚ 잠시 멈춤';
   try{ bgmDuck('narr', (tm.total + 3) * 1000); }catch(e){}
   const v = document.getElementById('albVid');
-  if(v && ALB.videoBroken){ v.style.display = 'none'; }
+  if(v){
+    if(ALB.videoBroken){ v.style.display = 'none'; }
+    else { v.style.display = ''; v.style.transition = 'none'; v.style.opacity = '1'; }
+  }
   const pr = a.play();
   if(pr && pr.catch) pr.catch(() => {
     if(!ALB.playing || ALB.silent) return;
@@ -2846,6 +2861,7 @@ function albumTick(){
   const t = ALB.silent ? (performance.now() - ALB.t0) / 1000 : (a ? a.currentTime : 0);
   const bar = document.getElementById('albProgI');
   if(bar && ALB.total) bar.style.width = Math.min(100, (t / ALB.total) * 100).toFixed(2) + '%';
+  albumVideo(t);
   albumSubs(t);
   albumCuts(t);
   if(t >= ALB.total - 0.05){ albumEnd(); return; }
@@ -2869,8 +2885,23 @@ function albumSubs(t){
   const n = Math.ceil(p * ALB.capChars.length);
   ALB.capChars.forEach((c, k) => { c.className = k < n-1 ? 'on' : (k === n-1 ? 'on cur' : ''); });
 }
+/* 도입 5초가 지나면 AI 영상을 천천히 걷어 내고 일러스트 컷으로 넘긴다 */
+function albumVideo(t){
+  if(!ALB.hasVideo || ALB.vidOff) return;
+  if(t < ALB.vidUntil - 0.7) return;
+  ALB.vidOff = true;
+  const v = document.getElementById('albVid');
+  if(v){
+    v.style.transition = 'opacity .7s ease';
+    v.style.opacity = '0';
+    setTimeout(() => { if(ALB.vidOff && v) v.style.display = 'none'; }, 780);
+  }
+  const b = document.querySelector('.alb-aiv');
+  if(b) b.textContent = '무빙툰 · 일러스트';
+}
 function albumCuts(t){
-  if(ALB.hasVideo || !ALB.segs.length) return;
+  if(!ALB.segs.length) return;
+  if(ALB.hasVideo && !ALB.vidOff) return;   /* AI 영상 구간에는 컷을 올리지 않는다 */
   const segs = ALB.segs;
   let i = 0;
   for(let k = 0; k < segs.length; k++) if(t >= segs[k].start - 0.06) i = k;
@@ -2880,9 +2911,12 @@ function albumCuts(t){
   const el = document.getElementById('albL' + inc); if(!el) return;
   const img = el.querySelector('img'); if(!img) return;
   const cuts = ALB.cuts && ALB.cuts.length ? ALB.cuts : albCuts(storyDayOf(ALB.g));
-  img.src = 'assets/' + cuts[i % cuts.length];
-  const dur = Math.max(0.9, (segs[i+1] ? segs[i+1].start : ALB.total) - segs[i].start);
-  const zin = i % 2 === 0;
+  const n = ALB.cutN || 0;
+  img.src = 'assets/' + cuts[n % cuts.length];
+  ALB.cutN = n + 1;
+  const dur = Math.max(0.9, (segs[i+1] ? segs[i+1].start : ALB.total) - Math.max(segs[i].start, t));
+  /* 영상이 클로즈업으로 끝나므로 첫 컷은 줌아웃으로 이어 받는다 */
+  const zin = ALB.hasVideo ? (n % 2 === 1) : (n % 2 === 0);
   el.style.setProperty('--z0', zin ? '1.06' : '1.46');
   el.style.setProperty('--z1', zin ? '1.52' : '1.08');
   el.style.setProperty('--x0', zin ? '-1.2%' : '1.4%');
@@ -3144,10 +3178,7 @@ function openHallSheet(h){
       <div style="font-size:16px;font-weight:700;margin-top:2px">${esc(x.word)}</div></div>`:''}
     ${(x.parts&&x.parts.length)?`<div style="margin-top:10px;font-size:11.5px;color:var(--ink2)">글자 구성 <b style="color:var(--ink);font-family:var(--hj);font-size:16px">${x.parts.map(esc).join(' ')}</b></div>`:''}
   </div>
-  <button class="btn ghost" id="hallSay" style="width:100%;margin-top:14px">🔊 훈·음 다시 듣기</button>
-  <button class="btn primary" data-close="1" style="width:100%;margin-top:8px">닫기</button>`);
-  const hs = document.getElementById('hallSay');
-  if(hs) hs.addEventListener('click', () => speakHunEum(x, true));
+  <button class="btn primary" data-close="1" style="width:100%;margin-top:14px">닫기</button>`);
 }
 function initHall(){
   const box = document.getElementById('hallFilters');
