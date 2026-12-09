@@ -484,7 +484,11 @@ body.flowon{overflow:hidden}
   color:var(--seal);border:1px solid rgba(168,50,42,.35);background:rgba(168,50,42,.06);letter-spacing:-.02em}
 .hc .ok{position:absolute;top:3px;left:4px;font-size:9px;color:var(--teal);font-weight:800}
 .hc.write{border-color:rgba(168,50,42,.24)}
-.hc.hid .hy .dots{display:inline-block;letter-spacing:1.5px;color:var(--line2);font-weight:800}
+.hc .hy .dots{display:none;letter-spacing:1.5px;color:var(--line2);font-weight:800}
+.hc.hid .hy .hyt{display:none}
+.hc.hid .hy .dots{display:inline-block}
+.hc.hid.peek .hy .hyt{display:inline}
+.hc.hid.peek .hy .dots{display:none}
 .hc.hid .wd{visibility:hidden}
 .hc.peek{border-color:#d8ab3f;box-shadow:0 0 0 2px rgba(216,171,63,.16),0 6px 14px rgba(120,85,20,.1)}
 .hc.peek .hy{opacity:.45}
@@ -1435,7 +1439,7 @@ function renderHero(){
   const img = st.bimg || st.img;
   const face = STORY_FACE[sd] || '50% 6%';
   const prog = loadProg(S.who, g);
-  const left = prog ? prog.pool.filter(k => !(prog.ans && prog.ans[k] !== undefined)).length : 0;
+  const left = prog ? prog.pool.filter(k => (prog.res||{})[k] !== 'o' && !(prog.ans && prog.ans[k] !== undefined)).length : 0;
   const doneAlready = planDoneN(S.who);
   box.innerHTML = `
     <div class="hero">
@@ -1548,7 +1552,7 @@ function startDay(g, mode){
   if(mode === 'fresh'){ clearProg(S.who, g); }
   const prog = (mode === 'fresh') ? null : loadProg(S.who, g);
   if(prog && !planRec(S.who, g) && prog.phase === 'quiz'){
-    const left = prog.pool.filter(k => !(prog.ans && prog.ans[k] !== undefined)).length;
+    const left = prog.pool.filter(k => (prog.res||{})[k] !== 'o' && !(prog.ans && prog.ans[k] !== undefined)).length;
     if(left === 0){ startQuiz(g, {resume:prog}); return; }
     if(left < prog.pool.length){ openPreview(g, prog); return; }
   }
@@ -1567,7 +1571,7 @@ function renderPreview(g, prog){
   flowSteps(0);
   const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
   const chars = dayWrite(g), words = dayWords(g);
-  const left = prog ? prog.pool.filter(k => !(prog.ans && prog.ans[k] !== undefined)).length : 0;
+  const left = prog ? prog.pool.filter(k => (prog.res||{})[k] !== 'o' && !(prog.ans && prog.ans[k] !== undefined)).length : 0;
   document.getElementById('flowTitle').textContent = g+'일차 · 한자 미리보기';
   document.getElementById('flowNum').textContent = sd + ' / 30';
   document.getElementById('flowBody').innerHTML = `
@@ -1768,7 +1772,7 @@ function renderQuestionInto(q){
   const card = document.getElementById('qcard');
   const ex = S.exam;
   let inner = `<div class="qtop">
-      <span class="qno">${q.no}</span><span class="qtype">${esc(q.type)}</span>
+      <span class="qno">${ex.idx+1}</span><span class="qtype">${esc(q.type)}</span>
       ${q.round?`<span class="qsrc">${esc(q.round)} ${q.srcNo||''}</span>`:''}
     </div>`;
   const a = answerOf(q);
@@ -1785,7 +1789,7 @@ function renderQuestionInto(q){
       </div>`;
     inner += hintRow(q);
   } else if(q.type==='한자쓰기'){
-    inner += writeWidgetHTML(q, {label:'한자쓰기 · 손으로 쓰기'});
+    inner += writeWidgetHTML(q, {label:'한자쓰기 · 손으로 쓰기', no: ex.idx+1});
     card.innerHTML = inner;
     initWriteWidget(q, (mark) => {
       ex.ans[q.key] = mark;
@@ -2356,7 +2360,7 @@ function renderAll(){
       ${learned?'<span class="ok">✓</span>':''}
       ${x.w?'<span class="wb">쓰기</span>':''}
       <span class="ch">${esc(x.h)}</span>
-      <span class="hy">${S.hallHide?'<span class="dots">•••</span>':esc(hunOf(x.hun))+' <i>'+esc(x.eum||'')+'</i>'}</span>
+      <span class="hy"><span class="hyt">${esc(hunOf(x.hun))} <i>${esc(x.eum||'')}</i></span><span class="dots">•••</span></span>
       <span class="wd">${esc(x.word||'')}</span>
     </button>`;
   }).join('');
