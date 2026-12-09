@@ -541,7 +541,9 @@ body.flowon{overflow:hidden}
 .chslide .cr{font-size:16px;font-weight:700;color:var(--ink);margin-top:2px}
 .chslide .cr b{color:var(--seal);font-weight:800;margin-left:3px}
 .chslide .cw{font-size:11px;color:var(--ink2);margin-top:5px}
-.chslide .csay{margin-top:9px;border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--ink)}
+.chslide .csound{margin-top:7px;font-size:14px;line-height:1;opacity:.22;transition:opacity .2s}
+.chslide .csound.on{opacity:.85;animation:csoundPulse 1.05s ease-in-out infinite}
+@keyframes csoundPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .charrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line2);color:var(--ink2);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:3}
 .charrow.l{left:-4px}.charrow.r{right:-4px}
 .charrow[disabled]{opacity:.35}
@@ -549,7 +551,7 @@ body.flowon{overflow:hidden}
 .chdots i{width:6px;height:6px;border-radius:50%;background:var(--line2)}
 .chdots i.on{background:#c99a45;width:16px;border-radius:99px}
 .chnote{text-align:center;font-size:11px;color:var(--ink2);margin:7px 0 0}
-.chall{width:100%;margin-top:9px;border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:11px;font-size:13px;font-weight:700}
+.chall{width:100%;margin-top:12px;border:0;border-bottom:1px dashed transparent;background:none;padding:6px;font-size:11.5px;font-weight:700;color:var(--ink2)}
 
 /* 쓰기 모양 판정 */
 .padcell.okshape{border-color:#2f8f63;box-shadow:0 0 0 2px rgba(47,143,99,.18)}
@@ -1365,6 +1367,7 @@ function openModal(html, cls){
   host.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
 }
 function closeModal(){
+  try{ hunStop(); }catch(e){}
   const ea = document.getElementById('endAudio');
   if(ea && !ea.paused){ try{ ea.pause(); }catch(e){} }
   if(fanfareEl && !fanfareEl.paused){ try{ fanfareEl.pause(); }catch(e){} }
@@ -1585,6 +1588,7 @@ function closeFlow(){
   if(S.exam && S.exam.mode === 'plan') saveProg();
   showFlow(false);
   S.exam = null;
+  try{ hunStop(); }catch(e){}
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
 }
 function openCodex(focusG){
@@ -1788,6 +1792,24 @@ function dayWords(g){
   });
   return out.slice(0,8);
 }
+/* ---- 미리보기 한자: 오늘 쓰는 5자를 먼저, 이어서 그날 퀴즈(훈음·독음·쓰기)에 나오는 6급 한자까지 ---- */
+function dayPreviewChars(g){
+  const seen = {}, out = [];
+  const add = h => {
+    const ch = (h || '').trim().charAt(0);
+    if(!ch || !isHan(ch) || seen[ch]) return;
+    const d = HANJA_BY[ch];
+    if(!d) return;
+    seen[ch] = 1; out.push(d);
+  };
+  dayWrite(g).forEach(x => add(x.h));
+  buildDayRun(g, S.who).forEach(q => {
+    if(q.type === '훈음') add(q.hanja);
+    else if(q.type === '독음') (q.target || '').split('').forEach(add);
+    else if(q.type === '한자쓰기') (q.answer || '').split('').forEach(add);
+  });
+  return out;
+}
 function startDay(g, mode){
   S.g = g;
   if(mode === 'fresh'){ clearProg(S.who, g); }
@@ -1801,6 +1823,8 @@ function startDay(g, mode){
 }
 function openPreview(g, prog){
   S.step = 0; S.trIdx = 0; S.exam = null; S.pvIdx = 0;
+  /* 시작 탭 제스처 안에서 공용 <audio>를 먼저 깨워 둔다 (아이폰 자동재생 차단 회피) */
+  try{ const first = dayPreviewChars(g)[0]; if(first) speakHunEum(first); }catch(e){}
   showFlow(true);
   renderPreview(g, prog);
 }
@@ -1811,7 +1835,7 @@ function flowSteps(cur){
 function renderPreview(g, prog){
   flowSteps(0);
   const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
-  const chars = dayWrite(g), words = dayWords(g);
+  const wchars = dayWrite(g), chars = dayPreviewChars(g), words = dayWords(g);
   const left = prog ? prog.pool.filter(k => (prog.res||{})[k] !== 'o' && !(prog.ans && prog.ans[k] !== undefined)).length : 0;
   S.pvIdx = Math.min(Math.max(0, S.pvIdx|0), Math.max(0, chars.length-1));
   document.getElementById('flowTitle').textContent = g+'일차 · 한자 미리보기';
@@ -1820,18 +1844,18 @@ function renderPreview(g, prog){
     <div class="card prevcard">
       <div class="kicker">${g}일차 · ${s.rn}회독 · ${esc(st.ch)}</div>
       <h2>${esc(st.t)}</h2>
-      <p class="lead">오늘 쓰는 한자 <b>${chars.length}자</b>와 퀴즈 <b>${s.count}문제</b>예요. 한 장씩 넘기며 <b>훈·음</b>을 먼저 귀에 익혀요.</p>
+      <p class="lead">오늘 쓰는 한자 <b>${wchars.length}자</b>에, 퀴즈에 나오는 한자까지 모아 <b>${chars.length}자</b>예요. 한 장씩 넘기며 <b>훈·음</b>을 먼저 귀에 익혀요.</p>
       <div class="chcar">
         <button class="charrow l" id="chPrev" aria-label="이전 한자"${S.pvIdx===0?' disabled':''}>‹</button>
         <div class="chview" id="chView">${chSlide(chars[S.pvIdx], S.pvIdx, chars.length)}</div>
         <button class="charrow r" id="chNext" aria-label="다음 한자"${S.pvIdx>=chars.length-1?' disabled':''}>›</button>
       </div>
       <div class="chdots" id="chDots">${chars.map((c,i)=>`<i class="${i===S.pvIdx?'on':''}"></i>`).join('')}</div>
-      <p class="chnote">옆으로 넘기면 한자마다 <b>훈·음</b>을 읽어 줘요</p>
+      <p class="chnote">넘길 때마다 그 한자의 <b>훈·음</b>을 저절로 읽어 줘요</p>
       <button class="chall" id="chAll">🔊 오늘 한자 ${chars.length}개 이어 듣기</button>
       ${words.length?`<div class="prevwords">${words.map(w=>`<span class="pw"><b>${esc(w.hj)}</b>${esc(w.read)}</span>`).join('')}</div>`:''}
       <div class="prevsum">
-        <div><b>${chars.length}</b><span>오늘 쓰는 한자</span></div>
+        <div><b>${chars.length}</b><span>오늘 볼 한자</span></div>
         <div><b>${s.count}</b><span>기출 퀴즈</span></div>
         <div><b>10분</b><span>예상 시간</span></div>
       </div>
@@ -1853,21 +1877,20 @@ function renderPreview(g, prog){
     const pv = document.getElementById('chPrev'), nx = document.getElementById('chNext');
     if(pv) pv.disabled = i===0;
     if(nx) nx.disabled = i>=chars.length-1;
-    const say = view.querySelector('[data-say]');
-    if(say) say.addEventListener('click', () => speakHunEum(chars[i]));
     speakHunEum(chars[i]);
   };
   document.getElementById('chPrev').addEventListener('click', () => go(S.pvIdx-1, -1));
   document.getElementById('chNext').addEventListener('click', () => go(S.pvIdx+1, 1));
-  const say0 = view.querySelector('[data-say]');
-  if(say0) say0.addEventListener('click', () => speakHunEum(chars[S.pvIdx]));
   view.addEventListener('touchstart', e => { const t=e.touches[0]; sx=t.clientX; sy=t.clientY; }, {passive:true});
   view.addEventListener('touchend', e => {
     const t=e.changedTouches[0]; const dx=t.clientX-sx, dy=t.clientY-sy;
     if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.4) go(S.pvIdx + (dx<0?1:-1), dx<0?1:-1);
   }, {passive:true});
   document.getElementById('chAll').addEventListener('click', () => speakAllHunEum(chars));
+  /* 미리보기에 들어오면 지금 카드 한자의 훈·음을 바로 읽어 줘요 */
+  speakHunEum(chars[S.pvIdx]);
   document.getElementById('pvStart').addEventListener('click', () => {
+    hunStop();
     if(left) startQuiz(g, {resume:prog});
     else startTrace(g);
   });
@@ -1878,49 +1901,109 @@ function chSlide(x, i, n){
     <div class="cg">${esc(x.h)}</div>
     <div class="cr">${esc(hunOf(x.hun))}<b>${esc(x.eum||'')}</b></div>
     <div class="cw">${x.word?`「${esc(x.word)}」 · `:''}${x.st?x.st+'획':''}${x.bu?` · 부수 ${esc(x.bu)}`:''}</div>
-    <button class="csay" data-say="${i}">🔊 훈·음 다시 듣기</button>
+    <div class="csound" aria-hidden="true">🔊</div>
   </div>`;
 }
-function speakHunEum(x){
-  if(!x) return false;
+/* ---- 훈·음 오디오: 미리 만든 한 파일 스프라이트를 구간별로 재생 (아이폰 웹뷰·Safari에서도 소리 남) ----
+   audio/hun-sprite.m4a 안에 6급 배정한자 300자의 "가을, 추" 목소리가 차례로 들어 있고,
+   HUN_T[글자] = [시작 초, 길이 초] 로 잘라서 들려줘요.
+   미니앱은 폴더 파일을 80개까지만 올릴 수 있어서 글자마다 파일을 두지 않고 한 파일로 묶었어요.
+   스프라이트에 없는 글자는 기기 음성(speechSynthesis)으로 대신 읽어요. */
+const HUN_SRC = 'audio/hun-sprite.m4a';
+const HUN_T = {"家":[0.4,1.57],"歌":[2.1,1.68],"各":[3.91,1.64],"角":[5.68,1.51],"間":[7.32,2.09],"感":[9.54,2.15],"江":[11.82,1.97],"強":[13.93,2.0],"開":[16.06,1.66],"車":[17.85,1.77],"京":[19.75,2.03],"界":[21.91,1.8],"計":[23.84,1.68],"高":[25.65,1.91],"古":[27.69,1.67],"苦":[29.49,1.72],"工":[31.34,2.17],"空":[33.63,1.95],"公":[35.72,2.32],"共":[38.16,2.1],"功":[40.39,2.05],"果":[42.57,1.83],"科":[44.53,1.74],"光":[46.4,1.69],"校":[48.21,1.79],"敎":[50.14,2.08],"交":[52.34,1.82],"九":[54.3,1.59],"口":[56.02,1.47],"球":[57.62,1.78],"區":[59.53,1.97],"國":[61.62,1.61],"軍":[63.37,2.04],"郡":[65.53,1.92],"根":[67.58,1.73],"近":[69.45,2.11],"金":[71.69,1.84],"今":[73.66,1.83],"急":[75.62,1.76],"級":[77.51,1.62],"氣":[79.26,1.91],"記":[81.31,2.07],"旗":[83.51,1.66],"南":[85.3,1.88],"男":[87.31,1.83],"內":[89.27,1.63],"女":[91.03,1.6],"年":[92.76,1.75],"農":[94.65,1.91],"多":[96.69,1.63],"短":[98.45,2.05],"答":[100.62,1.46],"堂":[102.22,1.59],"大":[103.94,1.58],"代":[105.65,1.88],"對":[107.66,1.78],"待":[109.57,1.91],"道":[111.61,1.67],"圖":[113.41,1.76],"度":[115.3,1.87],"讀":[117.3,1.57],"東":[119.0,1.83],"動":[120.96,2.12],"同":[123.21,1.94],"洞":[125.28,1.87],"冬":[127.28,1.96],"童":[129.38,1.92],"頭":[131.43,1.74],"登":[133.3,1.79],"等":[135.22,1.81],"樂":[137.15,1.77],"來":[139.05,1.66],"力":[140.84,1.58],"例":[142.55,1.84],"禮":[144.52,1.82],"老":[146.47,1.74],"路":[148.34,1.65],"綠":[150.12,1.56],"六":[151.81,1.63],"里":[153.57,1.76],"利":[155.46,1.84],"理":[157.43,1.96],"李":[159.52,1.77],"林":[161.43,1.95],"立":[163.51,1.62],"萬":[165.25,2.0],"每":[167.38,1.88],"面":[169.39,1.6],"名":[171.12,1.83],"命":[173.08,2.06],"明":[175.27,1.96],"母":[177.36,1.76],"木":[179.25,1.69],"目":[181.07,1.54],"門":[182.74,1.66],"文":[184.53,1.83],"問":[186.49,1.75],"聞":[188.38,1.72],"物":[190.23,1.96],"美":[192.32,2.02],"米":[194.47,1.83],"民":[196.42,2.06],"朴":[198.61,1.56],"半":[200.3,1.81],"反":[202.24,2.21],"班":[204.58,1.98],"發":[206.69,1.81],"方":[208.63,1.8],"放":[210.56,1.89],"白":[212.58,1.46],"百":[214.17,1.58],"番":[215.88,1.87],"別":[217.88,1.93],"病":[219.94,1.87],"服":[221.95,1.41],"本":[223.49,2.19],"父":[225.81,1.78],"夫":[227.72,1.89],"部":[229.74,1.56],"北":[231.43,1.67],"分":[233.22,1.95],"不":[235.3,1.88],"四":[237.31,1.5],"事":[238.95,1.64],"社":[240.72,1.86],"使":[242.71,1.89],"死":[244.73,1.77],"山":[246.63,1.77],"算":[248.53,1.75],"三":[250.41,1.57],"上":[252.11,1.58],"色":[253.81,1.35],"生":[255.3,1.72],"西":[257.15,1.76],"書":[259.04,1.64],"夕":[260.81,1.62],"席":[262.57,1.57],"石":[264.26,1.51],"先":[265.9,1.93],"線":[267.96,1.75],"雪":[269.84,1.73],"姓":[271.69,1.76],"成":[273.58,1.8],"省":[275.51,2.01],"世":[277.65,1.83],"小":[279.61,1.8],"少":[281.54,1.78],"所":[283.45,1.6],"消":[285.18,1.99],"速":[287.3,1.55],"孫":[288.99,2.03],"水":[291.15,1.78],"手":[293.06,1.79],"數":[294.98,1.78],"樹":[296.89,1.89],"術":[298.91,1.89],"習":[300.93,1.83],"勝":[302.88,1.87],"時":[304.88,1.58],"市":[306.59,1.79],"始":[308.51,2.0],"食":[310.64,1.43],"植":[312.2,1.7],"式":[314.03,1.46],"身":[315.61,1.75],"神":[317.49,2.0],"信":[319.63,1.84],"新":[321.6,1.78],"室":[323.51,1.69],"失":[325.33,1.75],"心":[327.21,1.82],"十":[329.16,1.58],"安":[330.88,1.82],"愛":[332.82,1.71],"夜":[334.66,1.58],"野":[336.37,1.61],"弱":[338.11,1.75],"藥":[339.99,1.25],"陽":[341.38,1.5],"洋":[343.0,2.81],"語":[345.94,1.91],"言":[347.99,1.96],"業":[350.08,1.34],"然":[351.55,1.85],"英":[353.53,1.93],"永":[355.59,1.75],"五":[357.46,1.61],"午":[359.2,1.44],"溫":[360.77,2.06],"王":[362.96,2.06],"外":[365.15,1.72],"勇":[367.0,1.92],"用":[369.05,1.83],"右":[371.01,1.69],"運":[372.84,1.97],"園":[374.94,1.94],"遠":[377.01,1.75],"月":[378.88,1.81],"有":[380.83,1.81],"由":[382.77,2.01],"油":[384.9,1.76],"育":[386.79,1.59],"銀":[388.52,1.6],"音":[390.24,1.72],"飮":[392.09,1.81],"邑":[394.03,1.6],"意":[395.77,1.35],"醫":[397.24,1.7],"衣":[399.08,1.39],"二":[400.6,1.59],"人":[402.32,1.91],"一":[404.36,1.69],"日":[406.18,1.71],"入":[408.02,1.51],"子":[409.66,1.8],"自":[411.59,1.9],"字":[413.62,1.79],"者":[415.54,1.73],"作":[417.4,1.7],"昨":[419.23,1.7],"長":[421.06,1.84],"場":[423.04,2.08],"章":[425.25,1.81],"才":[427.19,1.8],"在":[429.12,1.75],"電":[431.0,2.11],"前":[433.23,1.63],"全":[434.99,2.07],"戰":[437.19,2.07],"正":[439.38,1.78],"庭":[441.3,1.61],"定":[443.03,1.91],"弟":[445.07,1.79],"第":[446.99,1.77],"題":[448.89,1.74],"祖":[450.76,1.87],"朝":[452.76,1.99],"足":[454.88,1.64],"族":[456.66,1.59],"左":[458.38,1.76],"住":[460.27,1.8],"主":[462.2,1.89],"注":[464.22,1.78],"晝":[466.13,1.47],"中":[467.72,2.04],"重":[469.89,2.04],"紙":[472.06,1.86],"地":[474.04,1.6],"直":[475.78,1.76],"集":[477.67,1.72],"窓":[479.52,1.73],"千":[481.38,2.01],"天":[483.51,1.86],"川":[485.5,1.66],"靑":[487.3,1.75],"淸":[489.17,1.8],"體":[491.1,1.73],"草":[492.96,1.67],"寸":[494.76,1.81],"村":[496.7,1.84],"秋":[498.67,1.81],"春":[500.61,1.81],"出":[502.55,1.74],"親":[504.42,1.84],"七":[506.4,1.83],"太":[508.35,1.61],"土":[510.09,1.42],"通":[511.65,1.73],"特":[513.51,1.82],"八":[515.46,1.94],"便":[517.53,1.88],"平":[519.54,1.95],"表":[521.62,1.47],"風":[523.22,1.78],"下":[525.13,1.77],"夏":[527.04,1.82],"學":[528.99,1.63],"韓":[530.76,1.84],"漢":[532.73,2.01],"合":[534.86,1.7],"海":[536.7,2.98],"幸":[539.8,1.96],"行":[541.89,1.83],"向":[543.85,1.83],"現":[545.81,2.04],"兄":[547.99,1.75],"形":[549.86,2.04],"號":[552.03,1.83],"火":[553.99,1.67],"話":[555.8,1.82],"花":[557.75,1.43],"和":[559.31,1.75],"畫":[561.18,1.79],"活":[563.1,1.82],"黃":[565.05,1.8],"會":[566.98,1.88],"孝":[568.98,1.79],"後":[570.91,1.66],"訓":[572.69,2.23],"休":[575.05,1.74]};
+const HUN_A = { el:null, seq:0, timer:0, stopT:0, play:0, cur:'' };
+function hunSeg(h){ return HUN_T[h] || null; }
+function hunAudio(){
+  if(HUN_A.el) return HUN_A.el;
+  const a = document.createElement('audio');
+  a.preload = 'auto';
+  a.src = HUN_SRC;                       /* 화면을 여는 순간부터 미리 받아 둬요 */
+  a.setAttribute('playsinline','');
+  a.setAttribute('webkit-playsinline','');
+  HUN_A.el = a;
+  return a;
+}
+function hunMark(on){
+  const el = document.querySelector('#chView .csound');
+  if(el) el.classList.toggle('on', !!on);
+}
+function hunStop(){
+  HUN_A.seq++; HUN_A.play++;
+  clearTimeout(HUN_A.timer); clearTimeout(HUN_A.stopT);
+  const a = HUN_A.el;
+  if(a){ try{ a.onended = null; a.pause(); }catch(e){} }
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  HUN_A.cur = '';
+  hunMark(false);
+}
+function hunSpeech(x, done){
   try{
-    if(!('speechSynthesis' in window)) return false;
-    const U = window.SpeechSynthesisUtterance;
-    if(!U) return false;
-    speechSynthesis.cancel();
-    const u = new U(hunOf(x.hun) + ' ' + (x.eum||''));
+    if(!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance){ if(done) done(); return; }
+    const u = new SpeechSynthesisUtterance(hunOf(x.hun) + ' ' + (x.eum||''));
     u.lang = 'ko-KR'; u.rate = 0.9; u.pitch = 1.02;
     const vs = speechSynthesis.getVoices() || [];
     const ko = vs.find(v => /^ko/i.test(v.lang) || /korean/i.test(v.name));
     if(ko) u.voice = ko;
-    bgmDuck('hun', 2200);
-    u.onend = () => bgmUnduck('hun');
-    u.onerror = () => bgmUnduck('hun');
+    const end = () => { if(done) done(); };
+    u.onend = end; u.onerror = end;
     speechSynthesis.speak(u);
-    return true;
-  }catch(e){ return false; }
+  }catch(e){ if(done) done(); }
+}
+function hunOne(x, done){
+  if(!x || !x.h){ if(done) done(); return; }
+  const seg = hunSeg(x.h);
+  if(!seg){ hunSpeech(x, done); return; }
+  const a = hunAudio();
+  const my = ++HUN_A.play;
+  let fin1 = false;
+  const fin = ok => {
+    if(fin1 || my !== HUN_A.play) return;
+    fin1 = true;
+    clearTimeout(HUN_A.stopT);
+    a.onended = null;
+    hunMark(false);
+    if(ok){ if(done) done(); return; }
+    hunSpeech(x, done);
+  };
+  a.onended = () => fin(true);
+  try{
+    if(a.getAttribute('src') !== HUN_SRC) a.src = HUN_SRC;
+    a.currentTime = seg[0];              /* 스프라이트 안에서 이 글자 위치로 이동 */
+  }catch(e){}
+  HUN_A.cur = x.h;
+  hunMark(true);
+  let p = null;
+  try{ p = a.play(); }catch(e){ fin(false); return; }
+  if(p && p.catch) p.catch(() => { if(my === HUN_A.play){ try{ a.pause(); }catch(e){} fin(false); } });
+  /* 한 글자 분량만 재생하고 멈춰요 (다음 글자 소리가 새지 않게) */
+  HUN_A.stopT = setTimeout(() => { try{ a.pause(); }catch(e){} fin(true); }, Math.max(340, (seg[1] + 0.04) * 1000));
+}
+function speakHunEum(x, force){
+  if(!x || !x.h) return false;
+  /* 이미 그 글자를 읽는 중이면 다시 걸지 않아요 (탭 직후 이중 재생 방지) */
+  if(!force && HUN_A.cur === x.h && HUN_A.el && !HUN_A.el.paused && !HUN_A.el.ended) return true;
+  hunStop();
+  bgmDuck('hun', 4000);
+  const my = HUN_A.seq;
+  hunOne(x, () => { if(my === HUN_A.seq) bgmUnduck('hun'); });
+  return true;
 }
 function speakAllHunEum(chars){
-  if(!chars || !chars.length) return;
-  try{
-    if(!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
-    speechSynthesis.cancel();
-    let i = 0;
-    const next = () => {
-      if(i >= chars.length){ bgmUnduck('hun'); return; }
-      const x = chars[i++];
-      const u = new SpeechSynthesisUtterance(hunOf(x.hun) + ' ' + (x.eum||''));
-      u.lang = 'ko-KR'; u.rate = 0.88; u.pitch = 1.02;
-      const vs = speechSynthesis.getVoices() || [];
-      const ko = vs.find(v => /^ko/i.test(v.lang) || /korean/i.test(v.name));
-      if(ko) u.voice = ko;
-      u.onend = () => setTimeout(next, 260);
-      u.onerror = () => setTimeout(next, 260);
-      speechSynthesis.speak(u);
-    };
-    bgmDuck('hun', (chars.length*2.4+2)*1000);
-    next();
-  }catch(e){}
+  const list = (chars||[]).filter(x => x && x.h);
+  if(!list.length) return;
+  hunStop();
+  const my = HUN_A.seq;
+  let i = 0;
+  bgmDuck('hun', Math.min(90000, list.length * 2200 + 4000));
+  const step = () => {
+    if(my !== HUN_A.seq) return;
+    if(i >= list.length){ bgmUnduck('hun'); return; }
+    hunOne(list[i++], () => {
+      if(my !== HUN_A.seq) return;
+      HUN_A.timer = setTimeout(step, 300);
+    });
+  };
+  step();
 }
 
 /* =========================================================================
@@ -1928,6 +2011,7 @@ function speakAllHunEum(chars){
    ========================================================================= */
 function startTrace(g){
   S.g = g; S.trIdx = 0; S.exam = null;
+  hunStop();
   renderTrace();
 }
 function renderTrace(){
@@ -2190,19 +2274,35 @@ function renderQuestionInto(q){
     if(sp) sp.style.display = sp.style.display==='none' ? 'block' : 'none';
   });
 }
+/* ---- 퀴즈 힌트: 부수 대신 '앞글자'만 짚어 주기 ---- */
+const HINT_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function choOf(ch){
+  const c = (ch||' ').charCodeAt(0) - 0xAC00;
+  if(!(c >= 0 && c <= 11171)) return esc(ch||'');
+  return HINT_CHO[Math.floor(c / 588)];
+}
+function hintWord(txt){
+  const t = (txt||'').replace(/[\s·]/g,'');
+  if(!t) return '';
+  if(t.length === 1) return choOf(t);                     /* 한 글자면 첫소리만 */
+  return esc(t.charAt(0)) + '○'.repeat(t.length - 1);     /* 두 글자 이상이면 앞글자 + ○ */
+}
 function hintRow(q){
-  const take = s => { const m = (s||'').match(/[\u4e00-\u9fff]+/g); return m ? m.join('').split('') : []; };
-  let chars = [];
-  if(q.type==='훈음') chars = take(q.hanja);
-  else if(q.type==='독음') chars = take(q.target);
-  const seen = {}, out = [];
-  chars.forEach(ch => {
-    if(seen[ch]) return; seen[ch]=1;
-    const d = HANJA_BY[ch]; if(!d) return;
-    out.push(`<b>${esc(ch)}</b> 부수 ${esc(d.bu||'-')} · ${d.st||'?'}획${d.word?` · 「${esc(d.word)}」`:''}`);
-  });
-  if(!out.length) return '';
-  return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none">${out.join('<br>')}</span></div>`;
+  if(q.type === '훈음'){
+    const ch = (q.hanja || '').trim();
+    const d = HANJA_BY[ch] || {};
+    const hun = stripBr(d.hun || '').split('/')[0].replace(/\([^)]*\)/g,'').trim();
+    const eum = (d.eum || '').trim();
+    if(!hun && !eum) return '';
+    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none">`
+      + (hun?`뜻 <b>${hintWord(hun)}</b>`:'') + (eum?` · 음 <b>${choOf(eum)}</b>`:'') + `</span></div>`;
+  }
+  if(q.type === '독음'){
+    const a = (q.answer || '').trim();
+    if(!a) return '';
+    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none">앞글자 <b>${hintWord(a)}</b></span></div>`;
+  }
+  return '';
 }
 
 /* ---- 쓰기 위젯 (일차 퀴즈 · 6급 쓰기 공용) ---- */
@@ -2971,6 +3071,7 @@ function renderAll(){
 }
 function openHallSheet(h){
   const x = DATA.hanja.find(v => v.h === h); if(!x) return;
+  try{ speakHunEum(x); }catch(e){}
   const learned = !!x.w && LS.get(WKEY(x.h)) === 'o';
   openModal(`<div style="text-align:center">
     <div style="font-family:var(--hj);font-size:96px;line-height:1.05">${esc(x.h)}</div>
@@ -2987,7 +3088,10 @@ function openHallSheet(h){
       <div style="font-size:16px;font-weight:700;margin-top:2px">${esc(x.word)}</div></div>`:''}
     ${(x.parts&&x.parts.length)?`<div style="margin-top:10px;font-size:11.5px;color:var(--ink2)">글자 구성 <b style="color:var(--ink);font-family:var(--hj);font-size:16px">${x.parts.map(esc).join(' ')}</b></div>`:''}
   </div>
-  <button class="btn primary" data-close="1" style="width:100%;margin-top:16px">닫기</button>`);
+  <button class="btn ghost" id="hallSay" style="width:100%;margin-top:14px">🔊 훈·음 다시 듣기</button>
+  <button class="btn primary" data-close="1" style="width:100%;margin-top:8px">닫기</button>`);
+  const hs = document.getElementById('hallSay');
+  if(hs) hs.addEventListener('click', () => speakHunEum(x, true));
 }
 function initHall(){
   const box = document.getElementById('hallFilters');
@@ -3034,6 +3138,7 @@ renderHome();
 initHall();
 bgmInit();
 renderAll();
+try{ hunAudio(); }catch(e){}   /* 훈·음 오디오 미리 받기 시작 */
 
 </script>
 </body>
