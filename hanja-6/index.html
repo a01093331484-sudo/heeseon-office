@@ -1346,6 +1346,18 @@ function sfxWrong(){
     if(p && p.catch) p.catch(() => { bgmUnduck('sfx'); });
   }catch(e){ bgmUnduck('sfx'); }
 }
+/* ---- 넘길 때 채점음: 객관식·단답은 '다음'을 눌러도 정답/오답 소리가 나요 ----
+   한자쓰기는 '모양 확인'에서 이미 소리가 나므로 여기서는 울리지 않습니다. */
+let sfxJudgeUntil = 0;
+function playJudgeSfx(q){
+  if(!q || q.type === '한자쓰기') return 0;
+  let ok = false;
+  try{ ok = isCorrect(q); }catch(e){ ok = false; }
+  const ms = ok ? 1500 : 1500;   /* correct.m4a(칼소리) 1.5초 · wrong.m4a(북소리) 1.5초 */
+  sfxJudgeUntil = Date.now() + ms;
+  try{ if(ok) sfxCorrect(); else sfxWrong(); }catch(e){}
+  return ms;
+}
 function playFanfare(){
   bgmDuck('fanfare', 8000);
   try{
@@ -2232,9 +2244,15 @@ function renderQuiz(){
       return;
     }
     if(!isAnswered(q)) { /* 빈 답은 틀린 것으로 남아요 */ }
-    saveProg();
-    if(ex.idx < view.length-1){ ex.idx++; renderQuiz(); }
-    else submitExam();
+    const isLast = !(ex.idx < view.length-1);
+    const ms = playJudgeSfx(q);   /* 객관식·단답: 정답/오답 소리를 먼저 */
+    const go = () => {
+      saveProg();
+      if(!isLast){ ex.idx++; renderQuiz(); }
+      else submitExam();
+    };
+    if(isLast && ms) setTimeout(go, 420);   /* 마지막 문제: 채점음이 먼저, 결과 화면이 뒤 */
+    else go();
   });
 }
 function renderQuestionInto(q){
@@ -2482,8 +2500,10 @@ function submitExam(){
   const wasRetry = !!ex.retry;
   S.exam = null;
   if(wasRetry) return;
-  if(g === 30) setTimeout(() => openEnding(true), 520);
-  else setTimeout(() => showStory(g, {fanfare:true}), 560);
+  /* 마지막 문제 채점음이 끝난 뒤에 이야기 카드·엔딩 팡파레가 나오게 */
+  const sfxLeft = Math.max(0, sfxJudgeUntil - Date.now());
+  if(g === 30) setTimeout(() => openEnding(true), 520 + sfxLeft);
+  else setTimeout(() => showStory(g, {fanfare:true}), 560 + sfxLeft);
 }
 function submitReview(){
   const ex = S.exam;
