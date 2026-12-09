@@ -488,6 +488,8 @@ body.flowon{overflow:hidden}
 .alb-cap p.static span{color:#f4e7cd}
 .alb-play{position:absolute;left:12px;bottom:12px;z-index:6;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(180deg,rgba(249,219,146,.98),rgba(230,170,61,.98));color:#3a2408;font-size:12px;font-weight:800;border-radius:99px;padding:8px 13px;box-shadow:0 8px 20px rgba(0,0,0,.34)}
 .alb-play:active{transform:scale(.97)}
+.alb-play.attn{animation:playPulse 1.3s ease-in-out 3}
+@keyframes playPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07);box-shadow:0 12px 28px rgba(0,0,0,.42)}}
 .alb-aiv{position:absolute;right:12px;bottom:13px;z-index:4;font-size:9.5px;font-weight:800;color:#ffe9bd;background:rgba(168,50,42,.92);border-radius:99px;padding:4px 8px}
 .alb-prog{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:rgba(255,255,255,.14);z-index:6}
 .alb-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8892f,#ffd98e)}
@@ -1595,7 +1597,7 @@ function openCodex(focusG){
   else if(!ALB.g || !planRec(S.who, ALB.g)) ALB.g = albDefaultDay();
   renderCodex();
   page.scrollTop = 0;
-  if(focusG && planRec(S.who, focusG)) setTimeout(() => { if(ALB.g === focusG) albumStart(); }, 320);
+  if(focusG && planRec(S.who, focusG)) setTimeout(() => { if(ALB.g === focusG) albumStart(true); }, 320);
 }
 function closeCodex(){
   albumStop();
@@ -2631,10 +2633,11 @@ function albumGo(g, autoplay){
     const target = Math.max(0, top);
     if(page.scrollTop > target + 30) page.scrollTop = target;
   }
-  if(autoplay) setTimeout(() => { if(ALB.g === g && !ALB.playing) albumStart(); }, 160);
+  if(autoplay) setTimeout(() => { if(ALB.g === g && !ALB.playing) albumStart(true); }, 160);
 }
-function albumStart(){
+function albumStart(auto){
   const g = ALB.g, sd = storyDayOf(g), tm = NARR[sd];
+  ALB.auto = !!auto;
   if(!tm || !planRec(S.who, g)) return;
   const btn = document.getElementById('albPlay');
   ALB.segs = tm.segs; ALB.total = tm.total; ALB.cuts = albCuts(sd);
@@ -2662,9 +2665,19 @@ function albumStart(){
   const v = document.getElementById('albVid');
   if(v && ALB.videoBroken){ v.style.display = 'none'; }
   const pr = a.play();
-  if(pr && pr.catch) pr.catch(() => { if(ALB.playing && !ALB.silent) albumSilent(); });
+  if(pr && pr.catch) pr.catch(() => {
+    if(!ALB.playing || ALB.silent) return;
+    if(ALB.auto) albumAutoBlocked(); else albumSilent();
+  });
   if(ALB.raf) cancelAnimationFrame(ALB.raf);
   ALB.raf = requestAnimationFrame(albumTick);
+}
+function albumAutoBlocked(){
+  ALB.playing = false;
+  if(ALB.raf){ cancelAnimationFrame(ALB.raf); ALB.raf = 0; }
+  const btn = document.getElementById('albPlay');
+  if(btn){ btn.textContent = '▶ 이야기 듣기'; btn.classList.remove('attn'); void btn.offsetWidth; btn.classList.add('attn'); }
+  try{ bgmUnduck('narr'); }catch(e){}
 }
 function albumSilent(){
   ALB.silent = true; ALB.t0 = performance.now();
