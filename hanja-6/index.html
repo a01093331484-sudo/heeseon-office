@@ -1318,8 +1318,8 @@ function synthFanfare(){
     });
   }catch(e){}
 }
-/* ---- 정답 효과음: 사용자가 고른 북소리(m4a)를 <audio>로 재생 ---- */
-let sfxOkEl = null;
+/* ---- 정답·오답 효과음: 사용자가 고른 소리(m4a)를 <audio>로 재생 ---- */
+let sfxOkEl = null, sfxNoEl = null;
 function sfxCorrect(){
   try{
     if(!sfxOkEl){
@@ -1330,6 +1330,19 @@ function sfxCorrect(){
     bgmDuck('sfx', 2400);
     sfxOkEl.currentTime = 0;
     const p = sfxOkEl.play();
+    if(p && p.catch) p.catch(() => { bgmUnduck('sfx'); });
+  }catch(e){ bgmUnduck('sfx'); }
+}
+function sfxWrong(){
+  try{
+    if(!sfxNoEl){
+      sfxNoEl = new Audio('audio/sfx/wrong.m4a');
+      sfxNoEl.preload = 'auto';
+      sfxNoEl.volume = 0.9;
+    }
+    bgmDuck('sfx', 1800);
+    sfxNoEl.currentTime = 0;
+    const p = sfxNoEl.play();
     if(p && p.catch) p.catch(() => { bgmUnduck('sfx'); });
   }catch(e){ bgmUnduck('sfx'); }
 }
@@ -2086,6 +2099,8 @@ function renderTrace(){
       LS.set(WKEY(x.h), 'o');
       try{ sfxCorrect(); }catch(e){}
       setTimeout(() => { S.trIdx++; renderTrace(); }, 900);
+    } else if(r.why !== 'empty'){
+      try{ sfxWrong(); }catch(e){}
     }
   });
   document.getElementById('trNext').addEventListener('click', () => { S.trIdx++; renderTrace(); });
@@ -2399,6 +2414,7 @@ function initWriteWidget(q, onMark, opts){
       if(res.every(r => r.ok)){ res.forEach((r,i) => { const ch = chars[i]; if(ch && markShapeOK(ch)) {} }); }
     }
     if(res.every(r => r.ok)){ try{ sfxCorrect(); }catch(e){} }
+    else if(res.some(r => r && r.why !== 'empty')){ try{ sfxWrong(); }catch(e){} }
     const firstBad = res.findIndex(r => !r.ok);
     if(firstBad >= 0) showToast(codex('yeon'), (firstBad+1)+'번째 글자, 한 번 더 써 보자. 모양을 보고 다시!', false);
   }));
