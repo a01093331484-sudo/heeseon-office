@@ -454,87 +454,235 @@
     margin-top: 3px;
   }
 
-  .cinema {
+  /* ── 명대사 카드 · 자비스 HUD 오디오 ─────────── */
+  .quote-hero {
     position: relative;
     margin-top: 22px;
-    border: 1px solid rgba(34, 211, 238, 0.24);
-    border-radius: 14px;
+    border: 1px solid rgba(34, 211, 238, 0.26);
+    border-radius: 16px;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
+    background: #01060c;
+    box-shadow: 0 14px 34px -18px rgba(34, 211, 238, 0.5);
+  }
+  .qh-media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
     background: #01060c;
   }
-  .cinema img {
+  .qh-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 30%;
     display: block;
+    filter: saturate(1.06) contrast(1.04);
   }
-  .cinema::after {
+  .qh-media::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(2, 7, 14, 0.95) 0%, rgba(2, 7, 14, 0.45) 30%, rgba(2, 7, 14, 0) 62%);
+    background: linear-gradient(to top, rgba(3, 11, 19, 0.96) 0%, rgba(3, 11, 19, 0.4) 26%, rgba(3, 11, 19, 0) 58%);
     pointer-events: none;
   }
-  .cinema-tag {
+  .qh-media::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 38%;
+    top: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.14), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .quote-hero.playing .qh-media::before {
+    opacity: 1;
+    animation: qh-scan 2.4s linear infinite;
+  }
+  @keyframes qh-scan {
+    from { transform: translateY(-100%); }
+    to   { transform: translateY(280%); }
+  }
+  .qh-top {
     position: absolute;
     left: 0; right: 0; top: 0;
-    z-index: 2;
-    padding: 10px 13px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--cyan);
-    background: linear-gradient(to bottom, rgba(2, 7, 14, 0.9), transparent);
-  }
-  .cinema-sub {
-    position: absolute;
-    left: 13px;
-    right: 68px;
-    bottom: 13px;
-    z-index: 2;
-    font-size: 12px;
-    line-height: 1.5;
-    color: #d6eef6;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .cinema-play {
-    position: absolute;
-    right: 13px;
-    bottom: 13px;
     z-index: 3;
-    width: 42px;
-    height: 42px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(to bottom, rgba(2, 7, 14, 0.82), transparent);
+  }
+  .qh-movie {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--cyan-bright);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .qh-day {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+  .qh-corner {
+    position: absolute;
+    z-index: 3;
+    width: 13px;
+    height: 13px;
+    border: 0 solid rgba(103, 232, 249, 0.75);
+  }
+  .qh-corner.tl { left: 9px;  top: 42px; border-left-width: 1.5px; border-top-width: 1.5px; border-top-left-radius: 3px; }
+  .qh-corner.tr { right: 9px; top: 42px; border-right-width: 1.5px; border-top-width: 1.5px; border-top-right-radius: 3px; }
+  .qh-corner.bl { left: 9px;  bottom: 9px; border-left-width: 1.5px; border-bottom-width: 1.5px; border-bottom-left-radius: 3px; }
+  .qh-corner.br { right: 9px; bottom: 9px; border-right-width: 1.5px; border-bottom-width: 1.5px; border-bottom-right-radius: 3px; }
+
+  .ja {
+    position: relative;
+    padding: 13px 14px 14px;
+    background: linear-gradient(180deg, rgba(5, 15, 24, 0.94), rgba(3, 9, 16, 0.99));
+    border-top: 1px solid rgba(34, 211, 238, 0.22);
+  }
+  .ja-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: rgba(103, 232, 249, 0.72);
+  }
+  .ja-eyebrow .dot {
+    width: 4px;
+    height: 4px;
     border-radius: 50%;
-    border: 1px solid rgba(34, 211, 238, 0.6);
-    background: rgba(3, 12, 20, 0.72);
+    background: var(--cyan-bright);
+    box-shadow: 0 0 7px rgba(103, 232, 249, 0.9);
+  }
+  .ja-caption {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #9fb8c3;
+    word-break: keep-all;
+  }
+  .ja-caption .w {
+    color: #a9c3cd;
+    transition: color 0.16s, text-shadow 0.16s;
+  }
+  .ja-caption .w.on {
+    color: var(--cyan-bright);
+    text-shadow: 0 0 12px rgba(103, 232, 249, 0.55);
+  }
+  .ja-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .ja-play {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 211, 238, 0.55);
+    background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.18), rgba(3, 12, 20, 0.9));
     color: var(--cyan);
     display: grid;
     place-items: center;
     cursor: pointer;
     -webkit-appearance: none;
     appearance: none;
-    transition: border-color 0.2s, color 0.2s;
+    padding: 0;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
   }
-  .cinema.playing .cinema-play {
-    border-color: var(--amber);
+  .ja-play svg { width: 13px; height: 13px; }
+  .ja-play .ic-pause { display: none; }
+  .quote-hero.playing .ja-play {
+    border-color: rgba(251, 191, 36, 0.75);
     color: var(--amber);
+    box-shadow: 0 0 14px -2px rgba(251, 191, 36, 0.45);
   }
-  .cinema-play svg { width: 13px; height: 13px; }
-  .cinema-progress {
-    position: absolute;
-    left: 0; bottom: 0;
-    height: 2px;
+  .quote-hero.playing .ja-play .ic-play { display: none; }
+  .quote-hero.playing .ja-play .ic-pause { display: block; }
+  .ja-eq {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 18px;
+  }
+  .ja-eq i {
+    display: block;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--cyan-bright), rgba(34, 211, 238, 0.28));
+    transform: scaleY(0.4);
+    transform-origin: bottom;
+    transition: transform 0.2s;
+  }
+  .quote-hero.playing .ja-eq i { animation: ja-eq 0.92s ease-in-out infinite; }
+  .quote-hero.playing .ja-eq i:nth-child(2) { animation-delay: 0.13s; }
+  .quote-hero.playing .ja-eq i:nth-child(3) { animation-delay: 0.26s; }
+  .quote-hero.playing .ja-eq i:nth-child(4) { animation-delay: 0.08s; }
+  .quote-hero.playing .ja-eq i:nth-child(5) { animation-delay: 0.21s; }
+  @keyframes ja-eq {
+    0%, 100% { transform: scaleY(0.3); }
+    50%      { transform: scaleY(1); }
+  }
+  .ja-track {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(34, 211, 238, 0.14);
+    overflow: hidden;
+  }
+  .ja-fill {
     width: 0%;
-    background: var(--cyan);
-    z-index: 4;
-    transition: width 0.1s linear;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--cyan-bright));
+    box-shadow: 0 0 8px rgba(103, 232, 249, 0.6);
+    transition: width 0.14s linear;
   }
+  .ja-time {
+    flex: 0 0 auto;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #7f9aa6;
+    letter-spacing: 0.02em;
+    min-width: 68px;
+    text-align: right;
+  }
+  .ja-listen {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(34, 211, 238, 0.34);
+    background: rgba(34, 211, 238, 0.07);
+    color: var(--cyan-bright);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: transform 0.12s, background 0.18s;
+  }
+  .ja-listen:active { transform: scale(0.98); background: rgba(34, 211, 238, 0.14); }
 
   .quote-block { margin-top: 20px; }
   .quote-en {
@@ -1038,18 +1186,34 @@
         <div class="score-item"><div class="sl">영어 스피킹</div><div class="sv" id="finalEnScore">0점</div></div>
       </div>
 
-      <div class="cinema" id="cinemaBox">
-        <img id="cinemaImg" src="assets/scenes/endgame.jpg" alt="명대사 장면">
-        <div class="cinema-tag"><span id="clipMovieTag">어벤져스: 엔드게임</span><span id="clipTimer">0:00 / 0:04</span></div>
-        <div class="cinema-sub" id="cinemaSub">재생을 눌러 명대사를 들어보세요</div>
-        <button class="cinema-play" id="cinemaOverlay" onclick="playQuoteClip()" aria-label="명대사 재생">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <div class="cinema-progress" id="cinemaProgress"></div>
+      <div class="quote-hero" id="quoteHeroBox">
+        <div class="qh-media">
+          <img id="quoteHeroImg" src="assets/ironman.png" alt="오늘의 영웅">
+          <div class="qh-top">
+            <span class="qh-movie" id="clipMovieTag">어벤져스: 엔드게임</span>
+            <span class="qh-day" id="qhDay">DAY 1 · 아이언맨</span>
+          </div>
+          <span class="qh-corner tl"></span><span class="qh-corner tr"></span>
+          <span class="qh-corner bl"></span><span class="qh-corner br"></span>
+        </div>
+
+        <div class="ja">
+          <div class="ja-eyebrow"><span class="dot"></span>J.A.R.V.I.S. · 오늘의 명대사</div>
+          <div class="ja-caption" id="quoteCaption">Part of the journey is the end.</div>
+          <div class="ja-bar">
+            <button class="ja-play" id="hudPlayBtn" onclick="playQuoteClip()" aria-label="명대사 재생">
+              <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            </button>
+            <div class="ja-eq"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ja-track"><div class="ja-fill" id="quoteProgress"></div></div>
+            <span class="ja-time" id="clipTimer">0:00 / 0:00</span>
+          </div>
+          <button class="ja-listen" id="quoteListenBtn" onclick="speakText(currentMission().quoteEn, 'en-US')">🔊 자비스 목소리로 듣기</button>
+        </div>
       </div>
 
       <div class="quote-block">
-        <div class="quote-en" id="qEn">“Part of the journey is the end.”</div>
         <p class="quote-ko" id="qKo">여정의 일부가 바로 끝이란다.</p>
         <div class="quote-tip" id="qTip"></div>
       </div>
@@ -1058,7 +1222,6 @@
 
       <button class="btn-main btn-amber" style="margin-top:20px;" onclick="practiceQuoteSpeech()">🎙️ 명대사 1번 따라 말하고 카드 모으기</button>
       <div class="btn-row">
-        <button class="btn-main btn-ghost btn-sm" id="quoteListenBtn" onclick="speakText(currentMission().quoteEn, 'en-US')">🔊 발음 듣기</button>
         <button class="btn-main btn-sm" onclick="nextMission()">다음 미션 ➔</button>
       </div>
     </div>
@@ -1700,10 +1863,18 @@ function renderMission() {
   });
 
   // Step 3
-  document.getElementById("cinemaImg").src = m.scene || h.img;
+  document.getElementById("quoteHeroImg").src = h.img;
+  document.getElementById("quoteHeroImg").alt = h.name + " 명대사 카드";
+  document.getElementById("qhDay").textContent = "DAY " + m.day + " · " + h.name;
   document.getElementById("clipMovieTag").textContent = m.quoteMovie;
-  document.getElementById("cinemaSub").textContent = "“" + m.quoteEn + "”";
-  document.getElementById("qEn").textContent = "“" + m.quoteEn + "”";
+  renderQuoteCaption(m.quoteEn);
+  const qa = quoteAudioEl();
+  try {
+    qa.dataset.day = String(m.day);
+    qa.src = quoteSrc(m);
+    qa.currentTime = 0;
+  } catch (e) {}
+  resetQuoteHud();
   document.getElementById("qKo").textContent = m.quoteKo;
   document.getElementById("qTip").textContent = m.quoteTip;
 
@@ -2012,48 +2183,129 @@ function finishToReward(firstClear) {
   playSuccessDing();
 }
 
-/* ── 명대사 재생 ─────────────────────────────── */
+/* ── 명대사 재생 (자비스 HUD 오디오 카드) ────────── */
 let clipTimerHandle = null;
+let quoteAudio = null;
+let quoteWords = [];
+
+function quoteAudioEl() {
+  if (!quoteAudio) {
+    quoteAudio = new Audio();
+    quoteAudio.preload = "auto";
+    quoteAudio.addEventListener("timeupdate", updateQuoteHud);
+    quoteAudio.addEventListener("loadedmetadata", updateQuoteHud);
+    quoteAudio.addEventListener("ended", stopQuoteClip);
+    quoteAudio.addEventListener("error", () => {
+      stopQuoteClip();
+      showToast("자비스 목소리를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+    });
+  }
+  return quoteAudio;
+}
+
+function quoteSrc(m) { return VOICE_DIR + "day" + String(m.day).padStart(2, "0") + "-quote.mp3"; }
+function fmtSec(sec) {
+  const v = Math.max(0, Math.round(sec || 0));
+  return "0:" + String(v).padStart(2, "0");
+}
+
+/* 명대사를 단어별로 나눠 두고, 재생 위치에 맞춰 지금 읽는 단어를 밝혀요 */
+function renderQuoteCaption(txt) {
+  const el = document.getElementById("quoteCaption");
+  if (!el) return;
+  const words = String(txt == null ? "" : txt).trim().split(/\s+/).filter(Boolean);
+  el.innerHTML = words
+    .map(w => '<span class="w">' + w.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + "</span>")
+    .join(" ");
+  quoteWords = Array.from(el.querySelectorAll(".w"));
+}
+
+function paintQuoteWords(ratio) {
+  if (!quoteWords.length) return;
+  const upto = ratio <= 0 ? -1 : Math.min(quoteWords.length - 1, Math.floor(ratio * quoteWords.length));
+  quoteWords.forEach((w, i) => w.classList.toggle("on", i <= upto));
+}
+
+function updateQuoteHud() {
+  const a = quoteAudioEl();
+  const dur = (a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : 0;
+  const ratio = dur ? Math.min(a.currentTime / dur, 1) : 0;
+  const fill = document.getElementById("quoteProgress");
+  if (fill) fill.style.width = (ratio * 100).toFixed(1) + "%";
+  const tEl = document.getElementById("clipTimer");
+  if (tEl) tEl.textContent = fmtSec(a.currentTime) + " / " + (dur ? fmtSec(dur) : "0:00");
+  paintQuoteWords(ratio);
+}
+
+function resetQuoteHud() {
+  try { if (quoteAudio) { quoteAudio.pause(); quoteAudio.currentTime = 0; } } catch (e) {}
+  const box = document.getElementById("quoteHeroBox");
+  if (box) box.classList.remove("playing");
+  const fill = document.getElementById("quoteProgress");
+  if (fill) fill.style.width = "0%";
+  const tEl = document.getElementById("clipTimer");
+  if (tEl) tEl.textContent = "0:00 / 0:00";
+  paintQuoteWords(0);
+}
+
+function stopQuoteClip() {
+  const box = document.getElementById("quoteHeroBox");
+  if (box) box.classList.remove("playing");
+  const fill = document.getElementById("quoteProgress");
+  if (fill) fill.style.width = "0%";
+  const a = quoteAudio;
+  const dur = (a && a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : 0;
+  const tEl = document.getElementById("clipTimer");
+  if (tEl) tEl.textContent = "0:00 / " + (dur ? fmtSec(dur) : "0:00");
+  paintQuoteWords(0);
+}
+
 function playQuoteClip() {
   const m = currentMission();
-  const box = document.getElementById("cinemaBox");
-  const prog = document.getElementById("cinemaProgress");
-  const timerEl = document.getElementById("clipTimer");
-  const day = String(m.day).padStart(2, "0");
-  const src = VOICE_DIR + "day" + day + "-quote.mp3";
+  const box = document.getElementById("quoteHeroBox");
+  const a = quoteAudioEl();
 
-  box.classList.add("playing");
-  prog.style.width = "0%";
-  timerEl.textContent = "0:00 / 0:00";
+  // 다른 목소리(자비스 목소리 버튼·기기 음성)가 읽는 중이면 멈춰요
+  try { getJamAudio().pause(); } catch (e) {}
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  hideVoicePill();
 
-  // 명대사도 자비스 목소리 MP3로 재생해요
-  playJamVoice(src, m.quoteEn, "en-US");
-  const a = getJamAudio();
-
-  const fmt = sec => "0:" + String(Math.max(0, Math.floor(sec))).padStart(2, "0");
-  const stop = () => {
-    clearInterval(clipTimerHandle);
-    box.classList.remove("playing");
-    prog.style.width = "0%";
-  };
-
-  clearInterval(clipTimerHandle);
-  let elapsed = 0;
-  clipTimerHandle = setInterval(() => {
-    elapsed += 100;
-    const dur = (a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : 0;
-    if (dur) {
-      prog.style.width = Math.min((a.currentTime / dur) * 100, 100) + "%";
-      timerEl.textContent = fmt(a.currentTime) + " / " + fmt(dur);
-      if (a.ended || a.paused && elapsed > 400) stop();
-    } else {
-      prog.style.width = Math.min((elapsed / 4000) * 100, 100) + "%";
-      timerEl.textContent = fmt(elapsed / 1000) + " / 0:04";
-      if (elapsed >= 4000) stop();
+  // 같은 명대사가 재생 중이면 잠깐 멈춤 / 다시 누르면 이어서
+  if (a.dataset.day === String(m.day) && a.src) {
+    if (!a.paused) {
+      a.pause();
+      box.classList.remove("playing");
+      return;
     }
-  }, 100);
+    box.classList.add("playing");
+    const pr0 = a.play();
+    if (pr0 && pr0.catch) pr0.catch(() => box.classList.remove("playing"));
+    return;
+  }
 
-  a.addEventListener("ended", stop, { once: true });
+  // 새 명대사 — 자비스 목소리 MP3를 처음부터 재생
+  a.dataset.day = String(m.day);
+  try { a.pause(); } catch (e) {}
+  try {
+    a.src = quoteSrc(m);
+    a.currentTime = 0;
+    a.volume = 1;
+  } catch (e) {}
+  box.classList.add("playing");
+  const fill = document.getElementById("quoteProgress");
+  if (fill) fill.style.width = "0%";
+  const tEl = document.getElementById("clipTimer");
+  if (tEl) tEl.textContent = "0:00 / 0:00";
+
+  let pr = null;
+  try { pr = a.play(); } catch (e) { pr = null; }
+  if (pr && pr.catch) {
+    pr.catch(() => {
+      // MP3가 막히면 같은 명대사를 기기 음성(자비스 톤)으로 읽어 줘요
+      box.classList.remove("playing");
+      speakText(m.quoteEn, "en-US");
+    });
+  }
 }
 
 function practiceQuoteSpeech() {
@@ -2172,6 +2424,8 @@ function playJamVoice(src, clean, lang, heroKey) {
   const token = ++speakToken;
   const a = getJamAudio();
   try { a.pause(); } catch (e) {}
+  try { if (quoteAudio) quoteAudio.pause(); } catch (e) {}
+  try { const qb = document.getElementById("quoteHeroBox"); if (qb) qb.classList.remove("playing"); } catch (e) {}
   try {
     a.src = src;
     a.currentTime = 0;
