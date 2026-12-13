@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#030712">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="어벤져스 스피킹">
+<meta name="description" content="예하의 12일 영어 스피킹 훈련 · 어벤져스 명대사와 함께 한 줄에서 복합 문장까지">
+<meta property="og:title" content="어벤져스 스피킹 · 예하의 12일 훈련">
+<meta property="og:description" content="영웅과 함께 한국어로 잇고 영어로 말하기 · 미션마다 +500코인, 명대사 카드 12장">
+<meta property="og:image" content="https://a01093331484-sudo.github.io/heeseon-office/avengers-speaking/assets/scenes/endgame.jpg">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-180.png">
+<title>어벤져스 스피킹</title>
+<style>
+  :root {
+    --bg: #030712;
+    --cyan: #22d3ee;
+    --cyan-bright: #67e8f9;
+    --cyan-28: rgba(34, 211, 238, 0.28);
+    --cyan-14: rgba(34, 211, 238, 0.14);
+    --amber: #fbbf24;
+    --ink: #eaf6fa;
+    --muted: #7c95a2;
+    --line: rgba(34, 211, 238, 0.16);
+    --panel: #040b14;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 18px 20px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* ── Top HUD line ───────────────────────────── */
+  .hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hud button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .hud-day {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--cyan);
+  }
+  .hud-wallet {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Tabs ───────────────────────────────────── */
+  .tabs {
+    display: flex;
+    gap: 20px;
+    margin: 13px 0 24px;
+  }
+  .tabs button {
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    padding: 0 0 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5e7683;
+    cursor: pointer;
+    transition: color 0.18s, border-color 0.18s;
+  }
+  .tabs button.active {
+    color: var(--ink);
+    border-bottom-color: var(--cyan);
+  }
+
+  /* ── Eyebrow / heading ──────────────────────── */
+  .eyebrow-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .eyebrow {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .step-tag {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+  .ask {
+    font-size: 26px;
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: 0 0 18px;
+    word-break: keep-all;
+  }
+  .ask .cyan { color: var(--cyan); }
+
+  /* ── Keyword chips ──────────────────────────── */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    flex: 0 0 auto;
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--cyan-28);
+    background: transparent;
+    color: #93aeb9;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .chip.on {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #03161c;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.28);
+  }
+
+  .coach-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 14px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .coach-line.show { opacity: 1; }
+  .coach-line .cl-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    margin-top: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--cyan);
+  }
+
+  /* ── Arc reactor mic ────────────────────────── */
+  .reactor {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(196px, 60vw, 244px);
+    aspect-ratio: 1;
+    margin: 24px auto 0;
+  }
+  .reactor::before {
+    content: "";
+    position: absolute;
+    inset: -26%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.17) 0%, rgba(34, 211, 238, 0.06) 45%, transparent 68%);
+    pointer-events: none;
+  }
+  .reactor > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ring-spin { transform-origin: 160px 160px; animation: spin 70s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes corePulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  .ring-soft { animation: corePulse 3.4s ease-in-out infinite; }
+  .arc-amber { transition: stroke 0.25s; }
+
+  .core-btn {
+    position: relative;
+    width: 37%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid rgba(103, 232, 249, 0.75);
+    background: radial-gradient(circle at 38% 32%, #0e4457 0%, #07202c 62%, #04121b 100%);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 28px rgba(34, 211, 238, 0.4), inset 0 0 20px rgba(34, 211, 238, 0.2);
+    transition: transform 0.14s ease, box-shadow 0.25s, border-color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .core-btn:active { transform: scale(0.95); }
+  .core-btn svg { width: 46%; height: 46%; }
+  .core-btn.listening {
+    border-color: var(--amber);
+    box-shadow: 0 0 36px rgba(251, 191, 36, 0.55), inset 0 0 22px rgba(251, 191, 36, 0.25);
+  }
+  .reactor.listening .arc-amber { stroke: var(--amber); filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9)); }
+  .reactor.listening .ring-spin,
+  .reactor.listening .ring-soft { animation-duration: 6s, 1.1s; }
+
+  .hint-main {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 18px 0 0;
+    color: #f4fdff;
+  }
+  .hint-sub {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 6px 0 0;
+    line-height: 1.5;
+  }
+
+  .say-input {
+    width: 100%;
+    min-height: 78px;
+    margin-top: 22px;
+    background: var(--panel);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 14px;
+    padding: 14px 15px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.55;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .say-input::placeholder { color: #4d6570; }
+  .say-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+  }
+
+  .input-note {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 22px 0 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #6b8492;
+    line-height: 1.4;
+  }
+  .input-note + .say-input { margin-top: 0; }
+  .input-note b { color: #9fc2ce; font-weight: 800; }
+
+  /* ── Buttons ────────────────────────────────── */
+  .btn-main {
+    width: 100%;
+    margin-top: 14px;
+    padding: 16px 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--cyan);
+    color: #03161c;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  .btn-main:active { transform: scale(0.99); }
+  .btn-amber { background: var(--amber); color: #1b1204; }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    color: #bfeef8;
+  }
+  .btn-row { display: flex; gap: 10px; margin-top: 12px; }
+  .btn-row .btn-main { margin-top: 0; flex: 1; }
+  .btn-sm { padding: 12px 12px; font-size: 13px; }
+  .btn-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: transparent;
+    border: 1px dashed rgba(124, 149, 162, 0.5);
+    color: var(--muted);
+  }
+
+  /* ── Coach feedback card ────────────────────── */
+  .fb {
+    margin-top: 20px;
+    padding: 15px 15px 15px 16px;
+    border-left: 2px solid var(--cyan);
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.08), rgba(34, 211, 238, 0) 85%);
+  }
+  .fb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+  .fb-who {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--cyan);
+  }
+  .fb-score {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .fb-verdict {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #f2fbfe;
+    word-break: keep-all;
+  }
+  .parts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+  .part {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(124, 149, 162, 0.28);
+    color: #6b8492;
+  }
+  .part.ok {
+    border-color: rgba(34, 211, 238, 0.5);
+    color: var(--cyan);
+    background: rgba(34, 211, 238, 0.08);
+  }
+  .sugg-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .sugg {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #dff7fd;
+    background: rgba(3, 7, 18, 0.75);
+    border: 1px solid rgba(34, 211, 238, 0.16);
+    border-radius: 10px;
+    padding: 13px;
+    word-break: keep-all;
+  }
+  .fb-foot { font-size: 12px; color: var(--muted); margin: 11px 0 0; line-height: 1.5; }
+
+  /* ── Model hint box (step 2) ────────────────── */
+  .model-box {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px dashed rgba(251, 191, 36, 0.45);
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.04);
+    cursor: pointer;
+  }
+  .model-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .model-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #fde68a;
+    font-weight: 700;
+    word-break: break-word;
+  }
+
+  /* ── Reward (step 3) ────────────────────────── */
+  .reward {
+    text-align: center;
+    padding: 22px 16px 20px;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.12), transparent 70%);
+    margin-top: 4px;
+  }
+  .reward-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-weight: 800;
+    color: var(--amber);
+  }
+  .reward-amount {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 34px;
+    font-weight: 800;
+    color: #fff3cd;
+    margin: 6px 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .reward-sub { font-size: 12.5px; color: var(--muted); }
+
+  .score-line {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .score-item {
+    flex: 1;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .score-item .sl { font-size: 10.5px; color: var(--muted); letter-spacing: 0.04em; }
+  .score-item .sv {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-top: 3px;
+  }
+
+  .cinema {
+    position: relative;
+    margin-top: 22px;
+    border: 1px solid rgba(34, 211, 238, 0.24);
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #01060c;
+  }
+  .cinema img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cinema::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(2, 7, 14, 0.95) 0%, rgba(2, 7, 14, 0.45) 30%, rgba(2, 7, 14, 0) 62%);
+    pointer-events: none;
+  }
+  .cinema-tag {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    z-index: 2;
+    padding: 10px 13px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+    background: linear-gradient(to bottom, rgba(2, 7, 14, 0.9), transparent);
+  }
+  .cinema-sub {
+    position: absolute;
+    left: 13px;
+    right: 68px;
+    bottom: 13px;
+    z-index: 2;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #d6eef6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .cinema-play {
+    position: absolute;
+    right: 13px;
+    bottom: 13px;
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 211, 238, 0.6);
+    background: rgba(3, 12, 20, 0.72);
+    color: var(--cyan);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .cinema.playing .cinema-play {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .cinema-play svg { width: 13px; height: 13px; }
+  .cinema-progress {
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--cyan);
+    z-index: 4;
+    transition: width 0.1s linear;
+  }
+
+  .quote-block { margin-top: 20px; }
+  .quote-en {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #f4fdff;
+    margin: 0 0 6px;
+    word-break: break-word;
+  }
+  .quote-ko { font-size: 13.5px; color: var(--muted); margin: 0 0 4px; line-height: 1.5; }
+  .quote-tip { font-size: 12px; color: #9fb7c2; line-height: 1.55; margin-top: 8px; }
+
+  .vocab { display: grid; gap: 7px; margin-top: 16px; }
+  .vocab-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel);
+  }
+  .vocab-row b { font-size: 13.5px; color: var(--cyan-bright); font-weight: 700; }
+  .vocab-row span { font-size: 11.5px; color: var(--muted); margin-left: 7px; }
+  .vocab-row button {
+    background: none;
+    border: none;
+    color: var(--cyan);
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+
+  /* ── Roadmap list ───────────────────────────── */
+  .rm-list { display: grid; gap: 8px; }
+  .rm-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(34, 211, 238, 0.1);
+    background: var(--panel);
+    cursor: pointer;
+    transition: border-color 0.16s, background 0.16s;
+  }
+  .rm-item.active {
+    border-color: rgba(34, 211, 238, 0.55);
+    background: rgba(34, 211, 238, 0.06);
+  }
+  .rm-item img {
+    width: 38px; height: 38px;
+    border-radius: 9px;
+    object-fit: cover;
+    flex-shrink: 0;
+    opacity: 0.92;
+  }
+  .rm-info { flex: 1; min-width: 0; }
+  .rm-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #dff2f8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rm-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .rm-badge {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .rm-badge.done { color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+  .rm-badge.todo { color: var(--amber); background: rgba(251, 191, 36, 0.1); }
+
+  /* ── Wallet ─────────────────────────────────── */
+  .wallet-top {
+    padding: 20px 18px;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 16px;
+    background: radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.1), transparent 70%);
+    margin-bottom: 18px;
+  }
+  .wallet-label { font-size: 11.5px; letter-spacing: 0.06em; color: var(--muted); }
+  .wallet-big {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--amber);
+    margin: 6px 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .wallet-sub { font-size: 11.5px; color: var(--muted); }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 26px 0 12px;
+  }
+  .quote-grid { display: grid; gap: 9px; }
+  .q-mini {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border: 1px solid rgba(34, 211, 238, 0.12);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .q-mini.locked { opacity: 0.5; }
+  .q-mini img { width: 54px; height: 38px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
+  .q-mini .qm-en { font-size: 12.5px; font-weight: 700; color: #dff2f8; line-height: 1.4; word-break: break-word; }
+  .q-mini .qm-ko { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  /* ── Toast ──────────────────────────────────── */
+  .pay-fallback {
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    border: 1px dashed var(--cyan-28);
+    border-radius: 12px;
+    background: var(--cyan-14);
+    color: var(--ink);
+    font-size: 12.5px;
+    line-height: 1.55;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    max-width: 92vw;
+    padding: 11px 16px;
+    border: 1px solid rgba(34, 211, 238, 0.5);
+    border-radius: 999px;
+    background: rgba(3, 11, 18, 0.97);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.45;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 99;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── Voice (hero tone) status pill ──────────── */
+  .voice-pill {
+    position: fixed;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    transform: translateY(10px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: 88vw;
+    padding: 9px 15px;
+    border: 1px solid rgba(103, 232, 249, 0.5);
+    border-radius: 999px;
+    background: rgba(4, 15, 23, 0.97);
+    color: #dcf9ff;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 98;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6);
+  }
+  .voice-pill.show { opacity: 1; transform: translateY(0); }
+  .voice-pill .vp-wave {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    flex-shrink: 0;
+    animation: vpPulse 1s ease-in-out infinite;
+  }
+  @keyframes vpPulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<audio id="ding" src="assets/ding.mp3" preload="auto"></audio>
+
+<div class="app">
+  <!-- HUD -->
+  <div class="hud">
+    <button class="hud-day" onclick="switchTab('list')">J.A.R.V.I.S. · DAY <span id="hudDay">1</span></button>
+    <button class="hud-wallet" onclick="switchTab('wallet')"><span id="hudWallet">0</span> 코인</button>
+  </div>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <button class="active" data-tab="mission" onclick="switchTab('mission')">훈련</button>
+    <button data-tab="list" onclick="switchTab('list')">12일 로드맵</button>
+    <button data-tab="wallet" onclick="switchTab('wallet')">코인·명대사</button>
+  </nav>
+
+  <!-- ── TAB 1: TRAINING ───────────────────────── -->
+  <section id="tab-mission">
+
+    <!-- STEP 1 : Korean -->
+    <div id="step1Box">
+      <div class="eyebrow-row">
+        <span class="eyebrow">지금 할 일</span>
+        <span class="step-tag">1 / 3 · 한국어</span>
+      </div>
+      <h1 class="ask"><span id="ask1a"></span><br><span class="cyan" id="ask1b"></span></h1>
+
+      <div class="chips" id="koChips"></div>
+      <div class="coach-line" id="koCoach"><span class="cl-dot"></span><span id="koCoachText"></span></div>
+
+      <div class="reactor" id="koReactor">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <g class="ring-spin">
+            <circle cx="160" cy="160" r="150" fill="none" stroke="rgba(34,211,238,0.16)" stroke-width="1" stroke-dasharray="2 8"/>
+          </g>
+          <circle cx="160" cy="160" r="132" fill="none" stroke="rgba(34,211,238,0.42)" stroke-width="1.3" stroke-dasharray="176 44 58 42"/>
+          <circle cx="160" cy="160" r="112" fill="none" stroke="rgba(34,211,238,0.2)" stroke-width="1"/>
+          <circle class="ring-soft" cx="160" cy="160" r="94" fill="none" stroke="rgba(103,232,249,0.45)" stroke-width="1.2" stroke-dasharray="118 52 28 40"/>
+          <circle cx="160" cy="160" r="76" fill="none" stroke="rgba(103,232,249,0.22)" stroke-width="1"/>
+          <path class="arc-amber" d="M32.1 216.9 A140 140 0 0 1 32.1 103.1" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+          <path class="arc-amber" d="M287.9 103.1 A140 140 0 0 1 287.9 216.9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <button class="core-btn" id="koMicBtn" onclick="startMic('ko')" aria-label="한국어로 말하기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e8fdff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="hint-main" id="koHintMain">🎙️ 말하기 (키보드 열기)</p>
+      <p class="hint-sub" id="koHintSub">누르면 받아쓰기 칸이 열려요. 아이폰 키보드 오른쪽 아래 🎙️를 눌러 말해요</p>
+
+      <p class="input-note"><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</p>
+      <textarea class="say-input" id="koInput" placeholder="여기에 내가 말한 내용이 들어와요"></textarea>
+      <button class="btn-main" onclick="evaluateKorean()">말한 내용 확인하기</button>
+      <div id="koFeedback" class="fb hidden"></div>
+    </div>
+
+    <!-- STEP 2 : English -->
+    <div id="step2Box" class="hidden">
+      <div class="eyebrow-row">
+        <span class="eyebrow">지금 할 일</span>
+        <span class="step-tag">2 / 3 · 영어</span>
+      </div>
+      <h1 class="ask">영어로 한 번에<br><span class="cyan">이어서 말해 보세요</span></h1>
+
+      <div class="chips" id="enChips"></div>
+      <div class="coach-line" id="enCoach"><span class="cl-dot"></span><span id="enCoachText"></span></div>
+
+      <div class="model-box" id="enModelBox" onclick="speakText(currentMission().enModel, 'en-US')">
+        <span class="model-label" id="modelLabel">이렇게 말해 봐요 🔊</span>
+        <span class="model-text" id="enModelHint"></span>
+      </div>
+
+      <div class="reactor" id="enReactor">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <g class="ring-spin">
+            <circle cx="160" cy="160" r="150" fill="none" stroke="rgba(34,211,238,0.16)" stroke-width="1" stroke-dasharray="2 8"/>
+          </g>
+          <circle cx="160" cy="160" r="132" fill="none" stroke="rgba(34,211,238,0.42)" stroke-width="1.3" stroke-dasharray="176 44 58 42"/>
+          <circle cx="160" cy="160" r="112" fill="none" stroke="rgba(34,211,238,0.2)" stroke-width="1"/>
+          <circle class="ring-soft" cx="160" cy="160" r="94" fill="none" stroke="rgba(103,232,249,0.45)" stroke-width="1.2" stroke-dasharray="118 52 28 40"/>
+          <circle cx="160" cy="160" r="76" fill="none" stroke="rgba(103,232,249,0.22)" stroke-width="1"/>
+          <path class="arc-amber" d="M32.1 216.9 A140 140 0 0 1 32.1 103.1" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+          <path class="arc-amber" d="M287.9 103.1 A140 140 0 0 1 287.9 216.9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <button class="core-btn" id="enMicBtn" onclick="startMic('en')" aria-label="영어로 말하기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e8fdff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="hint-main" id="enHintMain">🎙️ 말하기 (키보드 열기)</p>
+      <p class="hint-sub" id="enHintSub">누르면 받아쓰기 칸이 열려요. 영문 키보드 오른쪽 아래 🎙️로 영어로 말해요</p>
+
+      <p class="input-note"><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</p>
+      <textarea class="say-input" id="enInput" placeholder="여기에 영어로 말한 내용이 들어와요"></textarea>
+      <button class="btn-main" onclick="evaluateEnglish()">말한 내용 확인하기</button>
+      <div id="enFeedback" class="fb hidden"></div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn-main btn-ghost btn-sm" onclick="goToStep(1)">← 한국어 다시</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 : Reward + quote -->
+    <div id="step3Box" class="hidden">
+      <div class="eyebrow-row">
+        <span class="eyebrow">지금 할 일</span>
+        <span class="step-tag">3 / 3 · 보상</span>
+      </div>
+      <h1 class="ask" id="rewardAsk">오늘의 훈련 완료<br><span class="cyan">명대사 카드를 받아요</span></h1>
+
+      <div class="reward" id="rewardBox">
+        <div class="reward-label" id="rewardLabel">오늘의 미션 완료 보상</div>
+        <div class="reward-amount" id="rewardAmount">+500코인</div>
+        <div class="reward-sub" id="rewardSub">내 코인 지갑에 적립했어요</div>
+      </div>
+
+      <div class="score-line">
+        <div class="score-item"><div class="sl">한국어 문장 연결</div><div class="sv" id="finalKoScore">0점</div></div>
+        <div class="score-item"><div class="sl">영어 스피킹</div><div class="sv" id="finalEnScore">0점</div></div>
+      </div>
+
+      <div class="cinema" id="cinemaBox">
+        <img id="cinemaImg" src="assets/scenes/endgame.jpg" alt="명대사 장면">
+        <div class="cinema-tag"><span id="clipMovieTag">어벤져스: 엔드게임</span><span id="clipTimer">0:00 / 0:04</span></div>
+        <div class="cinema-sub" id="cinemaSub">재생을 눌러 명대사를 들어보세요</div>
+        <button class="cinema-play" id="cinemaOverlay" onclick="playQuoteClip()" aria-label="명대사 재생">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="cinema-progress" id="cinemaProgress"></div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-en" id="qEn">“Part of the journey is the end.”</div>
+        <p class="quote-ko" id="qKo">여정의 일부가 바로 끝이란다.</p>
+        <div class="quote-tip" id="qTip"></div>
+      </div>
+
+      <div class="vocab" id="vocabBox"></div>
+
+      <button class="btn-main btn-amber" style="margin-top:20px;" onclick="practiceQuoteSpeech()">🎙️ 명대사 1번 따라 말하고 카드 모으기</button>
+      <div class="btn-row">
+        <button class="btn-main btn-ghost btn-sm" id="quoteListenBtn" onclick="speakText(currentMission().quoteEn, 'en-US')">🔊 발음 듣기</button>
+        <button class="btn-main btn-sm" onclick="nextMission()">다음 미션 ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TAB 2: ROADMAP ────────────────────────── -->
+  <section id="tab-list" class="hidden">
+    <div class="eyebrow-row"><span class="eyebrow">예하 · 12일 로드맵</span><span class="step-tag">DAY 1 → 12</span></div>
+    <h1 class="ask">한 줄에서<br><span class="cyan">복합 문장까지</span></h1>
+    <div class="rm-list" id="missionListBox"></div>
+  </section>
+
+  <!-- ── TAB 3: WALLET ─────────────────────────── -->
+  <section id="tab-wallet" class="hidden">
+    <div class="eyebrow-row"><span class="eyebrow">예하의 지갑</span><span class="step-tag" id="doneTag">0 / 12</span></div>
+
+    <div class="wallet-top">
+      <div class="wallet-label">예하가 모은 용돈 코인</div>
+      <div class="wallet-big" id="walletBig">0 코인</div>
+      <div class="wallet-sub"><span id="doneCountText">0 / 12</span> 미션 완료 · 한 미션 +500코인</div>
+    </div>
+
+    <a id="payRequestLink" href="prompt:어벤져스 스피킹 앱에서 모은 용돈 코인 정산해 주세요! 제 지갑에 500코인씩 쌓였어요." class="btn-main btn-ghost" style="display:block; text-align:center; text-decoration:none; margin-top:0;">엄마에게 용돈 정산 요청하기</a>
+    <p id="payRequestFallback" class="pay-fallback hidden"></p>
+
+    <div class="section-title">모은 명대사 카드 · <span id="quoteCountText">0</span> / 12</div>
+    <div class="quote-grid" id="quoteGrid"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="voice-pill" id="voicePill"><span class="vp-wave"></span><span id="voicePillText"></span></div>
+
+<script>
+const HEROES = {
+  ironman:   { name: "아이언맨",      img: "assets/ironman.png",  pitch: 0.88, rate: 0.96 },
+  spiderman: { name: "스파이더맨",    img: "assets/spiderman.png", pitch: 1.15, rate: 1.04 },
+  captain:   { name: "캡틴 아메리카", img: "assets/captain.png",  pitch: 0.80, rate: 0.90 },
+  thor:      { name: "토르",          img: "assets/thor.png",      pitch: 0.72, rate: 0.88 }
+};
+
+const MISSIONS = [
+  {
+    id: 1, day: 1, level: "Lv.1 중등 기본", hero: "ironman",
+    scene: "assets/scenes/endgame.jpg",
+    title: "오늘 있었던 일과 이유 설명하기",
+    ask: ["오늘 있었던 일과", "그 이유를 말해 보세요"],
+    heroLine: "토니 스타크: \"단어만 끊지 말고 'because'로 원인과 결과를 한 문장에 이어 봐!\"",
+    koPrompt: "오늘 학교나 집에서 있었던 일을 3문장으로 말해보세요. 특히 '~해서', '왜냐하면'을 넣어서 80점 이상을 받아보세요!",
+    koConnectors: ["~해서", "왜냐하면", "그런데", "결국"],
+    enGuide: "상황 + 이유(because / therefore)를 넣어 중학생 수준 문장으로 말해보세요.",
+    enKeywords: ["because", "experience", "although", "challenge"],
+    enModel: "Although today's math problem was a tough challenge, I felt proud because I solved it through my own effort.",
+    enTip: "'Although(비록 ~이지만)'와 'challenge(도전 과제)'를 함께 쓰면 중등 수준 문장이 완성돼요.",
+    quoteEn: "Part of the journey is the end.",
+    quoteKo: "여정의 일부가 바로 끝이란다.",
+    quoteMovie: "어벤져스: 엔드게임",
+    quoteTip: "journey(여정)와 part of(~의 일부)를 한 호흡에 자연스럽게 연결해 읽어보세요.",
+    vocab: [
+      { w: "journey", m: "여정, 긴 여행" },
+      { w: "challenge", m: "도전, 어려운 과제" },
+      { w: "effort", m: "노력, 수고" }
+    ]
+  },
+  {
+    id: 2, day: 2, level: "Lv.1 중등 기본", hero: "spiderman",
+    scene: "assets/scenes/spiderman_ring.jpg",
+    title: "내가 좋아하는 것과 가치 설명하기",
+    ask: ["내가 좋아하는 것과", "그 이유를 말해 보세요"],
+    heroLine: "피터 파커: \"단순히 좋다(good) 말고 'helpful, creative, inspire' 같은 어휘를 써보자!\"",
+    koPrompt: "내가 가장 좋아하는 취미나 활동을 고르고, 왜 나에게 도움이 되는지 3문장으로 이어 말해보세요.",
+    koConnectors: ["그래서", "~할 때", "특히", "덕분에"],
+    enGuide: "'I prefer ~ because it helps me ~' 패턴으로 이유와 장점을 말해보세요.",
+    enKeywords: ["prefer", "because", "creative", "improve"],
+    enModel: "I prefer reading science comics because they improve my imagination and make me more creative.",
+    enTip: "'like' 대신 'prefer(더 선호하다)'와 'improve(향상시키다)'를 쓰면 어휘력이 확 올라가요!",
+    quoteEn: "With great power comes great responsibility.",
+    quoteKo: "큰 힘에는 큰 책임이 따른다.",
+    quoteMovie: "스파이더맨",
+    quoteTip: "responsibility(책임)는 5음절(리-스폰-서-빌-러-티)로 또박또박 발음해 보세요.",
+    vocab: [
+      { w: "responsibility", m: "책임, 의무" },
+      { w: "prefer", m: "더 좋아하다, 선호하다" },
+      { w: "improve", m: "향상시키다, 나아지다" }
+    ]
+  },
+  {
+    id: 3, day: 3, level: "Lv.1 중등 기본", hero: "captain",
+    scene: "assets/scenes/cap_salute.jpg",
+    title: "포기하지 않고 약속 지키는 방법",
+    ask: ["지키고 싶은 약속과", "그 방법을 말해 보세요"],
+    heroLine: "캡틴 아메리카: \"'even though(비록 ~일지라도)'로 의지를 다지는 문장을 만들어 봐!\"",
+    koPrompt: "오늘 꼭 지키고 싶은 목표를 정하고, 어려운 순간에도 어떻게 해낼지 3문장으로 말해보세요.",
+    koConnectors: ["~할 때", "비록 ~지만", "포기하지 않고", "앞으로"],
+    enGuide: "'Even though ~, I am determined to ~' 구조로 말해보세요.",
+    enKeywords: ["even though", "determined", "promise", "accomplish"],
+    enModel: "Even though the assignment looks difficult, I am determined to accomplish my goal without giving up.",
+    enTip: "'be determined to(~하기로 결심하다)'와 'accomplish(성취하다)'는 중학 필수 숙어·어휘예요!",
+    quoteEn: "The price of freedom is high, and it is a price I am willing to pay.",
+    quoteKo: "자유의 대가는 크지만, 나는 기꺼이 치를 준비가 되어 있어.",
+    quoteMovie: "캡틴 아메리카: 윈터 솔져",
+    quoteTip: "be willing to(기꺼이 ~하다) 표현을 입에 붙이면 말하기 수준이 한 단계 올라가요.",
+    vocab: [
+      { w: "freedom", m: "자유" },
+      { w: "willing to", m: "기꺼이 ~하는" },
+      { w: "accomplish", m: "성취하다, 해내다" }
+    ]
+  },
+  {
+    id: 4, day: 4, level: "Lv.1 중등 기본", hero: "thor",
+    scene: "assets/scenes/thor_lightning.jpg",
+    title: "문제를 피하지 않고 해결한 경험",
+    ask: ["문제를 해결한 경험과", "그 과정을 말해 보세요"],
+    heroLine: "토르: \"'instead of(~하는 대신에)'를 써서 멋진 태도를 보여줘!\"",
+    koPrompt: "최근에 어렵거나 피하고 싶었던 일을 용기 내어 해결했던 순간을 3문장으로 말해보세요.",
+    koConnectors: ["먼저", "~하는 대신에", "용기를 내어", "결국"],
+    enGuide: "'Instead of avoiding ~, I chose to ~' 구조로 말해보세요.",
+    enKeywords: ["instead of", "courage", "solution", "eventually"],
+    enModel: "Instead of avoiding the difficult problem, I had the courage to find a smart solution eventually.",
+    enTip: "'instead of + ~ing(~하는 대신에)'와 'eventually(결국)'를 함께 써보세요.",
+    quoteEn: "I choose to run towards my problems, not away from them.",
+    quoteKo: "나는 문제를 피해 도망치지 않고, 맞서 달려가기로 선택했어.",
+    quoteMovie: "토르: 라그나로크",
+    quoteTip: "towards(~쪽으로)와 away from(~에서 떨어져)의 대조를 살려 읽어보세요.",
+    vocab: [
+      { w: "towards", m: "~을 향하여" },
+      { w: "courage", m: "용기" },
+      { w: "solution", m: "해결책" }
+    ]
+  },
+  {
+    id: 5, day: 5, level: "Lv.2 문장 잇기", hero: "ironman",
+    scene: "assets/scenes/endgame.jpg",
+    title: "생각이 다를 때 해결하는 방법",
+    ask: ["친구와 생각이 달랐을 때", "어떻게 풀었는지 말해 보세요"],
+    heroLine: "아이언맨: \"고학년답게 '비록 ~일지라도(Although)'를 써서 두 문장을 한 번에 이어 보자!\"",
+    koPrompt: "친구나 동생과 의견이 달랐던 적을 떠올리고, 어떻게 풀었는지 '~했지만 결국 ~했다'로 3문장 말해보세요.",
+    koConnectors: ["비록 ~했지만", "서로", "결국", "오히려"],
+    enGuide: "'Although we had different ideas, ~' 처럼 접속사 Although나 Even though를 써보세요.",
+    enKeywords: ["although", "different", "together", "agreed"],
+    enModel: "Although my friend and I had different ideas, we listened carefully and found a better way together.",
+    enTip: "'Although(비록 ~일지라도)'를 쓰면 두 가지 반대 상황을 하나의 고급 문장으로 묶을 수 있어요.",
+    quoteEn: "Part of the journey is the end.",
+    quoteKo: "여정의 일부가 바로 끝이란다.",
+    quoteMovie: "어벤져스: 엔드게임",
+    quoteTip: "journey(여정)는 '저니'로 발음해요. 잔잔하고 진심 어린 톤으로 말해 보세요."
+  },
+  {
+    id: 6, day: 6, level: "Lv.2 문장 잇기", hero: "spiderman",
+    scene: "assets/scenes/miles_leap.jpg",
+    title: "어렵지만 해낸 나의 도전",
+    ask: ["끝까지 해낸 도전과", "그 후의 기분을 말해 보세요"],
+    heroLine: "스파이더맨: \"'비록 ~하더라도(Even if)'를 써서 멋진 다짐을 말해 봐!\"",
+    koPrompt: "처음에는 어렵거나 귀찮았지만 끝까지 해냈던 일을 3문장으로 연결해서 말해보세요.",
+    koConnectors: ["처음에는", "~하더라도", "포기하지 않고", "뿌듯했다"],
+    enGuide: "'Even if it is hard, ~' (비록 어렵더라도 ~) 패턴으로 말해보세요.",
+    enKeywords: ["even if", "difficult", "proud", "kept"],
+    enModel: "Even if a challenge looks difficult at first, I feel proud when I keep trying until the end.",
+    enTip: "'Even if'와 'when'을 한 문장에 함께 쓰면 중학교 수준의 완성도 높은 문장이 됩니다!",
+    quoteEn: "Anyone can wear the mask.",
+    quoteKo: "누구나 마스크를 쓸 수 있어.",
+    quoteMovie: "스파이더맨: 뉴 유니버스",
+    quoteTip: "누구나 영웅이 될 수 있다는 뜻이에요. Anyone에 강세를 넣어 읽어 보세요."
+  },
+  {
+    id: 7, day: 7, level: "Lv.2 문장 잇기", hero: "captain",
+    scene: "assets/scenes/cap_snow.jpg",
+    title: "내가 리더가 된다면 하고 싶은 말",
+    ask: ["내가 팀의 리더라면", "친구들에게 할 말을 해 보세요"],
+    heroLine: "캡틴 아메리카: \"'만약 내가 ~라면(If I were)'을 써서 팀을 이끄는 말을 해보자!\"",
+    koPrompt: "만약 내가 어벤져스나 학급 팀의 리더라면 친구들에게 어떤 말을 해주고 싶은지 3문장으로 말해보세요.",
+    koConnectors: ["만약 ~라면", "무엇보다", "함께", "믿기 때문에"],
+    enGuide: "'If I were the leader, I would ~' (내가 리더라면 ~할 것이다)를 연습해보세요.",
+    enKeywords: ["if", "leader", "would", "teamwork"],
+    enModel: "If I were the team leader, I would encourage everyone because teamwork makes us much stronger.",
+    enTip: "'If I were ~, I would ~'는 고학년 영어에서 꼭 알아두면 멋진 가정법 표현이에요.",
+    quoteEn: "Even if everyone gives up, I can do this all day.",
+    quoteKo: "모두가 포기하더라도, 난 하루 종일 할 수 있어.",
+    quoteMovie: "캡틴 아메리카",
+    quoteTip: "Day 3 문장에 'Even if everyone gives up' 조건이 붙어 한 단계 업그레이드됐어요!"
+  },
+  {
+    id: 8, day: 8, level: "Lv.2 문장 잇기", hero: "thor",
+    scene: "assets/scenes/thor_lightning.jpg",
+    title: "실수했을 때 다시 일어나는 법",
+    ask: ["실수한 뒤에", "어떻게 다시 도전하는지 말해 보세요"],
+    heroLine: "토르: \"'~하는 대신에(Instead of)'를 써서 멋진 해결 방법을 말해 보자!\"",
+    koPrompt: "시험이나 게임에서 실수했을 때 속상한 마음 대신 어떻게 다시 도전하는지 3문장으로 말해보세요.",
+    koConnectors: ["~하는 대신에", "실수했지만", "다음에는", "배웠다"],
+    enGuide: "'Instead of giving up, I ~' (포기하는 대신에 나는 ~)를 써보세요.",
+    enKeywords: ["instead of", "mistake", "learn", "better"],
+    enModel: "Instead of worrying about my mistake, I try to learn from it so I can do better next time.",
+    enTip: "'Instead of ~ing'를 문장 맨 앞에 놓으면 아주 세련된 영어 표현이 됩니다.",
+    quoteEn: "I choose to run towards my problems, not away from them.",
+    quoteKo: "난 문제에서 도망치지 않고 맞서기로 선택했어.",
+    quoteMovie: "토르: 라그나로크",
+    quoteTip: "towards(향해서)와 away from(멀어져서)의 대비를 살려 읽어 보세요."
+  },
+  {
+    id: 9, day: 9, level: "Lv.3 마스터", hero: "ironman",
+    scene: "assets/scenes/spidey_ledge.jpg",
+    title: "내가 발명하고 싶은 미래 기술",
+    ask: ["내가 발명하고 싶은 기술과", "그 이유를 말해 보세요"],
+    heroLine: "아이언맨: \"'~하기 위해서(in order to)'와 관계대명사 'which'로 완벽한 설명을 해보자!\"",
+    koPrompt: "세상을 더 편하게 만들 나만의 발명품을 하나 상상하고, 누구를 위해 왜 필요한지 3문장으로 말해보세요.",
+    koConnectors: ["~하기 위해서", "뿐만 아니라", "덕분에", "바뀔 것이다"],
+    enGuide: "'I want to invent a machine which can ~ in order to ~' 구조에 도전해 보세요!",
+    enKeywords: ["invent", "which", "in order to", "future"],
+    enModel: "I want to invent a smart robot which can clean our ocean in order to protect sea animals.",
+    enTip: "'which can ~'으로 로봇을 설명하고, 'in order to ~'로 목적까지 붙인 완벽한 고학년 문장이에요!",
+    quoteEn: "If you're nothing without this suit, then you shouldn't have it.",
+    quoteKo: "이 슈트 없이 아무것도 아니라면, 넌 가질 자격이 없어.",
+    quoteMovie: "스파이더맨: 홈커밍",
+    quoteTip: "아이언맨이 피터에게 남긴 유명한 조언! 'shouldn't have it'을 자연스럽게 이어 말해보세요."
+  },
+  {
+    id: 10, day: 10, level: "Lv.3 마스터", hero: "spiderman",
+    scene: "assets/scenes/spiderman_night.jpg",
+    title: "우리 학교나 동네에서 바꾸고 싶은 점",
+    ask: ["바꾸고 싶은 점과", "그 근거를 말해 보세요"],
+    heroLine: "스파이더맨: \"'나는 ~라고 믿는다(I believe that)'로 내 주장을 분명하게 말해 봐!\"",
+    koPrompt: "우리 학교나 동네가 더 좋아지려면 무엇이 바뀌면 좋을지 근거를 들어 3문장으로 말해보세요.",
+    koConnectors: ["왜냐하면", "게다가", "만약 ~한다면", "믿는다"],
+    enGuide: "'I believe that ~ because ~' 패턴으로 내 의견과 근거를 이어 말해보세요.",
+    enKeywords: ["believe", "that", "improve", "important"],
+    enModel: "I believe that we need more green parks in our town because students need places to rest and play.",
+    enTip: "'I think' 대신 'I believe that ~'를 쓰면 훨씬 설득력 있는 발표 영어가 돼요.",
+    quoteEn: "No matter how buried it gets, the truth finds a way.",
+    quoteKo: "아무리 깊이 묻혀도, 진실은 길을 찾아낸다.",
+    quoteMovie: "스파이더맨",
+    quoteTip: "'No matter how ~'(아무리 ~하더라도)는 고학년 독해에서도 정말 자주 나오는 핵심 표현이에요!"
+  },
+  {
+    id: 11, day: 11, level: "Lv.3 마스터", hero: "captain",
+    scene: "assets/scenes/cap_salute.jpg",
+    title: "내가 생각하는 진정한 영웅이란",
+    ask: ["내가 생각하는 진짜 영웅과", "그 이유를 말해 보세요"],
+    heroLine: "캡틴 아메리카: \"'~하는 사람(someone who)'을 써서 멋진 정의를 내려 보자!\"",
+    koPrompt: "초능력이 없더라도 우리 주변의 진짜 영웅은 어떤 사람일지 3문장으로 이어서 말해보세요.",
+    koConnectors: ["초능력은 없지만", "~하는 사람", "도움을 주는", "따라서"],
+    enGuide: "'A true hero is someone who ~' 표현을 사용해서 영어로 말해보세요.",
+    enKeywords: ["hero", "someone who", "helps", "courage"],
+    enModel: "A true hero is someone who helps people in trouble even when nobody is watching them.",
+    enTip: "'someone who ~'는 사람을 꾸며줄 때 쓰는 가장 핵심적인 관계대명사 패턴이에요.",
+    quoteEn: "The price of freedom is high, and it's a price I'm willing to pay.",
+    quoteKo: "자유의 대가는 크지만, 난 기꺼이 치를 준비가 되어 있어.",
+    quoteMovie: "캡틴 아메리카: 윈터 솔져",
+    quoteTip: "'be willing to'(기꺼이 ~하다) 표현을 꼭 입에 붙여 보세요!"
+  },
+  {
+    id: 12, day: 12, level: "Lv.3 마스터", hero: "thor",
+    scene: "assets/scenes/thanos.jpg",
+    title: "미래의 나에게 보내는 약속과 응원",
+    ask: ["1년 뒤의 나에게", "하고 싶은 말을 해 보세요"],
+    heroLine: "토르: \"지금까지 배운 연결어를 모두 써서 1년 뒤의 나에게 멋지게 말해 보자!\"",
+    koPrompt: "1년 뒤 중학생이 될 나에게 어떤 사람이 되고 싶은지 3문장으로 길고 멋지게 말해보세요.",
+    koConnectors: ["비록 ~일지라도", "왜냐하면", "그 결과", "자랑스러운"],
+    enGuide: "접속사를 2개 이상 넣어서 미래의 나에게 전하는 영어 메시지를 말해보세요.",
+    enKeywords: ["future", "require", "strong", "will"],
+    enModel: "Although middle school might require harder work, I will stay curious and brave so I can achieve my dreams.",
+    enTip: "고학년 필수 단어 require(요구하다)와 curious(호기심 많은)까지 완벽히 활용했어요!",
+    quoteEn: "The hardest choices require the strongest wills.",
+    quoteKo: "가장 힘든 선택일수록 가장 강한 의지가 필요해.",
+    quoteMovie: "어벤져스: 인피니티 워",
+    quoteTip: "최상급(hardest, strongest)과 require(필요로 하다)가 들어간 최고의 마스터 명대사예요!"
+  }
+];
+
+let curMissionId = 1;
+let curStep = 1;
+let tempKoScore = 0;
+let tempEnScore = 0;
+let lastKoSuggestion = "";
+let liveTimer = null;
+
+/* ── 저장값 (기존 키 그대로 유지) ─────────────── */
+function getAllowance() {
+  return parseInt(localStorage.getItem("av_allowance") || "0", 10);
+}
+function isDone(id) {
+  return localStorage.getItem("av_done_" + id) === "1";
+}
+function isQuoteCollected(id) {
+  return localStorage.getItem("av_quote_" + id) === "1";
+}
+
+function currentMission() {
+  return MISSIONS.find(m => m.id === curMissionId) || MISSIONS[0];
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._h);
+  showToast._h = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* ── 용돈 정산 요청 ──────────────────────────────
+   Pickle 앱 안에서는 파일에 쓴 prompt: 링크가 그대로 메시지 시트를 연다.
+   GitHub Pages·파일로 연 일반 브라우저에서는 prompt: 링크가 열리지 않으므로
+   같은 문장을 클립보드에 복사하고 토스트로 알려 준다. */
+function isPlainBrowserPage() {
+  return location.protocol === "file:" || /(^|\.)github\.io$/.test(location.hostname);
+}
+
+function allowanceRequestText() {
+  return "어벤져스 스피킹 앱에서 모은 용돈 코인 정산해 주세요! 제 지갑에 지금 " +
+    getAllowance().toLocaleString() + "코인 쌓였어요.";
+}
+
+function copyTextFallback(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function copyAllowanceRequest() {
+  const text = allowanceRequestText();
+  const fail = () => {
+    const box = document.getElementById("payRequestFallback");
+    box.textContent = text;
+    box.classList.remove("hidden");
+    showToast("문장을 길게 눌러 복사해 엄마에게 보내 주세요");
+  };
+  const done = ok => { ok ? showToast("복사했어요! 엄마에게 보내 보세요") : fail(); };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(copyTextFallback(text)));
+    return;
+  }
+  done(copyTextFallback(text));
+}
+
+(function bindPayRequest() {
+  const link = document.getElementById("payRequestLink");
+  if (!link) return;
+  link.addEventListener("click", function (ev) {
+    if (!isPlainBrowserPage()) return;  // Pickle 앱: prompt: 메시지 시트
+    ev.preventDefault();
+    copyAllowanceRequest();
+  });
+})();
+
+/* ── 사운드 ───────────────────────────────────── */
+function playDing(rate) {
+  const a = document.getElementById("ding");
+  if (!a) return;
+  try {
+    a.playbackRate = rate || 1;
+    a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
+}
+
+function playSuccessDing() {
+  playDing(1);
+  setTimeout(() => playDing(1.45), 230);
+}
+
+/* ── 렌더 ─────────────────────────────────────── */
+function renderHUD() {
+  const allowance = getAllowance();
+  document.getElementById("hudWallet").textContent = allowance.toLocaleString();
+  document.getElementById("walletBig").textContent = allowance.toLocaleString() + " 코인";
+  document.getElementById("hudDay").textContent = currentMission().day;
+
+  let doneCount = 0, qCount = 0;
+  MISSIONS.forEach(m => {
+    if (isDone(m.id)) doneCount++;
+    if (isQuoteCollected(m.id)) qCount++;
+  });
+  const doneTxt = `${doneCount} / ${MISSIONS.length}`;
+  document.getElementById("doneCountText").textContent = doneTxt;
+  document.getElementById("doneTag").textContent = doneTxt;
+  document.getElementById("quoteCountText").textContent = qCount;
+}
+
+function renderChips(targetId, words, mode) {
+  const box = document.getElementById(targetId);
+  box.innerHTML = words.map(w => {
+    const label = w.replace(/^~/, "");
+    return `<button class="chip" data-word="${escapeHtml(w)}">${escapeHtml(label)}</button>`;
+  }).join("");
+  box.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => toggleChip(btn, mode));
+  });
+}
+
+function toggleChip(btn, mode) {
+  const targetId = mode === "ko" ? "koInput" : "enInput";
+  const el = document.getElementById(targetId);
+  const raw = btn.dataset.word.replace(/^~/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  if (btn.classList.contains("on")) {
+    btn.classList.remove("on");
+    el.value = el.value.replace(new RegExp("\\s*" + raw + "\\s*"), " ").replace(/\s{2,}/g, " ").trim();
+  } else {
+    btn.classList.add("on");
+    el.value = (el.value.trim() ? el.value.trim() + " " : "") + btn.dataset.word.replace(/^~/, "") + " ";
+  }
+  updateCoach(mode);
+}
+
+function updateCoach(mode) {
+  const isKo = mode === "ko";
+  const txt = document.getElementById(isKo ? "koInput" : "enInput").value.trim();
+  const chipBox = document.getElementById(isKo ? "koChips" : "enChips");
+
+  // 입력한 문장에 실제로 들어 있는 키워드를 칩에 그대로 비춰요
+  let onCount = 0;
+  chipBox.querySelectorAll(".chip").forEach(c => {
+    const w = c.dataset.word.replace(/^~/, "");
+    let has;
+    if (isKo) {
+      has = txt.includes(w);
+    } else {
+      const esc = w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      has = new RegExp("(^|[^a-z])" + esc + "([^a-z]|$)").test(txt.toLowerCase());
+    }
+    c.classList.toggle("on", has);
+    if (has) onCount++;
+  });
+
+  let line = "";
+
+  if (isKo) {
+    if (txt.replace(/\s/g, "").length < 12) {
+      line = onCount > 0
+        ? "좋아요. 이제 그 키워드 뒤에 이유를 붙여 한 문장 더 말해 봐요."
+        : "무슨 일부터 말하고, 그다음에 이유를 붙여 봐요.";
+    } else {
+      const p = koParts(txt);
+      if (!p.reason) line = "'왜냐하면'이 아직 안 보여요. 이유를 한 문장 붙여 볼까요?";
+      else if (!p.result) line = "이유는 좋아요. 마지막에 '그래서'로 어떻게 됐는지 맺어요.";
+      else line = "무슨 일 · 이유 · 결과가 다 들어갔어요. 확인 버튼을 눌러요.";
+    }
+  } else {
+    const lower = txt.toLowerCase();
+    if (lower.replace(/\s/g, "").length < 8) {
+      line = onCount > 0
+        ? "좋아요. 이제 그 키워드로 이유를 붙여 봐요."
+        : "무슨 일인지 먼저 말하고, 이유를 이어 붙여 봐요.";
+    } else {
+      const words = lower.split(/\s+/).filter(Boolean);
+      if (words.length < 6) line = "조금 더 길게, 이유까지 이어서 말해 봐요.";
+      else if (!/(because|so |therefore|since)/.test(lower)) line = "'because' 하나만 붙여도 이유가 또렷해져요.";
+      else line = "좋아요. 이유까지 들어갔어요. 확인 버튼을 눌러요.";
+    }
+  }
+
+  const box = document.getElementById(isKo ? "koCoach" : "enCoach");
+  document.getElementById(isKo ? "koCoachText" : "enCoachText").textContent = line;
+  box.classList.add("show");
+}
+
+function renderMission() {
+  const m = currentMission();
+  const h = HEROES[m.hero];
+
+  document.getElementById("ask1a").textContent = m.ask[0];
+  document.getElementById("ask1b").textContent = m.ask[1];
+  renderChips("koChips", m.koConnectors, "ko");
+  renderChips("enChips", m.enKeywords, "en");
+  document.getElementById("enModelHint").textContent = m.enModel;
+  document.getElementById("modelLabel").textContent = `이렇게 말해 봐요 · ${h.name} 톤`;
+  document.getElementById("quoteListenBtn").textContent = `🔊 ${h.name} 톤으로 듣기`;
+  resetMicHints();
+
+  document.getElementById("koCoach").classList.remove("show");
+  document.getElementById("enCoach").classList.remove("show");
+
+  ["step1Box", "step2Box", "step3Box"].forEach((id, idx) => {
+    document.getElementById(id).classList.toggle("hidden", curStep !== idx + 1);
+  });
+
+  // Step 3
+  document.getElementById("cinemaImg").src = m.scene || h.img;
+  document.getElementById("clipMovieTag").textContent = m.quoteMovie;
+  document.getElementById("cinemaSub").textContent = "“" + m.quoteEn + "”";
+  document.getElementById("qEn").textContent = "“" + m.quoteEn + "”";
+  document.getElementById("qKo").textContent = m.quoteKo;
+  document.getElementById("qTip").textContent = m.quoteTip;
+
+  const vocabList = m.vocab || m.enKeywords.map(k => ({ w: k, m: "오늘의 핵심 어휘" }));
+  document.getElementById("vocabBox").innerHTML = vocabList.map(v => `
+    <div class="vocab-row">
+      <div><b>${escapeHtml(v.w)}</b><span>${escapeHtml(v.m)}</span></div>
+      <button onclick="speakText('${escapeHtml(v.w).replace(/'/g, "\\'")}', 'en-US', null)" aria-label="발음 듣기">🔊</button>
+    </div>`).join("");
+
+  document.getElementById("rewardAsk").innerHTML = '오늘의 훈련 완료<br><span class="cyan">명대사 카드를 받아요</span>';
+}
+
+function selectMission(id) {
+  curMissionId = id;
+  localStorage.setItem("av_last_mission", String(id));
+  curStep = 1;
+  document.getElementById("koInput").value = "";
+  document.getElementById("enInput").value = "";
+  document.getElementById("koFeedback").classList.add("hidden");
+  document.getElementById("enFeedback").classList.add("hidden");
+  resetMicHints();
+  renderAll();
+  switchTab("mission");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToStep(step) {
+  curStep = step;
+  renderMission();
+  renderHUD();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ── 한국어 논리 분석 ─────────────────────────── */
+const KO_REASON = /(왜냐하면|때문에|거든|해서|니까|라서|이어서|기에|덕분에)/;
+const KO_RESULT = /(그래서|결국|따라서|그러니까|그 결과|앞으로|다음에는|하게 됐|하게됐|할 거예요|할거예요)/;
+
+function koParts(txt) {
+  return {
+    sit: txt.replace(/\s/g, "").length >= 12,
+    reason: KO_REASON.test(txt),
+    result: KO_RESULT.test(txt)
+  };
+}
+
+function koVerdict(p) {
+  if (!p.reason && !p.result) return "무슨 일은 말했어요. '왜냐하면'으로 이유를 붙이면 조리가 확 살아나요.";
+  if (!p.reason) return "'왜냐하면'이 빠졌어요. 왜 그런지 한마디만 붙여 보세요.";
+  if (!p.result) return "이유는 좋아요. 마지막에 '그래서'로 어떻게 됐는지 맺어 주세요.";
+  return "무슨 일 → 왜냐하면 → 그래서, 세 가지가 다 들어갔어요. 아주 조리 있어요.";
+}
+
+function buildKoreanSuggestion(txt) {
+  let s = txt.trim().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
+  if (!/(요|다|니다)$/.test(s)) s += "요";
+
+  const reasonSentence = "왜냐하면 제가 그 일을 정말 잘하고 싶었기 때문이에요.";
+  const resultSentence = "그래서 다음에는 그 경험을 살려서 한 번 더 도전해 볼 거예요.";
+
+  let p = koParts(s);
+  if (!p.reason && p.result) {
+    // 결과 앞에 이유를 끼워 넣어 '무슨 일 → 이유 → 결과' 순서로 만들어요
+    const i = s.search(KO_RESULT);
+    const head = s.slice(0, i).replace(/[\s.]+$/, "");
+    const tail = s.slice(i).trim();
+    s = head + ". " + reasonSentence + " " + tail;
+  } else {
+    if (!p.reason) s += " " + reasonSentence;
+    if (!p.result) s += " " + resultSentence;
+  }
+
+  p = koParts(s);
+  if (p.reason && p.result && s.length < 55) {
+    s += " 그 경험 덕분에 앞으로는 더 자신 있게 말할 수 있을 것 같아요.";
+  }
+  return s;
+}
+
+/* ── 한국어 채점 ──────────────────────────────── */
+function evaluateKorean() {
+  const txt = document.getElementById("koInput").value.trim();
+  if (txt.length < 10) {
+    showToast("조금 더 길게 3문장 정도로 말해보세요!");
+    updateCoach("ko");
+    document.getElementById("koInput").focus();
+    return;
+  }
+
+  const connectors = ["해서", "지만", "때문에", "왜냐하면", "그런데", "그래서", "결국", "덕분에", "비록", "만약", "후에", "할 때", "보다", "대신", "뿐만 아니라"];
+  const used = connectors.filter(c => txt.includes(c));
+  const hasPolite = /(요|다)[.!?]?$/.test(txt);
+
+  let score = 66;
+  if (txt.length >= 35) score += 10;
+  if (txt.length >= 60) score += 8;
+  if (hasPolite) score += 4;
+  score += Math.min(used.length * 5, 12);
+  if (score > 100) score = 100;
+  tempKoScore = score;
+
+  const p = koParts(txt);
+  let verdict = koVerdict(p);
+  if (p.reason && p.result && !hasPolite) verdict += " 끝을 '~했어요'로 맺으면 더 또박또박 들려요.";
+  lastKoSuggestion = buildKoreanSuggestion(txt);
+
+  const passed = score >= 80;
+  const nextBtn = passed
+    ? `<button class="btn-main btn-amber btn-sm" onclick="goToStep(2)">영어로 넘어가기 ➔</button>`
+    : `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 넘어갈 수 있어요</button>`;
+
+  const heroName = HEROES[currentMission().hero].name;
+
+  const fb = document.getElementById("koFeedback");
+  fb.classList.remove("hidden");
+  fb.innerHTML = `
+    <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span><span class="fb-score">${score}점</span></div>
+    <p class="fb-verdict">${escapeHtml(verdict)}</p>
+    <div class="parts">
+      <span class="part ${p.sit ? 'ok' : ''}">무슨 일</span>
+      <span class="part ${p.reason ? 'ok' : ''}">왜냐하면</span>
+      <span class="part ${p.result ? 'ok' : ''}">그래서</span>
+    </div>
+    <div class="sugg-label">이렇게 고치면 더 조리 있어요</div>
+    <div class="sugg">${escapeHtml(lastKoSuggestion)}</div>
+    <div class="btn-row">
+      <button class="btn-main btn-ghost btn-sm" onclick="speakText(lastKoSuggestion, 'ko-KR')">🔊 ${heroName} 톤으로 듣기</button>
+      <button class="btn-main btn-sm" onclick="applyKoreanCorrection()">이 문장으로 바꾸고 듣기</button>
+    </div>
+    <p class="fb-foot">교정한 문장을 ${heroName} 목소리 톤으로 읽어 줘요. 듣고 따라 말해 봐요!</p>
+    <div style="margin-top:10px;">${nextBtn}</div>
+  `;
+  updateCoach("ko");
+  fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function applyKoreanCorrection() {
+  if (!lastKoSuggestion) return;
+  document.getElementById("koInput").value = lastKoSuggestion;
+  speakText(lastKoSuggestion, "ko-KR", currentMission().hero);
+  evaluateKorean();
+  showToast("추천 문장으로 바꿨어요. 소리 내어 한 번 읽어 보세요!");
+}
+
+/* ── 영어 채점 ────────────────────────────────── */
+function evaluateEnglish() {
+  const txt = document.getElementById("enInput").value.trim();
+  const fb = document.getElementById("enFeedback");
+
+  if (/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(txt)) {
+    fb.classList.remove("hidden");
+    fb.innerHTML = `
+      <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span></div>
+      <p class="fb-verdict">영어 단계에서는 한국어로 말하면 채점이 안 돼요. 키보드 왼쪽 아래 지구본(🌐)을 눌러 영문 키보드로 바꾼 뒤 🎙️ 마이크로 다시 말해요.</p>
+    `;
+    showToast("영어로만 말해야 채점돼요!");
+    return;
+  }
+  if (txt.length < 6) {
+    showToast("영어로 문장을 소리 내어 말해 주세요!");
+    document.getElementById("enInput").focus();
+    return;
+  }
+
+  const m = currentMission();
+  const lower = txt.toLowerCase();
+  const words = lower.split(/\s+/).filter(Boolean);
+  const enConnectors = ["because", "although", "even though", "even if", "when", "after", "if", "instead", "therefore", "however", "which", "that", "and", "so", "but", "order to"];
+  const usedEn = enConnectors.filter(c => lower.includes(c));
+  const matchedKw = m.enKeywords.filter(k => lower.includes(k.toLowerCase()));
+  const hasReason = /(because|so |so,|therefore|since)/.test(lower);
+
+  let score = 62;
+  if (words.length >= 8) score += 10;
+  if (words.length >= 13) score += 8;
+  score += Math.min(usedEn.length * 7, 14);
+  score += Math.min(matchedKw.length * 3, 6);
+  if (score > 100) score = 100;
+  tempEnScore = score;
+
+  const passed = score >= 80;
+  const firstClear = passed && !isDone(m.id);
+  if (firstClear) {
+    localStorage.setItem("av_done_" + m.id, "1");
+    localStorage.setItem("av_allowance", String(getAllowance() + 500));
+  }
+  if (passed) {
+    localStorage.setItem("av_scores_" + m.id, JSON.stringify({ ko: tempKoScore, en: tempEnScore }));
+  }
+
+  let verdict;
+  if (words.length < 8) verdict = "문장이 조금 짧아요. 이유를 하나 더 붙이면 훨씬 조리 있어요.";
+  else if (!hasReason) verdict = "좋아요. 'because' 하나만 붙여도 이유가 또렷해져요.";
+  else if (matchedKw.length === 0) verdict = "이유가 들어갔어요. 오늘의 키워드를 하나만 더 넣으면 한 단계 위 문장이 돼요.";
+  else verdict = "이유와 오늘의 키워드가 다 들어갔어요. 아주 좋아요.";
+
+  const nextBtn = passed
+    ? `<button class="btn-main btn-amber btn-sm" onclick="finishToReward(${firstClear})">${firstClear ? "+500코인 받고 명대사 보기 ➔" : "명대사 보고 복습 마무리 ➔"}</button>`
+    : `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 완료돼요</button>`;
+
+  const heroName = HEROES[m.hero].name;
+
+  fb.classList.remove("hidden");
+  fb.innerHTML = `
+    <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span><span class="fb-score">${score}점</span></div>
+    <p class="fb-verdict">${escapeHtml(verdict)}</p>
+    <div class="parts">
+      <span class="part ${words.length >= 8 ? 'ok' : ''}">문장 길이</span>
+      <span class="part ${hasReason ? 'ok' : ''}">이유(because)</span>
+      <span class="part ${matchedKw.length > 0 ? 'ok' : ''}">오늘의 키워드</span>
+    </div>
+    <div class="sugg-label">어벤져스 추천 문장</div>
+    <div class="sugg">${escapeHtml(m.enModel)}</div>
+    <div class="btn-row">
+      <button class="btn-main btn-ghost btn-sm" onclick="speakText(currentMission().enModel, 'en-US')">🔊 ${heroName} 톤으로 듣기</button>
+      <button class="btn-main btn-sm" onclick="applyEnglishCorrection()">이 문장으로 바꾸고 듣기</button>
+    </div>
+    <div style="margin-top:10px;">${nextBtn}</div>
+  `;
+  updateCoach("en");
+  renderHUD();
+  fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function applyEnglishCorrection() {
+  document.getElementById("enInput").value = currentMission().enModel;
+  speakText(currentMission().enModel, "en-US", currentMission().hero);
+  evaluateEnglish();
+  showToast("추천 문장으로 바꿨어요. 따라 말해 보세요!");
+}
+
+function finishToReward(firstClear) {
+  document.getElementById("finalKoScore").textContent = tempKoScore + "점";
+  document.getElementById("finalEnScore").textContent = tempEnScore + "점";
+  if (firstClear) {
+    document.getElementById("rewardLabel").textContent = "오늘의 미션 완료 보상";
+    document.getElementById("rewardAmount").textContent = "+500코인";
+    document.getElementById("rewardSub").textContent = "내 코인 지갑에 적립했어요";
+  } else {
+    document.getElementById("rewardLabel").textContent = "복습 완료";
+    document.getElementById("rewardAmount").textContent = "복습";
+    document.getElementById("rewardSub").textContent = "이미 받은 미션이에요. 멋진 복습!";
+  }
+  goToStep(3);
+  playSuccessDing();
+}
+
+/* ── 명대사 재생 ─────────────────────────────── */
+let clipTimerHandle = null;
+function playQuoteClip() {
+  const m = currentMission();
+  const box = document.getElementById("cinemaBox");
+  const prog = document.getElementById("cinemaProgress");
+  const timer = document.getElementById("clipTimer");
+
+  box.classList.add("playing");
+  prog.style.width = "0%";
+  speakText(m.quoteEn, "en-US");
+
+  let elapsed = 0;
+  clearInterval(clipTimerHandle);
+  clipTimerHandle = setInterval(() => {
+    elapsed += 100;
+    prog.style.width = Math.min((elapsed / 4000) * 100, 100) + "%";
+    const sec = Math.floor(elapsed / 1000);
+    timer.textContent = `0:0${sec} / 0:04`;
+    if (elapsed >= 4000) {
+      clearInterval(clipTimerHandle);
+      box.classList.remove("playing");
+      prog.style.width = "0%";
+      timer.textContent = "0:00 / 0:04";
+    }
+  }, 100);
+}
+
+function practiceQuoteSpeech() {
+  const m = currentMission();
+  localStorage.setItem("av_quote_" + m.id, "1");
+  renderHUD();
+  renderWallet();
+  speakText(m.quoteEn, "en-US");
+  playDing(1.25);
+  showToast("명대사 카드 수집 완료!");
+}
+
+function nextMission() {
+  const nextId = curMissionId < MISSIONS.length ? curMissionId + 1 : 1;
+  selectMission(nextId);
+}
+
+/* ── 음성: 어벤져스 톤 ────────────────────────── */
+// 캐릭터별로 어울리는 기기 음성을 이름으로 먼저 찾고(남성·청년 톤), 없으면 피치/속도만으로 톤을 만들어요.
+const HERO_VOICE_NAMES = {
+  ironman:   [/daniel/i, /alex/i, /aaron/i, /fred/i, /google us english/i, /(^|[^a-z])male/i, /남성/],
+  captain:   [/alex/i, /daniel/i, /aaron/i, /fred/i, /google uk english male/i, /(^|[^a-z])male/i, /남성/],
+  spiderman: [/aaron/i, /daniel/i, /fred/i, /google us english/i, /tom/i, /(^|[^a-z])male/i, /남성/],
+  thor:      [/fred/i, /daniel/i, /alex/i, /google uk english male/i, /rishi/i, /(^|[^a-z])male/i, /남성/]
+};
+
+let voiceCache = [];
+function refreshVoices() {
+  try { voiceCache = window.speechSynthesis.getVoices() || []; }
+  catch (e) { voiceCache = []; }
+}
+if ("speechSynthesis" in window) {
+  refreshVoices();
+  // iOS Safari/WKWebView는 음성 목록이 늦게 채워져요
+  try { window.speechSynthesis.addEventListener("voiceschanged", refreshVoices); }
+  catch (e) { window.speechSynthesis.onvoiceschanged = refreshVoices; }
+}
+
+function pickVoice(lang, heroKey) {
+  if (!voiceCache.length) refreshVoices();
+  if (!voiceCache.length) return null;
+  const want = String(lang || "en-US").slice(0, 2).toLowerCase();
+  const pool = voiceCache.filter(v => String(v.lang || "").replace("_", "-").toLowerCase().slice(0, 2) === want);
+  if (!pool.length) return null;
+  for (const re of (HERO_VOICE_NAMES[heroKey] || [])) {
+    const hit = pool.find(v => re.test(v.name || ""));
+    if (hit) return hit;
+  }
+  return null; // 어울리는 음성이 없으면 기기 기본 음성 + 피치/속도
+}
+
+let speakToken = 0;
+let pillHideTimer = null;
+
+function showVoicePill(text) {
+  const pill = document.getElementById("voicePill");
+  if (!pill) return;
+  document.getElementById("voicePillText").textContent = text;
+  pill.classList.add("show");
+}
+function hideVoicePill() {
+  const pill = document.getElementById("voicePill");
+  if (pill) pill.classList.remove("show");
+}
+
+/* heroKey: 영웅 키. 생략하면 지금 미션의 영웅 톤, null이면 기본 톤 */
+function speakText(text, lang, heroKey) {
+  const clean = String(text == null ? "" : text).trim();
+  if (!clean) return;
+  if (!("speechSynthesis" in window)) {
+    showToast("이 기기에서는 음성 읽기를 지원하지 않아요.");
+    return;
+  }
+  const key = heroKey === undefined ? currentMission().hero : heroKey;
+  const hero = key ? HEROES[key] : null;
+  const heroName = hero ? hero.name : "기본 음성";
+  const langCode = lang || "en-US";
+  const token = ++speakToken;
+
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = langCode;
+  u.pitch = hero ? hero.pitch : 1;
+  u.rate = hero ? hero.rate : 0.92;
+  const v = hero ? pickVoice(langCode, key) : null;
+  if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+
+  let started = false;
+
+  u.onstart = () => { started = true; if (token === speakToken) showVoicePill(`🎙️ ${heroName} 톤으로 읽는 중...`); };
+  u.onend = () => { if (token === speakToken) hideVoicePill(); };
+  u.onerror = () => { if (token === speakToken) hideVoicePill(); };
+
+  showVoicePill(`🎙️ ${heroName} 톤으로 읽는 중...`);
+  try { window.speechSynthesis.speak(u); } catch (e) { hideVoicePill(); }
+
+  // 일부 브라우저에서 cancel() 직후 첫 발화가 씹히면(시작 신호가 없을 때만) 한 번 더 시도해요
+  setTimeout(() => {
+    if (token !== speakToken || started) return;
+    try {
+      if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }, 350);
+
+  // 끝 신호가 안 와도 표시가 남아 있지 않도록 안전장치
+  clearTimeout(pillHideTimer);
+  pillHideTimer = setTimeout(() => { if (token === speakToken) hideVoicePill(); }, Math.min(24000, 1800 + clean.length * 90));
+}
+
+function isIOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function micIdleMain() {
+  return isIOS() ? "🎙️ 말하기 (키보드 열기)" : "🎙️ 말하기";
+}
+
+function micIdleSub(mode) {
+  if (isIOS()) {
+    return mode === "ko"
+      ? "누르면 받아쓰기 칸이 열려요. 아이폰 키보드 오른쪽 아래 🎙️를 눌러 말해요"
+      : "누르면 받아쓰기 칸이 열려요. 영문 키보드 오른쪽 아래 🎙️로 영어로 말해요";
+  }
+  return mode === "ko"
+    ? "누르면 듣기 시작해요. 말이 끝나면 받아쓰기 칸에 들어가요"
+    : "누르면 듣기 시작해요. 영어로 소리 내어 말해요";
+}
+
+function resetMicHints() {
+  ["ko", "en"].forEach(mode => {
+    const main = document.getElementById(mode + "HintMain");
+    const sub = document.getElementById(mode + "HintSub");
+    if (main) main.textContent = micIdleMain();
+    if (sub) sub.textContent = micIdleSub(mode);
+  });
+}
+
+function startMic(mode) {
+  playDing();  // 탭 즉시 '띵~' — iOS는 이 제스처 안에서만 재생돼요
+
+  const btn = document.getElementById(mode === "ko" ? "koMicBtn" : "enMicBtn");
+  const reactor = document.getElementById(mode === "ko" ? "koReactor" : "enReactor");
+  const main = document.getElementById(mode === "ko" ? "koHintMain" : "enHintMain");
+  const sub = document.getElementById(mode === "ko" ? "koHintSub" : "enHintSub");
+  const target = document.getElementById(mode === "ko" ? "koInput" : "enInput");
+
+  btn.classList.add("listening");
+  reactor.classList.add("listening");
+
+  // 아이폰: 앱은 마이크를 직접 켜지 못해요. 입력칸에 커서를 놓아 키보드를 올려 주고,
+  // 키보드 오른쪽 아래 🎙️(받아쓰기)를 누르면 말한 글자가 입력칸에 들어와요.
+  target.focus();
+
+  const stop = () => {
+    btn.classList.remove("listening");
+    reactor.classList.remove("listening");
+    main.textContent = micIdleMain();
+    sub.textContent = micIdleSub(mode);
+  };
+
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!isIOS() && SpeechRec) {
+    main.textContent = "🎙️ 듣고 있어요. 이제 말해 보세요";
+    sub.textContent = "말이 끝나면 받아쓰기 칸에 자동으로 들어가요";
+    try {
+      const rec = new SpeechRec();
+      rec.lang = mode === "ko" ? "ko-KR" : "en-US";
+      rec.interimResults = false;
+      rec.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        target.value = (target.value.trim() ? target.value.trim() + " " : "") + transcript;
+        updateCoach(mode);
+      };
+      rec.onerror = stop;
+      rec.onend = stop;
+      rec.start();
+      setTimeout(stop, 12000);
+      return;
+    } catch (e) {}
+  }
+
+  main.textContent = "이제 키보드 🎙️를 눌러 말하세요!";
+  sub.textContent = mode === "ko"
+    ? "아래 받아쓰기 칸에 커서가 깜박이면, 키보드 오른쪽 아래 🎙️를 누르면 말한 글자가 들어갑니다"
+    : "아래 받아쓰기 칸에 커서가 깜박이면, 영문 키보드 오른쪽 아래 🎙️를 눌러 영어로 말해요";
+  setTimeout(stop, 12000);
+}
+
+/* ── 리스트 / 지갑 ────────────────────────────── */
+function renderMissionList() {
+  const box = document.getElementById("missionListBox");
+  box.innerHTML = MISSIONS.map(m => {
+    const h = HEROES[m.hero];
+    const done = isDone(m.id);
+    const active = m.id === curMissionId ? "active" : "";
+    return `<div class="rm-item ${active}" onclick="selectMission(${m.id})">
+      <img src="${h.img}" alt="${h.name}">
+      <div class="rm-info">
+        <div class="rm-title">Day ${m.day} · ${escapeHtml(m.title)}</div>
+        <div class="rm-sub">${m.level} · ${h.name}</div>
+      </div>
+      <span class="rm-badge ${done ? 'done' : 'todo'}">${done ? '완료' : '+500'}</span>
+    </div>`;
+  }).join("");
+}
+
+function renderWallet() {
+  const box = document.getElementById("quoteGrid");
+  box.innerHTML = MISSIONS.map(m => {
+    const h = HEROES[m.hero];
+    const got = isQuoteCollected(m.id);
+    return `<div class="q-mini ${got ? '' : 'locked'}">
+      <img src="${got && m.scene ? m.scene : h.img}" alt="${h.name}">
+      <div>
+        <div class="qm-en">${got ? '“' + escapeHtml(m.quoteEn) + '”' : 'Day ' + m.day + ' 완료하면 열려요'}</div>
+        <div class="qm-ko">${got ? escapeHtml(m.quoteKo) : escapeHtml(m.quoteMovie)}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function switchTab(tabName) {
+  ["mission", "list", "wallet"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+  });
+  document.querySelectorAll(".tabs button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+  if (tabName === "list") renderMissionList();
+  if (tabName === "wallet") renderWallet();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderAll() {
+  renderHUD();
+  renderMission();
+  renderMissionList();
+  renderWallet();
+}
+
+/* ── 시작 ─────────────────────────────────────── */
+(function init() {
+  const last = parseInt(localStorage.getItem("av_last_mission") || "0", 10);
+  if (last >= 1 && last <= MISSIONS.length) {
+    curMissionId = last;
+  } else {
+    const firstTodo = MISSIONS.find(m => !isDone(m.id));
+    curMissionId = firstTodo ? firstTodo.id : 1;
+  }
+  renderAll();
+
+  // 입력 중 실시간 코치
+  ["ko", "en"].forEach(mode => {
+    const el = document.getElementById(mode === "ko" ? "koInput" : "enInput");
+    el.addEventListener("input", () => {
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(() => updateCoach(mode), 650);
+    });
+  });
+})();
+</script>
+</body>
+</html>
