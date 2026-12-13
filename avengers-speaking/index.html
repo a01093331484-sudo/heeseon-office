@@ -1414,13 +1414,15 @@ function escapeHtml(s) {
 const KO_END_CHARS = "요다죠네까냐지";
 const SENT_SEP = "\u0001";   // 문장 나누기용 내부 구분자
 
-function countSentencesKo(txt) {
+/* 문장 끝으로 볼 수 있는 말투 — '마다·보다' 같은 낱말 끝의 '다'는 문장 끝이 아니에요 */
+const KO_END_RE = /(요|죠|네|까|냐|니다|합니다|입니다|한다|된다|이다|있다|없다|[했됐났갔왔었았겠]다)\s+/g;
+
+function splitKoSentences(txt) {
   const clean = String(txt == null ? "" : txt).trim();
-  if (!clean) return 0;
-  const chunks = clean.split(/[.!?。！？…\n]+/).map(s => s.trim()).filter(Boolean);
+  if (!clean) return [];
   const out = [];
-  chunks.forEach(c => {
-    const marked = c.replace(new RegExp("([" + KO_END_CHARS + "])\\s+", "g"), "$1" + SENT_SEP);
+  clean.split(/[.!?。！？…\n]+/).map(s => s.trim()).filter(Boolean).forEach(chunk => {
+    const marked = chunk.replace(KO_END_RE, "$1" + SENT_SEP);
     const parts = marked.split(SENT_SEP).map(s => s.trim()).filter(Boolean);
     let buf = parts[0] || "";
     for (let i = 1; i < parts.length; i++) {
@@ -1431,8 +1433,10 @@ function countSentencesKo(txt) {
     }
     if (buf) out.push(buf);
   });
-  return out.filter(s => s.replace(/\s/g, "").length >= 2).length;
+  return out.filter(s => s.replace(/\s/g, "").length >= 2);
 }
+
+function countSentencesKo(txt) { return splitKoSentences(txt).length; }
 
 /* 영어: 마침표·줄바꿈으로 나누고, 마침표 없이 길게 이어 말한 한 덩어리만
    접속사 앞에서 한 번 더 나눠 셉니다. 다섯 단어가 안 되는 조각은 앞뒤 문장에 붙여요. */
@@ -1764,15 +1768,8 @@ function buildKoreanSuggestion(txt) {
   const raw = String(txt == null ? "" : txt).trim().replace(/\s+/g, " ");
   if (!raw) return "";
 
-  /* 1) 마침표 없이 이어 말해도 문장마다 마침표를 붙여 문장 경계를 명확하게 */
-  const sentences = [];
-  raw.split(/[.?!。！？\n]+/).map(s => s.trim()).filter(Boolean).forEach(chunk => {
-    const marked = chunk.replace(new RegExp("([" + KO_END_CHARS + "])\\s+", "g"), "$1" + SENT_SEP);
-    marked.split(SENT_SEP).map(s => s.trim()).filter(Boolean).forEach(pc => {
-      const done = polishKoSentence(pc);
-      if (done) sentences.push(done);
-    });
-  });
+  /* 1) 마침표가 없어도 문장마다 마침표를 붙여 경계를 명확하게 */
+  const sentences = splitKoSentences(raw).map(polishKoSentence).filter(Boolean);
   if (!sentences.length) return raw;
 
   const joined = sentences.join(" ");
