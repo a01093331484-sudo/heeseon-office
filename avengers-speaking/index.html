@@ -963,7 +963,7 @@
       <p class="hint-sub" id="koHintSub">누르면 받아쓰기 칸이 열려요. 아이폰 키보드 오른쪽 아래 🎙️를 눌러 말해요</p>
 
       <p class="input-note"><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</p>
-      <textarea class="say-input" id="koInput" placeholder="여기에 내가 말한 내용이 들어와요"></textarea>
+      <textarea class="say-input" id="koInput" lang="ko" autocapitalize="sentences" placeholder="여기에 내가 말한 내용이 들어와요"></textarea>
       <button class="btn-main" onclick="evaluateKorean()">말한 내용 확인하기</button>
       <div id="koFeedback" class="fb hidden"></div>
     </div>
@@ -1010,7 +1010,7 @@
       <p class="hint-sub" id="enHintSub">누르면 받아쓰기 칸이 열려요. 영문 키보드 오른쪽 아래 🎙️로 영어로 말해요</p>
 
       <p class="input-note"><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</p>
-      <textarea class="say-input" id="enInput" placeholder="여기에 영어로 말한 내용이 들어와요"></textarea>
+      <textarea class="say-input" id="enInput" lang="en" autocapitalize="sentences" autocorrect="on" placeholder="여기에 영어로 말한 내용이 들어와요"></textarea>
       <button class="btn-main" onclick="evaluateEnglish()">말한 내용 확인하기</button>
       <div id="enFeedback" class="fb hidden"></div>
 
@@ -1139,6 +1139,8 @@ const MISSIONS = [
     heroLine: "토니 스타크: \"단어만 끊지 말고 'because'로 원인과 결과를 한 문장에 이어 봐!\"",
     koPrompt: "오늘 학교나 집에서 있었던 일을 3문장으로 말해보세요. 특히 '~해서', '왜냐하면'을 넣어서 80점 이상을 받아보세요!",
     koConnectors: ["~해서", "왜냐하면", "그런데", "결국"],
+    koReason: "왜냐하면 그 일이 제 하루에 제일 중요했기 때문이에요.",
+    koResult: "그래서 다음에도 같은 일이 생기면 오늘보다 더 침착하게 해낼 거예요.",
     enGuide: "상황 + 이유(because / therefore)를 넣어 중학생 수준 문장으로 말해보세요.",
     enKeywords: ["because", "experience", "although", "challenge"],
     enModel: "Today I had a tough challenge in math class. I felt proud because I solved it through my own experience and effort. Although it was hard, I will try the next one with more courage.",
@@ -1161,6 +1163,8 @@ const MISSIONS = [
     heroLine: "피터 파커: \"단순히 좋다(good) 말고 'helpful, creative, inspire' 같은 어휘를 써보자!\"",
     koPrompt: "내가 가장 좋아하는 취미나 활동을 고르고, 왜 나에게 도움이 되는지 3문장으로 이어 말해보세요.",
     koConnectors: ["그래서", "~할 때", "특히", "덕분에"],
+    koReason: "왜냐하면 그 시간만큼은 제가 정말 좋아하는 일에 마음을 쏟을 수 있기 때문이에요.",
+    koResult: "그래서 앞으로도 그 취미를 꾸준히 이어 가고 싶어요.",
     enGuide: "'I prefer ~ because it helps me ~' 패턴으로 이유와 장점을 말해보세요.",
     enKeywords: ["prefer", "because", "creative", "improve"],
     enModel: "I prefer reading science comics in my free time. They improve my imagination because every story shows me a new world. Reading them makes me more creative every day.",
@@ -1183,6 +1187,8 @@ const MISSIONS = [
     heroLine: "캡틴 아메리카: \"'even though(비록 ~일지라도)'로 의지를 다지는 문장을 만들어 봐!\"",
     koPrompt: "오늘 꼭 지키고 싶은 목표를 정하고, 어려운 순간에도 어떻게 해낼지 3문장으로 말해보세요.",
     koConnectors: ["~할 때", "비록 ~지만", "포기하지 않고", "앞으로"],
+    koReason: "왜냐하면 스스로 정한 약속을 지킬 때 제가 더 믿음직한 사람이 되기 때문이에요.",
+    koResult: "그래서 어려운 날에도 작은 것부터 하나씩 지켜 볼 거예요.",
     enGuide: "'Even though ~, I am determined to ~' 구조로 말해보세요.",
     enKeywords: ["even though", "determined", "promise", "accomplish"],
     enModel: "I promised to finish my homework before dinner today. Even though the assignment looks difficult, I am determined to accomplish it. I will keep my promise without giving up.",
@@ -1205,6 +1211,8 @@ const MISSIONS = [
     heroLine: "토르: \"'instead of(~하는 대신에)'를 써서 멋진 태도를 보여줘!\"",
     koPrompt: "최근에 어렵거나 피하고 싶었던 일을 용기 내어 해결했던 순간을 3문장으로 말해보세요.",
     koConnectors: ["먼저", "~하는 대신에", "용기를 내어", "결국"],
+    koReason: "왜냐하면 피하기만 하면 문제가 더 커진다는 걸 그때 알았기 때문이에요.",
+    koResult: "그래서 다음에도 먼저 용기를 내서 물어보고 해결해 볼 거예요.",
     enGuide: "'Instead of avoiding ~, I chose to ~' 구조로 말해보세요.",
     enKeywords: ["instead of", "courage", "solution", "eventually"],
     enModel: "Last week I faced a difficult problem in our group project. Instead of avoiding it, I had the courage to ask my friends for help. Eventually we found a smart solution together.",
@@ -1227,6 +1235,8 @@ const MISSIONS = [
     heroLine: "아이언맨: \"고학년답게 '비록 ~일지라도(Although)'를 써서 두 문장을 한 번에 이어 보자!\"",
     koPrompt: "친구나 동생과 의견이 달랐던 적을 떠올리고, 어떻게 풀었는지 '~했지만 결국 ~했다'로 3문장 말해보세요.",
     koConnectors: ["비록 ~했지만", "서로", "결국", "오히려"],
+    koReason: "왜냐하면 서로의 생각을 끝까지 들어야 더 좋은 답이 나오기 때문이에요.",
+    koResult: "그래서 다음에도 싸우기보다 같이 방법을 찾아볼 거예요.",
     enGuide: "'Although we had different ideas, ~' 처럼 접속사 Although나 Even though를 써보세요.",
     enKeywords: ["although", "different", "together", "agreed"],
     enModel: "My friend and I had different ideas about our team project. Although we disagreed at first, we listened to each other carefully. Together we agreed on a better way in the end.",
@@ -1244,6 +1254,8 @@ const MISSIONS = [
     heroLine: "스파이더맨: \"'비록 ~하더라도(Even if)'를 써서 멋진 다짐을 말해 봐!\"",
     koPrompt: "처음에는 어렵거나 귀찮았지만 끝까지 해냈던 일을 3문장으로 연결해서 말해보세요.",
     koConnectors: ["처음에는", "~하더라도", "포기하지 않고", "뿌듯했다"],
+    koReason: "왜냐하면 끝까지 해내면 제가 어디까지 해낼 수 있는지 알게 되기 때문이에요.",
+    koResult: "그래서 힘들어도 끝까지 해 보고 그 뿌듯함을 느껴 볼 거예요.",
     enGuide: "'Even if it is hard, ~' (비록 어렵더라도 ~) 패턴으로 말해보세요.",
     enKeywords: ["even if", "difficult", "proud", "kept"],
     enModel: "My first piano practice was difficult and slow. Even if a challenge looks hard at first, I kept trying every day. Now I feel proud when I play the whole song.",
@@ -1261,6 +1273,8 @@ const MISSIONS = [
     heroLine: "캡틴 아메리카: \"'만약 내가 ~라면(If I were)'을 써서 팀을 이끄는 말을 해보자!\"",
     koPrompt: "만약 내가 어벤져스나 학급 팀의 리더라면 친구들에게 어떤 말을 해주고 싶은지 3문장으로 말해보세요.",
     koConnectors: ["만약 ~라면", "무엇보다", "함께", "믿기 때문에"],
+    koReason: "왜냐하면 리더가 먼저 믿어 주면 친구들이 더 힘을 내기 때문이에요.",
+    koResult: "그래서 먼저 듣고 먼저 칭찬하는 리더가 되고 싶어요.",
     enGuide: "'If I were the leader, I would ~' (내가 리더라면 ~할 것이다)를 연습해보세요.",
     enKeywords: ["if", "leader", "would", "teamwork"],
     enModel: "If I were the team leader of our class, I would listen to every friend first. I would encourage them because teamwork makes us much stronger. If we trust each other, we can finish anything together.",
@@ -1278,6 +1292,8 @@ const MISSIONS = [
     heroLine: "토르: \"'~하는 대신에(Instead of)'를 써서 멋진 해결 방법을 말해 보자!\"",
     koPrompt: "시험이나 게임에서 실수했을 때 속상한 마음 대신 어떻게 다시 도전하는지 3문장으로 말해보세요.",
     koConnectors: ["~하는 대신에", "실수했지만", "다음에는", "배웠다"],
+    koReason: "왜냐하면 실수는 다음에 더 잘하라는 신호라고 생각하기 때문이에요.",
+    koResult: "그래서 다음에는 같은 실수를 줄이도록 미리 한 번 더 확인할 거예요.",
     enGuide: "'Instead of giving up, I ~' (포기하는 대신에 나는 ~)를 써보세요.",
     enKeywords: ["instead of", "mistake", "learn", "better"],
     enModel: "Last week I made a mistake in my math test. Instead of worrying about it all day, I tried to learn from it. Next time I will check my answers and do better.",
@@ -1295,6 +1311,8 @@ const MISSIONS = [
     heroLine: "아이언맨: \"'~하기 위해서(in order to)'와 관계대명사 'which'로 완벽한 설명을 해보자!\"",
     koPrompt: "세상을 더 편하게 만들 나만의 발명품을 하나 상상하고, 누구를 위해 왜 필요한지 3문장으로 말해보세요.",
     koConnectors: ["~하기 위해서", "뿐만 아니라", "덕분에", "바뀔 것이다"],
+    koReason: "왜냐하면 그 기술이 없어서 불편한 사람들이 아직 많기 때문이에요.",
+    koResult: "그래서 커서 꼭 그 발명품을 직접 만들어 보고 싶어요.",
     enGuide: "'I want to invent a machine which can ~ in order to ~' 구조에 도전해 보세요!",
     enKeywords: ["invent", "which", "in order to", "future"],
     enModel: "I want to invent a smart robot which can clean our ocean. It would collect plastic in order to protect sea animals. In the future, I hope my robot makes the sea clean and safe.",
@@ -1312,6 +1330,8 @@ const MISSIONS = [
     heroLine: "스파이더맨: \"'나는 ~라고 믿는다(I believe that)'로 내 주장을 분명하게 말해 봐!\"",
     koPrompt: "우리 학교나 동네가 더 좋아지려면 무엇이 바뀌면 좋을지 근거를 들어 3문장으로 말해보세요.",
     koConnectors: ["왜냐하면", "게다가", "만약 ~한다면", "믿는다"],
+    koReason: "왜냐하면 작은 변화 하나가 우리 동네를 훨씬 살기 좋게 만들기 때문이에요.",
+    koResult: "그래서 다음에는 우리 반 친구들과 함께 의견을 모아 볼 거예요.",
     enGuide: "'I believe that ~ because ~' 패턴으로 내 의견과 근거를 이어 말해보세요.",
     enKeywords: ["believe", "that", "improve", "important"],
     enModel: "I believe that we need more green parks in our town. Students need safe places to rest and play because health is important. If we make more parks, our town will improve for everyone.",
@@ -1329,6 +1349,8 @@ const MISSIONS = [
     heroLine: "캡틴 아메리카: \"'~하는 사람(someone who)'을 써서 멋진 정의를 내려 보자!\"",
     koPrompt: "초능력이 없더라도 우리 주변의 진짜 영웅은 어떤 사람일지 3문장으로 이어서 말해보세요.",
     koConnectors: ["초능력은 없지만", "~하는 사람", "도움을 주는", "따라서"],
+    koReason: "왜냐하면 영웅은 특별한 힘보다 남을 돕는 마음이 더 중요하기 때문이에요.",
+    koResult: "그래서 저도 조용히 도움을 주는 사람이 되고 싶어요.",
     enGuide: "'A true hero is someone who ~' 표현을 사용해서 영어로 말해보세요.",
     enKeywords: ["hero", "someone who", "helps", "courage"],
     enModel: "A true hero is someone who helps people in trouble. My hero does kind things even when nobody is watching. I think quiet courage is what makes a real hero.",
@@ -1346,6 +1368,8 @@ const MISSIONS = [
     heroLine: "토르: \"지금까지 배운 연결어를 모두 써서 1년 뒤의 나에게 멋지게 말해 보자!\"",
     koPrompt: "1년 뒤 중학생이 될 나에게 어떤 사람이 되고 싶은지 3문장으로 길고 멋지게 말해보세요.",
     koConnectors: ["비록 ~일지라도", "왜냐하면", "그 결과", "자랑스러운"],
+    koReason: "왜냐하면 지금의 작은 습관이 1년 뒤의 저를 만들기 때문이에요.",
+    koResult: "그래서 지금부터 하루에 하나씩 꾸준히 해 볼 거예요.",
     enGuide: "접속사를 2개 이상 넣어서 미래의 나에게 전하는 영어 메시지를 말해보세요.",
     enKeywords: ["future", "require", "strong", "will"],
     enModel: "Middle school might require harder work than now. Although it will be busy, I will stay curious and brave. I will keep my strong will so I can achieve my dreams.",
@@ -1388,6 +1412,7 @@ function escapeHtml(s) {
    그래서 마침표·물음표·줄바꿈뿐 아니라 한국어 종결어미(~요·~다·~죠·~네) 뒤에서도 나눠 셉니다.
    아주 짧은 조각('보니', '때')은 앞 문장에 붙여 문장 수를 과하게 세지 않게 했어요. */
 const KO_END_CHARS = "요다죠네까냐지";
+const SENT_SEP = "\u0001";   // 문장 나누기용 내부 구분자
 
 function countSentencesKo(txt) {
   const clean = String(txt == null ? "" : txt).trim();
@@ -1395,8 +1420,8 @@ function countSentencesKo(txt) {
   const chunks = clean.split(/[.!?。！？…\n]+/).map(s => s.trim()).filter(Boolean);
   const out = [];
   chunks.forEach(c => {
-    const marked = c.replace(new RegExp("([" + KO_END_CHARS + "])\\s+", "g"), "$1\u0001");
-    const parts = marked.split("\u0001").map(s => s.trim()).filter(Boolean);
+    const marked = c.replace(new RegExp("([" + KO_END_CHARS + "])\\s+", "g"), "$1" + SENT_SEP);
+    const parts = marked.split(SENT_SEP).map(s => s.trim()).filter(Boolean);
     let buf = parts[0] || "";
     for (let i = 1; i < parts.length; i++) {
       const p = parts[i];
@@ -1677,6 +1702,8 @@ function renderMission() {
 }
 
 function selectMission(id) {
+  stopMic("ko");
+  stopMic("en");
   curMissionId = id;
   localStorage.setItem("av_last_mission", String(id));
   curStep = 1;
@@ -1719,37 +1746,59 @@ function koVerdict(p) {
   return "무슨 일 → 왜냐하면 → 그래서, 세 가지가 다 들어갔어요. 아주 조리 있어요.";
 }
 
+/* 문장 하나를 '~요.' 형태로 다듬기 (마침표가 없으면 붙여 문장 경계를 만듭니다) */
+function polishKoSentence(part) {
+  let t = String(part == null ? "" : part).trim().replace(/\s+/g, " ");
+  if (!t) return "";
+  t = t.replace(/[.?!]+$/, "").trim();
+  if (!t) return "";
+  if (/(요|다|니다|죠|네|까)$/.test(t)) return t + ".";
+  if (/(았|었|겠)$/.test(t)) return t + "어요.";
+  if (/하$/.test(t)) return t.slice(0, -1) + "해요.";
+  if (/[가-힣]$/.test(t)) return t + "요.";
+  return t + ".";
+}
+
 function buildKoreanSuggestion(txt) {
-  let s = txt.trim().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
-  if (!/(요|다|니다)$/.test(s)) s += "요";
+  const m = currentMission();
+  const raw = String(txt == null ? "" : txt).trim().replace(/\s+/g, " ");
+  if (!raw) return "";
 
-  const reasonSentence = "왜냐하면 제가 그 일을 정말 잘하고 싶었기 때문이에요.";
-  const resultSentence = "그래서 다음에는 그 경험을 살려서 한 번 더 도전해 볼 거예요.";
+  /* 1) 마침표 없이 이어 말해도 문장마다 마침표를 붙여 문장 경계를 명확하게 */
+  const sentences = [];
+  raw.split(/[.?!。！？\n]+/).map(s => s.trim()).filter(Boolean).forEach(chunk => {
+    const marked = chunk.replace(new RegExp("([" + KO_END_CHARS + "])\\s+", "g"), "$1" + SENT_SEP);
+    marked.split(SENT_SEP).map(s => s.trim()).filter(Boolean).forEach(pc => {
+      const done = polishKoSentence(pc);
+      if (done) sentences.push(done);
+    });
+  });
+  if (!sentences.length) return raw;
 
-  let p = koParts(s);
-  if (!p.reason && p.result) {
-    // 결과 앞에 이유를 끼워 넣어 '무슨 일 → 이유 → 결과' 순서로 만들어요
-    const i = s.search(KO_RESULT);
-    const head = s.slice(0, i).replace(/[\s.]+$/, "");
-    const tail = s.slice(i).trim();
-    s = head + ". " + reasonSentence + " " + tail;
-  } else {
-    if (!p.reason) s += " " + reasonSentence;
-    if (!p.result) s += " " + resultSentence;
-  }
+  const joined = sentences.join(" ");
+  const hasReason = KO_REASON.test(joined);
+  const hasResult = KO_RESULT.test(joined);
 
-  p = koParts(s);
-  if (p.reason && p.result && s.length < 55) {
-    s += " 그 경험 덕분에 앞으로는 더 자신 있게 말할 수 있을 것 같아요.";
+  /* 2) 이유·결과·3문장이 이미 다 있으면 억지 문장을 붙이지 않고 다듬기만 */
+  if (hasReason && hasResult && sentences.length >= 3) return sentences.join(" ");
+
+  /* 3) 빠진 부분만, 그날 주제에 맞는 문장으로 채웁니다 */
+  const reason = polishKoSentence(m.koReason || "왜냐하면 제가 그 일을 끝까지 해 보고 싶었기 때문이에요.");
+  const result = polishKoSentence(m.koResult || "그래서 다음에도 같은 마음으로 다시 해 볼 거예요.");
+
+  const out = sentences.slice();
+  if (!hasReason && hasResult) {
+    // 결과 문장 앞에 이유를 끼워 넣어 '무슨 일 → 이유 → 결과' 순서를 지켜요
+    const idx = out.findIndex(s => KO_RESULT.test(s));
+    out.splice(idx < 0 ? out.length : idx, 0, reason);
+  } else if (!hasReason) {
+    out.push(reason);
   }
-  // 3문장 규칙: 추천 문장도 항상 3문장이 되게 맺어 줍니다
-  if (countSentencesKo(s) < 3) {
-    s += " 그 경험 덕분에 앞으로는 더 자신 있게 말할 수 있을 것 같아요.";
-  }
-  if (countSentencesKo(s) < 3) {
-    s += " 앞으로도 꾸준히 연습해 볼 거예요.";
-  }
-  return s;
+  if (!hasResult) out.push(result);
+
+  /* 4) 3문장 규칙 — 그래도 모자라면 문맥을 해치지 않는 한 문장만 */
+  if (out.length < 3) out.push(polishKoSentence("앞으로도 오늘처럼 차근차근 해 볼 거예요."));
+  return out.join(" ");
 }
 
 /* ── 한국어 채점 ──────────────────────────────── */
@@ -2005,13 +2054,21 @@ function pickVoice(lang, heroKey) {
   if (!voiceCache.length) refreshVoices();
   if (!voiceCache.length) return null;
   const want = String(lang || "en-US").slice(0, 2).toLowerCase();
-  const pool = voiceCache.filter(v => String(v.lang || "").replace("_", "-").toLowerCase().slice(0, 2) === want);
-  if (!pool.length) return null;
+  /* 기기 안에 설치된 음성(localService)만 씁니다.
+     iOS에서 기기에 없는(원격) 음성을 지정하면 소리가 아예 나지 않아요. */
+  const pool = voiceCache.filter(v => {
+    const vl = String(v.lang || "").replace("_", "-").toLowerCase();
+    if (vl.slice(0, 2) !== want) return false;
+    if (v.localService === false) return false;
+    return true;
+  });
+  if (!pool.length) return null;   // 음성을 못 고르면 기기 기본 음성 + 피치/속도로
   for (const re of (HERO_VOICE_NAMES[heroKey] || [])) {
     const hit = pool.find(v => re.test(v.name || ""));
     if (hit) return hit;
   }
-  return null; // 어울리는 음성이 없으면 기기 기본 음성 + 피치/속도
+  const dflt = pool.find(v => v.default);
+  return dflt || null;
 }
 
 let speakToken = 0;
@@ -2032,7 +2089,8 @@ function hideVoicePill() {
 function speakText(text, lang, heroKey) {
   const clean = String(text == null ? "" : text).trim();
   if (!clean) return;
-  if (!("speechSynthesis" in window)) {
+  const synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance !== "function") {
     showToast("이 기기에서는 음성 읽기를 지원하지 않아요.");
     return;
   }
@@ -2042,35 +2100,56 @@ function speakText(text, lang, heroKey) {
   const langCode = lang || "en-US";
   const token = ++speakToken;
 
-  try { window.speechSynthesis.cancel(); } catch (e) {}
+  /* iOS는 아무것도 읽고 있지 않을 때 cancel()을 부르면 그 뒤 speak()까지
+     같이 취소되거나 먹통이 돼요. 실제로 읽는 중일 때만 끊습니다. */
+  try {
+    if (synth.speaking || synth.pending) synth.cancel();
+    if (synth.paused) synth.resume();
+  } catch (e) {}
 
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = langCode;
   u.pitch = hero ? hero.pitch : 1;
   u.rate = hero ? hero.rate : 0.92;
-  const v = hero ? pickVoice(langCode, key) : null;
+  u.volume = 1;
+
+  /* 기기 안에 있는 검증된 음성만 지정하고, 없으면 lang + 피치/속도만으로 읽어요 */
+  const v = pickVoice(langCode, key);
   if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
 
-  let started = false;
-
+  let started = false, ended = false;
   u.onstart = () => { started = true; if (token === speakToken) showVoicePill(`🎙️ ${heroName} 톤으로 읽는 중...`); };
-  u.onend = () => { if (token === speakToken) hideVoicePill(); };
-  u.onerror = () => { if (token === speakToken) hideVoicePill(); };
+  u.onend = () => { ended = true; if (token === speakToken) hideVoicePill(); };
+  u.onerror = (ev) => {
+    if (token === speakToken) hideVoicePill();
+    const code = (ev && ev.error) || "";
+    if (code === "interrupted" || code === "canceled") return;
+    showToast("음성이 나오지 않았어요. 아이폰 무음 스위치를 풀고 볼륨을 올린 뒤 다시 눌러 주세요.");
+  };
 
   showVoicePill(`🎙️ ${heroName} 톤으로 읽는 중...`);
-  try { window.speechSynthesis.speak(u); } catch (e) { hideVoicePill(); }
-
-  // 일부 브라우저에서 cancel() 직후 첫 발화가 씹히면(시작 신호가 없을 때만) 한 번 더 시도해요
-  setTimeout(() => {
-    if (token !== speakToken || started) return;
-    try {
-      if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) window.speechSynthesis.speak(u);
-    } catch (e) {}
-  }, 350);
+  /* 버튼을 누른 사용자 제스처 안에서 곧바로(동기적으로) 말해야 iOS에서 소리가 나요.
+     setTimeout 등으로 미루면 제스처가 풀려 무음이 됩니다. */
+  try {
+    synth.speak(u);
+  } catch (e) {
+    hideVoicePill();
+    showToast("음성을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+    return;
+  }
 
   // 끝 신호가 안 와도 표시가 남아 있지 않도록 안전장치
   clearTimeout(pillHideTimer);
   pillHideTimer = setTimeout(() => { if (token === speakToken) hideVoicePill(); }, Math.min(24000, 1800 + clean.length * 90));
+
+  /* 1.5초가 지나도 시작·끝 신호가 없으면 기기에서 소리가 막힌 것으로 보고 알려 줍니다 */
+  setTimeout(() => {
+    if (token !== speakToken || started || ended) return;
+    try { if (synth.speaking || synth.pending) started = true; } catch (e) {}
+    if (started) return;
+    hideVoicePill();
+    showToast("음성이 재생되지 않았어요. 아이폰 무음 모드를 풀고 볼륨을 올린 뒤 다시 눌러 주세요.");
+  }, 1500);
 }
 
 function isIOS() {
@@ -2102,15 +2181,52 @@ function resetMicHints() {
   });
 }
 
-function startMic(mode) {
-  playDing();  // 탭 즉시 '띵~' — iOS는 이 제스처 안에서만 재생돼요
+/* ── 마이크: 아이폰 받아쓰기 / 안드로이드·PC 음성인식 ─────────
+   · 12초 자동 종료 없음 — 3문장을 천천히 말해도 끊기지 않아요
+   · 듣는 중에 마이크 버튼을 다시 누르면 멈춤(말한 내용은 그대로 둡니다)
+   · 새로 누를 때만 앞서 말한 내용을 비웁니다 */
+const micOn = { ko: false, en: false };
+const micRec = { ko: null, en: null };
 
+function stopMic(mode) {
+  micOn[mode] = false;
+  const rec = micRec[mode];
+  micRec[mode] = null;
+  if (rec) {
+    try { rec.onend = null; rec.onerror = null; rec.onresult = null; rec.stop(); } catch (e) {}
+  }
+  const btn = document.getElementById(mode === "ko" ? "koMicBtn" : "enMicBtn");
+  const reactor = document.getElementById(mode === "ko" ? "koReactor" : "enReactor");
+  const main = document.getElementById(mode === "ko" ? "koHintMain" : "enHintMain");
+  const sub = document.getElementById(mode === "ko" ? "koHintSub" : "enHintSub");
+  if (btn) btn.classList.remove("listening");
+  if (reactor) reactor.classList.remove("listening");
+  if (main) main.textContent = micIdleMain();
+  if (sub) sub.textContent = micIdleSub(mode);
+}
+
+function startMic(mode) {
   const btn = document.getElementById(mode === "ko" ? "koMicBtn" : "enMicBtn");
   const reactor = document.getElementById(mode === "ko" ? "koReactor" : "enReactor");
   const main = document.getElementById(mode === "ko" ? "koHintMain" : "enHintMain");
   const sub = document.getElementById(mode === "ko" ? "koHintSub" : "enHintSub");
   const target = document.getElementById(mode === "ko" ? "koInput" : "enInput");
 
+  // 이미 듣고 있으면 → 멈추기 (말한 내용은 지우지 않아요)
+  if (micOn[mode]) { stopMic(mode); playDing(1.15); return; }
+
+  playDing();  // 탭 즉시 '띵~' — iOS는 이 제스처 안에서만 재생돼요
+
+  /* 새로 시작할 때만 앞서 말한 내용·코치 피드백·키워드 선택을 비웁니다 */
+  if (target) target.value = "";
+  const fbBox = document.getElementById(mode === "ko" ? "koFeedback" : "enFeedback");
+  if (fbBox) { fbBox.classList.add("hidden"); fbBox.innerHTML = ""; }
+  const coachBox = document.getElementById(mode === "ko" ? "koCoach" : "enCoach");
+  if (coachBox) coachBox.classList.remove("show");
+  const chipBox = document.getElementById(mode === "ko" ? "koChips" : "enChips");
+  if (chipBox) chipBox.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
+
+  micOn[mode] = true;
   btn.classList.add("listening");
   reactor.classList.add("listening");
 
@@ -2118,39 +2234,56 @@ function startMic(mode) {
   // 키보드 오른쪽 아래 🎙️(받아쓰기)를 누르면 말한 글자가 입력칸에 들어와요.
   target.focus();
 
-  const stop = () => {
-    btn.classList.remove("listening");
-    reactor.classList.remove("listening");
-    main.textContent = micIdleMain();
-    sub.textContent = micIdleSub(mode);
-  };
-
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!isIOS() && SpeechRec) {
     main.textContent = "🎙️ 듣고 있어요. 이제 말해 보세요";
-    sub.textContent = "말이 끝나면 받아쓰기 칸에 자동으로 들어가요";
+    sub.textContent = "다 말했으면 🎙️를 한 번 더 눌러 멈춰요";
     try {
       const rec = new SpeechRec();
       rec.lang = mode === "ko" ? "ko-KR" : "en-US";
-      rec.interimResults = false;
+      rec.continuous = true;      // 문장 사이에 잠깐 쉬어도 계속 듣기
+      rec.interimResults = true;  // 말하는 중간에도 글자가 보이게
+      let finalBuf = "";
       rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        target.value = (target.value.trim() ? target.value.trim() + " " : "") + transcript;
+        let interim = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const r = e.results[i];
+          if (r.isFinal) finalBuf += (finalBuf ? " " : "") + r[0].transcript.trim();
+          else interim += r[0].transcript;
+        }
+        target.value = (finalBuf + (interim ? " " + interim : "")).replace(/\s+/g, " ").trim();
         updateCoach(mode);
       };
-      rec.onerror = stop;
-      rec.onend = stop;
+      rec.onerror = (ev) => {
+        const code = (ev && ev.error) || "";
+        stopMic(mode);
+        if (code && code !== "no-speech" && code !== "aborted") {
+          showToast("마이크를 쓰지 못했어요. 마이크 권한을 확인한 뒤 다시 눌러 주세요.");
+        }
+      };
+      rec.onend = () => {
+        // 브라우저가 잠시 끊었을 뿐이면 이어서 계속 듣습니다
+        if (micOn[mode]) { try { rec.start(); return; } catch (e) {} }
+        stopMic(mode);
+      };
+      micRec[mode] = rec;
       rec.start();
-      setTimeout(stop, 12000);
       return;
-    } catch (e) {}
+    } catch (e) {
+      stopMic(mode);
+      showToast("마이크를 켜지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+      return;
+    }
   }
 
   main.textContent = "이제 키보드 🎙️를 눌러 말하세요!";
   sub.textContent = mode === "ko"
-    ? "아래 받아쓰기 칸에 커서가 깜박이면, 키보드 오른쪽 아래 🎙️를 누르면 말한 글자가 들어갑니다"
-    : "아래 받아쓰기 칸에 커서가 깜박이면, 영문 키보드 오른쪽 아래 🎙️를 눌러 영어로 말해요";
-  setTimeout(stop, 12000);
+    ? "다 말하면 확인 버튼을 누르면 돼요. 키보드 오른쪽 아래 🎙️로 이어서 말해도 돼요"
+    : "다 말하면 확인 버튼을 누르면 돼요. 영문 키보드 오른쪽 아래 🎙️로 이어서 말해도 돼요";
+
+  // 아이폰: 자동으로 끊지 않고, 입력칸에서 포커스가 빠지거나 확인을 누를 때까지 기다립니다
+  const onBlur = () => { target.removeEventListener("blur", onBlur); if (micOn[mode]) stopMic(mode); };
+  target.addEventListener("blur", onBlur);
 }
 
 /* ── 리스트 / 지갑 ────────────────────────────── */
