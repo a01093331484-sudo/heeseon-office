@@ -937,11 +937,6 @@
       <div class="chips" id="koChips"></div>
       <div class="coach-line" id="koCoach"><span class="cl-dot"></span><span id="koCoachText"></span></div>
 
-      <div class="model-box" id="koModelBox" onclick="speakText(currentMission().koModel, 'ko-KR')">
-        <span class="model-label" id="koModelLabel">이렇게 말해 봐요 · 자비스 목소리 🔊</span>
-        <span class="model-text" id="koModelHint"></span>
-      </div>
-
       <div class="reactor" id="koReactor">
         <svg viewBox="0 0 320 320" aria-hidden="true">
           <g class="ring-spin">
@@ -1695,11 +1690,6 @@ function renderMission() {
   document.getElementById("enModelHint").textContent = m.enModel;
   document.getElementById("modelLabel").textContent = "이렇게 말해 봐요 · 자비스 목소리 🔊";
   document.getElementById("quoteListenBtn").textContent = "🔊 자비스 목소리로 듣기";
-  const koModelBox = document.getElementById("koModelBox");
-  if (koModelBox) {
-    document.getElementById("koModelHint").textContent = m.koModel || "";
-    koModelBox.style.display = m.koModel ? "" : "none";
-  }
   resetMicHints();
 
   document.getElementById("koCoach").classList.remove("show");
