@@ -1274,6 +1274,7 @@
       }
       card.addEventListener("click", () => {
         if (isNews && !isDone(activeKid, idx) && !isNewsHeardToday()) {
+          if (newsReachedEnd()) { markNewsHeard(); return; }
           card.classList.remove("shake");
           void card.offsetWidth;
           card.classList.add("shake");
@@ -2434,8 +2435,25 @@
     const parts = NEWS_DATE.split("-").map(Number);
     return `${parts[1]}/${parts[2]} 뉴스`;
   }
+  // ── 완청 판정 도우미 ──
+  // 아이패드 사파리·인앱 브라우저에서는 audio의 ended 이벤트가 오지 않거나
+  // 재생 위치가 끝에서 되감기는 일이 있어, "끝까지 들었는지"를 여러 지점에서 같은 기준으로 봅니다.
+  let newsMaxTime = 0;      // 이 화면에서 가장 멀리까지 들은 지점
+  let newsWatch = null;     // 재생 중 1초마다 확인하는 안전장치
+  function newsDuration() {
+    const d = newsAudio.duration;
+    return isFinite(d) && d > 0 ? d : 0;
+  }
+  function newsReachedEnd() {
+    const d = newsDuration();
+    if (!d) return false;
+    const t = Math.max(newsAudio.currentTime || 0, newsMaxTime, newsAudio.ended ? d : 0);
+    return t >= d - 1.5 || t >= d * 0.95;
+  }
   function updateNewsProgress() {
-    const pct = newsAudio.duration ? Math.min(100, Math.round((newsAudio.currentTime / newsAudio.duration) * 100)) : (isNewsHeardToday() ? 100 : 0);
+    const d = newsDuration();
+    const t = Math.max(newsAudio.currentTime || 0, newsMaxTime, newsAudio.ended ? d : 0);
+    const pct = isNewsHeardToday() ? 100 : (d ? Math.min(100, Math.round((t / d) * 100)) : 0);
     document.querySelectorAll("[data-news-progress]").forEach((bar) => {
       bar.style.width = `${pct}%`;
     });
@@ -2467,9 +2485,49 @@
     const p = newsAudio.play();
     if (p && p.catch) p.catch(() => { newsPlaying = false; updateNewsButtons(); resumeBgmAfterNews(); });
   }
+  // 완청 처리: 여러 번 불려도 안전하고, 이미 체크된 날에는 알림만 띄우지 않습니다
+  function markNewsHeard() {
+    newsWatchStop();
+    const already = isNewsHeardToday();
+    newsPlaying = false;
+    localStorage.setItem("pika_news_heard_date", getTodayKey());
+    newsMaxTime = 0;
+    try { newsAudio.pause(); } catch (e) {}
+    try { newsAudio.currentTime = 0; } catch (e) {}
+    [0, 1].forEach((k) => {
+      const s = loadKidSettings(k);
+      s.missions.forEach((m, i) => {
+        if (m.name && m.name.indexOf("뉴스") !== -1 && !isDone(k, i)) {
+          toggleMissionDone(k, i, true);
+        }
+      });
+    });
+    updateNewsButtons();
+    resumeBgmAfterNews();
+    if (!already) showToast("🎧 오늘 뉴스 완청! 미션이 체크되었어요!");
+  }
+  function newsWatchStart() {
+    if (newsWatch) return;
+    newsWatch = setInterval(() => {
+      if (isNewsHeardToday()) { newsWatchStop(); return; }
+      if (newsReachedEnd()) markNewsHeard();
+    }, 1000);
+  }
+  function newsWatchStop() {
+    if (newsWatch) { clearInterval(newsWatch); newsWatch = null; }
+  }
   function toggleNews() {
-    if (newsPlaying) { newsAudio.pause(); return; }
+    // 실제로 재생 중일 때만 정지 (이벤트가 유실돼 '정지' 글자만 남은 경우는 아래에서 구제)
+    if (newsPlaying && !newsAudio.paused && !newsAudio.ended) { newsAudio.pause(); return; }
+    newsPlaying = false;
+    // 끝까지 들었는데 체크가 남아 있으면 먼저 완청 처리합니다
+    if (!isNewsHeardToday() && newsReachedEnd()) markNewsHeard();
     ensureNewsSrc();
+    // 끝에 걸쳐 있으면 처음부터 다시 틀어 줍니다
+    if (newsAudio.ended || (newsDuration() && newsAudio.currentTime >= newsDuration() - 0.3)) {
+      try { newsAudio.currentTime = 0; } catch (e) {}
+      newsMaxTime = 0;
+    }
     newsResumeBgm = bgmOn && !bgmAudio.paused;
     if (newsResumeBgm) bgmAudio.pause();
     startNewsPlayback();
@@ -2483,24 +2541,32 @@
     newsAudio.load();
     startNewsPlayback();
   });
-  newsAudio.addEventListener("play", () => { newsPlaying = true; updateNewsButtons(); });
-  newsAudio.addEventListener("timeupdate", updateNewsProgress);
-  newsAudio.addEventListener("pause", () => { newsPlaying = false; updateNewsButtons(); resumeBgmAfterNews(); });
-  newsAudio.addEventListener("ended", () => {
+  newsAudio.addEventListener("play", () => { newsPlaying = true; updateNewsButtons(); newsWatchStart(); });
+  newsAudio.addEventListener("timeupdate", () => {
+    const t = newsAudio.currentTime || 0;
+    if (!newsAudio.paused && t > newsMaxTime) newsMaxTime = t;
+    updateNewsProgress();
+    if (!isNewsHeardToday() && newsReachedEnd()) markNewsHeard();
+  });
+  newsAudio.addEventListener("durationchange", () => {
+    updateNewsProgress();
+    if (!isNewsHeardToday() && newsReachedEnd()) markNewsHeard();
+  });
+  newsAudio.addEventListener("pause", () => {
     newsPlaying = false;
-    try { newsAudio.currentTime = 0; } catch (e) {}
-    localStorage.setItem("pika_news_heard_date", getTodayKey());
-    [0, 1].forEach((k) => {
-      const s = loadKidSettings(k);
-      s.missions.forEach((m, i) => {
-        if (m.name && m.name.indexOf("뉴스") !== -1 && !isDone(k, i)) {
-          toggleMissionDone(k, i, true);
-        }
-      });
-    });
     updateNewsButtons();
+    // 끝부분에서 멈췄다면(아이패드에서 ended가 안 온 경우 포함) 완청으로 봅니다
+    if (!isNewsHeardToday() && newsReachedEnd()) { markNewsHeard(); return; }
+    newsWatchStop();
     resumeBgmAfterNews();
-    showToast("🎧 오늘 뉴스 완청! 미션이 체크되었어요!");
+  });
+  newsAudio.addEventListener("ended", () => { markNewsHeard(); });
+  // 화면이 꺼지거나 앱을 다시 열었을 때도, 끝까지 들은 상태면 체크를 마저 합니다
+  document.addEventListener("visibilitychange", () => {
+    if (!isNewsHeardToday() && newsReachedEnd()) markNewsHeard();
+  });
+  window.addEventListener("pageshow", () => {
+    if (!isNewsHeardToday() && newsReachedEnd()) markNewsHeard();
   });
 
   renderTopbarNames();
