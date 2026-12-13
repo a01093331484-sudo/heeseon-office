@@ -1944,7 +1944,12 @@ function evaluateEnglish() {
   }
 
   let verdict;
-  if (words.length < 8) verdict = "문장이 조금 짧아요. 이유를 하나 더 붙이면 훨씬 조리 있어요.";
+  if (score >= 80 && words.length >= 8) {
+    verdict = matchedKw.length > 0
+      ? "문장이 길고 이유도 들어갔어요. 오늘의 키워드까지 잘 살렸어요."
+      : "문장이 길고 자연스러워요. 오늘의 키워드를 하나 더 넣으면 한 단계 위 문장이 돼요.";
+  }
+  else if (words.length < 8) verdict = "문장이 조금 짧아요. 이유를 하나 더 붙이면 훨씬 조리 있어요.";
   else if (!hasReason) verdict = "좋아요. 'because' 하나만 붙여도 이유가 또렷해져요.";
   else if (matchedKw.length === 0) verdict = "이유가 들어갔어요. 오늘의 키워드를 하나만 더 넣으면 한 단계 위 문장이 돼요.";
   else verdict = "이유와 오늘의 키워드가 다 들어갔어요. 아주 좋아요.";
