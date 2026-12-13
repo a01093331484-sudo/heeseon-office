@@ -1754,7 +1754,7 @@ function goToStep(step) {
 }
 
 /* ── 한국어 논리 분석 ─────────────────────────── */
-const KO_REASON = /(왜냐하면|때문에|거든|해서|니까|라서|이어서|기에|덕분에)/;
+const KO_REASON = /(왜냐하면|때문|거든|해서|니까|라서|이어서|기에|덕분에)/;
 const KO_RESULT = /(그래서|결국|따라서|그러니까|그 결과|앞으로|다음에는|하게 됐|하게됐|할 거예요|할거예요)/;
 
 function koParts(txt) {
@@ -1785,6 +1785,16 @@ function polishKoSentence(part) {
   return t + ".";
 }
 
+/* 예하가 이미 비슷한 말을 했으면 같은 뜻의 보완 문장을 또 붙이지 않아요 */
+function koTooSimilar(sentence, joined) {
+  const stop = /^(왜냐하면|그래서|그리고|하지만|때문에|다음에는|앞으로|그런데|결국|오늘|제가)$/;
+  const words = String(sentence).replace(/[.!?,]/g, " ").split(/\s+/)
+    .filter(w => w.length >= 2 && !stop.test(w));
+  if (!words.length) return false;
+  const hit = words.filter(w => joined.includes(w)).length;
+  return hit / words.length >= 0.6;
+}
+
 function buildKoreanSuggestion(txt) {
   const m = currentMission();
   const raw = String(txt == null ? "" : txt).trim().replace(/\s+/g, " ");
@@ -1806,7 +1816,7 @@ function buildKoreanSuggestion(txt) {
   const result = polishKoSentence(m.koResult || "그래서 다음에도 같은 마음으로 다시 해 볼 거예요.");
 
   const out = sentences.slice();
-  if (!hasReason) {
+  if (!hasReason && !koTooSimilar(reason, joined)) {
     if (hasResult) {
       // 결과 문장 앞에 이유를 끼워 넣어 '무슨 일 → 이유 → 결과' 순서를 지켜요
       const idx = out.findIndex(s => KO_RESULT.test(s));
@@ -1815,7 +1825,7 @@ function buildKoreanSuggestion(txt) {
       out.push(reason);
     }
   }
-  if (!hasResult && out.length < 3) out.push(result);
+  if (!hasResult && out.length < 3 && !koTooSimilar(result, joined)) out.push(result);
 
   /* 4) 3문장 규칙 — 그래도 모자라면 문맥을 해치지 않는 한 문장만 */
   if (out.length < 3) out.push(polishKoSentence("앞으로도 오늘처럼 차근차근 해 볼 거예요."));
