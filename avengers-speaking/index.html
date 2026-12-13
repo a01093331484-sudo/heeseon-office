@@ -739,6 +739,170 @@
     50% { opacity: 1; transform: scale(1.2); }
   }
 
+  /* ── 엄마 확인 화면 (?mom=1) ────────────────── */
+  .mom { display: none; }
+  body.mom .app { display: none !important; }
+  body.mom .mom {
+    display: block;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 18px calc(44px + env(safe-area-inset-bottom));
+  }
+  .mom-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mom-eyebrow {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--cyan);
+  }
+  .mom-title {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: 8px 0 0;
+    word-break: keep-all;
+  }
+  .mom-refresh {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid var(--cyan-28);
+    color: var(--cyan);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.18s;
+  }
+  .mom-refresh:active { transform: scale(0.96); background: rgba(34, 211, 238, 0.1); }
+  .mom-refresh[disabled] { opacity: 0.5; }
+  .mom-status {
+    margin-top: 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #6b8492;
+    line-height: 1.5;
+  }
+  .mom-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .mom-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.07), rgba(4, 11, 20, 0.65));
+  }
+  .mom-card-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .mom-big {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--amber);
+    margin-top: 6px;
+    letter-spacing: -0.01em;
+  }
+  .mom-card:nth-child(2) .mom-big { color: var(--cyan); }
+  .mom-card-sub {
+    font-size: 11px;
+    color: #5e7683;
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+  .mom-list-title {
+    margin: 24px 0 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #9fc2ce;
+    letter-spacing: 0.02em;
+  }
+  .mom-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: rgba(4, 11, 20, 0.7);
+  }
+  .mom-item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mom-day {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .mom-when { font-size: 11px; color: #5e7683; white-space: nowrap; }
+  .mom-item-title {
+    margin-top: 7px;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .mom-line { display: flex; gap: 8px; margin-top: 11px; align-items: flex-start; }
+  .mom-tag {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 7px;
+    border-radius: 7px;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+  .mom-tag.ko {
+    background: rgba(34, 211, 238, 0.14);
+    color: var(--cyan-bright);
+    border: 1px solid rgba(34, 211, 238, 0.28);
+  }
+  .mom-tag.en {
+    background: rgba(251, 191, 36, 0.12);
+    color: var(--amber);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+  .mom-line p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d6e9f0;
+    word-break: keep-all;
+  }
+  .mom-line p.muted { color: #5e7683; font-style: normal; }
+  .mom-empty {
+    border: 1px dashed rgba(34, 211, 238, 0.25);
+    border-radius: 14px;
+    padding: 26px 16px;
+    text-align: center;
+    font-size: 13px;
+    color: #6b8492;
+    line-height: 1.65;
+  }
+  .mom-foot {
+    margin-top: 20px;
+    font-size: 11.5px;
+    color: #5e7683;
+    line-height: 1.65;
+    text-align: center;
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
@@ -925,6 +1089,36 @@
   </section>
 </div>
 
+<!-- ── 엄마 확인 화면 (?mom=1) ───────────────── -->
+<section class="mom" id="momView">
+  <div class="mom-head">
+    <div>
+      <div class="mom-eyebrow">J.A.R.V.I.S. · 엄마 확인</div>
+      <h1 class="mom-title">예하의 어벤져스 스피킹</h1>
+    </div>
+    <button class="mom-refresh" id="momRefresh">🔄 새로고침</button>
+  </div>
+  <div class="mom-status" id="momStatus">예하 패드 기록을 불러오는 중…</div>
+
+  <div class="mom-cards">
+    <div class="mom-card">
+      <div class="mom-card-label">모은 코인</div>
+      <div class="mom-big" id="momCoins">0</div>
+      <div class="mom-card-sub" id="momCoinSub">한 미션 완료 +500코인</div>
+    </div>
+    <div class="mom-card">
+      <div class="mom-card-label">완료 일차</div>
+      <div class="mom-big" id="momDone">0 / 12</div>
+      <div class="mom-card-sub" id="momLastSub">아직 완료한 미션이 없어요</div>
+    </div>
+  </div>
+
+  <div class="mom-list-title">완료한 미션 · 예하가 말한 문장</div>
+  <div id="momList"></div>
+
+  <p class="mom-foot">🔄 새로고침을 누르면 예하 패드의 가장 최근 기록을 바로 불러와요.<br>이 화면은 보기만 해요. 예하 기록은 바뀌지 않습니다.</p>
+</section>
+
 <div class="toast" id="toast"></div>
 <div class="voice-pill" id="voicePill"><span class="vp-wave"></span><span id="voicePillText"></span></div>
 
@@ -947,7 +1141,7 @@ const MISSIONS = [
     koConnectors: ["~해서", "왜냐하면", "그런데", "결국"],
     enGuide: "상황 + 이유(because / therefore)를 넣어 중학생 수준 문장으로 말해보세요.",
     enKeywords: ["because", "experience", "although", "challenge"],
-    enModel: "Although today's math problem was a tough challenge, I felt proud because I solved it through my own effort.",
+    enModel: "Today I had a tough challenge in math class. I felt proud because I solved it through my own experience and effort. Although it was hard, I will try the next one with more courage.",
     enTip: "'Although(비록 ~이지만)'와 'challenge(도전 과제)'를 함께 쓰면 중등 수준 문장이 완성돼요.",
     quoteEn: "Part of the journey is the end.",
     quoteKo: "여정의 일부가 바로 끝이란다.",
@@ -969,7 +1163,7 @@ const MISSIONS = [
     koConnectors: ["그래서", "~할 때", "특히", "덕분에"],
     enGuide: "'I prefer ~ because it helps me ~' 패턴으로 이유와 장점을 말해보세요.",
     enKeywords: ["prefer", "because", "creative", "improve"],
-    enModel: "I prefer reading science comics because they improve my imagination and make me more creative.",
+    enModel: "I prefer reading science comics in my free time. They improve my imagination because every story shows me a new world. Reading them makes me more creative every day.",
     enTip: "'like' 대신 'prefer(더 선호하다)'와 'improve(향상시키다)'를 쓰면 어휘력이 확 올라가요!",
     quoteEn: "With great power comes great responsibility.",
     quoteKo: "큰 힘에는 큰 책임이 따른다.",
@@ -991,7 +1185,7 @@ const MISSIONS = [
     koConnectors: ["~할 때", "비록 ~지만", "포기하지 않고", "앞으로"],
     enGuide: "'Even though ~, I am determined to ~' 구조로 말해보세요.",
     enKeywords: ["even though", "determined", "promise", "accomplish"],
-    enModel: "Even though the assignment looks difficult, I am determined to accomplish my goal without giving up.",
+    enModel: "I promised to finish my homework before dinner today. Even though the assignment looks difficult, I am determined to accomplish it. I will keep my promise without giving up.",
     enTip: "'be determined to(~하기로 결심하다)'와 'accomplish(성취하다)'는 중학 필수 숙어·어휘예요!",
     quoteEn: "The price of freedom is high, and it is a price I am willing to pay.",
     quoteKo: "자유의 대가는 크지만, 나는 기꺼이 치를 준비가 되어 있어.",
@@ -1013,7 +1207,7 @@ const MISSIONS = [
     koConnectors: ["먼저", "~하는 대신에", "용기를 내어", "결국"],
     enGuide: "'Instead of avoiding ~, I chose to ~' 구조로 말해보세요.",
     enKeywords: ["instead of", "courage", "solution", "eventually"],
-    enModel: "Instead of avoiding the difficult problem, I had the courage to find a smart solution eventually.",
+    enModel: "Last week I faced a difficult problem in our group project. Instead of avoiding it, I had the courage to ask my friends for help. Eventually we found a smart solution together.",
     enTip: "'instead of + ~ing(~하는 대신에)'와 'eventually(결국)'를 함께 써보세요.",
     quoteEn: "I choose to run towards my problems, not away from them.",
     quoteKo: "나는 문제를 피해 도망치지 않고, 맞서 달려가기로 선택했어.",
@@ -1035,7 +1229,7 @@ const MISSIONS = [
     koConnectors: ["비록 ~했지만", "서로", "결국", "오히려"],
     enGuide: "'Although we had different ideas, ~' 처럼 접속사 Although나 Even though를 써보세요.",
     enKeywords: ["although", "different", "together", "agreed"],
-    enModel: "Although my friend and I had different ideas, we listened carefully and found a better way together.",
+    enModel: "My friend and I had different ideas about our team project. Although we disagreed at first, we listened to each other carefully. Together we agreed on a better way in the end.",
     enTip: "'Although(비록 ~일지라도)'를 쓰면 두 가지 반대 상황을 하나의 고급 문장으로 묶을 수 있어요.",
     quoteEn: "Part of the journey is the end.",
     quoteKo: "여정의 일부가 바로 끝이란다.",
@@ -1052,7 +1246,7 @@ const MISSIONS = [
     koConnectors: ["처음에는", "~하더라도", "포기하지 않고", "뿌듯했다"],
     enGuide: "'Even if it is hard, ~' (비록 어렵더라도 ~) 패턴으로 말해보세요.",
     enKeywords: ["even if", "difficult", "proud", "kept"],
-    enModel: "Even if a challenge looks difficult at first, I feel proud when I keep trying until the end.",
+    enModel: "My first piano practice was difficult and slow. Even if a challenge looks hard at first, I kept trying every day. Now I feel proud when I play the whole song.",
     enTip: "'Even if'와 'when'을 한 문장에 함께 쓰면 중학교 수준의 완성도 높은 문장이 됩니다!",
     quoteEn: "Anyone can wear the mask.",
     quoteKo: "누구나 마스크를 쓸 수 있어.",
@@ -1069,7 +1263,7 @@ const MISSIONS = [
     koConnectors: ["만약 ~라면", "무엇보다", "함께", "믿기 때문에"],
     enGuide: "'If I were the leader, I would ~' (내가 리더라면 ~할 것이다)를 연습해보세요.",
     enKeywords: ["if", "leader", "would", "teamwork"],
-    enModel: "If I were the team leader, I would encourage everyone because teamwork makes us much stronger.",
+    enModel: "If I were the team leader of our class, I would listen to every friend first. I would encourage them because teamwork makes us much stronger. If we trust each other, we can finish anything together.",
     enTip: "'If I were ~, I would ~'는 고학년 영어에서 꼭 알아두면 멋진 가정법 표현이에요.",
     quoteEn: "Even if everyone gives up, I can do this all day.",
     quoteKo: "모두가 포기하더라도, 난 하루 종일 할 수 있어.",
@@ -1086,7 +1280,7 @@ const MISSIONS = [
     koConnectors: ["~하는 대신에", "실수했지만", "다음에는", "배웠다"],
     enGuide: "'Instead of giving up, I ~' (포기하는 대신에 나는 ~)를 써보세요.",
     enKeywords: ["instead of", "mistake", "learn", "better"],
-    enModel: "Instead of worrying about my mistake, I try to learn from it so I can do better next time.",
+    enModel: "Last week I made a mistake in my math test. Instead of worrying about it all day, I tried to learn from it. Next time I will check my answers and do better.",
     enTip: "'Instead of ~ing'를 문장 맨 앞에 놓으면 아주 세련된 영어 표현이 됩니다.",
     quoteEn: "I choose to run towards my problems, not away from them.",
     quoteKo: "난 문제에서 도망치지 않고 맞서기로 선택했어.",
@@ -1103,7 +1297,7 @@ const MISSIONS = [
     koConnectors: ["~하기 위해서", "뿐만 아니라", "덕분에", "바뀔 것이다"],
     enGuide: "'I want to invent a machine which can ~ in order to ~' 구조에 도전해 보세요!",
     enKeywords: ["invent", "which", "in order to", "future"],
-    enModel: "I want to invent a smart robot which can clean our ocean in order to protect sea animals.",
+    enModel: "I want to invent a smart robot which can clean our ocean. It would collect plastic in order to protect sea animals. In the future, I hope my robot makes the sea clean and safe.",
     enTip: "'which can ~'으로 로봇을 설명하고, 'in order to ~'로 목적까지 붙인 완벽한 고학년 문장이에요!",
     quoteEn: "If you're nothing without this suit, then you shouldn't have it.",
     quoteKo: "이 슈트 없이 아무것도 아니라면, 넌 가질 자격이 없어.",
@@ -1120,7 +1314,7 @@ const MISSIONS = [
     koConnectors: ["왜냐하면", "게다가", "만약 ~한다면", "믿는다"],
     enGuide: "'I believe that ~ because ~' 패턴으로 내 의견과 근거를 이어 말해보세요.",
     enKeywords: ["believe", "that", "improve", "important"],
-    enModel: "I believe that we need more green parks in our town because students need places to rest and play.",
+    enModel: "I believe that we need more green parks in our town. Students need safe places to rest and play because health is important. If we make more parks, our town will improve for everyone.",
     enTip: "'I think' 대신 'I believe that ~'를 쓰면 훨씬 설득력 있는 발표 영어가 돼요.",
     quoteEn: "No matter how buried it gets, the truth finds a way.",
     quoteKo: "아무리 깊이 묻혀도, 진실은 길을 찾아낸다.",
@@ -1137,7 +1331,7 @@ const MISSIONS = [
     koConnectors: ["초능력은 없지만", "~하는 사람", "도움을 주는", "따라서"],
     enGuide: "'A true hero is someone who ~' 표현을 사용해서 영어로 말해보세요.",
     enKeywords: ["hero", "someone who", "helps", "courage"],
-    enModel: "A true hero is someone who helps people in trouble even when nobody is watching them.",
+    enModel: "A true hero is someone who helps people in trouble. My hero does kind things even when nobody is watching. I think quiet courage is what makes a real hero.",
     enTip: "'someone who ~'는 사람을 꾸며줄 때 쓰는 가장 핵심적인 관계대명사 패턴이에요.",
     quoteEn: "The price of freedom is high, and it's a price I'm willing to pay.",
     quoteKo: "자유의 대가는 크지만, 난 기꺼이 치를 준비가 되어 있어.",
@@ -1154,7 +1348,7 @@ const MISSIONS = [
     koConnectors: ["비록 ~일지라도", "왜냐하면", "그 결과", "자랑스러운"],
     enGuide: "접속사를 2개 이상 넣어서 미래의 나에게 전하는 영어 메시지를 말해보세요.",
     enKeywords: ["future", "require", "strong", "will"],
-    enModel: "Although middle school might require harder work, I will stay curious and brave so I can achieve my dreams.",
+    enModel: "Middle school might require harder work than now. Although it will be busy, I will stay curious and brave. I will keep my strong will so I can achieve my dreams.",
     enTip: "고학년 필수 단어 require(요구하다)와 curious(호기심 많은)까지 완벽히 활용했어요!",
     quoteEn: "The hardest choices require the strongest wills.",
     quoteKo: "가장 힘든 선택일수록 가장 강한 의지가 필요해.",
@@ -1187,6 +1381,78 @@ function currentMission() {
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+/* ── 문장 수 세기 (3문장 규칙) ─────────────────────
+   아이폰 받아쓰기는 마침표 없이 줄줄 이어 말할 때가 많아요.
+   그래서 마침표·물음표·줄바꿈뿐 아니라 한국어 종결어미(~요·~다·~죠·~네) 뒤에서도 나눠 셉니다.
+   아주 짧은 조각('보니', '때')은 앞 문장에 붙여 문장 수를 과하게 세지 않게 했어요. */
+const KO_END_CHARS = "요다죠네까냐지";
+
+function countSentencesKo(txt) {
+  const clean = String(txt == null ? "" : txt).trim();
+  if (!clean) return 0;
+  const chunks = clean.split(/[.!?。！？…\n]+/).map(s => s.trim()).filter(Boolean);
+  const out = [];
+  chunks.forEach(c => {
+    const marked = c.replace(new RegExp("([" + KO_END_CHARS + "])\\s+", "g"), "$1\u0001");
+    const parts = marked.split("\u0001").map(s => s.trim()).filter(Boolean);
+    let buf = parts[0] || "";
+    for (let i = 1; i < parts.length; i++) {
+      const p = parts[i];
+      if (p.replace(/\s/g, "").length < 4) { buf = (buf ? buf + " " : "") + p; continue; }
+      if (buf) out.push(buf);
+      buf = p;
+    }
+    if (buf) out.push(buf);
+  });
+  return out.filter(s => s.replace(/\s/g, "").length >= 2).length;
+}
+
+/* 영어: 마침표·줄바꿈으로 나누고, 마침표 없이 길게 이어 말한 한 덩어리만
+   접속사 앞에서 한 번 더 나눠 셉니다. 다섯 단어가 안 되는 조각은 앞뒤 문장에 붙여요. */
+const EN_CLAUSE_SPLIT = /\s+(?=(?:and then|because|although|though|even though|even if|however|therefore|so that|but|since|while)\b)/i;
+function enWordCount(s) { return s.split(/\s+/).filter(Boolean).length; }
+
+function countSentencesEn(txt) {
+  const clean = String(txt == null ? "" : txt).trim();
+  if (!clean) return 0;
+  const chunks = clean.split(/[.!?。！？…\n]+/).map(s => s.trim()).filter(Boolean);
+  const out = [];
+  chunks.forEach(c => {
+    if (enWordCount(c) < 9) { out.push(c); return; }
+    const parts = c.split(EN_CLAUSE_SPLIT).map(s => s.trim()).filter(Boolean);
+    if (parts.length < 2) { out.push(c); return; }
+    const segs = [];
+    parts.forEach(p => {
+      const n = enWordCount(p);
+      if (!segs.length) { segs.push(p); return; }
+      const lastN = enWordCount(segs[segs.length - 1]);
+      if (n < 5 || lastN < 5) { segs[segs.length - 1] = segs[segs.length - 1] + " " + p; return; }
+      segs.push(p);
+    });
+    segs.forEach(s => out.push(s));
+  });
+  return out.filter(s => s.replace(/[^A-Za-z]/g, "").length >= 2).length;
+}
+
+/* ── 학습 기록 저장 (엄마 폰 ?mom=1 에서 읽음) ───── */
+function saveSpeechRecord(id) {
+  let prev = {};
+  try { prev = JSON.parse(localStorage.getItem("av_rec_" + id) || "{}") || {}; } catch (e) { prev = {}; }
+  const koEl = document.getElementById("koInput");
+  const enEl = document.getElementById("enInput");
+  const koText = (koEl && koEl.value || "").trim();
+  const enText = (enEl && enEl.value || "").trim();
+  const rec = {
+    koText: koText || prev.koText || "",
+    enText: enText || prev.enText || "",
+    koScore: tempKoScore || prev.koScore || 0,
+    enScore: tempEnScore || prev.enScore || 0,
+    completedAt: prev.completedAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  localStorage.setItem("av_rec_" + id, JSON.stringify(rec));
 }
 
 function showToast(msg) {
@@ -1364,6 +1630,9 @@ function updateCoach(mode) {
     }
   }
 
+  const sentCount = isKo ? countSentencesKo(txt) : countSentencesEn(txt);
+  if (txt && sentCount < 3) line += ` 지금 ${sentCount}문장 · 3문장으로 말해 봐요.`;
+
   const box = document.getElementById(isKo ? "koCoach" : "enCoach");
   document.getElementById(isKo ? "koCoachText" : "enCoachText").textContent = line;
   box.classList.add("show");
@@ -1411,6 +1680,9 @@ function selectMission(id) {
   curMissionId = id;
   localStorage.setItem("av_last_mission", String(id));
   curStep = 1;
+  tempKoScore = 0;
+  tempEnScore = 0;
+  lastKoSuggestion = "";
   document.getElementById("koInput").value = "";
   document.getElementById("enInput").value = "";
   document.getElementById("koFeedback").classList.add("hidden");
@@ -1470,6 +1742,13 @@ function buildKoreanSuggestion(txt) {
   if (p.reason && p.result && s.length < 55) {
     s += " 그 경험 덕분에 앞으로는 더 자신 있게 말할 수 있을 것 같아요.";
   }
+  // 3문장 규칙: 추천 문장도 항상 3문장이 되게 맺어 줍니다
+  if (countSentencesKo(s) < 3) {
+    s += " 그 경험 덕분에 앞으로는 더 자신 있게 말할 수 있을 것 같아요.";
+  }
+  if (countSentencesKo(s) < 3) {
+    s += " 앞으로도 꾸준히 연습해 볼 거예요.";
+  }
   return s;
 }
 
@@ -1496,14 +1775,20 @@ function evaluateKorean() {
   tempKoScore = score;
 
   const p = koParts(txt);
+  const koSent = countSentencesKo(txt);
   let verdict = koVerdict(p);
   if (p.reason && p.result && !hasPolite) verdict += " 끝을 '~했어요'로 맺으면 더 또박또박 들려요.";
+  if (score >= 80 && koSent < 3) {
+    verdict += ` 지금 ${koSent}문장이에요. ${3 - koSent}문장 더 말해야 다음 단계로 넘어갈 수 있어요.`;
+  }
   lastKoSuggestion = buildKoreanSuggestion(txt);
 
-  const passed = score >= 80;
+  const passed = score >= 80 && koSent >= 3;
   const nextBtn = passed
     ? `<button class="btn-main btn-amber btn-sm" onclick="goToStep(2)">영어로 넘어가기 ➔</button>`
-    : `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 넘어갈 수 있어요</button>`;
+    : score < 80
+      ? `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 넘어갈 수 있어요</button>`
+      : `<button class="btn-main btn-disabled btn-sm" disabled>${koSent}문장 · 3문장 이상 말해야 넘어갈 수 있어요</button>`;
 
   const heroName = HEROES[currentMission().hero].name;
 
@@ -1516,6 +1801,7 @@ function evaluateKorean() {
       <span class="part ${p.sit ? 'ok' : ''}">무슨 일</span>
       <span class="part ${p.reason ? 'ok' : ''}">왜냐하면</span>
       <span class="part ${p.result ? 'ok' : ''}">그래서</span>
+      <span class="part ${koSent >= 3 ? 'ok' : ''}">3문장</span>
     </div>
     <div class="sugg-label">이렇게 고치면 더 조리 있어요</div>
     <div class="sugg">${escapeHtml(lastKoSuggestion)}</div>
@@ -1527,6 +1813,7 @@ function evaluateKorean() {
     <div style="margin-top:10px;">${nextBtn}</div>
   `;
   updateCoach("ko");
+  if (!passed && score >= 80) showToast(`${koSent}문장이에요. 3문장 이상 말해야 넘어갈 수 있어요!`);
   fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
@@ -1574,7 +1861,8 @@ function evaluateEnglish() {
   if (score > 100) score = 100;
   tempEnScore = score;
 
-  const passed = score >= 80;
+  const enSent = countSentencesEn(txt);
+  const passed = score >= 80 && enSent >= 3;
   const firstClear = passed && !isDone(m.id);
   if (firstClear) {
     localStorage.setItem("av_done_" + m.id, "1");
@@ -1582,6 +1870,7 @@ function evaluateEnglish() {
   }
   if (passed) {
     localStorage.setItem("av_scores_" + m.id, JSON.stringify({ ko: tempKoScore, en: tempEnScore }));
+    saveSpeechRecord(m.id);
   }
 
   let verdict;
@@ -1589,10 +1878,15 @@ function evaluateEnglish() {
   else if (!hasReason) verdict = "좋아요. 'because' 하나만 붙여도 이유가 또렷해져요.";
   else if (matchedKw.length === 0) verdict = "이유가 들어갔어요. 오늘의 키워드를 하나만 더 넣으면 한 단계 위 문장이 돼요.";
   else verdict = "이유와 오늘의 키워드가 다 들어갔어요. 아주 좋아요.";
+  if (score >= 80 && enSent < 3) {
+    verdict += ` 지금 ${enSent}문장이에요. ${3 - enSent}문장 더 말해야 +500코인을 받을 수 있어요.`;
+  }
 
   const nextBtn = passed
     ? `<button class="btn-main btn-amber btn-sm" onclick="finishToReward(${firstClear})">${firstClear ? "+500코인 받고 명대사 보기 ➔" : "명대사 보고 복습 마무리 ➔"}</button>`
-    : `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 완료돼요</button>`;
+    : score < 80
+      ? `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 완료돼요</button>`
+      : `<button class="btn-main btn-disabled btn-sm" disabled>${enSent}문장 · 3문장 이상 말해야 완료돼요</button>`;
 
   const heroName = HEROES[m.hero].name;
 
@@ -1604,6 +1898,7 @@ function evaluateEnglish() {
       <span class="part ${words.length >= 8 ? 'ok' : ''}">문장 길이</span>
       <span class="part ${hasReason ? 'ok' : ''}">이유(because)</span>
       <span class="part ${matchedKw.length > 0 ? 'ok' : ''}">오늘의 키워드</span>
+      <span class="part ${enSent >= 3 ? 'ok' : ''}">3문장</span>
     </div>
     <div class="sugg-label">어벤져스 추천 문장</div>
     <div class="sugg">${escapeHtml(m.enModel)}</div>
@@ -1615,6 +1910,7 @@ function evaluateEnglish() {
   `;
   updateCoach("en");
   renderHUD();
+  if (!passed && score >= 80) showToast(`${enSent}문장이에요. 3문장 이상 말해야 완료돼요!`);
   fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
@@ -1928,6 +2224,121 @@ function renderAll() {
       liveTimer = setTimeout(() => updateCoach(mode), 650);
     });
   });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="sync.js?v=1"></script>
+<script>
+/* ── 엄마 확인 화면(?mom=1) + 기기 간 동기화 ───── */
+const MOM_MODE = (function () {
+  try { return new URLSearchParams(location.search).get("mom") === "1"; }
+  catch (e) { return /[?&]mom=1(&|$)/.test(location.search); }
+})();
+
+function momFmtTime(isoStr) {
+  if (!isoStr) return "";
+  const d = new Date(isoStr);
+  if (isNaN(d.getTime())) return "";
+  try {
+    return d.toLocaleString("ko-KR", {
+      timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"
+    });
+  } catch (e) {
+    return d.toLocaleString();
+  }
+}
+
+function momSyncText() {
+  const m = window.AvSync ? window.AvSync.mode() : "local";
+  if (m === "live") return "🟢 예하 패드와 실시간으로 연결돼 있어요";
+  if (m === "poll") return "🟢 예하 패드 기록을 계속 확인하고 있어요";
+  if (m === "local") return "⚪ 지금은 인터넷이 안 돼 마지막으로 받은 기록이에요";
+  return "🟡 예하 패드 기록을 불러오는 중…";
+}
+
+function momRecord(id) {
+  try { return JSON.parse(localStorage.getItem("av_rec_" + id) || "null"); } catch (e) { return null; }
+}
+
+function renderMom() {
+  const coins = parseInt(localStorage.getItem("av_allowance") || "0", 10) || 0;
+  const doneCount = MISSIONS.filter(m => isDone(m.id)).length;
+  document.getElementById("momCoins").textContent = coins.toLocaleString();
+  document.getElementById("momDone").textContent = doneCount + " / " + MISSIONS.length;
+
+  const items = MISSIONS.filter(m => isDone(m.id) || momRecord(m.id))
+    .map(m => ({ m: m, rec: momRecord(m.id) }));
+  const last = items.map(x => x.rec && x.rec.completedAt).filter(Boolean).sort().pop();
+  document.getElementById("momLastSub").textContent = last
+    ? "마지막 완료 " + momFmtTime(last)
+    : (doneCount ? "완료 기록 " + doneCount + "일" : "아직 완료한 미션이 없어요");
+
+  const box = document.getElementById("momList");
+  if (!items.length) {
+    box.innerHTML = '<div class="mom-empty">아직 완료한 미션이 없어요.<br>예하가 DAY 1을 마치면 이 화면에 말한 문장이 나타나요.</div>';
+    return;
+  }
+
+  box.innerHTML = items.map(({ m, rec }) => {
+    const when = rec && rec.completedAt ? momFmtTime(rec.completedAt) : "";
+    const ko = rec && rec.koText ? rec.koText : "";
+    const en = rec && rec.enText ? rec.enText : "";
+    const koScore = rec && rec.koScore ? rec.koScore + "점" : "점수 없음";
+    const enScore = rec && rec.enScore ? rec.enScore + "점" : "점수 없음";
+    return `<div class="mom-item">
+      <div class="mom-item-head">
+        <span class="mom-day">DAY ${m.day}</span>
+        <span class="mom-when">${when ? escapeHtml(when) : "시간 기록 없음"}</span>
+      </div>
+      <div class="mom-item-title">${escapeHtml(m.title)}</div>
+      <div class="mom-line"><span class="mom-tag ko">한국어 ${escapeHtml(koScore)}</span><p class="${ko ? '' : 'muted'}">${ko ? escapeHtml(ko) : "말한 문장이 아직 저장되지 않았어요"}</p></div>
+      <div class="mom-line"><span class="mom-tag en">영어 ${escapeHtml(enScore)}</span><p class="${en ? '' : 'muted'}">${en ? escapeHtml(en) : "말한 문장이 아직 저장되지 않았어요"}</p></div>
+    </div>`;
+  }).join("");
+}
+
+function momRefresh() {
+  const st = document.getElementById("momStatus");
+  const btn = document.getElementById("momRefresh");
+  if (st) st.textContent = "🔄 예하 패드 기록을 불러오는 중…";
+  if (btn) btn.disabled = true;
+  const done = () => {
+    if (btn) btn.disabled = false;
+    renderMom();
+    if (st) st.textContent = momSyncText();
+  };
+  if (window.AvSync) {
+    Promise.resolve(window.AvSync.refresh()).then(done).catch(done);
+  } else {
+    setTimeout(done, 700);
+  }
+}
+
+(function bootSync() {
+  if (MOM_MODE) {
+    document.body.classList.add("mom");
+    document.title = "어벤져스 스피킹 · 엄마 확인";
+    const btn = document.getElementById("momRefresh");
+    if (btn) btn.addEventListener("click", momRefresh);
+    renderMom();
+    if (window.AvSync) {
+      window.AvSync.start({
+        readOnly: true,
+        onApply: renderMom,
+        onStatus: function () {
+          const st = document.getElementById("momStatus");
+          if (st) st.textContent = momSyncText();
+        }
+      });
+    }
+    return;
+  }
+  if (window.AvSync) {
+    window.AvSync.start({
+      onApply: function () { try { renderAll(); } catch (e) {} }
+    });
+  }
 })();
 </script>
 </body>
