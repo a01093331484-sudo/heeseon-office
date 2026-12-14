@@ -671,6 +671,7 @@ body.flowon{overflow:hidden}
   <section class="tab on" id="tab-today">
     <div class="wrap">
       <div class="lvlbar" id="lvlBar"></div>
+      <div id="wrongBox"></div>
       <div class="pfbar" id="pfBar"></div>
       <div id="heroBox"></div>
       <div id="retryBox"></div>
@@ -759,9 +760,9 @@ const SHARE = {"8":[{"g":1,"chars":"校敎九國軍","qs":[{"type":"훈음","han
 
 /* ===== 급수 ===== */
 const LEVELS = {
-  8: { n:10, per:5,  label:'8급', sub:'8급 50자',  chars:50 },
-  7: { n:15, per:10, label:'7급', sub:'7급 150자', chars:150 },
-  6: { n:30, per:10, label:'6급', sub:'6급 300자', chars:300 }
+  8: { n:10, per:5,  label:'8급', sub:'8급 50자',  chars:50,  w:0,   wnote:'쓰기 없음' },
+  7: { n:15, per:10, label:'7급', sub:'7급 150자', chars:150, w:50,  wnote:'쓰기 50자(8급)' },
+  6: { n:30, per:10, label:'6급', sub:'6급 300자', chars:300, w:150, wnote:'쓰기 150자(8·7급)' }
 };
 const LV_ORDER = [8, 7, 6];
 const STAGE = ['1단계','2단계','3단계'];
@@ -932,11 +933,21 @@ function courseLen(){ return course().length; }
 function dayAt(g){ return course()[g-1] || null; }
 function dayChars(g){ const d = dayAt(g); return d ? d.chars.split('') : []; }
 function dayQs(g){ const d = dayAt(g); return d ? d.qs : []; }
-function dayWrite(g){ return dayChars(g).map(c => HANJA_BY[c]).filter(Boolean); }
+/* ===== 급수별 쓰기 범위 =====
+   8급 : 쓰기 시험 없음 (0자)            → 따라쓰기·한자쓰기 없이 읽기만
+   7급 : 8급 배정한자 50자만 쓰기 대상   → 나머지 7급 100자는 읽기 전용
+   6급 : 8급+7급 150자만 쓰기 대상       → 6급 150자는 읽기 전용 */
+function tierChar(c){ const d = HANJA_BY[c]; return d ? d.tier : 9; }
+function writeMinTier(lv){ lv = lv || S.level; return lv === 8 ? 0 : (lv === 7 ? 8 : 7); }
+function isWriteChar(c, lv){ const m = writeMinTier(lv); return m > 0 && tierChar(c) >= m; }
+function qWritable(q, lv){ lv = lv || S.level; if(lv === 8) return false; return (q.answer || '').split('').every(c => isWriteChar(c, lv)); }
+/* 따라쓰기 대상 = 그날 배정한자 중 쓰기 범위 안의 글자만 */
+function dayWrite(g){ return dayChars(g).filter(c => isWriteChar(c)).map(c => HANJA_BY[c]).filter(Boolean); }
+function dayRead(g){ return dayChars(g).map(c => HANJA_BY[c]).filter(Boolean); }
 function stageOf(g){ return STAGE[Math.min(2, Math.floor((g-1)/10))]; }
 function sessionOf(g){
-  const d = dayAt(g);
-  return { g:g, stage:stageOf(g), count:d ? d.qs.length : 0, core:d ? d.qs : [], chars:d ? d.chars : '' };
+  const d = dayAt(g), qs = d ? dayQuestions(g) : [];
+  return { g:g, stage:stageOf(g), count:qs.length, core:qs, chars:d ? d.chars : '' };
 }
 function sessions(){ return course().map(d => sessionOf(d.g)); }
 function planRounds(){
@@ -963,21 +974,45 @@ function chapterDay(sd){
 }
 
 /* ---- 쓰기 문제 (그 급수의 한자쓰기 문항 전체) ---- */
+const W8Q = SHARE['8'].reduce((a, d) => a.concat(d.qs.filter(q => q.type === '한자쓰기')), []);
+/* 쓰기 문제 = 그 급수의 쓰기 범위(8급 50자 / 8·7급 150자) 안의 한자쓰기만 */
 function writeAllQ(){
+  if(S.level === 8) return [];
+  if(S.level === 7) return W8Q.slice();
   const out = [];
-  course().forEach(d => d.qs.forEach(q => { if(q.type === '한자쓰기') out.push(q); }));
+  course().forEach(d => d.qs.forEach(q => { if(q.type === '한자쓰기' && qWritable(q)) out.push(q); }));
+  return out;
+}
+/* 7급 미션에 섞을 8급 50자 쓰기 문제 (그날 8급 한자와 겹치는 것 우선, 최대 2개) */
+function writeQsForDay(g){
+  if(S.level === 8) return [];
+  if(S.level === 6) return dayQs(g).filter(q => q.type === '한자쓰기' && qWritable(q));
+  const set = dayChars(g);
+  const hit = W8Q.filter(q => (q.answer || '').split('').some(c => set.indexOf(c) > -1));
+  if(hit.length) return hit.slice(0, 2);
+  const i = ((g - 1) * 2) % Math.max(1, W8Q.length);
+  return [W8Q[i], W8Q[(i + 1) % W8Q.length]].filter(Boolean);
+}
+/* 하루 문제 = 그날 문항 중 쓰기 범위를 넘는 한자쓰기는 빼고, 7급은 8급 쓰기 문제를 보탠다 */
+function dayQuestions(g){
+  const out = [];
+  dayQs(g).forEach(q => { if(q.type !== '한자쓰기' || qWritable(q)) out.push(q); });
+  if(S.level === 7) writeQsForDay(g).forEach(q => { if(!out.some(x => x.key === q.key)) out.push(q); });
   return out;
 }
 const WCHARS = [];   /* 급수별 쓰기 대상은 dayWrite() 로 구합니다 */
 /* ---- 하루 문제 조립 ---- */
 function buildDayRun(g, who){
-  const core = dayQs(g).map(q => Object.assign({}, q));
+  const core = dayQuestions(g).map(q => Object.assign({}, q));
   const used = {}; core.forEach(q => { used[q.key] = 1; });
   const rev = [];
   const wk = wrongKeys(who).reverse();
-  for(let i=0;i<wk.length && rev.length<2;i++){
+  /* 어제까지 틀린 문제를 최대 3개 먼저 → 자연스러운 망각 방지 */
+  for(let i=0;i<wk.length && rev.length<3;i++){
     const q = QBY[wk[i]];
-    if(q && !used[q.key]){ used[q.key] = 1; rev.push(Object.assign({}, q, {review:true})); }
+    if(!q || used[q.key]) continue;
+    if(q.type === '한자쓰기' && !qWritable(q)) continue;
+    used[q.key] = 1; rev.push(Object.assign({}, q, {review:true}));
   }
   const all = rev.concat(core).slice(0, 16);
   all.forEach((q,i) => { q.no = i + 1; });
@@ -1201,8 +1236,9 @@ const S = {
   hallHide: false,
   pvIdx: 0,
   w60: { mode:'all', idx:0, hint:false, marked:null, checking:false },
-  w60Wrong: (function(){ try{ const v = JSON.parse(storeGet('shm:w60:wrong')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } })()
+  w60Wrong: []
 };
+S.w60Wrong = loadW60Wrong();
 
 function refreshHeader(){ /* 상단 고정 날짜·시험 D-day 문구는 쓰지 않습니다 */ }
 function stageCharFor(g){ const h = HIST[Math.min(30, Math.max(1, g|0)) - 1]; return h ? h.who : 'jinchunchu'; }
@@ -1695,6 +1731,7 @@ function closeCodex(){
    ========================================================================= */
 function renderHome(){
   renderLevelBar();
+  renderWrongBanner();
   renderProfiles();
   renderHero();
   renderRetry();
@@ -1708,7 +1745,7 @@ function renderLevelBar(){
   const box = document.getElementById('lvlBar'); if(!box) return;
   box.innerHTML = LV_ORDER.map(lv => {
     const c = LEVELS[lv];
-    return `<button type="button" data-lv="${lv}" class="${lv===S.level?'on':''}">${c.label}<small>${c.chars}자 · ${c.n}일</small></button>`;
+    return `<button type="button" data-lv="${lv}" class="${lv===S.level?'on':''}">${c.label}<small>${c.chars}자 · ${c.n}일</small><em style="display:block;font-style:normal;font-size:9px;font-weight:700;opacity:.72;letter-spacing:-.2px">${c.wnote}</em></button>`;
   }).join('');
   box.querySelectorAll('[data-lv]').forEach(b => b.addEventListener('click', () => setLevel(+b.dataset.lv)));
 }
@@ -1719,6 +1756,7 @@ function setLevel(lv, force){
   S.w60 = { mode:'all', idx:0, hint:false, marked:null, checking:false };
   closeFlow(); closeCodex();
   S.level = lv;
+  S.w60Wrong = loadW60Wrong();
   refreshHeader(); renderHome(); renderAll(); renderWriteTab();
   if(S.tab !== 'today') showTab('today');
 }
@@ -1726,11 +1764,11 @@ function openLevelSheet(){
   openModal(`<div class="lvintro">
     <div style="font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:800">삼국 한자 마스터</div>
     <h2 style="font-family:var(--serif);font-size:22px;margin:6px 0 4px">어떤 급수부터 시작할까요?</h2>
-    <p class="note" style="margin:0 0 10px">급수는 언제든 위에서 바꿀 수 있어요.<br>급수마다 진도와 오답이 따로 저장됩니다.</p>
+    <p class="note" style="margin:0 0 10px">급수는 언제든 위에서 바꿀 수 있어요.<br>급수마다 진도와 오답이 따로 저장됩니다.<br><b>쓰기 범위</b> — 8급 없음 · 7급 8급 50자 · 6급 8·7급 150자</p>
     ${LV_ORDER.map(lv => {
       const c = LEVELS[lv];
       return `<button class="btn ${lv===S.level?'gold':''}" data-lvpick="${lv}" style="width:100%;margin-top:8px;display:flex;align-items:center;justify-content:space-between">
-        <b>${c.label} ${c.chars}자</b><span style="font-weight:600;font-size:11.5px;opacity:.85">${c.n}일 · ${c.per}자/일</span></button>`;
+        <b>${c.label} ${c.chars}자</b><span style="font-weight:600;font-size:11.5px;opacity:.85">${c.n}일 · ${c.wnote}</span></button>`;
     }).join('')}
     <button class="btn ghost" data-close="1" style="width:100%;margin-top:12px">닫기</button>
   </div>`);
@@ -1777,6 +1815,7 @@ function renderHero(){
   const N = courseLen(), lv = LEVELS[S.level];
   const g = planNext(S.who);
   if(!g){
+    const wn = wrongKeys(S.who).length + (S.w60Wrong || []).length;
     box.innerHTML = `
       <div class="hero">
         <div class="hm-shot"><img src="assets/story-ending.jpg" alt="삼국통일" style="object-position:50% 32%">
@@ -1784,16 +1823,29 @@ function renderHero(){
         <div class="hm-body">
           <div class="hm-day">대장정 완주 <em>${planDoneN(S.who)} / ${N}일차</em></div>
           <div class="hm-ch">제4장 · 삼국통일</div>
-          <div class="hm-title">신라 삼국통일 완성!</div>
-          <div class="hm-meta">${lv.label} 한자 <b>${lv.chars}자</b>를 모두 지났어요. 오답과 쓰기로 마무리해요.</div>
+          <div class="hm-title">${lv.label} 정복 완료! ⚔️</div>
+          <div class="hm-meta">${lv.label} 한자 <b>${lv.chars}자</b>를 모두 지났어요. 복습으로 단단히 다져 봐요.</div>
           <button class="hm-cta" id="heroEndBtn">🏯 삼국통일 엔딩 보기</button>
         </div>
+      </div>
+      <div class="card" style="margin-top:10px">
+        <div class="sechead"><b>${lv.label} 마무리 복습</b><span>${lv.chars}자</span></div>
+        <p class="note" style="margin:6px 0 0">틀린 것만 다시 풀고, 전체를 한 번 더 훑으면 오래 남아요.</p>
+        <div class="btnrow" style="margin-top:9px;gap:7px">
+          <button class="btn gold" id="heroWrong" style="flex:1">🚨 틀린 한자만 다시 풀기${wn ? ' (' + wn + ')' : ''}</button>
+          <button class="btn primary" id="heroReview" style="flex:1">🔄 전체 총정리</button>
+        </div>
+        <button class="btn ghost" id="heroCodex" style="width:100%;margin-top:8px">🏯 장군 도감 보기</button>
+        <p class="note" style="text-align:center">급수를 바꾸려면 위쪽 <b>[8급] [7급] [6급]</b>을 직접 눌러요.</p>
       </div>`;
     document.getElementById('heroEndBtn').addEventListener('click', () => { if(planRec(S.who, N)) openEnding(); else openLockedSheet(); });
+    document.getElementById('heroWrong').addEventListener('click', () => startReview());
+    document.getElementById('heroReview').addEventListener('click', () => startLevelReview(S.level));
+    document.getElementById('heroCodex').addEventListener('click', () => openCodex());
     return;
   }
   const s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
-  const wc = dayWrite(g).length;
+  const wc = dayWrite(g).length, rc = dayChars(g).length;
   const img = st.bimg || st.img;
   const face = STORY_FACE[sd] || '50% 6%';
   const prog = loadProg(S.who, g);
@@ -1808,14 +1860,15 @@ function renderHero(){
         <div class="hm-day">${g}일차 <em>${s.stage} · 퀴즈 ${s.count}문제</em></div>
         <div class="hm-ch">${lv.label} · ${esc(st.ch)}</div>
         <div class="hm-title">${esc(st.t)}</div>
-        <div class="hm-meta">한자 <b>${wc}자</b> + 퀴즈 <b>${s.count}문제</b> · 약 10분</div>
+        <div class="hm-meta">${wc ? '쓰기 <b>' + wc + '자</b> · ' : ''}읽기 <b>${rc}자</b> + 퀴즈 <b>${s.count}문제</b> · 약 10분</div>
         <button class="hm-cta" id="heroStart">${prog && !planRec(S.who,g) ? (left===0 ? '답 다 골랐어요 · 채점하기' : '이어서 하기 · '+left+'문제 남음') : g+'일차 미션 시작하기'}</button>
         <div class="steps">
           <div class="st on"><b>①</b>한자 미리보기<i>›</i></div>
-          <div class="st"><b>②</b>따라쓰기<i>›</i></div>
-          <div class="st"><b>③</b>퀴즈<i>›</i></div>
-          <div class="st"><b>④</b>이야기 카드</div>
+          ${wc ? '<div class="st"><b>②</b>따라쓰기<i>›</i></div>' : ''}
+          <div class="st"><b>${wc ? '③' : '②'}</b>퀴즈<i>›</i></div>
+          <div class="st"><b>${wc ? '④' : '③'}</b>이야기 카드</div>
         </div>
+        ${g % 5 === 0 ? `<p class="note" style="margin:7px 0 0">🔁 오늘은 <b>${g}일차 중간 점검</b> 날! 앞선 일차 오답과 핵심 한자를 함께 복습해요.</p>` : ''}
       </div>
     </div>`;
   document.getElementById('heroStart').addEventListener('click', () => startDay(g));
@@ -1868,7 +1921,9 @@ function renderDayList(){
   const road = document.getElementById('roadSpan');
   if(road) road.textContent = '1일차 → ' + courseLen() + '일차';
   const dn = document.getElementById('dayNote');
-  if(dn) dn.innerHTML = '하루 = <b>한자 ' + LEVELS[S.level].per + '자 + 퀴즈 10~13문제 (약 10분)</b>. 하루치를 마치면 그날의 삼국 이야기 카드가 열려요.';
+  if(dn) dn.innerHTML = S.level === 8
+    ? '하루 = <b>읽기 한자 5자 + 퀴즈 10문제 (약 8분)</b>. 8급은 <b>쓰기 시험이 없어요</b>. 하루치를 마치면 그날의 삼국 이야기 카드가 열려요.'
+    : '하루 = <b>한자 ' + LEVELS[S.level].per + '자 + 퀴즈 10~13문제 (약 10분)</b>. 쓰기는 ' + (S.level === 7 ? '<b>8급 50자</b>' : '<b>8급·7급 150자</b>') + '만 해요. 하루치를 마치면 그날의 삼국 이야기 카드가 열려요.';
   box.innerHTML = sessions().map(s => {
     const rec = planRec(who,s.g);
     const cls = rec ? 'done' : (s.g===nx ? 'today' : '');
@@ -1876,15 +1931,15 @@ function renderDayList(){
                 : s.g===nx ? '<span class="dc-badge today">오늘</span>'
                 : '<span class="dc-badge todo">예정</span>';
     const sd = storyDayOf(s.g), st = STORY[sd-1];
-    const wc = dayWrite(s.g).length;
+    const wc = dayWrite(s.g).length, rc = dayChars(s.g).length;
     const rw = REWARDS[sd] ? ' · ' + esc(codex(REWARDS[sd]).name) + ' 카드' : '';
     const score = rec && rec.s!==undefined ? ' · '+rec.s+'/'+rec.t : '';
     return `<button class="daycard ${cls}" data-g="${s.g}">
       <span class="dc-thumb"><img src="assets/${st.bimg||st.img}" alt="" style="object-position:${STORY_FACE[sd]||'50% 6%'}"></span>
       <span class="dc-body">
-        <span class="dc-line"><b>${s.g}일차</b><span>${s.stage}</span></span>
+        <span class="dc-line"><b>${s.g}일차</b><span>${s.stage}${s.g % 5 === 0 ? ' · 🔁 중간 점검' : ''}</span></span>
         <span class="dc-title">${esc(st.ch.split(' · ')[0])} · ${esc(st.t)}</span>
-        <span class="dc-meta">${s.stage} · 퀴즈 ${s.count} + 한자 ${wc}자${score}${rw}</span>
+        <span class="dc-meta">퀴즈 ${s.count} + 한자 ${rc}자${wc ? ' (쓰기 ' + wc + ')' : ''}${score}${rw}</span>
       </span>
       ${badge}
     </button>`;
@@ -1893,7 +1948,7 @@ function renderDayList(){
 }
 function openDaySheet(g){
   const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
-  const rec = planRec(who,g), wc = dayWrite(g).length;
+  const rec = planRec(who,g), rc = dayChars(g).length, wc = dayWrite(g).length;
   const rw = REWARDS[sd] ? codex(REWARDS[sd]) : null;
   const face = STORY_FACE[sd] || '50% 6%';
   openModal(`
@@ -1905,11 +1960,16 @@ function openDaySheet(g){
       </div>
     </div>
     <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px">
-      <span class="pw">퀴즈 <b>${s.count}</b></span><span class="pw">한자 <b>${wc}자</b></span>
+      <span class="pw">퀴즈 <b>${s.count}</b></span><span class="pw">한자 <b>${rc}자</b></span>${wc ? `<span class="pw">쓰기 <b>${wc}자</b></span>` : '<span class="pw">읽기 전용</span>'}
       ${rec ? `<span class="pw" style="color:var(--teal)">완료 <b>${rec.s}/${rec.t}</b></span>` : ''}
       ${rw ? `<span class="pw" style="color:var(--seal)">${esc(rw.name)} 카드</span>` : ''}
     </div>
     <p style="font-size:12.5px;line-height:1.75;color:var(--ink2);margin:10px 0 0">${esc(st.long)}</p>
+    ${g % 5 === 0 ? `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#fff8ea,#fdf0d6);border:1px solid rgba(181,138,28,.35)">
+      <b style="font-size:13px">🔁 ${g}일차 중간 점검</b>
+      <p class="note" style="margin:4px 0 0">앞선 ${g - 1}일차에서 틀린 문제와 핵심 한자를 모아 10~14문제로 점검해요.</p>
+      <button class="btn gold" id="dsMid" style="width:100%;margin-top:8px">중간 총정리 복습 시작</button>
+    </div>` : ''}
     <div class="btnrow">
       <button class="btn ${rec?'':'gold'}" id="dsStart">${rec?'이 일차 다시 풀기':g+'일차 시작하기'}</button>
       ${rec?`<button class="btn primary" id="dsStory">이야기 카드</button>`:''}
@@ -1921,6 +1981,8 @@ function openDaySheet(g){
   });
   const sb = document.getElementById('dsStory');
   if(sb) sb.addEventListener('click', () => { closeModal(); showStory(g); });
+  const mb = document.getElementById('dsMid');
+  if(mb) mb.addEventListener('click', () => { closeModal(); startMidReview(g); });
 }
 
 /* =========================================================================
@@ -1975,13 +2037,21 @@ function openPreview(g, prog){
   showFlow(true);
   renderPreview(g, prog);
 }
+function flowLabels(){
+  return dayWrite(S.g).length ? ['미리보기','따라쓰기','퀴즈','이야기'] : ['미리보기','퀴즈','이야기'];
+}
 function flowSteps(cur, labels){
-  labels = labels || ['미리보기','따라쓰기','퀴즈','이야기'];
+  labels = labels || flowLabels();
+  if(typeof cur === 'string'){
+    const nm = {preview:'미리보기', trace:'따라쓰기', quiz:'퀴즈', story:'이야기'}[cur];
+    const at = labels.indexOf(nm);
+    cur = at < 0 ? 0 : at;
+  }
   document.getElementById('flowSteps').innerHTML = labels.map((t,i) =>
     `<div class="sp ${i<cur?'done':''} ${i===cur?'on':''}"><b>${NUMC[i]}</b>${t}</div>`).join('');
 }
 function renderPreview(g, prog){
-  flowSteps(0);
+  flowSteps('preview');
   const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
   const wchars = dayWrite(g), chars = dayPreviewChars(g), words = dayWords(g);
   const left = prog ? prog.pool.filter(k => (prog.res||{})[k] !== 'o' && !(prog.ans && prog.ans[k] !== undefined)).length : 0;
@@ -1992,7 +2062,7 @@ function renderPreview(g, prog){
     <div class="card prevcard">
       <div class="kicker">${g}일차 · ${s.stage} · ${esc(st.ch)}</div>
       <h2>${esc(st.t)}</h2>
-      <p class="lead">오늘 쓰는 한자 <b>${wchars.length}자</b>에, 퀴즈에 나오는 한자까지 모아 <b>${chars.length}자</b>예요. 한 장씩 넘기며 <b>훈·음</b>을 먼저 귀에 익혀요.</p>
+      <p class="lead">${wchars.length ? '오늘 쓰는 한자 <b>' + wchars.length + '자</b>에, ' : '오늘 읽는 한자 <b>' + dayChars(g).length + '자</b>에, '}퀴즈에 나오는 한자까지 모아 <b>${chars.length}자</b>예요. 한 장씩 넘기며 <b>훈·음</b>을 먼저 귀에 익혀요.</p>
       <div class="chcar">
         <button class="charrow l" id="chPrev" aria-label="이전 한자"${S.pvIdx===0?' disabled':''}>‹</button>
         <div class="chview" id="chView">${chSlide(chars[S.pvIdx], S.pvIdx, chars.length)}</div>
@@ -2007,10 +2077,10 @@ function renderPreview(g, prog){
         <div><b>${s.count}</b><span>창작 퀴즈</span></div>
         <div><b>10분</b><span>예상 시간</span></div>
       </div>
-      <button class="btn gold" id="pvStart" style="width:100%;margin-top:13px">${left?'이어서 풀기 · '+left+'문제 남음':'손가락 따라쓰기 시작'}</button>
+      <button class="btn gold" id="pvStart" style="width:100%;margin-top:13px">${left?'이어서 풀기 · '+left+'문제 남음':(wchars.length?'손가락 따라쓰기 시작':'퀴즈 시작 →')}</button>
       ${left?'<p class="note" style="text-align:center">이미 맞힌 문제는 건너뛰고 남은 문제부터 이어서 풀어요.</p>':''}
     </div>
-    <p class="note">한자를 다 외우지 않아도 괜찮아요. 따라 쓰고 → 퀴즈 → 이야기 카드 순서로 가볍게 넘어가요.</p>`;
+    <p class="note">${wchars.length?'한자를 다 외우지 않아도 괜찮아요. 따라 쓰고 → 퀴즈 → 이야기 카드 순서로 가볍게 넘어가요.':'한자를 다 외우지 않아도 괜찮아요. 8급은 쓰기 없이 퀴즈 → 이야기 카드 순서로 가볍게 넘어가요.'}</p>`;
   /* 한자 카드 넘기기 · 훈·음 읽기 */
   const view = document.getElementById('chView');
   let sx = 0, sy = 0;
@@ -2040,7 +2110,8 @@ function renderPreview(g, prog){
   document.getElementById('pvStart').addEventListener('click', () => {
     hunStop();
     if(left) startQuiz(g, {resume:prog});
-    else startTrace(g);
+    else if(dayWrite(g).length) startTrace(g);
+    else startQuiz(g);
   });
 }
 function chSlide(x, i, n){
@@ -2304,6 +2375,7 @@ function startReview(){
   const pool = [];
   for(const k of keys){
     const q = QBY[k];
+    if(q && q.type === '한자쓰기' && !qWritable(q)) continue;
     if(q && !pool.some(x => x.key===q.key)) pool.push(Object.assign({}, q));
     if(pool.length >= 12) break;
   }
@@ -2317,7 +2389,7 @@ function startReview(){
 function quizView(){
   const ex = S.exam;
   if(!ex) return [];
-  if(ex.mode === 'review' || ex.mode === 'word' || ex.mode === 'exam') return ex.pool;
+  if(ex.mode === 'review' || ex.mode === 'word' || ex.mode === 'exam' || ex.mode === 'mid' || ex.mode === 'level') return ex.pool;
   return ex.pool.filter(q => (ex.res||{})[q.key] !== 'o');
 }
 function trainMode(ex){ return !!ex && (ex.mode === 'word' || ex.mode === 'exam'); }
@@ -2329,8 +2401,10 @@ function renderQuiz(){
   const q = view[ex.idx];
   const tm = trainMode(ex);
   S.step = 2;
-  flowSteps(tm ? 1 : 2, tm ? TRAIN_STEPS : null);
+  flowSteps(tm ? 1 : (dayWrite(ex.g || S.g).length ? 2 : 1), tm ? TRAIN_STEPS : null);
   const title = ex.mode === 'review' ? '오답 복습'
+    : ex.mode === 'mid' ? (ex.g + '일차 중간 총정리')
+    : ex.mode === 'level' ? (LEVELS[S.level].label + ' 전체 총정리')
     : ex.mode === 'word' ? (ex.retry ? '틀린 조합 다시 풀기' : '단어 조합 훈련')
     : ex.mode === 'exam' ? '실전 연습 · ' + view.length + '문항'
     : (ex.retry ? '틀린 문제 다시 풀기' : ex.g+'일차 퀴즈');
@@ -2602,7 +2676,7 @@ function computeDay(ex){
 }
 function submitExam(){
   const ex = S.exam; if(!ex){ closeFlow(); return; }
-  if(ex.mode === 'review') return submitReview();
+  if(ex.mode === 'review' || ex.mode === 'mid' || ex.mode === 'level') return submitReview();
   if(trainMode(ex)) return submitTrain();
   const who = ex.who, g = ex.g;
   const sc = computeDay(ex);
@@ -2633,7 +2707,10 @@ function submitReview(){
     if(ok){ right++; byType[q.type].c++; LS.del(wKey(ex.who, q.key)); }
     else { wrong.push(q); LS.set(wKey(ex.who, q.key), '1'); }
   });
-  S.result = {mode:'review', who: ex.who, right, total: ex.pool.length, byType, wrongQs: wrong};
+  const ttl = ex.mode === 'mid' ? (ex.g + '일차 중간 총정리')
+    : ex.mode === 'level' ? (LEVELS[S.level].label + ' 전체 총정리')
+    : '';
+  S.result = {mode:'review', who: ex.who, right, total: ex.pool.length, byType, wrongQs: wrong, title: ttl};
   renderResult();
   S.exam = null;
   refreshHeader();
@@ -2649,13 +2726,13 @@ function renderResult(){
     : '아직 내 벽은 높다. 오답부터 다시 보거라!';
   const nx = isDay ? planNext(r.who) : null;
   const s = isDay ? sessionOf(r.g) : null;
-  S.step = 3; flowSteps(3);
+  S.step = 3; flowSteps('story');
   document.getElementById('flowTitle').textContent = isDay ? r.g+'일차 결과' : '오답 복습 결과';
   document.getElementById('flowNum').textContent = pct + '%';
   const types = Object.keys(r.byType).sort((a,b)=>(QTYPE_ORDER.indexOf(a)+1)-(QTYPE_ORDER.indexOf(b)+1));
   document.getElementById('flowBody').innerHTML = `
     <div class="card planres">
-      ${isDay?`<p class="rl">${r.g}일차 · ${s.stage}${r.retry?' · 틀린 문제 다시':''}</p>`:`<p class="rl">틀렸던 ${r.total}문제에 다시 도전했어요</p>`}
+      ${isDay?`<p class="rl">${r.g}일차 · ${s.stage}${r.retry?' · 틀린 문제 다시':''}</p>`:`<p class="rl">${r.title || '틀렸던 ' + r.total + '문제에 다시 도전했어요'}</p>`}
       <div class="score">
         <div class="n">${r.right}<small> / ${r.total}</small></div>
         ${pct>=80?`<div class="passbadge">통과 ${pct}%</div>`:`<div class="failbadge">${pct}% · ${Math.max(0, Math.ceil(r.total*0.8)-r.right)}문제 더</div>`}
@@ -2663,7 +2740,7 @@ function renderResult(){
       <div class="wsum">
         <div><b>${r.total}</b><span>문항</span></div>
         <div><b>${isDay?planDoneN(r.who):r.right}</b><span>${isDay?'/'+courseLen()+' 일차':'맞힌 문제'}</span></div>
-        <div><b>${isDay?dayWrite(r.g).length:r.wrongQs.length}</b><span>${isDay?'오늘 한자':'남은 오답'}</span></div>
+        <div><b>${isDay?dayChars(r.g).length:r.wrongQs.length}</b><span>${isDay?'오늘 한자':'남은 오답'}</span></div>
       </div>
       <div class="leadbar">
         <div class="av"><img src="assets/${c.sd}" alt=""></div>
@@ -2681,6 +2758,7 @@ function renderResult(){
       ${r.wrongQs.length?`<button class="btn gold" id="resRetry" style="flex:1.35">틀린 ${r.wrongQs.length}문제만 다시</button>`:''}
       ${isDay && nx?`<button class="btn primary" id="resNext" style="flex:1">다음 · ${nx}일차</button>`:''}
     </div>
+    ${isDay && r.g % 5 === 0 ? `<button class="btn gold" id="resMid" style="width:100%;margin-top:8px">🔁 ${r.g}일차 중간 총정리 복습</button>` : ''}
     ${isDay?`<button class="btn" id="resAgain" style="width:100%;margin-top:8px">이 일차 다시 풀기</button>`:''}
     <button class="btn ghost" id="resCodex" style="width:100%;margin-top:8px">🏯 장군 도감 · 이야기 모아보기</button>
     ${isDay?`<button class="btn ghost" id="resStory" style="width:100%;margin-top:8px">🎴 ${r.g}일차 이야기 카드 다시 보기</button>`:''}
@@ -2691,6 +2769,8 @@ function renderResult(){
   if(nb) nb.addEventListener('click', () => { closeFlow(); startDay(nx); });
   const ag = document.getElementById('resAgain');
   if(ag) ag.addEventListener('click', () => { closeFlow(); startDay(r.g, 'fresh'); });
+  const rmb = document.getElementById('resMid');
+  if(rmb) rmb.addEventListener('click', () => { closeFlow(); startMidReview(r.g); });
   document.getElementById('resCodex').addEventListener('click', openCodex);
   const rs = document.getElementById('resStory');
   if(rs) rs.addEventListener('click', () => showStory(r.g));
@@ -2700,7 +2780,8 @@ function retryWrong(r){
   /* 다시 풀기는 틀린 문제만 새 퀴즈로 */
   const pool = r.wrongQs.map(q => Object.assign({}, q));
   pool.forEach((q,i) => { q.no = i+1; });
-  S.exam = {mode:'plan', g:r.g, who:r.who, pool, res:{}, ans:{}, idx:0, retry:true, dayTotal:planRec(r.who,r.g)};
+  S.exam = {mode:(r.mode === 'plan' ? 'plan' : 'review'), g:r.g, who:r.who, pool, res:{}, ans:{}, idx:0, retry:true,
+    dayTotal:(r.mode === 'plan' ? planRec(r.who, r.g) : null)};
   S.g = r.g;
   showFlow(true);
   renderQuiz();
@@ -2746,10 +2827,16 @@ function openEnding(auto){
       </div>
       <audio id="endAudio" preload="auto" src="assets/ending-voice.m4a"></audio>
       <p class="note" style="text-align:center">소리를 켜고 재생해 보세요 · 대사와 음향효과가 들어 있어요</p>
-      <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px">삼국통일 완성!</h2>
+      <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px">${esc(LEVELS[S.level].label)} 정복 완료! ⚔️</h2>
       <p class="note" style="text-align:center">${courseLen()}일차를 모두 지났다.<br>창작 문항 ${sessions().reduce((a,s)=>a+s.count,0)}개와 ${LEVELS[S.level].label} 한자 ${LEVELS[S.level].chars}자가 하나의 이름 아래 모였다.<br><b>海 바다 해 · 韓 한국 한</b> — 이제 진짜 시험지 위에서.</p>
       <p class="note" style="text-align:center">${esc(pfName(who))} · ${total}/${courseLen()}일차 완주</p>
-      <button class="btn" data-close="1" style="width:100%;margin-top:8px">대장정을 마치다</button>
+      <div class="btnrow" style="margin-top:10px;gap:7px">
+        <button class="btn gold" id="endWrong" style="flex:1">🚨 틀린 한자만 다시 풀기</button>
+      </div>
+      <button class="btn primary" id="endAll" style="width:100%;margin-top:8px">🔄 전체 총정리 복습 (20문제)</button>
+      <button class="btn ghost" id="endCodex" style="width:100%;margin-top:8px">🏯 장군 도감 보기</button>
+      <p class="note" style="text-align:center">급수를 바꾸려면 위쪽 <b>[8급] [7급] [6급]</b>을 직접 눌러요.</p>
+      <button class="btn" data-close="1" style="width:100%;margin-top:8px">닫기</button>
     </div>`);
   try{ const pre = new Image(); pre.src = 'assets/ending-anim.webp'; }catch(e){}
   const start = () => {
@@ -2775,6 +2862,12 @@ function openEnding(auto){
   };
   const btn = document.getElementById('endPlay');
   if(btn) btn.addEventListener('click', start);
+  const ew = document.getElementById('endWrong');
+  if(ew) ew.addEventListener('click', () => { closeModal(); startReview(); });
+  const ea = document.getElementById('endAll');
+  if(ea) ea.addEventListener('click', () => { closeModal(); startLevelReview(S.level); });
+  const ec = document.getElementById('endCodex');
+  if(ec) ec.addEventListener('click', () => { closeModal(); openCodex(); });
 }
 
 /* =========================================================================
@@ -3159,7 +3252,8 @@ function openCodexSheet(id){
 /* =========================================================================
    6급 쓰기 (실전 60문항)
    ========================================================================= */
-function saveW60Wrong(){ storeSet('shm:w60:wrong', JSON.stringify(S.w60Wrong)); }
+function saveW60Wrong(){ storeSet('shm:w60:wrong:' + S.level, JSON.stringify(S.w60Wrong)); }
+function loadW60Wrong(){ try{ const v = JSON.parse(storeGet('shm:w60:wrong:' + S.level) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
 function w60Pool(){
   const W = writeAllQ();
   if(S.w60.mode === 'wrong') return W.filter(q => S.w60Wrong.includes(q.key));
@@ -3167,6 +3261,20 @@ function w60Pool(){
 }
 function renderWriteTab(){
   const body = document.getElementById('writeBody'); if(!body) return;
+  if(S.level === 8){
+    body.innerHTML = `
+    <div class="card" style="text-align:center">
+      <div style="font-size:40px;line-height:1">✍️</div>
+      <b style="display:block;font-family:var(--serif);font-size:19px;margin-top:8px;letter-spacing:-.3px">8급은 쓰기 시험이 없어요!</b>
+      <p class="note" style="margin:8px 0 0">8급은 <b>읽기 50자</b>만 익히면 합격이에요.<br>따라쓰기·한자쓰기 없이 <b>미리보기 → 퀴즈 → 이야기 카드</b>로만 진행해요.</p>
+      <button class="btn gold" id="wGoToday" style="width:100%;margin-top:13px">오늘 미션으로 이어서 하기</button>
+      <button class="btn ghost" id="wGoAll" style="width:100%;margin-top:8px">📖 8급 한자 50자 전체 보기</button>
+    </div>
+    <p class="note" style="text-align:center">7급부터는 <b>8급 50자</b>를 쓰기 시험 범위로 연습해요.</p>`;
+    document.getElementById('wGoToday').addEventListener('click', () => showTab('today'));
+    document.getElementById('wGoAll').addEventListener('click', () => showTab('all'));
+    return;
+  }
   const W60 = writeAllQ();
   let pool = w60Pool();
   if(!pool.length && S.w60.mode === 'wrong'){ S.w60.mode = 'all'; pool = W60; }
@@ -3178,6 +3286,7 @@ function renderWriteTab(){
   const lv = LEVELS[S.level];
   body.innerHTML = `
     <div class="sechead"><b>${lv.label} 쓰기<em>${W60.length}문항</em></b><span>${S.w60.idx+1} / ${pool.length}문항</span></div>
+    <p class="note" style="margin:0 0 8px">쓰기 범위 <b>${lv.label === '7급' ? '8급 50자' : '8급·7급 150자'}</b> 안에서만 출제해요.</p>
     <div class="subbar">
       <div class="pbar"><i style="width:${pct}%"></i></div>
       <span>${S.w60.mode==='wrong'?'틀린 문제만':'틀린 '+wrongN+' · 전체 '+W60.length}</span>
@@ -3249,27 +3358,41 @@ function lvChars(){
 function renderHallFilters(){
   const box = document.getElementById('hallFilters'); if(!box) return;
   const all = lvChars();
-  const now = all.filter(x => x.tier === S.level).length;
+  const wr = all.filter(x => isWriteChar(x.h)).length;
+  const rd = all.length - wr;
   const mem = all.filter(x => isMem(x.h)).length;
-  const opts = [['all','전체 '+all.length],['now',LEVELS[S.level].label+' '+now],['mem','외운 카드 '+mem]];
+  const opts = [['all','전체 '+all.length]];
+  if(wr) opts.push(['write','쓰기 '+wr+'자']);
+  if(rd) opts.push(['read','읽기 '+rd+'자']);
+  opts.push(['mem','외운 카드 '+mem]);
+  if(!opts.some(o => o[0] === S.hallFilter)) S.hallFilter = 'all';
   box.innerHTML = opts.map(([k,t]) => `<button type="button" class="chipf ${S.hallFilter===k?'on':''}" data-af="${k}">${t}</button>`).join('');
 }
 function renderAll(){
   const grid = document.getElementById('hallGrid'); if(!grid) return;
   renderHallFilters();
   const ttl = document.getElementById('hallTtl'), sub = document.getElementById('hallSub');
-  if(ttl) ttl.innerHTML = LEVELS[S.level].label + ' 배정한자<small id="hallSub">' + LEVELS[S.level].chars + '자</small>';
+  const LVc = LEVELS[S.level];
+  if(ttl) ttl.innerHTML = LVc.label + ' 배정한자<small id="hallSub">' + LVc.chars + '자 · ' + LVc.wnote + '</small>';
+  const hn = document.getElementById('hallNote');
+  if(hn) hn.innerHTML = S.level === 8
+    ? '8급은 <b>쓰기 시험이 없어요</b>. 50자는 읽기만 하면 돼요. 카드를 누르면 바로 <b>장군 얼굴</b>로 뒤집혀요.'
+    : (S.level === 7
+      ? '쓰기는 <b>8급 50자</b>만, 나머지 <b>7급 100자는 읽기 전용</b>이에요. <b>쓰기 카드</b>는 눌러서 써 보고 뒤집고, <b>읽기 카드</b>는 누르면 바로 뒤집혀요.'
+      : '쓰기는 <b>8급·7급 150자</b>만, 나머지 <b>6급 150자는 읽기 전용</b>이에요. <b>쓰기 카드</b>는 눌러서 써 보고 뒤집고, <b>읽기 카드</b>는 누르면 바로 뒤집혀요.');
   const qEl = document.getElementById('hallQ');
   const q = (qEl ? qEl.value : '').replace(/\s+/g,'').toLowerCase();
   const base = lvChars();
-  const list = base.filter(x => (S.hallFilter === 'now' ? x.tier === S.level : (S.hallFilter === 'mem' ? isMem(x.h) : true))
+  const list = base.filter(x => (S.hallFilter === 'write' ? isWriteChar(x.h) : S.hallFilter === 'read' ? !isWriteChar(x.h) : (S.hallFilter === 'mem' ? isMem(x.h) : true))
     && (!q || (x.h + (x.hun||'') + (x.eum||'') + (x.word||'')).toLowerCase().indexOf(q) > -1));
   grid.innerHTML = list.map(x => {
     const learned = storeGet(WKEY(x.h)) === 'o';
     const flipped = isMem(x.h);
     const gen = genForChar(x.h);
-    return `<button type="button" class="hc${learned?' write':''}${S.hallHide?' hid':''}${flipped?' flipped':''}" data-h="${esc(x.h)}">
+    const wr = isWriteChar(x.h);
+    return `<button type="button" class="hc${wr?' write':''}${S.hallHide?' hid':''}${flipped?' flipped':''}" data-h="${esc(x.h)}">
       ${learned?'<span class="ok">✓</span>':''}
+      <span class="wb" style="${wr?'':'color:#7a6a55;border-color:rgba(122,106,85,.35);background:rgba(122,106,85,.07)'}">${wr?'쓰기':'읽기'}</span>
       <div class="front-view">
         <span class="ch">${esc(x.h)}</span>
         <span class="hy"><span class="hyt">${esc(hunOf(x.hun))} <i>${esc(x.eum||'')}</i></span><span class="dots">•••</span></span>
@@ -3295,12 +3418,14 @@ function renderAll(){
       return;
     }
     const h = b.dataset.h;
-    if(storeGet(WKEY(h)) === 'o'){
+    const wr = isWriteChar(h);
+    /* 읽기 전용 글자(8급 전체 · 7급의 7급 100자 · 6급의 6급 150자)는 눌러서 바로 장군 얼굴로 */
+    if(!wr || storeGet(WKEY(h)) === 'o'){
       const nowFlipped = toggleMem(h);
       try{ sfxTung(); }catch(e){}
       const gen = genForChar(h);
       const d = HANJA_BY[h] || {};
-      if(nowFlipped) showToast(gen, '⭐ ' + h + ' (' + esc(hunOf(d.hun)) + ' ' + (d.eum||'') + ') 외움!', false);
+      if(nowFlipped) showToast(gen, '⭐ ' + h + ' (' + esc(hunOf(d.hun)) + ' ' + (d.eum||'') + ') ' + (wr ? '외움!' : '읽었어요!'), false);
       else showToast(gen, h + ' 한자 카드로 되돌렸어요.', false);
       renderAll();
       return;
@@ -3393,6 +3518,73 @@ function initHall(){
     sw.setAttribute('aria-checked', S.hallHide ? 'true':'false');
     renderAll();
   });
+}
+
+/* =========================================================================
+   복습 · 총정리 (오답 노트 · 중간 점검 · 급수 총정리)
+   ========================================================================= */
+function dayOfQKey(k){ const n = parseInt(String(k || '').split('-')[1], 10); return isNaN(n) ? 0 : n; }
+
+/* 홈 상단 🚨 오답 복습 진입 버튼 */
+function renderWrongBanner(){
+  const box = document.getElementById('wrongBox'); if(!box) return;
+  const n = wrongKeys(S.who).length + (S.w60Wrong || []).length;
+  if(!n){ box.innerHTML = ''; return; }
+  box.innerHTML = `<button class="btn" id="wrongJump" style="width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(180deg,#fff4ef,#ffe6df);border:1px solid rgba(168,50,42,.35);color:#8d2b22;font-weight:800">
+    <span style="font-size:15px">🚨</span> 오답 복습 <span style="font-weight:800">(${n}개)</span>
+    <span style="font-size:11px;font-weight:600;opacity:.8">틀린 문제만 모아 풀기 ›</span>
+  </button>`;
+  const b = document.getElementById('wrongJump');
+  if(b) b.addEventListener('click', () => {
+    if(wrongKeys(S.who).length) startReview();
+    else { S.w60.mode = 'wrong'; S.w60.idx = 0; showTab('write'); }
+  });
+}
+
+/* 급수 전체 총정리 (한자 전체를 골고루 20문제) */
+function startLevelReview(lv){
+  lv = lv || S.level;
+  const days = SHARE[String(lv)] || [];
+  const seen = {}, pool = [];
+  const push = q => {
+    if(!q || seen[q.key]) return;
+    if(q.type === '한자쓰기' && lv === 8) return;
+    if(q.type === '한자쓰기' && !qWritable(q, lv)) return;
+    seen[q.key] = 1; pool.push(Object.assign({}, q));
+  };
+  days.forEach(d => d.qs.forEach(push));
+  if(lv === 7) W8Q.forEach(push);
+  if(!pool.length) return;
+  for(let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  const list = pool.slice(0, 20);
+  list.forEach((q, i) => { q.no = i + 1; });
+  S.exam = {mode:'level', g:null, who:S.who, pool:list, res:{}, ans:{}, idx:0};
+  S.step = 2;
+  showFlow(true);
+  renderQuiz();
+}
+
+/* 5일차마다 중간 점검: 앞선 일차 오답 + 핵심 한자(훈음) */
+function startMidReview(g){
+  const who = S.who, seen = {}, pool = [];
+  const push = q => {
+    if(!q || seen[q.key]) return;
+    if(q.type === '한자쓰기' && !qWritable(q)) return;
+    seen[q.key] = 1; pool.push(Object.assign({}, q, {review:true}));
+  };
+  wrongKeys(who).forEach(k => { const q = QBY[k]; if(q && q.lv === S.level && dayOfQKey(k) < g) push(q); });
+  for(let d = Math.max(1, g - 4); d < g; d++) dayQuestions(d).forEach(q => { if(q.type === '훈음') push(q); });
+  const list = pool.slice(0, 14);
+  if(!list.length){
+    showToast(codex('jinchunchu'), '아직 복습할 오답이 없어요. 지금까지 푼 문제가 모두 맞았어요!', true);
+    return;
+  }
+  list.forEach((q, i) => { q.no = i + 1; });
+  S.exam = {mode:'mid', g:g, who:who, pool:list, res:{}, ans:{}, idx:0};
+  S.g = g;
+  S.step = 2;
+  showFlow(true);
+  renderQuiz();
 }
 
 /* =========================================================================
