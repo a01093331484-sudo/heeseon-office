@@ -684,8 +684,8 @@ body.flowon{overflow:hidden}
           <span class="hall-cnt" id="hallCnt"><b id="hallShown">300</b>자 남음</span>
         </div>
         <div class="hall-filters" id="hallFilters">
-          <button type="button" class="chipf on" data-af="all">전체 300자</button>
-          <button type="button" class="chipf" data-af="write">쓰기 필수 150자</button>
+          <button type="button" class="chipf on" data-af="read">읽기 150자</button>
+          <button type="button" class="chipf" data-af="write">쓰기 150자</button>
         </div>
         <div class="hall-search" id="hallSearch">
           <span class="ic" aria-hidden="true">🔍</span>
@@ -701,7 +701,7 @@ body.flowon{overflow:hidden}
 
       <div class="hallgrid" id="hallGrid"></div>
       <p class="emptylab" id="hallEmpty" style="display:none">찾는 한자가 없어요. 다른 글자로 찾아보세요.</p>
-      <p class="note">6급 배정한자 <b>300자</b> 전체예요. 시험에 손으로 써야 하는 <b>150자</b>에는 <b style="color:var(--seal)">쓰기</b> 표시가 붙어 있어요. 글자를 누르면 부수·획수까지 볼 수 있습니다.</p>
+      <p class="note">6급 배정한자 300자를 <b>읽기 150자</b>와 <b>쓰기 150자</b>로 반반 나누어 놓았어요. 글자를 누르면 부수·획수까지 볼 수 있고, 외운 글자는 장군 카드로 뒤집을 수 있습니다.</p>
     </div>
   </section>
 </main>
@@ -1196,7 +1196,7 @@ const S = {
   exam: null,
   trIdx: 0,
   result: null,
-  hallFilter: 'all',
+  hallFilter: 'read',
   hallHide: false,
   pvIdx: 0,
   w60: { mode:'all', idx:0, hint:false, marked:null, checking:false },
@@ -3168,7 +3168,7 @@ function renderAll(){
   const grid = document.getElementById('hallGrid'); if(!grid) return;
   const qEl = document.getElementById('hallQ');
   const q = (qEl ? qEl.value : '').replace(/\s+/g,'').toLowerCase();
-  const list = HALL.filter(r => (S.hallFilter === 'all' || !!r.x.w) && (!q || r.key.indexOf(q) > -1));
+  const list = HALL.filter(r => (S.hallFilter === 'write' ? !!r.x.w : (S.hallFilter === 'read' ? !r.x.w : true)) && (!q || r.key.indexOf(q) > -1));
   grid.innerHTML = list.map(r => {
     const x = r.x;
     const learned = !!x.w && LS.get(WKEY(x.h)) === 'o';
