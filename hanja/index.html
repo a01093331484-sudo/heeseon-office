@@ -2401,7 +2401,8 @@ function renderQuiz(){
   const q = view[ex.idx];
   const tm = trainMode(ex);
   S.step = 2;
-  flowSteps(tm ? 1 : (dayWrite(ex.g || S.g).length ? 2 : 1), tm ? TRAIN_STEPS : null);
+  const rvm = (ex.mode === 'review' || ex.mode === 'mid' || ex.mode === 'level');
+  flowSteps(tm ? 1 : (rvm ? 0 : (dayWrite(ex.g || S.g).length ? 2 : 1)), tm ? TRAIN_STEPS : (rvm ? ['퀴즈','결과'] : null));
   const title = ex.mode === 'review' ? '오답 복습'
     : ex.mode === 'mid' ? (ex.g + '일차 중간 총정리')
     : ex.mode === 'level' ? (LEVELS[S.level].label + ' 전체 총정리')
@@ -2726,7 +2727,7 @@ function renderResult(){
     : '아직 내 벽은 높다. 오답부터 다시 보거라!';
   const nx = isDay ? planNext(r.who) : null;
   const s = isDay ? sessionOf(r.g) : null;
-  S.step = 3; flowSteps('story');
+  if(r.mode === 'plan') flowSteps('story'); else flowSteps(1, ['퀴즈','결과']);
   document.getElementById('flowTitle').textContent = isDay ? r.g+'일차 결과' : '오답 복습 결과';
   document.getElementById('flowNum').textContent = pct + '%';
   const types = Object.keys(r.byType).sort((a,b)=>(QTYPE_ORDER.indexOf(a)+1)-(QTYPE_ORDER.indexOf(b)+1));
