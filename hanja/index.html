@@ -683,7 +683,7 @@ body.flowon{overflow:hidden}
 
       <div class="roadhead"><b>일차별 삼국통일 대장정</b><span id="roadSpan">1일차 → 10일차</span></div>
       <div id="dayList" class="daylist"></div>
-      <p class="note">하루 = <b>한자 5자 + 퀴즈 11문제 (약 10분)</b>. 이틀에 한 번, 하나의 순서로 이어지고 컨디션 좋은 날은 두 일차까지 먼저 나가도 돼요.</p>
+      <p class="note" id="dayNote">하루 = <b>한자 5자 + 퀴즈 10~13문제 (약 10분)</b>. 하루치를 마치면 그날의 삼국 이야기 카드가 열려요.</p>
     </div>
   </section>
 
@@ -1867,6 +1867,8 @@ function renderDayList(){
   const who = S.who, nx = planNext(who);
   const road = document.getElementById('roadSpan');
   if(road) road.textContent = '1일차 → ' + courseLen() + '일차';
+  const dn = document.getElementById('dayNote');
+  if(dn) dn.innerHTML = '하루 = <b>한자 ' + LEVELS[S.level].per + '자 + 퀴즈 10~13문제 (약 10분)</b>. 하루치를 마치면 그날의 삼국 이야기 카드가 열려요.';
   box.innerHTML = sessions().map(s => {
     const rec = planRec(who,s.g);
     const cls = rec ? 'done' : (s.g===nx ? 'today' : '');
