@@ -621,6 +621,49 @@ body.flowon{overflow:hidden}
 .hc.peek .wd{visibility:visible;opacity:.45}
 .emptylab{text-align:center;font-size:12px;color:var(--ink2);padding:22px 0}
 
+/* ---------- 2단계 · 단어 조합 ---------- */
+nav.tabs button[hidden]{display:none}
+.s2hero{border-radius:18px;padding:15px 15px 14px;color:#f3ecdc;
+  background:linear-gradient(160deg,#26313f,#1a2230);border:1px solid #3a4657;
+  box-shadow:0 12px 26px rgba(24,28,40,.28),inset 0 0 0 1px rgba(255,236,190,.06)}
+.s2hero .k{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#e0bb55}
+.s2hero b{display:block;font-family:var(--serif);font-size:21px;letter-spacing:-.45px;margin-top:5px;color:#fff6e2}
+.s2hero p{margin:7px 0 0;font-size:12.5px;line-height:1.7;color:#c6c1b3}
+.s2stats{display:flex;gap:8px;margin-top:12px}
+.s2stats div{flex:1;text-align:center;background:rgba(255,255,255,.055);border-radius:11px;padding:8px 4px}
+.s2stats b{display:block;font-family:var(--serif);font-size:17px;color:#f7e2ab;letter-spacing:-.3px}
+.s2stats span{font-size:10px;color:#a9a291;letter-spacing:-.2px}
+.s2card{width:100%;display:flex;align-items:center;gap:11px;margin-top:10px;padding:13px 14px;
+  border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);text-align:left}
+.s2card .ic{font-size:19px;line-height:1;flex:0 0 auto}
+.s2card .tx{min-width:0}
+.s2card b{display:block;font-size:14px;letter-spacing:-.25px;font-weight:800}
+.s2card .tx span{display:block;font-size:10.5px;color:var(--ink2);margin-top:2px;letter-spacing:-.2px}
+.s2card i{margin-left:auto;font-style:normal;color:var(--ink2);font-size:18px;flex:0 0 auto}
+.s2dict{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;box-shadow:var(--shadow)}
+.s2dict summary{padding:12px 0;font-size:12.5px;font-weight:800;letter-spacing:-.2px;list-style:none}
+.s2dict summary::-webkit-details-marker{display:none}
+.s2dict summary::after{content:'＋';float:right;color:var(--ink2);font-weight:700}
+.s2dict[open] summary::after{content:'－'}
+.s2dict[open] summary{border-bottom:1px solid var(--line)}
+.dgroup{padding:10px 0 4px}
+.dgroup > b{font-size:11px;color:var(--seal);font-weight:800;letter-spacing:.04em}
+.dgroup ul{list-style:none;margin:6px 0 0;padding:0}
+.dgroup li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:1.5}
+.dgroup li:last-child{border-bottom:0}
+.dgroup li b{flex:0 0 auto;font-size:13px;letter-spacing:-.2px}
+.dgroup li span{color:var(--ink2);font-size:11px;letter-spacing:-.2px}
+.s2promo{margin-top:13px;padding:13px 14px;border-radius:14px;text-align:left;
+  border:1px solid rgba(181,138,28,.42);background:rgba(181,138,28,.1)}
+.s2promo .k{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--gold)}
+.s2promo b{display:block;font-family:var(--serif);font-size:17px;letter-spacing:-.35px;margin-top:4px}
+.s2promo p{margin:5px 0 10px;font-size:12px;line-height:1.65;color:var(--ink2)}
+.qsub{display:block;font-size:11.5px;color:var(--ink2);margin-top:3px;letter-spacing:.02em}
+.qask{font-size:11.5px;color:var(--ink2);text-align:center;margin:-2px 0 8px;letter-spacing:-.2px}
+.hm-cta.s2{margin-top:8px;color:#eef4ff;border:1px solid #4a6fa8;
+  background:linear-gradient(180deg,#3d5c8e,#27406b 60%,#1f3457);
+  box-shadow:0 9px 20px rgba(30,55,95,.34),inset 0 1px 0 rgba(255,255,255,.18)}
+
 /* ---------- toast ---------- */
 #toastHost{position:fixed;left:0;right:0;top:calc(58px + env(safe-area-inset-top));z-index:70;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .toast{display:flex;align-items:center;gap:8px;background:rgba(30,22,17,.93);color:#f6eeda;border-radius:14px;
@@ -675,6 +718,11 @@ body.flowon{overflow:hidden}
     <div class="wrap" id="writeBody"></div>
   </section>
 
+  <!-- ===== 2단계 · 단어 조합 ===== -->
+  <section class="tab" id="tab-word">
+    <div class="wrap" id="wordBody"></div>
+  </section>
+
   <!-- ===== 한자 전체 ===== -->
   <section class="tab" id="tab-all">
     <div class="wrap">
@@ -710,6 +758,7 @@ body.flowon{overflow:hidden}
   <button data-tab="today" class="on"><i>🏯</i>오늘 미션</button>
   <button data-tab="write"><i>✍️</i>6급 쓰기</button>
   <button data-tab="all"><i>📖</i>한자 전체</button>
+  <button data-tab="word" id="navWord" hidden><i>⚔️</i>2단계</button>
 </nav>
 
 <!-- 미션 플로우 -->
@@ -815,47 +864,47 @@ const STORY = [
   {d:17, ch:'제3장 · 고구려의 벽', t:'백강의 물결', img:'story-ships.jpg',
    s:'왜의 군대까지 모인 백제 부흥군이 백강에서 맞붙었다. 水(물 수)·市(저자 시) — 사람은 물과 저자에 모인다.',
    long:'백강의 물 위에 배 수백 척이 떴다. 나당연합군의 배가 그 사이를 갈랐다. 큰 물결이 지나간 뒤, 백제의 꿈은 강물에 쓸려 사라졌다.'},
-  {d:18, ch:'제3장 · 고구려의 벽', t:'당, 고구려로', img:'story-tang.jpg',
+  {d:18, ch:'제3장 · 고구려의 벽', t:'당, 고구려로', img:'story-day18.jpg',
    s:'당 고종은 신라와 함께 고구려를 침공했다. 兵(군사 병)·城(성 성) — 성은 쌓는 것보다 지키는 것이 어렵다.',
    long:'고구려의 성들이 하나둘 불탔다. 그러나 연개소문이 지키는 평양성은 쉽게 열리지 않았다. 당의 군대는 겨울을 성 아래에서 보냈다.'},
-  {d:19, ch:'제3장 · 고구려의 벽', t:'평양성의 겨울', img:'story-gate.jpg',
+  {d:19, ch:'제3장 · 고구려의 벽', t:'평양성의 겨울', img:'story-day19.jpg',
    s:'추위와 굶주림 속에서도 고구려 군사들은 성을 지켰다. 冬(겨울 동)·登(오를 등) — 얼어붙은 성벽도 오르는 사람이 있다.',
    long:'성 아래의 당군은 얼어 죽어 갔고, 성 위의 고구려 군사도 굶주렸다. 그래도 성문은 열리지 않았다. 당군은 결국 군대를 물렸다. 고구려의 벽은 아직 높았다.'},
-  {d:20, ch:'제3장 · 고구려의 벽', t:'연개소문, 눈을 감다', img:'story-yeon.jpg', reward:true,
+  {d:20, ch:'제3장 · 고구려의 벽', t:'연개소문, 눈을 감다', img:'story-day20.jpg', reward:true,
    s:'고구려를 지키던 연개소문이 세상을 떠났다. 將(장수 장)·死(죽을 사) — 장수의 죽음은 성 하나가 무너지는 일이다.',
    long:'그가 눈을 감자 고구려의 하늘이 흔들렸다. 세 아들은 나라를 나누려 다퉜고, 남생은 결국 당에 손을 내밀었다. 벽은 밖이 아니라 안에서부터 갈라졌다. 오늘을 마치면 연개소문의 카드가 도감에 남는다.'},
-  {d:21, ch:'제3장 · 고구려의 벽', t:'나당연합군, 북으로', img:'story-council.jpg',
+  {d:21, ch:'제3장 · 고구려의 벽', t:'나당연합군, 북으로', img:'story-day21.jpg',
    s:'김유신과 당의 군대가 고구려로 향했다. 長(긴 장)·前(앞 전) — 마지막 전장이 눈앞에 있다.',
    long:'김유신은 지도 위에 긴 선을 그었다. 성들은 차례로 무너지고, 평양성이 눈앞에 다가왔다. 오늘의 글자를 다 쓰면 군대는 북으로 향한다.'},
-  {d:22, ch:'제3장 · 고구려의 벽', t:'평양성 함락', img:'story-ansiseong.jpg',
+  {d:22, ch:'제3장 · 고구려의 벽', t:'평양성 함락', img:'story-day22.jpg',
    s:'마침내 평양성이 열렸다. 天(하늘 천)·城(성 성) — 하늘 아래 성도 결국 사람이 지킨다.',
    long:'성문이 열리고 고구려 보장왕이 항복했다. 삼국 중 가장 강했던 나라가 무너졌다. 승리의 함성 뒤에서 김유신은 오래 성을 바라보았다.'},
-  {d:23, ch:'제3장 · 고구려의 벽', t:'마지막 왕의 인사', img:'story-palace.jpg',
+  {d:23, ch:'제3장 · 고구려의 벽', t:'마지막 왕의 인사', img:'story-day23.jpg',
    s:'보장왕은 백성들에게 고개를 숙여 사과했다. 王(임금 왕)·民(백성 민) — 왕의 마지막 자리는 사과하는 자리였다.',
    long:'보장왕은 왕관을 벗고 백성 앞에 섰다. “내가 부족했다.” 고구려의 오랜 자취는 사람들의 기억 속에 남았다.'},
-  {d:24, ch:'제4장 · 삼국통일', t:'동맹의 균열', img:'story-tang.jpg',
+  {d:24, ch:'제4장 · 삼국통일', t:'동맹의 균열', img:'story-day24.jpg',
    s:'고구려가 사라지자 당은 신라의 땅까지 차지하려 했다. 同(한가지 동)·盟(맹세 맹) — 맹세는 이익이 같을 때만 지켜진다.',
    long:'함께 이긴 전쟁이었지만 이익은 나눌 수 없었다. 당은 신라를 손님이 아니라 경쟁자로 보았다. 나당동맹은 깨지고, 나당전쟁이 시작되었다.'},
-  {d:25, ch:'제4장 · 삼국통일', t:'석문에서의 충돌', img:'story-gate.jpg',
+  {d:25, ch:'제4장 · 삼국통일', t:'석문에서의 충돌', img:'story-day25.jpg',
    s:'신라군과 당군이 석문에서 맞붙었다. 戰(싸움 전)·勝(이길 승) — 먼저 물러서지 않는 쪽이 이긴다.',
    long:'신라군은 당군을 바다 쪽으로 밀어냈다. 배를 잃은 당군은 뭍으로 돌아설 수밖에 없었다. 신라는 이제 자기 힘으로 자기 땅을 지켰다.'},
-  {d:26, ch:'제4장 · 삼국통일', t:'김유신, 별이 되다', img:'story-yushin.jpg',
+  {d:26, ch:'제4장 · 삼국통일', t:'김유신, 별이 되다', img:'story-day26.jpg',
    s:'삼국통일의 대장군 김유신이 세상을 떠났다. 星(별 성)·將(장수 장) — 큰 장수는 별로 남는다.',
    long:'신라의 하늘에서 가장 큰 별이 진 날이었다. 그는 마지막까지 지도 곁에 있었다. 그의 검은 이제 책과 글로 이어진다.'},
-  {d:27, ch:'제4장 · 삼국통일', t:'매소성의 대승', img:'story-ansiseong.jpg',
+  {d:27, ch:'제4장 · 삼국통일', t:'매소성의 대승', img:'story-day27.jpg',
    s:'신라군은 매소성에서 당군을 크게 이겼다. 大(큰 대)·勝(이길 승) — 큰 승리는 한 번의 결심에서 온다.',
    long:'매소성의 들판에서 신라군은 당의 군대를 에워쌌다. 이 싸움으로 전쟁의 흐름이 신라 쪽으로 기울었다.'},
-  {d:28, ch:'제4장 · 삼국통일', t:'기벌포의 마지막 불꽃', img:'story-ships.jpg',
+  {d:28, ch:'제4장 · 삼국통일', t:'기벌포의 마지막 불꽃', img:'story-day28.jpg',
    s:'바다에서 당의 함대가 불탔다. 火(불 화)·海(바다 해) — 바다는 나라의 마지막 길이었다.',
    long:'기벌포의 물결 위에서 신라의 배들이 당의 함대를 가로질렀다. 불길이 바다에 비쳤다. 그 밤이 지나고 전쟁은 끝났다.'},
-  {d:29, ch:'제4장 · 삼국통일', t:'삼국통일', img:'story-village.jpg',
+  {d:29, ch:'제4장 · 삼국통일', t:'삼국통일', img:'story-day29.jpg',
    s:'백제, 고구려, 신라가 하나의 나라가 되었다. 三(석 삼)·國(나라 국) — 세 나라가 한 이름이 되었다.',
    long:'오랜 전쟁이 끝났다. 세 나라 사람들이 한 마을에서 살게 되었다. 처음엔 서로 어색했지만, 조금씩 한 나라의 사람이 되어갔다.'},
   {d:30, ch:'제4장 · 삼국통일', t:'문무왕의 유언', img:'story-daewangam.jpg', reward:true,
    s:'문무왕은 죽어서도 나라를 지키겠다고 했다. 海(바다 해)·王(임금 왕) — 왕의 마지막 자리는 바다가 되었다.',
    long:'“내 몸을 동해에 묻어, 용이 되어 나라를 지키겠다.” 문무왕의 유언대로 대왕암이 바다 위에 섰다. 30일의 대장정이 여기서 끝나고, 통일의 이야기가 그대의 것이 된다.'}
 ];
-const STORY_FACE = {1:'50% 0%',2:'50% 8%',3:'50% 4%',4:'50% 12%',5:'50% 38%',6:'50% 30%',7:'50% 8%',8:'50% 16%',9:'50% 18%',10:'50% 40%',11:'50% 18%',12:'50% 14%',13:'50% 0%',14:'50% 26%',15:'50% 0%',16:'50% 34%',17:'50% 40%',18:'50% 38%',19:'50% 18%',20:'50% 4%',21:'50% 20%',22:'50% 30%',23:'50% 18%',24:'50% 38%',25:'50% 18%',26:'50% 0%',27:'50% 30%',28:'50% 40%',29:'50% 34%',30:'50% 42%'};
+const STORY_FACE = {1:'50% 0%',2:'50% 8%',3:'50% 4%',4:'50% 12%',5:'50% 38%',6:'50% 30%',7:'50% 8%',8:'50% 16%',9:'50% 18%',10:'50% 40%',11:'50% 18%',12:'50% 14%',13:'50% 0%',14:'50% 26%',15:'50% 0%',16:'50% 34%',17:'50% 40%',18:'50% 35%',19:'50% 30%',20:'50% 30%',21:'50% 40%',22:'50% 35%',23:'50% 40%',24:'50% 30%',25:'50% 35%',26:'50% 35%',27:'50% 30%',28:'50% 35%',29:'50% 30%',30:'50% 42%'};
 const REWARDS = {10:'jinchunchu', 15:'uija', 20:'yeon', 30:'yushin'};
 const CODEX = [
   {id:'jinchunchu', name:'김춘추', title:'신라의 지략가 · 태종 무열왕', shortT:'신라의 지략가', day:10,
@@ -1654,8 +1703,10 @@ function showTab(name){
   document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + name));
   closeFlow();
   closeCodex();
+  syncStage2Nav();
   if(name === 'today') renderHome();
   if(name === 'write') renderWriteTab();
+  if(name === 'word') renderWordTab();
   if(name === 'all') renderAll();
   window.scrollTo({top:0});
 }
@@ -1698,6 +1749,7 @@ function renderHome(){
   renderHero();
   renderRetry();
   renderDayList();
+  syncStage2Nav();
 }
 function renderProfiles(){
   const box = document.getElementById('pfBar'); if(!box) return;
@@ -1722,11 +1774,13 @@ function renderHero(){
           <div class="hm-day">대장정 완주 <em>${planDoneN(S.who)} / 30일차</em></div>
           <div class="hm-ch">제4장 · 삼국통일</div>
           <div class="hm-title">신라 삼국통일 완성!</div>
-          <div class="hm-meta">이제 남은 건 <b>6급 쓰기 60문항</b>과 오답 정리예요.</div>
-          <button class="hm-cta" id="heroEndBtn">🏯 삼국통일 엔딩 보기</button>
+          <div class="hm-meta">이제는 <b>2단계 · 단어 조합</b>과 <b>6급 쓰기 60문항</b>이에요.</div>
+          <button class="hm-cta s2" id="heroStage2Btn">⚔️ 2단계 · 단어 조합 훈련</button>
+          <button class="hm-cta" id="heroEndBtn" style="margin-top:8px;font-size:14px;padding:11px 12px">🏯 삼국통일 엔딩 다시 보기</button>
         </div>
       </div>`;
     document.getElementById('heroEndBtn').addEventListener('click', () => { if(planRec(S.who,30)) openEnding(); else openLockedSheet(); });
+    document.getElementById('heroStage2Btn').addEventListener('click', () => { showTab('word'); startWordTrain(); });
     return;
   }
   const s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
@@ -1909,8 +1963,9 @@ function openPreview(g, prog){
   showFlow(true);
   renderPreview(g, prog);
 }
-function flowSteps(cur){
-  document.getElementById('flowSteps').innerHTML = ['미리보기','따라쓰기','퀴즈','이야기'].map((t,i) =>
+function flowSteps(cur, labels){
+  labels = labels || ['미리보기','따라쓰기','퀴즈','이야기'];
+  document.getElementById('flowSteps').innerHTML = labels.map((t,i) =>
     `<div class="sp ${i<cur?'done':''} ${i===cur?'on':''}"><b>${NUMC[i]}</b>${t}</div>`).join('');
 }
 function renderPreview(g, prog){
@@ -2250,18 +2305,24 @@ function startReview(){
 function quizView(){
   const ex = S.exam;
   if(!ex) return [];
-  if(ex.mode === 'review') return ex.pool;
+  if(ex.mode === 'review' || ex.mode === 'word' || ex.mode === 'exam') return ex.pool;
   return ex.pool.filter(q => (ex.res||{})[q.key] !== 'o');
 }
+function trainMode(ex){ return !!ex && (ex.mode === 'word' || ex.mode === 'exam'); }
 function renderQuiz(){
   const ex = S.exam; if(!ex) return;
   const view = quizView();
   if(!view.length){ submitExam(); return; }
   if(ex.idx >= view.length) ex.idx = view.length-1;
   const q = view[ex.idx];
+  const tm = trainMode(ex);
   S.step = 2;
-  flowSteps(2);
-  document.getElementById('flowTitle').textContent = ex.mode==='review' ? '오답 복습' : (ex.retry ? '틀린 문제 다시 풀기' : ex.g+'일차 퀴즈');
+  flowSteps(tm ? 1 : 2, tm ? TRAIN_STEPS : null);
+  const title = ex.mode === 'review' ? '오답 복습'
+    : ex.mode === 'word' ? (ex.retry ? '틀린 조합 다시 풀기' : '단어 조합 훈련')
+    : ex.mode === 'exam' ? '실전 기출 · ' + view.length + '문항'
+    : (ex.retry ? '틀린 문제 다시 풀기' : ex.g+'일차 퀴즈');
+  document.getElementById('flowTitle').textContent = title;
   document.getElementById('flowNum').textContent = (ex.idx+1)+' / '+view.length;
   const pct = Math.round(ex.idx / Math.max(1,view.length) * 100);
   document.getElementById('flowBody').innerHTML = `
@@ -2270,13 +2331,15 @@ function renderQuiz(){
       <div class="pbar"><i style="width:${pct}%"></i></div>
       ${q.review?'<span class="qrev">오답 복습</span>':''}
       ${ex.mode==='review'?'<span class="qrev">틀린 문제</span>':''}
+      ${tm?'<span class="qrev">'+(ex.mode==='word'?'단어 조합':'기출')+'</span>':''}
     </div>
     <div class="card qcard" id="qcard"></div>
     <div class="qfoot">
       <button class="btn ghost" id="qPrev" ${ex.idx===0?'disabled':''}>← 이전</button>
-      <button class="btn ${ex.idx===view.length-1?'primary':'gold'}" id="qNext">${ex.idx===view.length-1?'채점하고 이야기 카드':'다음 →'}</button>
+      <button class="btn ${ex.idx===view.length-1?'primary':'gold'}" id="qNext">${ex.idx===view.length-1?'채점하기':'다음 →'}</button>
     </div>
-    <p class="note" style="text-align:center">${ex.mode==='review'?'맞히면 오답 목록에서 지워져요.':'답을 고르면 바로 저장돼요. 앱을 닫아도 이어서 풀 수 있어요.'}</p>`;
+    <p class="note" style="text-align:center">${tm ? '답을 고르면 기록되고, 채점 뒤에 틀린 문제만 바로 다시 풀 수 있어요.' : (ex.mode==='review'?'맞히면 오답 목록에서 지워져요.':'답을 고르면 바로 저장돼요. 앱을 닫아도 이어서 풀 수 있어요.')}</p>`;
+  document.getElementById('flowBack').innerHTML = tm ? '‹ 2단계' : '‹ 오늘 미션';
   renderQuestionInto(q);
   document.getElementById('qPrev').addEventListener('click', () => { if(ex.idx>0){ ex.idx--; saveProg(); renderQuiz(); } });
   document.getElementById('qNext').addEventListener('click', () => {
@@ -2340,8 +2403,9 @@ function renderQuestionInto(q){
     } else if(q.type==='뜻풀이'){
       head = `<p class="prompt">${esc(q.head)}</p>`;
     } else {
-      head = `<p class="prompt" style="text-align:center"><span class="hj" style="font-size:2.1em">${esc(q.head)}</span></p>`;
+      head = `<p class="prompt" style="text-align:center"><span class="hj" style="font-size:2.1em">${esc(q.head)}</span>${q.sub?`<span class="qsub">${esc(q.sub)}</span>`:''}</p>`;
     }
+    if(q.ask) head += `<p class="qask">${esc(q.ask)}</p>`;
     inner += head + `<div class="opts">` + q.options.map(o => {
       const sel = a === o.mark;
       const txt = isHan((o.text||'').charAt(0)) ? `<span class="hj">${esc(o.text)}</span>` : `<span>${esc(o.text)}</span>`;
@@ -2527,6 +2591,7 @@ function computeDay(ex){
 function submitExam(){
   const ex = S.exam; if(!ex){ closeFlow(); return; }
   if(ex.mode === 'review') return submitReview();
+  if(trainMode(ex)) return submitTrain();
   const who = ex.who, g = ex.g;
   const sc = computeDay(ex);
   const prev = planRec(who, g);
@@ -2673,7 +2738,13 @@ function openEnding(auto){
       <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px">삼국통일 완성!</h2>
       <p class="note" style="text-align:center">한 달 내내, 30일차를 모두 지났다.<br>기출 270문항과 한자 150자가 하나의 이름 아래 모였다.<br><b>海 바다 해 · 韓 한국 한</b> — 이제 진짜 시험지 위에서.</p>
       <p class="note" style="text-align:center">${who==='yeha'?'예하':'유하'} · ${total}/30일차 완주</p>
-      <button class="btn primary" data-close="1" style="width:100%;margin-top:12px">대장정을 마치다</button>
+      <div class="s2promo">
+        <span class="k">2단계 개막 · 단어 조합 &amp; 실전 기출</span>
+        <b>이제 단어로 싸운다</b>
+        <p>낱글자 150자가 단어가 되었습니다. 반의어·동의어·완성형 12문항으로 시작해, 기출 실전과 6급 쓰기까지 이어집니다.</p>
+        <button class="btn gold" id="endStage2" style="width:100%">⚔️ 바로 출정 · 단어 조합 훈련</button>
+      </div>
+      <button class="btn" data-close="1" style="width:100%;margin-top:8px">대장정을 마치다</button>
     </div>`);
   try{ const pre = new Image(); pre.src = 'assets/ending-anim.webp'; }catch(e){}
   const start = () => {
@@ -2699,6 +2770,8 @@ function openEnding(auto){
   };
   const btn = document.getElementById('endPlay');
   if(btn) btn.addEventListener('click', start);
+  const s2 = document.getElementById('endStage2');
+  if(s2) s2.addEventListener('click', () => { closeModal(); showTab('word'); startWordTrain(); });
 }
 
 /* =========================================================================
@@ -3080,6 +3153,300 @@ function openCodexSheet(id){
 }
 
 /* =========================================================================
+   2단계 · 단어 조합 훈련 & 실전 기출
+   ========================================================================= */
+/* 6급 300자 안에서만 고른 조합 — 반의어 26 · 동의어 22 · 완성형 23 (창작) */
+const WORD_BANK = [
+  {type:'반의어', head:'長', sub:'길 장', ans:'短', opts:['短','高','大','多'], tip:'長(길 장) ↔ 短(짧을 단)'},
+  {type:'반의어', head:'死', sub:'죽을 사', ans:'生', opts:['生','老','病','苦'], tip:'死(죽을 사) ↔ 生(날 생)'},
+  {type:'반의어', head:'晝', sub:'낮 주', ans:'夜', opts:['夜','朝','夕','月'], tip:'晝(낮 주) ↔ 夜(밤 야)'},
+  {type:'반의어', head:'苦', sub:'쓸 고', ans:'樂', opts:['樂','病','死','老'], tip:'苦(쓸 고) ↔ 樂(즐길 락)'},
+  {type:'반의어', head:'老', sub:'늙을 로', ans:'少', opts:['少','童','小','弱'], tip:'老(늙을 로) ↔ 少(적을 소)'},
+  {type:'반의어', head:'天', sub:'하늘 천', ans:'地', opts:['地','山','海','川'], tip:'天(하늘 천) ↔ 地(따 지)'},
+  {type:'반의어', head:'遠', sub:'멀 원', ans:'近', opts:['近','高','長','永'], tip:'遠(멀 원) ↔ 近(가까울 근)'},
+  {type:'반의어', head:'強', sub:'강할 강', ans:'弱', opts:['弱','少','小','病'], tip:'強(강할 강) ↔ 弱(약할 약)'},
+  {type:'반의어', head:'大', sub:'큰 대', ans:'小', opts:['小','少','短','半'], tip:'大(큰 대) ↔ 小(작을 소)'},
+  {type:'반의어', head:'多', sub:'많을 다', ans:'少', opts:['少','小','短','半'], tip:'多(많을 다) ↔ 少(적을 소)'},
+  {type:'반의어', head:'上', sub:'윗 상', ans:'下', opts:['下','前','後','中'], tip:'上(윗 상) ↔ 下(아래 하)'},
+  {type:'반의어', head:'前', sub:'앞 전', ans:'後', opts:['後','上','下','內'], tip:'前(앞 전) ↔ 後(뒤 후)'},
+  {type:'반의어', head:'內', sub:'안 내', ans:'外', opts:['外','上','下','間'], tip:'內(안 내) ↔ 外(바깥 외)'},
+  {type:'반의어', head:'男', sub:'사내 남', ans:'女', opts:['女','兄','子','父'], tip:'男(사내 남) ↔ 女(계집 녀)'},
+  {type:'반의어', head:'冬', sub:'겨울 동', ans:'夏', opts:['夏','春','秋','夕'], tip:'冬(겨울 동) ↔ 夏(여름 하)'},
+  {type:'반의어', head:'出', sub:'날 출', ans:'入', opts:['入','來','上','開'], tip:'出(날 출) ↔ 入(들 입)'},
+  {type:'반의어', head:'左', sub:'왼 좌', ans:'右', opts:['右','上','前','東'], tip:'左(왼 좌) ↔ 右(오를 우)'},
+  {type:'반의어', head:'東', sub:'동녘 동', ans:'西', opts:['西','南','北','中'], tip:'東(동녘 동) ↔ 西(서녘 서)'},
+  {type:'반의어', head:'南', sub:'남녘 남', ans:'北', opts:['北','東','西','中'], tip:'南(남녘 남) ↔ 北(북녘 북)'},
+  {type:'반의어', head:'朝', sub:'아침 조', ans:'夕', opts:['夕','午','月','年'], tip:'朝(아침 조) ↔ 夕(저녁 석)'},
+  {type:'반의어', head:'合', sub:'합할 합', ans:'分', opts:['分','半','全','界'], tip:'合(합할 합) ↔ 分(나눌 분)'},
+  {type:'반의어', head:'新', sub:'새 신', ans:'古', opts:['古','昨','老','前'], tip:'新(새 신) ↔ 古(예 고)'},
+  {type:'반의어', head:'春', sub:'봄 춘', ans:'秋', opts:['秋','夏','冬','夕'], tip:'春(봄 춘) ↔ 秋(가을 추)'},
+  {type:'반의어', head:'先', sub:'먼저 선', ans:'後', opts:['後','前','上','中'], tip:'先(먼저 선) ↔ 後(뒤 후)'},
+  {type:'반의어', head:'正', sub:'바를 정', ans:'反', opts:['反','直','平','全'], tip:'正(바를 정) ↔ 反(돌이킬 반)'},
+  {type:'반의어', head:'生', sub:'날 생', ans:'死', opts:['死','老','病','弱'], tip:'生(날 생) ↔ 死(죽을 사)'},
+
+  {type:'동의어', head:'道', sub:'길 도', ans:'路', opts:['路','門','村','場'], tip:'道(길 도) = 路(길 로)'},
+  {type:'동의어', head:'海', sub:'바다 해', ans:'洋', opts:['洋','江','川','水'], tip:'海(바다 해) = 洋(큰바다 양)'},
+  {type:'동의어', head:'江', sub:'강 강', ans:'川', opts:['川','海','水','土'], tip:'江(강 강) = 川(내 천)'},
+  {type:'동의어', head:'木', sub:'나무 목', ans:'樹', opts:['樹','草','花','根'], tip:'木(나무 목) = 樹(나무 수)'},
+  {type:'동의어', head:'家', sub:'집 가', ans:'室', opts:['室','門','村','場'], tip:'家(집 가) = 室(집 실)'},
+  {type:'동의어', head:'堂', sub:'집 당', ans:'家', opts:['家','門','校','場'], tip:'堂(집 당) = 家(집 가)'},
+  {type:'동의어', head:'言', sub:'말씀 언', ans:'話', opts:['話','問','答','聞'], tip:'言(말씀 언) = 話(말씀 화)'},
+  {type:'동의어', head:'語', sub:'말씀 어', ans:'言', opts:['言','問','答','聞'], tip:'語(말씀 어) = 言(말씀 언)'},
+  {type:'동의어', head:'永', sub:'길 영', ans:'長', opts:['長','遠','高','大'], tip:'永(길 영) = 長(긴 장)'},
+  {type:'동의어', head:'速', sub:'빠를 속', ans:'急', opts:['急','近','先','動'], tip:'速(빠를 속) = 急(급할 급)'},
+  {type:'동의어', head:'根', sub:'뿌리 근', ans:'本', opts:['本','木','草','土'], tip:'根(뿌리 근) = 本(근본 본)'},
+  {type:'동의어', head:'里', sub:'마을 리', ans:'村', opts:['村','市','場','郡'], tip:'里(마을 리) = 村(마을 촌)'},
+  {type:'동의어', head:'衣', sub:'옷 의', ans:'服', opts:['服','食','家','手'], tip:'衣(옷 의) = 服(옷 복)'},
+  {type:'동의어', head:'圖', sub:'그림 도', ans:'畫', opts:['畫','文','字','書'], tip:'圖(그림 도) = 畫(그림 화)'},
+  {type:'동의어', head:'名', sub:'이름 명', ans:'號', opts:['號','姓','字','文'], tip:'名(이름 명) = 號(이름 호)'},
+  {type:'동의어', head:'身', sub:'몸 신', ans:'體', opts:['體','心','手','目'], tip:'身(몸 신) = 體(몸 체)'},
+  {type:'동의어', head:'敎', sub:'가르칠 교', ans:'訓', opts:['訓','學','習','問'], tip:'敎(가르칠 교) = 訓(가르칠 훈)'},
+  {type:'동의어', head:'計', sub:'셀 계', ans:'算', opts:['算','記','讀','書'], tip:'計(셀 계) = 算(셈 산)'},
+  {type:'동의어', head:'直', sub:'곧을 직', ans:'正', opts:['正','平','全','高'], tip:'直(곧을 직) = 正(바를 정)'},
+  {type:'동의어', head:'土', sub:'흙 토', ans:'地', opts:['地','山','石','水'], tip:'土(흙 토) = 地(따 지)'},
+  {type:'동의어', head:'心', sub:'마음 심', ans:'意', opts:['意','身','手','目'], tip:'心(마음 심) = 意(뜻 의)'},
+  {type:'동의어', head:'文', sub:'글월 문', ans:'書', opts:['書','語','話','字'], tip:'文(글월 문) = 書(글 서)'},
+
+  {type:'완성형', head:'公明( )大', ans:'正', opts:['正','生','家','月','心','多'], tip:'공명정대', def:'하는 일이나 태도가 사사로움이나 그릇됨이 없이 정당하고 떳떳함.'},
+  {type:'완성형', head:'白面書( )', ans:'生', opts:['生','正','家','月','心','多'], tip:'백면서생', def:'글만 읽고 세상일에는 경험이 없는 사람.'},
+  {type:'완성형', head:'自手成( )', ans:'家', opts:['家','正','生','月','心','多'], tip:'자수성가', def:'물려받은 재산 없이 제 힘으로 집안을 일으킴.'},
+  {type:'완성형', head:'野( )動物', ans:'生', opts:['生','家','正','月','心','多'], tip:'야생동물', def:'산과 들에서 스스로 살아가는 동물.'},
+  {type:'완성형', head:'同時( )發', ans:'多', opts:['多','少','半','全','大','小'], tip:'동시다발', def:'같은 시기에 여러 가지 일이 잇달아 일어남.'},
+  {type:'완성형', head:'百萬長( )', ans:'者', opts:['者','生','人','家','民','子'], tip:'백만장자', def:'재산이 아주 많은 사람.'},
+  {type:'완성형', head:'各( )圖生', ans:'自', opts:['自','同','共','全','一','半'], tip:'각자도생', def:'저마다 제 살길을 스스로 찾음.'},
+  {type:'완성형', head:'作( )三日', ans:'心', opts:['心','身','意','力','氣','定'], tip:'작심삼일', def:'굳게 먹은 마음이 사흘을 가지 못함.'},
+  {type:'완성형', head:'淸風明( )', ans:'月', opts:['月','日','光','雪','花','山'], tip:'청풍명월', def:'맑은 바람과 밝은 달.'},
+  {type:'완성형', head:'山高水( )', ans:'長', opts:['長','短','遠','近','高','大'], tip:'산고수장', def:'산은 높고 물은 길게 흐름. 인품이 넓고 고결함을 이름.'},
+  {type:'완성형', head:'東問西( )', ans:'答', opts:['答','問','話','言','語','聞'], tip:'동문서답', def:'묻는 말에 엉뚱하게 대답함.'},
+  {type:'완성형', head:'一心同( )', ans:'體', opts:['體','身','心','力','手','目'], tip:'일심동체', def:'마음과 몸을 한데 모아 하나가 됨.'},
+  {type:'완성형', head:'電光石( )', ans:'火', opts:['火','水','山','石','光','電'], tip:'전광석화', def:'번개와 돌이 부딪칠 때의 불꽃처럼 매우 빠름.'},
+  {type:'완성형', head:'自由自( )', ans:'在', opts:['在','有','用','由','自','全'], tip:'자유자재', def:'거침없이 마음대로 함.'},
+  {type:'완성형', head:'一日三( )', ans:'秋', opts:['秋','春','夏','冬','年','日'], tip:'일일삼추', def:'하루가 삼 년처럼 길게 느껴짐. 몹시 기다려짐.'},
+  {type:'완성형', head:'春風得( )', ans:'意', opts:['意','心','力','氣','定','安'], tip:'춘풍득의', def:'뜻한 일을 이루어 마음이 흐뭇함.'},
+  {type:'완성형', head:'安( )立命', ans:'心', opts:['心','身','安','定','命','立'], tip:'안심입명', def:'마음을 편안히 먹고 하늘의 뜻에 삶을 맡김.'},
+  {type:'완성형', head:'男女老( )', ans:'少', opts:['少','小','老','童','大','半'], tip:'남녀노소', def:'남자와 여자, 늙은이와 젊은이를 아울러 이름.'},
+  {type:'완성형', head:'春夏( )冬', ans:'秋', opts:['秋','冬','春','夏','年','月'], tip:'사계절', def:'봄·여름·가을·겨울, 네 계절.'},
+  {type:'완성형', head:'家( )敎育', ans:'庭', opts:['庭','室','堂','場','校','園'], tip:'가정교육', def:'집안에서 부모가 자녀에게 하는 교육.'},
+  {type:'완성형', head:'面( )一新', ans:'目', opts:['目','身','心','手','口','力'], tip:'면목일신', def:'낡은 것이 없어지고 새로워짐.'},
+  {type:'완성형', head:'四( )八方', ans:'面', opts:['面','東','西','山','水','中'], tip:'사면팔방', def:'여러 방향. 사방팔방.'},
+  {type:'완성형', head:'十人十( )', ans:'色', opts:['色','心','手','目','力','氣'], tip:'십인십색', def:'사람마다 생각과 성격이 다름.'}
+];
+
+const WORDQ = (function(){
+  const groups = ['반의어','동의어','완성형'].map(t => WORD_BANK.filter(x => x.type === t));
+  const order = [];
+  for(let i=0; ; i++){
+    let any = false;
+    groups.forEach(g => { if(g[i]){ order.push(g[i]); any = true; } });
+    if(!any) break;
+  }
+  return order.map((x, idx) => {
+    const rot = idx % x.opts.length;
+    const seq = x.opts.slice(rot).concat(x.opts.slice(0, rot));
+    const options = seq.map((text, j) => ({mark: NUMC[j], text}));
+    const hit = options.find(o => o.text === x.ans);
+    return {
+      key: 'W' + (idx+1), no: idx+1, type: x.type, train: true,
+      head: x.head, sub: x.sub || '', def: x.def || '', tip: x.tip || '',
+      ask: x.type === '반의어' ? '반대되는 뜻의 글자를 고르세요'
+         : x.type === '동의어' ? '같은 뜻의 글자를 고르세요' : '빈 곳에 들어갈 글자를 고르세요',
+      options, answer: hit ? hit.mark : NUMC[0], answer_text: x.ans
+    };
+  });
+})();
+const WORD_SET_N = 12;
+const TRAIN_STEPS = ['출정','문제 풀기','결과'];
+
+function stage2Open(who){
+  who = who || S.who;
+  return !!planRec(who, 30);
+}
+function wordServed(who){
+  const v = parseInt(LS.get('hj6:word:n:' + (who || S.who)) || '0', 10);
+  return (isNaN(v) || v < 0) ? 0 : v;
+}
+function wordLast(who){
+  try{ const o = JSON.parse(LS.get('hj6:word:last:' + (who || S.who)) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+}
+function nextWordSet(n){
+  n = n || WORD_SET_N;
+  const w = S.who, start = wordServed(w) % WORDQ.length, out = [];
+  for(let i=0;i<n;i++) out.push(Object.assign({}, WORDQ[(start + i) % WORDQ.length]));
+  LS.set('hj6:word:n:' + w, String(wordServed(w) + n));
+  return out;
+}
+function startWordTrain(opts){
+  opts = opts || {};
+  const pool = opts.pool ? opts.pool.map(q => Object.assign({}, q)) : nextWordSet(WORD_SET_N);
+  pool.forEach((q,i) => { q.no = i+1; });
+  S.exam = {mode:'word', who:S.who, pool, res:{}, ans:{}, idx:0, retry:!!opts.pool};
+  S.step = 2;
+  showFlow(true);
+  renderQuiz();
+}
+function startExamTrain(n){
+  n = n || WORD_SET_N;
+  const src = ALLQ.filter(q => q.type !== '필순').map(q => Object.assign({}, q));
+  for(let i=src.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t = src[i]; src[i] = src[j]; src[j] = t; }
+  const pool = src.slice(0, n);
+  pool.forEach((q,i) => { q.no = i+1; });
+  S.exam = {mode:'exam', who:S.who, pool, res:{}, ans:{}, idx:0};
+  S.step = 2;
+  showFlow(true);
+  renderQuiz();
+}
+function submitTrain(){
+  const ex = S.exam; if(!ex){ closeFlow(); return; }
+  const byType = {}, wrong = [];
+  let right = 0;
+  ex.pool.forEach(q => {
+    const ok = isCorrect(q);
+    byType[q.type] = byType[q.type] || {n:0, c:0}; byType[q.type].n++;
+    if(ok){ right++; byType[q.type].c++; }
+    else wrong.push(q);
+  });
+  if(ex.mode === 'word' && !ex.retry) LS.set('hj6:word:last:' + ex.who, JSON.stringify({right, total: ex.pool.length, at: Date.now()}));
+  S.result = {mode: ex.mode, right, total: ex.pool.length, byType, wrongQs: wrong, retry: !!ex.retry};
+  S.exam = null;
+  renderTrainResult();
+  refreshHeader();
+}
+function trainWrongLabel(q){
+  if(q.train){
+    if(q.type === '완성형') return esc(q.tip || q.head) + ' · ' + esc(q.head.replace('( )','○'));
+    const t = ((q.options || []).find(o => o.mark === q.answer) || {}).text || '';
+    return '<span class="hj">' + esc(q.head) + '</span> → <span class="hj">' + esc(t) + '</span>';
+  }
+  if(q.type === '훈음') return '<span class="hj">' + esc(q.hanja || '') + '</span> ' + esc(q.answer || '');
+  if(q.type === '한자쓰기') return '<span class="hj">' + esc(q.answer || '') + '</span> <span style="font-size:11px">' + esc(q.target || '') + '</span>';
+  if(q.type === '독음') return '<span class="hj">' + esc(q.target || '') + '</span> ' + esc(q.answer || '');
+  if(q.options && q.options.length){
+    const t = ((q.options.find(o => o.mark === q.answer) || {}).text || '');
+    return esc(q.head || '') + ' → ' + (isHan(t.charAt(0)) ? '<span class="hj">' + esc(t) + '</span>' : esc(t));
+  }
+  return esc(q.answer || '');
+}
+function renderTrainResult(){
+  const r = S.result; if(!r) return;
+  const isWord = r.mode === 'word';
+  const pct = r.total ? Math.round(r.right / r.total * 100) : 0;
+  const c = codex(pct >= 80 ? 'yushin' : 'yeon');
+  const line = pct >= 90 ? '완벽하다! 단어가 칼처럼 붙었구나.'
+    : pct >= 70 ? '좋다. 헷갈린 조합만 다시 보면 된다.'
+    : pct >= 40 ? '절반을 넘었소. 한 고개만 더 넘으면 되오.'
+    : '아직 조합이 낯설다. 사전부터 다시 보거라.';
+  const types = Object.keys(r.byType).sort((a,b) => (QTYPE_ORDER.indexOf(a)+1) - (QTYPE_ORDER.indexOf(b)+1));
+  S.step = 3;
+  flowSteps(2, TRAIN_STEPS);
+  document.getElementById('flowTitle').textContent = isWord ? '단어 조합 결과' : '실전 기출 결과';
+  document.getElementById('flowNum').textContent = pct + '%';
+  document.getElementById('flowBody').innerHTML = `
+    <div class="card planres">
+      <p class="rl">${isWord ? '반의어 · 동의어 · 완성형 ' + r.total + '문항' : '기출 3회분에서 뽑은 ' + r.total + '문항'}${r.retry ? ' · 틀린 것 다시' : ''}</p>
+      <div class="score">
+        <div class="n">${r.right}<small> / ${r.total}</small></div>
+        ${pct >= 80 ? `<div class="passbadge">통과 ${pct}%</div>` : `<div class="failbadge">${pct}% · ${Math.max(0, Math.ceil(r.total*0.8) - r.right)}문제 더</div>`}
+      </div>
+      <div class="wsum">
+        <div><b>${r.total}</b><span>문항</span></div>
+        <div><b>${isWord ? wordServed(S.who) : r.right}</b><span>${isWord ? '/ ' + WORDQ.length + ' 조합' : '맞힌 문제'}</span></div>
+        <div><b>${r.wrongQs.length}</b><span>남은 오답</span></div>
+      </div>
+      <div class="leadbar">
+        <div class="av"><img src="assets/${c.sd}" alt=""></div>
+        <div class="bb"><span class="nm">${esc(c.name)} · ${esc(c.shortT)}</span><p>${esc(line)}</p></div>
+      </div>
+      <div class="hr"></div>
+      <table class="tbl">
+        ${types.map(t => { const b = r.byType[t]; return `<tr><td>${esc(t)} <span class="muted">${b.n}문항</span></td><td>${b.c} / ${b.n}</td></tr>`; }).join('')}
+        <tr class="tot"><td>합계</td><td>${r.right} / ${r.total}</td></tr>
+      </table>
+      ${r.wrongQs.length ? `<details class="wrongbox" open><summary>틀린 문제와 정답 (${r.wrongQs.length}문항)</summary>
+        <div class="wronglist">${r.wrongQs.map(q => `<div class="wr"><b>${q.no}</b><span class="t">${esc(q.type)}</span><span>${trainWrongLabel(q)}</span></div>`).join('')}</div></details>` : ''}
+    </div>
+    <div class="btnrow">
+      ${r.wrongQs.length ? `<button class="btn gold" id="trRetry" style="flex:1.3">틀린 ${r.wrongQs.length}문제만</button>` : ''}
+      <button class="btn primary" id="trNext" style="flex:1">${isWord ? '다음 12조합' : '기출 다시 뽑기'}</button>
+    </div>
+    ${isWord ? `<button class="btn" id="trExam" style="width:100%;margin-top:8px">📜 실전 기출 12문항으로</button>` : `<button class="btn" id="trWord" style="width:100%;margin-top:8px">⚔️ 단어 조합 훈련으로</button>`}
+    <button class="btn ghost" id="trWrite" style="width:100%;margin-top:8px">✍️ 6급 쓰기 60문항</button>
+    <button class="btn ghost" id="trHome" style="width:100%;margin-top:8px">⚔️ 2단계 처음으로</button>
+    <p class="note" style="text-align:center">틀린 조합은 <b>틀린 문제만</b>에서 바로 되풀이할 수 있어요.</p>`;
+  const rt = document.getElementById('trRetry');
+  if(rt) rt.addEventListener('click', () => { const pool = r.wrongQs.map(q => Object.assign({}, q)); closeFlow(); if(isWord) startWordTrain({pool}); else { S.exam = {mode:'exam', who:S.who, pool, res:{}, ans:{}, idx:0, retry:true}; S.step=2; showFlow(true); renderQuiz(); } });
+  document.getElementById('trNext').addEventListener('click', () => { closeFlow(); if(isWord) startWordTrain(); else startExamTrain(); });
+  const te = document.getElementById('trExam');
+  if(te) te.addEventListener('click', () => { closeFlow(); startExamTrain(); });
+  const tw = document.getElementById('trWord');
+  if(tw) tw.addEventListener('click', () => { closeFlow(); startWordTrain(); });
+  document.getElementById('trWrite').addEventListener('click', () => { closeFlow(); showTab('write'); });
+  document.getElementById('trHome').addEventListener('click', () => { closeFlow(); showTab('word'); });
+  window.scrollTo({top:0});
+}
+function syncStage2Nav(){
+  const b = document.getElementById('navWord');
+  if(b) b.hidden = !stage2Open();
+}
+function renderWordTab(){
+  const body = document.getElementById('wordBody'); if(!body) return;
+  syncStage2Nav();
+  const open = stage2Open();
+  const done = planDoneN(S.who);
+  if(!open){
+    const nx = planNext(S.who);
+    body.innerHTML = `
+      <div class="sechead"><b>2단계<em>단어 조합</em></b><span>${done} / 30일차</span></div>
+      <div class="card">
+        <div class="leadbar" style="margin:0">
+          <div class="av"><img src="assets/story-daewangam.jpg" alt=""></div>
+          <div class="bb"><span class="nm">아직 잠겨 있어요</span><p><b>30일차</b>를 마치면 단어 조합과 실전 기출이 열립니다.</p></div>
+        </div>
+        <div class="pbar" style="margin-top:12px"><i style="width:${Math.round(done/30*100)}%"></i></div>
+        <p class="note" style="margin:8px 0 0 2px">낱글자 150자가 단어로 붙으면 시험지가 훨씬 쉬워져요. 지금은 ${nx ? nx + '일차' : '마지막 일차'}부터 이어 가요.</p>
+      </div>
+      <button class="s2card" data-s2="today"><span class="ic">🏯</span><span class="tx"><b>오늘 미션으로</b><span>${nx ? nx + '일차가 기다려요' : '30일 대장정 마무리'}</span></span><i>›</i></button>`;
+    body.querySelectorAll('[data-s2]').forEach(b => b.addEventListener('click', () => showTab('today')));
+    return;
+  }
+  const served = wordServed(S.who);
+  const session = Math.floor(served / WORD_SET_N) + 1;
+  const last = wordLast(S.who);
+  const pct = last && last.total ? Math.round(last.right / last.total * 100) : null;
+  const dict = ['반의어','동의어','완성형'].map(t => {
+    const list = WORDQ.filter(q => q.type === t);
+    return `<div class="dgroup"><b>${t} ${list.length}</b><ul>${list.map(q => q.type === '완성형'
+      ? `<li><b>${esc(q.tip)}</b><span>${esc(q.head.replace('( )','○'))} · ${esc(q.def)}</span></li>`
+      : `<li><b>${esc(q.tip)}</b></li>`).join('')}</ul></div>`;
+  }).join('');
+  body.innerHTML = `
+    <div class="sechead"><b>2단계<em>단어 조합 · 실전</em></b><span>${served} / ${WORDQ.length}조합</span></div>
+    <div class="s2hero">
+      <span class="k">30일 완주 · 다음 전장</span>
+      <b>낱글자에서 단어로</b>
+      <p>30일 동안 익힌 150자가 이제 단어로 붙습니다. 반의어·동의어·완성형 12문항씩, 그다음은 기출 실전과 6급 쓰기.</p>
+      <div class="s2stats">
+        <div><b>${served}</b><span>푼 조합</span></div>
+        <div><b>${pct === null ? '—' : pct + '%'}</b><span>지난 정답률</span></div>
+        <div><b>${session}</b><span>세션</span></div>
+      </div>
+    </div>
+    <button class="s2card" data-s2="word"><span class="ic">⚔️</span><span class="tx"><b>단어 조합 훈련</b><span>반의어·동의어·완성형 12문항 · 세션 ${session}</span></span><i>›</i></button>
+    <button class="s2card" data-s2="exam"><span class="ic">📜</span><span class="tx"><b>실전 기출 12문항</b><span>제112·113·114회에서 무작위로</span></span><i>›</i></button>
+    <button class="s2card" data-s2="write"><span class="ic">✍️</span><span class="tx"><b>6급 쓰기 60문항</b><span>손으로 쓰는 실전 감각</span></span><i>›</i></button>
+    <details class="s2dict">
+      <summary>조합 사전 · ${WORDQ.length}조합 펼쳐 보기</summary>
+      ${dict}
+    </details>
+    <p class="note">틀린 조합은 결과 화면에서 <b>틀린 문제만</b>으로 바로 다시 풀 수 있어요. 기출은 저작권 걱정 없이 쓰도록 조합 문제는 6급 300자 안에서 새로 만들었어요.</p>`;
+  body.querySelectorAll('[data-s2]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.s2;
+    if(k === 'word') startWordTrain();
+    else if(k === 'exam') startExamTrain();
+    else if(k === 'write') showTab('write');
+  }));
+}
+
+/* =========================================================================
    6급 쓰기 (실전 60문항)
    ========================================================================= */
 function saveW60Wrong(){
@@ -3115,6 +3482,7 @@ function renderWriteTab(){
         ${S.w60.mode==='wrong'?'전체 60문항으로':'틀린 '+wrongN+'문제 다시 쓰기'}
       </button>
     </div>
+    ${stage2Open()?`<button class="s2card" id="wToStage2"><span class="ic">⚔️</span><span class="tx"><b>2단계 · 단어 조합 훈련</b><span>반의어·동의어·완성형 12문항부터</span></span><i>›</i></button>`:''}
     <div class="btnrow">
       <button class="btn ghost" id="wPrev">← 이전</button>
       <button class="btn" id="wNext">건너뛰기 →</button>
@@ -3153,6 +3521,8 @@ function renderWriteTab(){
     S.w60.idx = 0;
     renderWriteTab(); window.scrollTo({top:0});
   });
+  const s2w = document.getElementById('wToStage2');
+  if(s2w) s2w.addEventListener('click', () => { showTab('word'); startWordTrain(); });
   body.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     const i = pool.findIndex(x => x.key === b.dataset.jump);
     if(i >= 0){ S.w60.idx = i; renderWriteTab(); window.scrollTo({top:0}); }
@@ -3317,7 +3687,7 @@ document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]'); if(!b) return;
   showTab(b.dataset.tab);
 });
-document.getElementById('flowBack').addEventListener('click', () => { closeFlow(); renderHome(); });
+document.getElementById('flowBack').addEventListener('click', () => { closeFlow(); if(S.tab==='word' || S.tab==='write') showTab(S.tab); else renderHome(); });
 document.getElementById('codexLink').addEventListener('click', openCodex);
 document.getElementById('codexBack').addEventListener('click', () => { closeCodex(); if(S.tab==='today') renderHome(); });
 document.addEventListener('pointerdown', () => unlockAudio(), {once:true});
