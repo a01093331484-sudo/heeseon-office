@@ -3159,9 +3159,9 @@ function openCodexSheet(id){
 const WORD_BANK = [
   {type:'반의어', head:'長', sub:'길 장', ans:'短', opts:['短','高','大','多'], tip:'長(길 장) ↔ 短(짧을 단)'},
   {type:'반의어', head:'死', sub:'죽을 사', ans:'生', opts:['生','老','病','苦'], tip:'死(죽을 사) ↔ 生(날 생)'},
-  {type:'반의어', head:'晝', sub:'낮 주', ans:'夜', opts:['夜','朝','夕','月'], tip:'晝(낮 주) ↔ 夜(밤 야)'},
+  {type:'반의어', head:'晝', sub:'낮 주', ans:'夜', opts:['夜','月','時','年'], tip:'晝(낮 주) ↔ 夜(밤 야)'},
   {type:'반의어', head:'苦', sub:'쓸 고', ans:'樂', opts:['樂','病','死','老'], tip:'苦(쓸 고) ↔ 樂(즐길 락)'},
-  {type:'반의어', head:'老', sub:'늙을 로', ans:'少', opts:['少','童','小','弱'], tip:'老(늙을 로) ↔ 少(적을 소)'},
+  {type:'반의어', head:'老', sub:'늙을 로', ans:'少', opts:['少','小','病','弱'], tip:'老(늙을 로) ↔ 少(적을 소)'},
   {type:'반의어', head:'天', sub:'하늘 천', ans:'地', opts:['地','山','海','川'], tip:'天(하늘 천) ↔ 地(따 지)'},
   {type:'반의어', head:'遠', sub:'멀 원', ans:'近', opts:['近','高','長','永'], tip:'遠(멀 원) ↔ 近(가까울 근)'},
   {type:'반의어', head:'強', sub:'강할 강', ans:'弱', opts:['弱','少','小','病'], tip:'強(강할 강) ↔ 弱(약할 약)'},
@@ -3349,7 +3349,7 @@ function renderTrainResult(){
       </div>
       <div class="wsum">
         <div><b>${r.total}</b><span>문항</span></div>
-        <div><b>${isWord ? wordServed(S.who) : r.right}</b><span>${isWord ? '/ ' + WORDQ.length + ' 조합' : '맞힌 문제'}</span></div>
+        <div><b>${isWord ? wordServed(S.who) : r.right}</b><span>${isWord ? '푼 조합' : '맞힌 문제'}</span></div>
         <div><b>${r.wrongQs.length}</b><span>남은 오답</span></div>
       </div>
       <div class="leadbar">
