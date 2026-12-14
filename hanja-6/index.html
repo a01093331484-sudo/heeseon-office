@@ -36,7 +36,7 @@ body{
 .serif{font-family:var(--serif)}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px}
-@media (min-width:820px){ .wrap{max-width:680px} }
+@media (min-width:820px){ .wrap,.fbody{max-width:680px} }
 
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:30;height:56px;
@@ -209,7 +209,7 @@ body.flowon{overflow:hidden}
 .tk{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .tk b{font-family:var(--serif);font-size:16px;letter-spacing:-.3px}
 .tk span{font-size:11px;color:var(--ink2)}
-.padwrap{max-width:380px;margin:0 auto}
+.padwrap{max-width:480px;width:100%;margin:0 auto}
 .gridpad{position:relative;width:100%;aspect-ratio:1/1;background:#fffef9;border:1.5px solid var(--line2);border-radius:8px;overflow:hidden;touch-action:none}
 .gridpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 @media (prefers-color-scheme: dark){.gridpad{background:#fdfbf3}}
@@ -286,7 +286,8 @@ body.flowon{overflow:hidden}
 .sw.on{background:var(--teal)}
 .sw.on::after{transform:translateX(18px)}
 .pads{display:flex;gap:10px;margin:0 0 2px;justify-content:center;flex-wrap:wrap}
-.padcellwrap{flex:1;max-width:200px;min-width:120px}
+.padcellwrap{flex:1;max-width:260px;min-width:130px}
+.pads.one .padcellwrap{max-width:340px}
 .padcell{position:relative;width:100%;aspect-ratio:1/1;background:#fffef9;border:1.5px solid var(--line2);border-radius:8px;overflow:hidden;touch-action:none}
 .padcell canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 @media (prefers-color-scheme: dark){.padcell{background:#fdfbf3}}
@@ -1346,7 +1347,19 @@ function synthFanfare(){
   }catch(e){}
 }
 /* ---- 정답·오답 효과음: 사용자가 고른 소리(m4a)를 <audio>로 재생 ---- */
-let sfxOkEl = null, sfxNoEl = null;
+let sfxOkEl = null, sfxNoEl = null, sfxTungEl = null;
+function sfxTung(){
+  try{
+    if(!sfxTungEl){
+      sfxTungEl = new Audio('audio/sfx/tung.m4a');
+      sfxTungEl.preload = 'auto';
+      sfxTungEl.volume = 0.85;
+    }
+    sfxTungEl.currentTime = 0;
+    const p = sfxTungEl.play();
+    if(p && p.catch) p.catch(() => {});
+  }catch(e){}
+}
 function sfxCorrect(){
   try{
     if(!sfxOkEl){
@@ -1410,6 +1423,7 @@ function showToast(c, line, ok){
   el.innerHTML = '<div class="av"><img src="assets/'+c.sd+'" alt=""></div>'
     + '<div class="bb"><span class="nm">'+esc(c.name)+' · '+esc(c.shortT)+'</span><p>'+esc(line)+'</p></div>';
   host.appendChild(el);
+  if(Date.now() > sfxJudgeUntil) sfxTung();
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.classList.add('out'); setTimeout(() => { if(el.parentNode) el.remove(); }, 280); }, 2800);
 }
@@ -2405,7 +2419,7 @@ function writeWidgetHTML(q, opts){
       <div class="lb">💡 밑글씨 보기<span>켜면 정답이 흐릿하게 비쳐요</span></div>
       <button class="sw" data-hint role="switch" aria-checked="false" aria-label="밑글씨 보기"></button>
     </div>
-    <div class="pads">
+    <div class="pads${chars.length===1?' one':''}">
       ${chars.map((c,i)=>`<div class="padcellwrap">
         <div class="padcell"><span class="num">${NUMC[i]||i+1}</span><canvas data-pad="${i}" data-ch="${esc(c)}"></canvas></div>
         <div class="padlab">${chars.length>1?(i+1)+'번째 글자':'글자'}</div>
