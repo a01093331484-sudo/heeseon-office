@@ -209,7 +209,7 @@ body.flowon{overflow:hidden}
 .tk{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .tk b{font-family:var(--serif);font-size:16px;letter-spacing:-.3px}
 .tk span{font-size:11px;color:var(--ink2)}
-.padwrap{max-width:290px;margin:0 auto}
+.padwrap{max-width:380px;margin:0 auto}
 .gridpad{position:relative;width:100%;aspect-ratio:1/1;background:#fffef9;border:1.5px solid var(--line2);border-radius:8px;overflow:hidden;touch-action:none}
 .gridpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 @media (prefers-color-scheme: dark){.gridpad{background:#fdfbf3}}
@@ -286,7 +286,7 @@ body.flowon{overflow:hidden}
 .sw.on{background:var(--teal)}
 .sw.on::after{transform:translateX(18px)}
 .pads{display:flex;gap:10px;margin:0 0 2px;justify-content:center;flex-wrap:wrap}
-.padcellwrap{flex:1;max-width:152px;min-width:96px}
+.padcellwrap{flex:1;max-width:200px;min-width:120px}
 .padcell{position:relative;width:100%;aspect-ratio:1/1;background:#fffef9;border:1.5px solid var(--line2);border-radius:8px;overflow:hidden;touch-action:none}
 .padcell canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 @media (prefers-color-scheme: dark){.padcell{background:#fdfbf3}}
@@ -591,7 +591,16 @@ body.flowon{overflow:hidden}
 .memrow .sw{margin-left:auto}
 .hallgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
 @media (min-width:560px){ .hallgrid{grid-template-columns:repeat(4,1fr)} }
-.hc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 3px 7px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.hc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 3px 7px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.03);transition:transform .2s, border-color .2s}
+.hc.flipped{background:linear-gradient(180deg,#fffdf7,#fbf4e2);border-color:#d8ab3f;box-shadow:0 2px 6px rgba(181,138,28,.15)}
+.hc .front-view{display:block}
+.hc .back-view{display:none}
+.hc.flipped .front-view{display:none}
+.hc.flipped .back-view{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:74px;padding:2px 2px 0}
+.hc .gen-avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;border:1.5px solid #d8ab3f;background:#1b1411;margin:0 auto 3px;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.hc .gen-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.hc .gen-name{font-size:11px;font-weight:800;color:#8a5e12;line-height:1.2;letter-spacing:-.2px}
+.hc .gen-sub{font-size:9.5px;color:var(--ink2);margin-top:1px;letter-spacing:-.2px}
 .hc .ch{display:block;font-family:var(--hj);font-size:41px;line-height:1.1;color:var(--ink)}
 .hc .hy{display:block;font-size:10.5px;color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px;height:15px}
 .hc .hy i{font-style:normal;color:var(--ink);font-weight:700}
@@ -1131,6 +1140,17 @@ const SS = {
   del(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
 };
 const WKEY = h => 'hj6:write:'+h;
+const MEMKEY = (who, h) => 'hj6:mem:' + who + ':' + h;
+function isMem(h){ return LS.get(MEMKEY(S.who, h)) === 'o'; }
+function toggleMem(h){
+  if(isMem(h)){ LS.del(MEMKEY(S.who, h)); return false; }
+  else { LS.set(MEMKEY(S.who, h), 'o'); return true; }
+}
+function genForChar(h){
+  let sum = 0;
+  for(let i=0; i<h.length; i++) sum = (sum * 31 + h.charCodeAt(i)) >>> 0;
+  return CODEX[sum % CODEX.length];
+}
 const HAN = /[\u4e00-\u9fff\u3400-\u4dbf]/;
 const isHan = c => HAN.test(c||'');
 const esc = s => (s==null?'':String(s)).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3138,12 +3158,21 @@ function renderAll(){
   grid.innerHTML = list.map(r => {
     const x = r.x;
     const learned = !!x.w && LS.get(WKEY(x.h)) === 'o';
-    return `<button type="button" class="hc${x.w?' write':''}${S.hallHide?' hid':''}" data-h="${esc(x.h)}">
+    const flipped = isMem(x.h);
+    const gen = genForChar(x.h);
+    return `<button type="button" class="hc${x.w?' write':''}${S.hallHide?' hid':''}${flipped?' flipped':''}" data-h="${esc(x.h)}">
       ${learned?'<span class="ok">✓</span>':''}
       ${x.w?'<span class="wb">쓰기</span>':''}
-      <span class="ch">${esc(x.h)}</span>
-      <span class="hy"><span class="hyt">${esc(hunOf(x.hun))} <i>${esc(x.eum||'')}</i></span><span class="dots">•••</span></span>
-      <span class="wd">${esc(x.word||'')}</span>
+      <div class="front-view">
+        <span class="ch">${esc(x.h)}</span>
+        <span class="hy"><span class="hyt">${esc(hunOf(x.hun))} <i>${esc(x.eum||'')}</i></span><span class="dots">•••</span></span>
+        <span class="wd">${esc(x.word||'')}</span>
+      </div>
+      <div class="back-view">
+        <div class="gen-avatar"><img src="assets/${esc(gen.sd)}" alt="${esc(gen.name)}" loading="lazy"></div>
+        <div class="gen-name">${esc(gen.name)}</div>
+        <div class="gen-sub">${esc(x.h)} (${esc(x.eum||'')})</div>
+      </div>
     </button>`;
   }).join('');
   const empty = document.getElementById('hallEmpty');
@@ -3163,6 +3192,8 @@ function openHallSheet(h){
   const x = DATA.hanja.find(v => v.h === h); if(!x) return;
   try{ speakHunEum(x); }catch(e){}
   const learned = !!x.w && LS.get(WKEY(x.h)) === 'o';
+  const flipped = isMem(x.h);
+  const gen = genForChar(x.h);
   openModal(`<div style="text-align:center">
     <div style="font-family:var(--hj);font-size:96px;line-height:1.05">${esc(x.h)}</div>
     <div style="font-family:var(--serif);font-size:24px;letter-spacing:-.3px;margin-top:2px">${esc(hunOf(x.hun))} <b style="color:var(--seal)">${esc(x.eum||'')}</b></div>
@@ -3172,13 +3203,31 @@ function openHallSheet(h){
       ${x.st?`<span class="pw">${x.st}획</span>`:''}
       ${x.w?'<span class="pw" style="color:var(--seal)">쓰기 필수</span>':'<span class="pw">읽기만</span>'}
       ${learned?'<span class="pw" style="color:var(--teal)">쓰기 통과</span>':''}
+      ${flipped?'<span class="pw" style="color:var(--gold);font-weight:800">⭐ 외움 ('+esc(gen.name)+')</span>':''}
     </div>
     ${x.word?`<div style="margin-top:12px;padding:10px;border:1px dashed rgba(181,138,28,.45);border-radius:12px;background:rgba(246,239,221,.5)">
       <div style="font-size:10px;color:var(--gold);font-weight:800;letter-spacing:.06em">대표 낱말</div>
       <div style="font-size:16px;font-weight:700;margin-top:2px">${esc(x.word)}</div></div>`:''}
     ${(x.parts&&x.parts.length)?`<div style="margin-top:10px;font-size:11.5px;color:var(--ink2)">글자 구성 <b style="color:var(--ink);font-family:var(--hj);font-size:16px">${x.parts.map(esc).join(' ')}</b></div>`:''}
   </div>
-  <button class="btn primary" data-close="1" style="width:100%;margin-top:14px">닫기</button>`);
+  <div class="btnrow" style="margin-top:14px;gap:8px">
+    <button class="btn gold" id="sheetMemBtn" style="flex:1.3">${flipped ? '↩ 한자로 되돌리기' : '⭐ 외웠어요! ('+esc(gen.name)+' 카드로 뒤집기)'}</button>
+    <button class="btn ghost" data-close="1" style="flex:1">닫기</button>
+  </div>`);
+  const memBtn = document.getElementById('sheetMemBtn');
+  if(memBtn){
+    memBtn.addEventListener('click', () => {
+      const nowFlipped = toggleMem(x.h);
+      if(nowFlipped){
+        try{ sfxCorrect(); }catch(e){}
+        showToast(gen, '장군 카드로 뒤집혔소! (' + x.h + ' 외움)', true);
+      } else {
+        showToast(gen, x.h + ' 한자 카드로 다시 돌아왔소.', false);
+      }
+      renderAll();
+      closeModal();
+    });
+  }
 }
 function initHall(){
   const box = document.getElementById('hallFilters');
