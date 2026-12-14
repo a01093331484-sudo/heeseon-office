@@ -3201,7 +3201,21 @@ function renderAll(){
       grid.querySelectorAll('.peek').forEach(x => x.classList.remove('peek'));
       if(!was) b.classList.add('peek');
     } else {
-      openHallSheet(b.dataset.h);
+      const h = b.dataset.h;
+      const x = DATA.hanja.find(v => v.h === h);
+      if(x && !x.w){
+        const nowFlipped = toggleMem(h);
+        try{ sfxTung(); }catch(e){}
+        const gen = genForChar(h);
+        if(nowFlipped){
+          showToast(gen, '⭐ ' + h + ' (' + esc(hunOf(x.hun)) + ' ' + (x.eum||'') + ') 외움!', true);
+        } else {
+          showToast(gen, h + ' 한자 카드로 되돌렸소.', false);
+        }
+        renderAll();
+      } else {
+        openHallSheet(h);
+      }
     }
   }));
 }
@@ -3224,13 +3238,17 @@ function openHallSheet(h){
     </div>
     ${x.word?`<div style="margin-top:8px;padding:7px 10px;border:1px dashed rgba(181,138,28,.45);border-radius:10px;background:rgba(246,239,221,.5);font-size:13.5px;font-weight:700"><span style="font-size:10.5px;color:var(--gold);font-weight:800;margin-right:6px">대표 낱말</span>${esc(x.word)}</div>`:''}
     ${(x.parts&&x.parts.length)?`<div style="margin-top:6px;font-size:11.5px;color:var(--ink2)">글자 구성 <b style="color:var(--ink);font-family:var(--hj);font-size:15px">${x.parts.map(esc).join(' ')}</b></div>`:''}
+    ${x.w ? `
     <div style="max-width:230px;margin:10px auto 0">
       <div class="gridpad"><canvas id="sheetPad" data-ch="${esc(x.h)}"></canvas></div>
       <div style="display:flex;gap:6px;justify-content:center;margin-top:6px">
         <button type="button" class="btn sm ghost" id="sheetGuideBtn" style="flex:1">💡 밑글씨 끄기</button>
         <button type="button" class="btn sm ghost" id="sheetClearBtn" style="flex:1">지우기</button>
       </div>
-    </div>
+    </div>` : `
+    <div style="margin:14px auto 6px;padding:10px 14px;border-radius:10px;background:rgba(181,138,28,.1);color:var(--ink2);font-size:13.5px">
+      💡 <b>읽기 한자</b>는 쓰기 시험에 안 나와요. 음과 훈만 기억하고 뒤집으세요!
+    </div>`}
   </div>
   <div class="btnrow" style="margin-top:12px;gap:8px">
     <button class="btn gold" id="sheetMemBtn" style="flex:1.4">${flipped ? '↩ 한자로 되돌리기' : '⭐ 외웠어요! ('+esc(gen.name)+' 카드로 뒤집기)'}</button>
