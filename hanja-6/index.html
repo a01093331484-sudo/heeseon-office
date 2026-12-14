@@ -680,7 +680,7 @@ body.flowon{overflow:hidden}
       <div class="hall-top">
         <div class="hall-ttl">
           <b>6급 배정한자<small>한국어문회 기준</small></b>
-          <span class="hall-cnt"><b id="hallShown">300</b>자 보임</span>
+          <span class="hall-cnt" id="hallCnt"><b id="hallShown">300</b>자 남음</span>
         </div>
         <div class="hall-filters" id="hallFilters">
           <button type="button" class="chipf on" data-af="all">전체 300자</button>
@@ -3177,7 +3177,10 @@ function renderAll(){
   }).join('');
   const empty = document.getElementById('hallEmpty');
   if(empty) empty.style.display = list.length ? 'none' : '';
-  document.getElementById('hallShown').textContent = list.length;
+  const doneN = list.filter(r => isMem(r.x.h)).length;
+  const leftN = list.length - doneN;
+  const cntEl = document.getElementById('hallCnt');
+  if(cntEl) cntEl.innerHTML = '외움 <b style="color:var(--gold)">' + doneN + '</b> · 남음 <b>' + leftN + '</b>자';
   grid.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => {
     if(S.hallHide){
       const was = b.classList.contains('peek');
