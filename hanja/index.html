@@ -1922,7 +1922,7 @@ function renderDayList(){
   if(road) road.textContent = '1일차 → ' + courseLen() + '일차';
   const dn = document.getElementById('dayNote');
   if(dn) dn.innerHTML = S.level === 8
-    ? '하루 = <b>읽기 한자 5자 + 퀴즈 10문제 (약 8분)</b>. 8급은 <b>쓰기 시험이 없어요</b>. 하루치를 마치면 그날의 삼국 이야기 카드가 열려요.'
+    ? '하루 = <b>읽기 한자 5자 + 퀴즈 8~10문제 (약 8분)</b>. 8급은 <b>쓰기 시험이 없어요</b>. 하루치를 마치면 그날의 삼국 이야기 카드가 열려요.'
     : '하루 = <b>한자 ' + LEVELS[S.level].per + '자 + 퀴즈 10~13문제 (약 10분)</b>. 쓰기는 ' + (S.level === 7 ? '<b>8급 50자</b>' : '<b>8급·7급 150자</b>') + '만 해요. 하루치를 마치면 그날의 삼국 이야기 카드가 열려요.';
   box.innerHTML = sessions().map(s => {
     const rec = planRec(who,s.g);
@@ -2446,7 +2446,7 @@ function renderQuiz(){
   });
 }
 function renderQuestionInto(q){
-  const card = document.getElementById('qcard');
+  const card = document.querySelector('#flowBody #qcard') || document.getElementById('qcard');
   const ex = S.exam;
   let inner = `<div class="qtop">
       <span class="qno">${ex.idx+1}</span><span class="qtype">${esc(q.type)}</span>
@@ -2585,7 +2585,7 @@ function writeWidgetHTML(q, opts){
 }
 function initWriteWidget(q, onMark, opts){
   opts = opts || {};
-  const host = document.getElementById('qcard');
+  const host = (opts && opts.host) ? document.querySelector(opts.host) : (document.querySelector('#flowBody #qcard') || document.getElementById('qcard'));
   const hintBtn = host.querySelector('[data-hint]');
   const pads = Array.from(host.querySelectorAll('canvas[data-pad]'));
   const chars = (q.answer||'').split('');
@@ -3167,6 +3167,8 @@ function renderCodex(){
   const who = S.who, total = planDoneN(who), N = courseLen(), lv = LEVELS[S.level];
   const allChars = course().reduce((a,d) => a + d.chars.length, 0);
   const doneChars = course().reduce((a,d) => a + d.chars.split('').filter(h => storeGet(WKEY(h)) === 'o').length, 0);
+  const memChars = course().reduce((a,d) => a + d.chars.split('').filter(h => isMem(h)).length, 0);
+  const wkStat = !!LEVELS[S.level].w;
   const wrongN = wrongKeys(who).length;
   document.getElementById('codexNum').textContent = total + ' / ' + N + '일차';
   let g = ALB.g || albDefaultDay();
@@ -3200,9 +3202,9 @@ function renderCodex(){
     <div class="cx-hero" style="margin-top:2px">
       <div class="k">삼국통일 ${N}일 대장정 · ${esc(pfName(who))} 기준</div>
       <div class="big">${total}일 <span style="font-size:13px;color:#b7a88e">/ ${N}일차 완주</span></div>
-      <div class="sub">한 일차(퀴즈 10~13 + 한자 ${LEVELS[S.level].per}자)를 끝내면 그날의 삼국 이야기가 카드로 남아요.</div>
+      <div class="sub">한 일차(${LEVELS[S.level].w ? '퀴즈 10~13 + 쓰기 ' + LEVELS[S.level].w + '자 범위' : '읽기 퀴즈 8~10 + 읽기 ' + LEVELS[S.level].per + '자'})를 끝내면 그날의 삼국 이야기가 카드로 남아요.</div>
       <div class="row2">
-        <div><b>${doneChars} / ${allChars}</b><span>쓰기 통과 한자</span></div>
+        <div><b>${wkStat ? doneChars : memChars} / ${allChars}</b><span>${wkStat ? '쓰기 통과 한자' : '외운 한자'}</span></div>
         <div><b>${total} / ${N}</b><span>모은 이야기 카드</span></div>
         <div><b>${wrongN}</b><span>틀린 문제</span></div>
       </div>
@@ -3291,7 +3293,7 @@ function renderWriteTab(){
       <div class="pbar"><i style="width:${pct}%"></i></div>
       <span>${S.w60.mode==='wrong'?'틀린 문제만':'틀린 '+wrongN+' · 전체 '+W60.length}</span>
     </div>
-    <div class="card" id="qcard">${writeWidgetHTML(q, {no:(S.w60.idx+1)+'번', label:'한자쓰기', showRound:false})}</div>
+    <div class="card" id="wcard">${writeWidgetHTML(q, {no:(S.w60.idx+1)+'번', label:'한자쓰기', showRound:false})}</div>
     <div class="wrongcard">
       <div class="top"><b>틀린 문제만 다시</b><span>${wrongN}문제</span></div>
       ${wrongN?`<div class="items">${W60.filter(x=>S.w60Wrong.includes(x.key)).slice(0,4).map(x=>
@@ -3306,7 +3308,7 @@ function renderWriteTab(){
       <button class="btn" id="wNext">건너뛰기 →</button>
     </div>
     <p class="note">써 보고 나서 <b>정답 확인</b>을 눌러요. 정답 한자와 훈·음이 크게 나오고, <b>맞았어요 / 다시 연습</b>으로 남기면 틀린 문제만 다시 모여요.</p>`;
-  const card = document.getElementById('qcard');
+  const card = document.getElementById('wcard');
   initWriteWidget(q, (mark) => {
     const key = q.key;
     S.w60Wrong = S.w60Wrong.filter(k => k !== key);
@@ -3323,7 +3325,7 @@ function renderWriteTab(){
       else showToast(codex('yeon'), '다시 연습에 담아 뒀다. 다음에 또 보자.', false);
       window.scrollTo({top:0, behavior:'smooth'});
     }, 460);
-  }, {marked:null});
+  }, {marked:null, host:'#wcard'});
   document.getElementById('wPrev').addEventListener('click', () => {
     S.w60.idx = (S.w60.idx - 1 + pool.length) % pool.length;
     storeSet('shm:w60:i', String(S.w60.idx));
