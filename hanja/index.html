@@ -902,7 +902,7 @@ const CODEX = [
   {id:'yushin', name:'김유신', title:'삼국통일의 대장군', shortT:'삼국통일의 대장군', day:30,
    img:'story-yushin.jpg', sd:'sd-yushin.jpg', hint:'13일차에 처음 만나는 인물',
    quote:'천 년이 지나도, 이 검은 신라를 지킨다.',
-   bio:'황산벌과 평양성, 마지막 전장까지 앞장선 신라의 대장군. 30일차를 모두 지나면 그와 함께 통일의 문 앞에 섭니다.',
+   bio:'황산벌과 평양성, 마지막 전장까지 앞장선 신라의 대장군. 마지막 날, 그와 함께 통일의 문 앞에 섭니다.',
    right:['과연 명장이로구나!','이 기세로 진격하자!','탁월한 지략이오!','좋다, 그 창끝처럼 곧구나!','이 기세면 평양성도 무너지겠다!'],
    wrong:['전장에서는 한 획이 생사를 가른다. 다시!','넘어졌으면 일어나면 된다. 한 번 더.','아깝구나. 부수부터 다시 조립해 보자.'],
    ask:'아직 검을 뽑지 않았구나. 답을 적어라.',
@@ -3088,7 +3088,7 @@ function renderCodex(){
       <span class="dayb">${first}일차부터</span>
       ${un?`<span class="dayb" style="left:auto;right:7px;background:rgba(168,50,42,.9);color:#fff">${top}성</span>`:''}
       ${un?'':`<div class="lk"><span class="ic">🔒</span>${first}일차를 마치면<br>해금</div>`}
-      <div class="txt"><b>${un?esc(cn.name):'???'}</b><span>${un?esc(cn.shortT)+' · '+n+'장 수집':esc(cn.hint)}</span></div>
+      <div class="txt"><b>${un?esc(cn.name):'???'}</b><span>${un?esc(cn.shortT)+' · '+n+'장 수집':first+'일차에 처음 만나는 인물'}</span></div>
     </button>`;
   }).join('');
   const sums = CODEX.map(cn => `<span><b>${esc(cn.name)}</b> ${histCount(who,cn.id)}장${histTopRank(who,cn.id)?' · 최고 '+histTopRank(who,cn.id)+'성':''}</span>`).join('');
