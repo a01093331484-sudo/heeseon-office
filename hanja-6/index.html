@@ -3212,9 +3212,9 @@ function openHallSheet(h){
   const flipped = isMem(x.h);
   const gen = genForChar(x.h);
   openModal(`<div style="text-align:center">
-    <div style="font-family:var(--hj);font-size:96px;line-height:1.05">${esc(x.h)}</div>
-    <div style="font-family:var(--serif);font-size:24px;letter-spacing:-.3px;margin-top:2px">${esc(hunOf(x.hun))} <b style="color:var(--seal)">${esc(x.eum||'')}</b></div>
-    <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+    <div style="font-family:var(--hj);font-size:64px;line-height:1.05">${esc(x.h)}</div>
+    <div style="font-family:var(--serif);font-size:21px;letter-spacing:-.3px;margin-top:2px">${esc(hunOf(x.hun))} <b style="color:var(--seal)">${esc(x.eum||'')}</b></div>
+    <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:8px">
       <span class="pw">${esc(x.lv||'6급')}</span>
       ${x.bu?`<span class="pw">부수 ${esc(x.bu)}</span>`:''}
       ${x.st?`<span class="pw">${x.st}획</span>`:''}
@@ -3222,15 +3222,33 @@ function openHallSheet(h){
       ${learned?'<span class="pw" style="color:var(--teal)">쓰기 통과</span>':''}
       ${flipped?'<span class="pw" style="color:var(--gold);font-weight:800">⭐ 외움 ('+esc(gen.name)+')</span>':''}
     </div>
-    ${x.word?`<div style="margin-top:12px;padding:10px;border:1px dashed rgba(181,138,28,.45);border-radius:12px;background:rgba(246,239,221,.5)">
-      <div style="font-size:10px;color:var(--gold);font-weight:800;letter-spacing:.06em">대표 낱말</div>
-      <div style="font-size:16px;font-weight:700;margin-top:2px">${esc(x.word)}</div></div>`:''}
-    ${(x.parts&&x.parts.length)?`<div style="margin-top:10px;font-size:11.5px;color:var(--ink2)">글자 구성 <b style="color:var(--ink);font-family:var(--hj);font-size:16px">${x.parts.map(esc).join(' ')}</b></div>`:''}
+    ${x.word?`<div style="margin-top:8px;padding:7px 10px;border:1px dashed rgba(181,138,28,.45);border-radius:10px;background:rgba(246,239,221,.5);font-size:13.5px;font-weight:700"><span style="font-size:10.5px;color:var(--gold);font-weight:800;margin-right:6px">대표 낱말</span>${esc(x.word)}</div>`:''}
+    ${(x.parts&&x.parts.length)?`<div style="margin-top:6px;font-size:11.5px;color:var(--ink2)">글자 구성 <b style="color:var(--ink);font-family:var(--hj);font-size:15px">${x.parts.map(esc).join(' ')}</b></div>`:''}
+    <div style="max-width:230px;margin:10px auto 0">
+      <div class="gridpad"><canvas id="sheetPad" data-ch="${esc(x.h)}"></canvas></div>
+      <div style="display:flex;gap:6px;justify-content:center;margin-top:6px">
+        <button type="button" class="btn sm ghost" id="sheetGuideBtn" style="flex:1">💡 밑글씨 끄기</button>
+        <button type="button" class="btn sm ghost" id="sheetClearBtn" style="flex:1">지우기</button>
+      </div>
+    </div>
   </div>
-  <div class="btnrow" style="margin-top:14px;gap:8px">
-    <button class="btn gold" id="sheetMemBtn" style="flex:1.3">${flipped ? '↩ 한자로 되돌리기' : '⭐ 외웠어요! ('+esc(gen.name)+' 카드로 뒤집기)'}</button>
-    <button class="btn ghost" data-close="1" style="flex:1">닫기</button>
+  <div class="btnrow" style="margin-top:12px;gap:8px">
+    <button class="btn gold" id="sheetMemBtn" style="flex:1.4">${flipped ? '↩ 한자로 되돌리기' : '⭐ 외웠어요! ('+esc(gen.name)+' 카드로 뒤집기)'}</button>
+    <button class="btn ghost" data-close="1" style="flex:0.8">닫기</button>
   </div>`);
+  const sc = document.getElementById('sheetPad');
+  if(sc){
+    const pad = initPad(sc, x.h, {guide: 0.22});
+    requestAnimationFrame(() => { if(pad.fit) pad.fit(); });
+    const gBtn = document.getElementById('sheetGuideBtn');
+    if(gBtn) gBtn.addEventListener('click', () => {
+      pad.guide = pad.guide ? 0 : 0.22;
+      gBtn.textContent = pad.guide ? '💡 밑글씨 끄기' : '💡 밑글씨 보기';
+      drawPad(pad);
+    });
+    const cBtn = document.getElementById('sheetClearBtn');
+    if(cBtn) cBtn.addEventListener('click', () => { pad.paths = []; drawPad(pad); });
+  }
   const memBtn = document.getElementById('sheetMemBtn');
   if(memBtn){
     memBtn.addEventListener('click', () => {
