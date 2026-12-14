@@ -3413,7 +3413,7 @@ renderHome();
 initHall();
 bgmInit();
 renderAll();
-if(!storeGet('shm:level')) setTimeout(openLevelSheet, 420);
+if(!storeGet('shm:level') && !LEVELS[lvQ]) setTimeout(openLevelSheet, 420);
 try{ hunAudio(); }catch(e){}   /* 훈·음 오디오 미리 받기 시작 */
 
 </script>
