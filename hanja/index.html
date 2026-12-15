@@ -2390,33 +2390,39 @@ function hunOne(x, done){
   const a = hunAudio();
   const my = ++HUN_A.play;
   let fin1 = false;
+  const endT = seg[0] + seg[1];
   const fin = ok => {
     if(fin1 || my !== HUN_A.play) return;
     fin1 = true;
     clearTimeout(HUN_A.stopT); clearInterval(HUN_A.tick);
-    a.onended = null;
+    a.onended = null; a.ontimeupdate = null; a.onplaying = null; a.onloadedmetadata = null;
     hunMark(false);
     if(ok){ if(done) done(); return; }
     hunSpeech(x, done);
   };
+  const checkStop = () => {
+    if(my !== HUN_A.play) return;
+    if(a.currentTime >= endT - 0.05){ try{ a.pause(); }catch(e){} fin(true); }
+  };
   a.onended = () => fin(true);
+  a.ontimeupdate = checkStop;
+  a.onplaying = () => {
+    if(my !== HUN_A.play) return;
+    clearTimeout(HUN_A.stopT);
+    HUN_A.stopT = setTimeout(() => { if(my !== HUN_A.play) return; try{ a.pause(); }catch(e){} fin(true); }, (seg[1] + 0.35) * 1000);
+  };
   try{
     if(a.getAttribute('src') !== HUN_SRC) a.src = HUN_SRC;
-    a.currentTime = seg[0];              /* 스프라이트 안에서 이 글자 위치로 이동 */
+    if(a.readyState >= 1) a.currentTime = seg[0];
+    else a.onloadedmetadata = () => { if(my === HUN_A.play){ try{ a.currentTime = seg[0]; }catch(e){} } };
   }catch(e){}
   HUN_A.cur = x.h;
   hunMark(true);
   let p = null;
   try{ p = a.play(); }catch(e){ fin(false); return; }
   if(p && p.catch) p.catch(() => { if(my === HUN_A.play){ try{ a.pause(); }catch(e){} fin(false); } });
-  /* 한 글자 분량만 재생하고 멈춰요 (다음 글자 소리가 새지 않게)
-     탐색이 늦게 적용돼도 잘리지 않도록 실제 재생 위치를 보며 끝을 잡아요. */
-  const endT = seg[0] + seg[1];
-  HUN_A.tick = setInterval(() => {
-    if(my !== HUN_A.play) return;
-    if(a.currentTime >= endT - 0.04){ try{ a.pause(); }catch(e){} fin(true); }
-  }, 50);
-  HUN_A.stopT = setTimeout(() => { if(my !== HUN_A.play) return; try{ a.pause(); }catch(e){} fin(true); }, (seg[1] + 3) * 1000);
+  HUN_A.tick = setInterval(checkStop, 20);
+  HUN_A.stopT = setTimeout(() => { if(my !== HUN_A.play) return; try{ a.pause(); }catch(e){} fin(true); }, (seg[1] + 2) * 1000);
 }
 function speakHunEum(x, force){
   if(!x || !x.h) return false;
@@ -3686,7 +3692,7 @@ function renderAll(){
   grid.innerHTML = list.map(x => {
     const learned = storeGet(WKEY(x.h)) === 'o';
     const mem = isMem(x.h);
-    const flipped = !!S.flip[x.h];
+    const flipped = (S.flip[x.h] !== undefined) ? !!S.flip[x.h] : mem;
     const gen = genForChar(x.h);
     const wr = isWriteChar(x.h);
     return `<div class="hcwrap">
@@ -3739,8 +3745,9 @@ function renderAll(){
       if(!was) b.classList.add('peek');
       return;
     }
-    /* 카드를 뒤집는 것 = 장군 얼굴 보기 (외움 기록과 분리) */
-    S.flip[h] = !S.flip[h];
+    /* 카드를 뒤집는 것 = 장군 얼굴 보기 */
+    const cur = (S.flip[h] !== undefined) ? !!S.flip[h] : isMem(h);
+    S.flip[h] = !cur;
     try{ sfxTung(); }catch(e){}
     renderAll();
   }));
