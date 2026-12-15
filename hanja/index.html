@@ -2017,7 +2017,7 @@ function renderHero(){
           <button class="btn primary" id="heroReview" style="flex:1">🔄 전체 총정리</button>
         </div>
         <button class="btn ghost" id="heroCodex" style="width:100%;margin-top:8px">🏯 장군 도감 보기</button>
-        <p class="note" style="text-align:center">급수를 바꾸려면 위쪽 <b>[8급] [7급] [6급]</b>을 직접 눌러요.</p>
+        <p class="note" style="text-align:center">급수를 바꾸려면 위쪽 <b>급수 버튼</b>을 눌러요.</p>
       </div>`;
     document.getElementById('heroEndBtn').addEventListener('click', () => { if(planRec(S.who, N)) openEnding(); else openLockedSheet(); });
     document.getElementById('heroWrong').addEventListener('click', () => startReview());
@@ -3101,7 +3101,7 @@ function openEnding(auto){
       </div>
       <button class="btn primary" id="endAll" style="width:100%;margin-top:8px">🔄 전체 총정리 복습 (20문제)</button>
       <button class="btn ghost" id="endCodex" style="width:100%;margin-top:8px">🏯 장군 도감 보기</button>
-      <p class="note" style="text-align:center">급수를 바꾸려면 위쪽 <b>[8급] [7급] [6급]</b>을 직접 눌러요.</p>
+      <p class="note" style="text-align:center">급수를 바꾸려면 위쪽 <b>급수 버튼</b>을 눌러요.</p>
       <button class="btn" data-close="1" style="width:100%;margin-top:8px">닫기</button>
     </div>`);
   try{ const pre = new Image(); pre.src = 'assets/ending-anim.webp'; }catch(e){}
@@ -3577,7 +3577,7 @@ function renderWriteTab(){
       <div class="pbar"><i style="width:${pct}%"></i></div>
       <span>${S.w60.mode==='wrong'?'틀린 문제만':'틀린 '+wrongN+' · 전체 '+W60.length}</span>
     </div>
-    <div class="card" id="wcard">${writeWidgetHTML(q, {no:(S.w60.idx+1)+'번', label:'한자쓰기', showRound:false})}</div>
+    <div class="card" id="wcard">${writeWidgetHTML(q, {no:(S.w60.idx+1)+'번', label:'한자 쓰기', showRound:false})}</div>
     <div class="wrongcard">
       <div class="top"><b>틀린 문제만 다시</b><span>${wrongN}문제</span></div>
       ${wrongN?`<div class="items">${W60.filter(x=>S.w60Wrong.includes(x.key)).slice(0,4).map(x=>
