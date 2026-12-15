@@ -2032,15 +2032,15 @@ function renderDayList(){
       <span class="dc-body">
         <span class="dc-line"><b>${s.g}일차</b><span>${s.rn}회독</span></span>
         <span class="dc-title">${esc(st.ch.split(' · ')[0])} · ${esc(st.t)}</span>
-        <span class="dc-meta">${s.rn}회독 · 퀴즈 ${s.count} + 한자 ${wc}자${score}${rw}</span>
+        <span class="dc-meta">${s.rn}회독 · 퀴즈 ${s.count} + 쓰기 ${wc}자${score}${rw}</span>
       </span>
       ${badge}
     </button>`;
   }).join('');
   const dn = document.getElementById('dayNote');
   if(dn){
-    const per = dayPreviewChars(nx || 1).length, wr = dayWrite(nx || 1).length;
-    dn.innerHTML = '하루 = <b>한자 ' + per + '자(쓰기 ' + wr + '자) + 퀴즈 ' + quizRange() + '문제 (약 10분)</b>. 이틀에 한 번, 하나의 순서로 이어지고 컨디션 좋은 날은 두 일차까지 먼저 나가도 돼요.';
+    const wr = dayWrite(nx || 1).length;
+    dn.innerHTML = '하루 = <b>쓰기 ' + wr + '자 + 퀴즈 ' + quizRange() + '문제 (약 10분)</b>. 이틀에 한 번, 하나의 순서로 이어지고 컨디션 좋은 날은 두 일차까지 먼저 나가도 돼요.';
   }
   box.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => openDaySheet(+b.dataset.g)));
 }
@@ -2058,7 +2058,7 @@ function openDaySheet(g){
       </div>
     </div>
     <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px">
-      <span class="pw">퀴즈 <b>${s.count}</b></span><span class="pw">한자 <b>${wc}자</b></span>
+      <span class="pw">퀴즈 <b>${s.count}</b></span><span class="pw">쓰기 <b>${wc}자</b></span>
       ${rec ? `<span class="pw" style="color:var(--teal)">완료 <b>${rec.s}/${rec.t}</b></span>` : ''}
       ${rw ? `<span class="pw" style="color:var(--seal)">${esc(rw.name)} 카드</span>` : ''}
     </div>
