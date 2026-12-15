@@ -1284,8 +1284,8 @@ const WKEY = h => 'shm:write:'+h;
 const MEMKEY = (who, h) => 'shm:mem:' + who + ':' + h;
 function isMem(h){ return LS.get(MEMKEY(S.who, h)) === 'o'; }
 function toggleMem(h){
-  if(isMem(h)){ LS.del(MEMKEY(S.who, h)); return false; }
-  else { LS.set(MEMKEY(S.who, h), 'o'); return true; }
+  if(isMem(h)){ LS.del(MEMKEY(S.who, h)); S.flip[h] = false; return false; }
+  else { LS.set(MEMKEY(S.who, h), 'o'); S.flip[h] = true; return true; }
 }
 function genForChar(h){
   let sum = 0;
