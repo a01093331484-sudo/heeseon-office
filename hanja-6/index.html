@@ -4357,6 +4357,7 @@ var JOURNEY = (function(){
       if(cta.dataset.sortie === '1') return;   /* 연속 클릭 방지 lock */
       cta.dataset.sortie = '1';
       try{ if(typeof sfxTung === 'function') sfxTung(); }catch(e){}
+      if(typeof playSortieSteps === 'function' && info.g > 1) playSortieSteps();
       sortieTo(info.g, go);   /* 첫 화면 → 여정 지도 확대 → 한 칸 출정 → 오늘 미션 */
     });
     /* 다른 구역 그림은 미리 받아 둬요 (프로필·급수를 바꿀 때 바로 보이게) */
@@ -4439,7 +4440,20 @@ var JOURNEY = (function(){
   function heroUnzoom(){
     const h = document.querySelector('.jhero'); if(h) h.classList.remove('zoomin');
   }
+  let sortieAudio = null;
+  function playSortieSteps(){
+    try{
+      if(!sortieAudio){ sortieAudio = new Audio('../hanja-assets/sortie-steps.m4a'); sortieAudio.preload = 'auto'; }
+      sortieAudio.currentTime = 0;
+      const p = sortieAudio.play();
+      if(p && p.catch) p.catch(()=>{});
+    }catch(e){}
+  }
+  function stopSortieSteps(){
+    try{ if(sortieAudio){ sortieAudio.pause(); sortieAudio.currentTime = 0; } }catch(e){}
+  }
   function sortieFail(){
+    stopSortieSteps();
     const c = document.getElementById('jCta'); if(c) delete c.dataset.sortie;
     heroUnzoom();
   }
@@ -4527,6 +4541,7 @@ var JOURNEY = (function(){
 
     function arrived(){
       if(gone()){ sortieFail(); return; }
+      stopSortieSteps();
       mk.style.transform = 'translate(-50%,calc(-50% - 30px))';
       mk.classList.remove('here');
       glow.classList.add('on');
@@ -4541,24 +4556,24 @@ var JOURNEY = (function(){
           sortieSeq++;
           if(go) go();
         });
-      }, 520);
+      }, 1400);
     }
 
     /* 1일차는 걸어갈 앞 성이 없어요 — 제자리에서 깃발이 반짝인 뒤 출정 */
     if(target <= 1 || (from[0] === to[0] && from[1] === to[1])){
       mk.classList.add('here');
-      setTimeout(() => { if(seq === sortieSeq) arrived(); }, 900);
+      setTimeout(() => { if(seq === sortieSeq) arrived(); }, 1250);
       return;
     }
 
-    const DUR = 1400, WAIT = 470;
+    const DUR = 2350, WAIT = 380;
     const t0 = performance.now() + WAIT;
     function step(now){
       if(gone()){ sortieFail(); return; }
       const t = now < t0 ? 0 : Math.min(1, (now - t0)/DUR);
       const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;   /* easeInOutQuad */
       const p = at(e);
-      const bob = Math.abs(Math.sin(e * Math.PI * 5)) * 5;      /* 콩콩 다섯 걸음 */
+      const bob = Math.abs(Math.sin(e * Math.PI * 9)) * 5;      /* 콩콩 아홉 걸음 */
       mk.style.left = p[0].toFixed(2)+'%';
       mk.style.top  = p[1].toFixed(2)+'%';
       mk.style.transform = 'translate(-50%,calc(-50% - ' + (30 + bob).toFixed(2) + 'px))';
