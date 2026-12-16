@@ -4316,11 +4316,8 @@ var MAP3D = (function(){
   }
 
   /* 성문 위에 붙는 'n일' 표찰 (캔버스 텍스처) */
-  const PLATES = {};
   function labelPlate(T, no, today, done){
-    const key = 'p'+no+(today?'t':'')+(done?'d':'');
-    let tex = PLATES[key];
-    if(!tex){
+    {
       const c = document.createElement('canvas');
       c.width = 192; c.height = 108;
       const x = c.getContext('2d');
@@ -4332,12 +4329,12 @@ var MAP3D = (function(){
       x.font = '800 62px system-ui, -apple-system, sans-serif';
       x.textAlign = 'center'; x.textBaseline = 'middle';
       x.fillText(String(no), 96, 58);
-      tex = new T.CanvasTexture(c);
+      const tex = new T.CanvasTexture(c);
       tex.anisotropy = 2;
-      PLATES[key] = tex;
+      const mat = new T.MeshBasicMaterial({map:tex, transparent:true});
+      mat.__own = 1;
+      return new T.Mesh(new T.PlaneGeometry(1.9, 1.06), mat);
     }
-    const mat = new T.MeshBasicMaterial({map:tex, transparent:true});
-    return new T.Mesh(new T.PlaneGeometry(1.9, 1.06), mat);
   }
   function roundRect(c, x, y, w, h, r){
     c.beginPath();
@@ -4377,14 +4374,26 @@ var MAP3D = (function(){
   }
 
   /* ---------- 장면 구성 ---------- */
+  function disposeScene(){
+    if(!st.scene) return;
+    const shared = [];
+    for(const k in G) shared.push(G[k]);
+    st.scene.traverse(o => {
+      if(o.geometry && shared.indexOf(o.geometry) < 0) o.geometry.dispose();
+      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      ms.forEach(m => { if(m && m.__own){ if(m.map) m.map.dispose(); m.dispose(); } });
+    });
+    st.scene.clear();
+  }
   function build(){
     const T = st.three;
     if(!T) return;
+    disposeScene();
     const box = document.getElementById('m3dCanvas');
     if(!box) return;
     const W = Math.max(120, box.clientWidth), H = Math.max(120, box.clientHeight);
     st.w = W; st.hgt = H;
-    initMaterials(T); initGeometries(T);
+    if(!M.grass){ initMaterials(T); initGeometries(T); }
     if(!st.renderer){
       st.renderer = new T.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true, powerPreference:'high-performance'});
       st.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -4568,10 +4577,6 @@ var MAP3D = (function(){
   }
 
   /* ---------- 화면 밖 상태(진행 표시) ---------- */
-  function bandFor(k){
-    const b = BANDS.find(x => k <= x.to) || BANDS[BANDS.length-1];
-    return b;
-  }
   function updateHead(){
     const dayEl = document.getElementById('m3dDay');
     const stEl = document.getElementById('m3dStage');
