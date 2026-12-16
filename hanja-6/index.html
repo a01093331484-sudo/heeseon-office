@@ -863,9 +863,9 @@ nav.tabs button[hidden]{display:none}
 .jm-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 8px}
 .jm-head b{font-family:var(--serif);font-size:19px;letter-spacing:-.4px;white-space:nowrap}
 .jm-head span{font-size:10.5px;font-weight:700;color:var(--ink2);text-align:right;letter-spacing:-.2px}
-.jmap{position:relative;width:100%;aspect-ratio:800/1422;border-radius:14px;overflow:hidden;background:#cfe6c4;
+.jmap{position:relative;width:100%;height:0;padding-bottom:177.75%;border-radius:14px;overflow:hidden;background:#cfe6c4;
   border:2px solid #d7b96f;box-shadow:0 8px 20px rgba(50,35,15,.2)}
-.jmap > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.jmap-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
 .jpin{position:absolute;width:24px;height:26px;margin:-13px 0 0 -12px;padding:0;z-index:2;
   display:flex;align-items:center;justify-content:center;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;
   font-size:11px;font-weight:900;line-height:1;color:#6d5326;
@@ -4402,7 +4402,7 @@ var JOURNEY = (function(){
       <div id="jmapModal">
       <div class="jm-head"><b>🗺️ 여정 지도</b><span>${head}</span></div>
       <div class="jmap${opt.sortie ? ' sorting' : ''}" id="jMap">
-        <img src="${FULLMAP}" alt="한국 삼국통일 여정 지도" decoding="async">
+        <div class="jmap-bg" role="img" aria-label="한국 삼국통일 여정 지도" style="background-image:url('${FULLMAP}')"></div>
         ${offs.join('')}
         ${pins.join('')}
       </div>
