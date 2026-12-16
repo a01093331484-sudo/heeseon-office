@@ -2911,6 +2911,7 @@ function renderQuestionInto(q){
     card.innerHTML = inner;
     initWriteWidget(q, (mark) => {
       ex.ans[q.key] = mark;
+      if(mark === 'o') delWrongSame(ex.who, q);
       saveProg();
       react(nextCodex().id, mark === 'o');
     }, {marked:a});
@@ -2937,7 +2938,7 @@ function renderQuestionInto(q){
       const sel = a === o.mark;
       const txt = isHan((o.text||'').charAt(0)) ? `<span class="hj">${esc(o.text)}</span>` : `<span>${esc(o.text)}</span>`;
       return `<button class="opt ${sel?'on':''}" data-mark="${o.mark}"><span class="m">${o.mark}</span>${txt}</button>`;
-    }).join('') + `</div>`;
+    }).join('') + `</div>` + hintRow(q);
   }
   card.innerHTML = inner;
 
@@ -2957,6 +2958,7 @@ function renderQuestionInto(q){
     if(b.dataset.n){ ex.ans[q.key] = b.dataset.n; }
     else { ex.ans[q.key] = b.dataset.mark; }
     card.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x===b));
+    if(isCorrect(q)){ ex.res[q.key] = 'o'; delWrongSame(ex.who, q); }
     saveProg();
   }));
   const hb = document.getElementById('hanHint');
