@@ -2063,6 +2063,7 @@ function closeFlow(){
   showFlow(false);
   S.exam = null;
   try{ hunStop(); }catch(e){}
+  try{ bgmUnduck('preview'); }catch(e){}
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
 }
 function openCodex(focusG){
@@ -2301,6 +2302,7 @@ function startDay(g, mode){
 }
 function openPreview(g, prog){
   S.step = 0; S.trIdx = 0; S.exam = null; S.pvIdx = 0;
+  try{ bgmDuck('preview', 0); }catch(e){}
   /* 시작 탭 제스처 안에서 공용 <audio>를 먼저 깨워 둔다 (아이폰 자동재생 차단 회피) */
   try{ const first = dayPreviewChars(g)[0]; if(first) speakHunEum(first); }catch(e){}
   showFlow(true);
@@ -2383,6 +2385,7 @@ function renderPreview(g, prog){
   speakHunEum(chars[S.pvIdx]);
   document.getElementById('pvStart').addEventListener('click', () => {
     hunStop();
+    try{ bgmUnduck('preview'); }catch(e){}
     if(left) startQuiz(g, {resume:prog});
     else startTrace(g);
   });
