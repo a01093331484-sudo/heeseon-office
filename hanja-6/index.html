@@ -759,6 +759,36 @@ nav.tabs button[hidden]{display:none}
   background:linear-gradient(180deg,#bfe2fb 0%,#e7f4ec 55%,#d9efc9 100%);
   box-shadow:0 14px 30px rgba(52,32,14,.22),inset 0 0 0 1px rgba(255,255,255,.5)}
 .jbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* ===== 김유신 출정 1걸음 연출 (첫 화면 CTA → 성문) ===== */
+.jstage.sortie .jbg{transform:scale(1.12);transition:transform .8s cubic-bezier(.22,1,.36,1);will-change:transform}
+.jsortie{position:absolute;left:50%;top:69%;z-index:6;width:68px;height:68px;pointer-events:none;
+  opacity:0;transform:translate(-50%,-50%) translateY(16px) scale(1.05);
+  animation:jSortieStep .82s cubic-bezier(.3,.7,.3,1) forwards}
+.jsortie .jsav{display:block;width:68px;height:68px;border-radius:50%;overflow:hidden;background:#241f18;
+  border:3px solid #ffe08a;box-shadow:0 0 0 2px #8a5a17,0 0 18px 4px rgba(255,206,92,.75),0 8px 18px rgba(20,15,5,.45)}
+.jsortie .jsav img{width:100%;height:100%;object-fit:cover;display:block}
+.jsortie .jsbadge{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);display:inline-block;
+  padding:3px 10px 4px;border-radius:99px;white-space:nowrap;
+  background:linear-gradient(180deg,#ffeead,#e0a833);color:#4a2f05;font-size:11.5px;font-weight:900;letter-spacing:-.2px;
+  border:1px solid #fff3cf;box-shadow:0 3px 9px rgba(80,45,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.jsring{position:absolute;left:50%;top:calc(69% - 44px);width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;z-index:5;pointer-events:none;opacity:0;
+  border:4px solid #ffd76a;box-shadow:0 0 24px 8px rgba(255,205,80,.9),inset 0 0 16px rgba(255,235,160,.85)}
+.jstage.sortie .jsring{animation:jSortieRing .36s ease-out .46s both}
+@keyframes jSortieStep{
+  0%{opacity:0;transform:translate(-50%,-50%) translateY(16px) scale(1.05)}
+  10%{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1)}
+  27%{transform:translate(-50%,-50%) translateY(-19px) scale(1)}
+  40%{transform:translate(-50%,-50%) translateY(-8px) scale(.98)}
+  57%{transform:translate(-50%,-50%) translateY(-34px) scale(.96)}
+  70%{transform:translate(-50%,-50%) translateY(-22px) scale(.94)}
+  87%{transform:translate(-50%,-50%) translateY(-48px) scale(.92)}
+  100%{opacity:1;transform:translate(-50%,-50%) translateY(-44px) scale(.92)}
+}
+@keyframes jSortieRing{
+  0%{opacity:0;transform:scale(.55)}
+  28%{opacity:1;transform:scale(1.05)}
+  100%{opacity:0;transform:scale(1.85)}
+}
 .jpill{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;
   display:inline-flex;align-items:baseline;gap:4px;padding:7px 14px;border-radius:99px;
   background:rgba(255,255,255,.94);color:#241f18;font-size:12.5px;font-weight:800;letter-spacing:-.2px;
@@ -4299,13 +4329,52 @@ var JOURNEY = (function(){
     if(mb) mb.addEventListener('click', openJourneyMap);
     const cta = document.getElementById('jCta');
     if(cta) cta.addEventListener('click', () => {
-      if(info.complete){
-        if(opts.onEnding) opts.onEnding();
-        else if(typeof openEnding === 'function') openEnding();
-        return;
+      const go = () => {
+        if(info.complete){
+          if(opts.onEnding) opts.onEnding();
+          else if(typeof openEnding === 'function') openEnding();
+          return;
+        }
+        if(opts.onStart) opts.onStart();
+        else if(typeof startDay === 'function') startDay(info.g);
+      };
+      if(info.complete || cta.dataset.mode === 'ending'){ go(); return; }
+      if(cta.dataset.sortie === '1') return;   /* 연속 클릭 방지 lock */
+      cta.dataset.sortie = '1';
+      const stage = document.getElementById('jStage');
+      const avSrc = (typeof sdURL === 'function') ? sdURL('sd-yushin.jpg') : 'assets/sd-yushin.jpg';
+      if(stage){
+        stage.classList.add('sortie');
+        const ring = document.createElement('span');
+        ring.className = 'jsring';
+        ring.setAttribute('aria-hidden', 'true');
+        const mk = document.createElement('div');
+        mk.className = 'jsortie';
+        mk.setAttribute('aria-hidden', 'true');
+        const av = document.createElement('span');
+        av.className = 'jsav';
+        const im = document.createElement('img');
+        im.alt = '';
+        im.src = avSrc;
+        av.appendChild(im);
+        const bd = document.createElement('span');
+        bd.className = 'jsbadge';
+        bd.textContent = '⚔️ ' + ((info.site && info.site[0]) ? info.site[0] : '성') + ' 출정!';
+        mk.appendChild(av);
+        mk.appendChild(bd);
+        stage.appendChild(ring);
+        stage.appendChild(mk);
       }
-      if(opts.onStart) opts.onStart();
-      else if(typeof startDay === 'function') startDay(info.g);
+      try{ if(typeof sfxTung === 'function') sfxTung(); }catch(e){}
+      setTimeout(() => {
+        const still = cta.isConnected;
+        if(stage){
+          stage.classList.remove('sortie');
+          stage.querySelectorAll('.jsortie,.jsring').forEach(el => el.remove());
+        }
+        delete cta.dataset.sortie;
+        if(still) go();
+      }, 820);
     });
     /* 다른 구역 그림은 미리 받아 둬요 (프로필·급수를 바꿀 때 바로 보이게) */
     if(!render._pre){
