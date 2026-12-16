@@ -752,45 +752,116 @@ nav.tabs button[hidden]{display:none}
   .toast{background:rgba(46,38,30,.96)}
   .hcwrap .memtick{background:#2a251d;border-color:#4b4435;color:var(--ink2)}
 }
-/* ===== 3D 삼국통일 성 지도 ===== */
-.m3d-fb[hidden],.m3d-today[hidden],#dayList[hidden]{display:none!important}
-.m3d{margin:14px 0 2px}
-.m3d-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 7px}
-.m3d-day{display:flex;align-items:baseline;gap:4px;font-size:12px;font-weight:800;letter-spacing:-.2px;color:var(--ink2)}
-.m3d-day em{font-style:normal;font-family:var(--serif);font-size:27px;line-height:1;color:var(--seal);letter-spacing:-1px}
-.m3d-day i{font-style:normal;font-size:11px;font-weight:700;color:var(--ink2)}
-.m3d-stage{max-width:62%;text-align:right;font-size:10.5px;font-weight:800;letter-spacing:-.2px;color:var(--gold);
-  background:rgba(181,138,28,.11);border:1px solid rgba(181,138,28,.28);padding:4px 9px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m3d-box{position:relative;height:min(60vh,420px);border-radius:20px;overflow:hidden;touch-action:none;
-  background:linear-gradient(180deg,#dcefFB 0%,#e8f5ea 44%,#dcf0d2 100%);
-  border:1px solid var(--line);box-shadow:0 10px 24px rgba(90,70,40,.13),inset 0 0 0 1px rgba(255,255,255,.65)}
-#m3dCanvas{position:absolute;inset:0}
-#m3dCanvas canvas{display:block;width:100%!important;height:100%!important}
-#m3dCanvas:empty::after{content:'🗺️ 지도를 그리는 중…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#7b8a6f;letter-spacing:-.2px}
-.m3d-today{position:absolute;left:50%;top:9px;transform:translateX(-50%);z-index:3;
-  display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:99px;
-  background:linear-gradient(180deg,#f8d98c,#e6b23a);color:#3a2604;font-size:11px;font-weight:800;letter-spacing:-.2px;
-  box-shadow:0 4px 12px rgba(140,100,20,.3);white-space:nowrap;pointer-events:none}
-.m3d-today i{font-style:normal;font-size:10px;color:#7a5300}
-.m3d-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;font-size:10px;font-weight:700;
-  color:#5b6b52;background:rgba(255,255,255,.72);border-radius:99px;padding:4px 10px;white-space:nowrap;pointer-events:none;
-  backdrop-filter:blur(2px)}
-.m3d-box.off{height:auto;min-height:104px}
-.m3d-fb{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  background:linear-gradient(180deg,#f4f8f1,#eaf3e4);color:var(--ink2);text-align:center;padding:16px}
-.m3d-fb b{font-size:13px;color:var(--ink)}
-.m3d-fb span{font-size:11.5px}
-.m3d-cta{display:block;width:100%;margin-top:9px;padding:16px 14px;border-radius:16px;border:0;
-  background:linear-gradient(180deg,#f4c85c,#dda32c);color:#3a2504;
-  font-size:17px;font-weight:800;letter-spacing:-.4px;box-shadow:0 6px 16px rgba(160,118,20,.28),inset 0 1px 0 rgba(255,255,255,.55)}
-.m3d-cta:active{transform:scale(.99)}
-.m3d-note{margin:7px 2px 0;font-size:11px;line-height:1.6;color:var(--ink2);letter-spacing:-.2px}
-.m3d-note b{color:var(--ink)}
+/* ===== 한국 삼국 여정 지도 (구역 일러스트 히어로 + 전체 지도 모달) ===== */
+#dayList[hidden]{display:none!important}
+.jhero{max-width:520px;margin:0 auto}
+.jstage{position:relative;width:100%;aspect-ratio:800/1422;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#bfe2fb 0%,#e7f4ec 55%,#d9efc9 100%);
+  box-shadow:0 14px 30px rgba(52,32,14,.22),inset 0 0 0 1px rgba(255,255,255,.5)}
+.jbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.jpill{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;
+  display:inline-flex;align-items:baseline;gap:4px;padding:7px 14px;border-radius:99px;
+  background:rgba(255,255,255,.94);color:#241f18;font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:0 4px 12px rgba(30,50,80,.22);white-space:nowrap;max-width:calc(100% - 96px);overflow:hidden;text-overflow:ellipsis}
+.jpill b{font-size:13.5px;font-weight:900;color:#2f4a7a}
+.jpill i{font-style:normal;font-weight:700;color:#5c5344}
+.jmapbtn{position:absolute;right:9px;top:9px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:0;
+  padding:0;border-radius:50%;line-height:1}
+.jmapring{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;
+  background:url('../hanja-assets/map-badge.webp') center/cover no-repeat,linear-gradient(160deg,#f6dfa0,#b4791f);
+  border:3px solid #f3d27a;box-shadow:0 0 0 2px #8a5a17,0 6px 14px rgba(20,20,20,.35),inset 0 0 0 1px rgba(255,255,255,.35);
+  transition:transform .15s}
+.jmapbtn:active .jmapring{transform:scale(.95)}
+.jmapbtn .jmaplab{display:block;margin-top:-7px;padding:2px 7px;border-radius:99px;
+  background:linear-gradient(180deg,#a9762d,#7c531c);color:#fff3cf;font-size:9.5px;font-weight:800;letter-spacing:-.2px;
+  border:1px solid #e7c371;box-shadow:0 3px 8px rgba(0,0,0,.28);white-space:nowrap;position:relative;z-index:1}
+.jcta{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;max-width:calc(100% - 28px);
+  padding:13px 24px;border-radius:99px;background:rgba(255,255,255,.96);color:#241f18;
+  font-size:16.5px;font-weight:800;letter-spacing:-.35px;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(25,35,20,.3),inset 0 1px 0 rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.7)}
+.jcta:active{transform:translateX(-50%) scale(.985)}
+.jfallback{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(180deg,#f4f8f1,#eaf3e4);color:#5c5344;text-align:center;padding:16px}
+.jfallback[hidden]{display:none!important}
+.jfallback b{font-size:13px;color:#241f18}
+.jfallback span{font-size:11.5px}
+.jhero.err .jstage{aspect-ratio:auto;height:96px}
+.jhero.err .jbg{display:none}
+.jhero.err .jpill,.jhero.err .jmapbtn,.jhero.err .jcta{display:none}
+.joff{position:absolute;width:24px;height:26px;margin:-13px 0 0 -12px;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;
+  background:rgba(246,241,228,.88);border:1px dashed rgba(120,95,50,.5);
+  box-shadow:0 1px 3px rgba(30,20,5,.18);pointer-events:none;z-index:1}
+.jinfo{max-width:520px;margin:10px auto 0;padding:0 2px}
+.jinfo-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.jinfo-day{font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:-.4px;color:var(--ink);line-height:1.2}
+.jinfo-meta{font-size:11px;font-weight:700;color:var(--ink2)}
+.jinfo-ch{font-size:10.5px;color:var(--gold);font-weight:800;letter-spacing:.05em;margin-top:4px}
+.jinfo-title{font-size:14.5px;font-weight:800;letter-spacing:-.2px;line-height:1.35;margin-top:1px}
+.jinfo-meta2{font-size:11px;color:var(--ink2);margin-top:3px}
+.jinfo-meta2 b{color:var(--ink);font-weight:700}
+.jsteps{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:7px}
+.jsteps span{font-size:10px;font-weight:700;color:var(--ink2);background:rgba(160,140,100,.12);
+  border:1px solid var(--line);border-radius:99px;padding:3px 8px;letter-spacing:-.2px}
+.jsteps span.on{color:#3a2604;background:linear-gradient(180deg,#f8e2a8,#efc463);border-color:#d9a93b}
+.jinfo .card{max-width:520px;margin-left:auto;margin-right:auto}
 @media (prefers-color-scheme: dark){
-  .m3d-box{background:linear-gradient(180deg,#1d2733 0%,#222c26 46%,#26301f 100%);border-color:#3b3529}
-  .m3d-hint{background:rgba(40,45,38,.8);color:#cfd8c8}
-  .m3d-fb{background:linear-gradient(180deg,#242b26,#1f2620)}
+  .jpill{background:rgba(30,26,20,.92);color:#f0e8d8}
+  .jpill b{color:#b9cbea}
+  .jpill i{color:#b3a894}
+  .jcta{background:rgba(34,29,22,.94);color:#f6eeda;border-color:rgba(255,240,210,.2)}
+  .jfallback{background:linear-gradient(180deg,#232a24,#1f2520);color:#b3a894}
+  .jfallback b{color:#f0e8d8}
+  .jsteps span{background:rgba(255,255,255,.05);border-color:var(--line)}
 }
+/* ---- 여정 지도 모달 ---- */
+.jm-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 8px}
+.jm-head b{font-family:var(--serif);font-size:19px;letter-spacing:-.4px;white-space:nowrap}
+.jm-head span{font-size:10.5px;font-weight:700;color:var(--ink2);text-align:right;letter-spacing:-.2px}
+.jmap{position:relative;width:100%;aspect-ratio:800/1422;border-radius:14px;overflow:hidden;background:#cfe6c4;
+  border:2px solid #d7b96f;box-shadow:0 8px 20px rgba(50,35,15,.2)}
+.jmap > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.jpin{position:absolute;width:24px;height:26px;margin:-13px 0 0 -12px;padding:0;z-index:2;
+  display:flex;align-items:center;justify-content:center;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;
+  font-size:11px;font-weight:900;line-height:1;color:#6d5326;
+  background:linear-gradient(180deg,#fffaf0,#efe2c8);border:1.5px solid #b99044;
+  box-shadow:0 2px 5px rgba(30,20,5,.35)}
+.jpin i{font-style:normal;position:relative;z-index:1}
+.jpin.z0.done{background:linear-gradient(180deg,#6f9be6,#2f5fb5);border-color:#e9c45c;color:#fff;box-shadow:0 2px 6px rgba(20,30,60,.4)}
+.jpin.z1.done{background:linear-gradient(180deg,#e0655a,#b32b22);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(60,20,15,.4)}
+.jpin.z2.done{background:linear-gradient(180deg,#5cb982,#28794a);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(15,50,25,.4)}
+.jpin.z3.done{background:linear-gradient(180deg,#f6cf6a,#c98e1f);border-color:#fff3c4;color:#4a2f00;box-shadow:0 2px 6px rgba(70,45,5,.4)}
+.jpin .ck{position:absolute;right:-5px;top:-5px;width:13px;height:13px;border-radius:50%;
+  background:#fffdf3;border:1px solid #c99a2b;color:#a8322a;font-size:8.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;line-height:1;z-index:2}
+.jpin.today{z-index:4;color:#4a2f00;background:linear-gradient(180deg,#ffe9a3,#f0b43c);border-color:#fff6d6;
+  box-shadow:0 0 0 2px #b7821c,0 3px 8px rgba(30,20,5,.45);animation:jpinpulse 1.5s ease-in-out infinite}
+.jpin.today:active{transform:scale(.94)}
+@keyframes jpinpulse{
+  0%,100%{box-shadow:0 0 0 2px #b7821c,0 0 0 4px rgba(246,207,106,.6),0 3px 8px rgba(30,20,5,.45)}
+  50%{box-shadow:0 0 0 2px #b7821c,0 0 0 11px rgba(246,207,106,0),0 3px 8px rgba(30,20,5,.45)}
+}
+.jyushin{position:absolute;z-index:5;transform:translate(-50%,-175%);margin-top:-22px;pointer-events:none;
+  display:inline-flex;align-items:center;gap:2px;padding:3px 7px;border-radius:8px;
+  background:linear-gradient(180deg,#20305e,#141f42);color:#ffe8a3;font-size:9.5px;font-weight:800;letter-spacing:-.2px;
+  border:1px solid #e6bf58;box-shadow:0 3px 8px rgba(0,0,0,.35);white-space:nowrap}
+.jyushin.left{transform:translate(0,-175%);margin-left:14px}
+.jm-legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-top:10px;font-size:10.5px;font-weight:700;color:var(--ink2)}
+.jm-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.jm-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid}
+.jm-legend .lg.done{background:#3f6fc8;border-color:#e9c45c}
+.jm-legend .lg.today{background:#f0b43c;border-color:#b7821c}
+.jm-legend .lg.todo{background:#efe2c8;border-color:#b99044}
+.jm-legend b{color:var(--ink);font-weight:800}
+.jm-zones{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.jm-zones span{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;
+  background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.jm-zones i{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.jm-zones .zw-silla{background:linear-gradient(135deg,#2f5fb5 50%,#e9c45c 50%)}
+.jm-zones .zw-baekje{background:#c23a30}
+.jm-zones .zw-goguryeo{background:#2f8a56}
+.jm-zones .zw-unified{background:linear-gradient(135deg,#f6cf6a,#c98e1f)}
+.jm-tip{text-align:center;font-size:11px;color:var(--ink2);margin:8px 0 0}
 /* ===== 오답 복수전 · 금별 ===== */
 .qrev.rev2{background:linear-gradient(180deg,#f7d98f,#e2a833);color:#3a2504;border:1px solid #c8931f;font-weight:800}
 .revbar{margin:0 0 9px;padding:8px 11px;border-radius:11px;font-size:11.5px;font-weight:700;line-height:1.5;
@@ -825,21 +896,7 @@ nav.tabs button[hidden]{display:none}
         <i>›</i>
       </button>
 
-      <!-- ===== 3D 삼국통일 성 정복 지도 ===== (지도를 못 불러오면 아래 일차 목록이 대신 보여요) -->
-      <div class="m3d" id="m3dWrap">
-        <div class="m3d-head">
-          <span class="m3d-day">Day <em id="m3dDay">1</em><i id="m3dTotal">/ 30</i></span>
-          <span class="m3d-stage" id="m3dStage">신라 · 김춘추의 시작</span>
-        </div>
-        <div class="m3d-box" id="m3dBox">
-          <div id="m3dCanvas"></div>
-          <div class="m3d-today" id="m3dToday" hidden>★ 오늘</div>
-          <div class="m3d-hint" id="m3dHint">위아래로 끌어 오르내리고, 성을 누르면 그날 미션이 열려요</div>
-          <div class="m3d-fb" id="m3dFallback" hidden><b>지도를 불러오지 못했어요</b><span>아래 일차 목록에서 골라 주세요</span></div>
-        </div>
-        <button class="m3d-cta" id="m3dStart">⚔️ 오늘의 미션 시작</button>
-        <p class="m3d-note" id="m3dNote">성을 누르면 그날 미션이 열려요</p>
-      </div>
+      <!-- 일차 목록 (구역 그림을 못 불러오면 아래 목록이 대신 보여요) -->
       <div id="dayList" class="daylist" hidden></div>
     </div>
   </section>
@@ -1935,7 +1992,6 @@ function showTab(name){
   if(name === 'write') renderWriteTab();
   if(name === 'word') renderWordTab();
   if(name === 'all') renderAll();
-  if(window.MAP3D) MAP3D.onShow(name === 'today');
   window.scrollTo({top:0});
 }
 function showFlow(on){
@@ -1993,52 +2049,29 @@ function renderHero(){
   const box = document.getElementById('heroBox'); if(!box) return;
   const g = planNext(S.who);
   if(!g){
-    const done = planDoneN(S.who) >= 30;
-    box.innerHTML = `
-      <div class="hero">
-        <div class="hm-shot"><img src="assets/story-ending.jpg" alt="삼국통일" style="object-position:50% 32%">
-          <span class="hm-badge l">30일차 완주</span></div>
-        <div class="hm-body">
-          <div class="hm-day">대장정 완주 <em>${planDoneN(S.who)} / 30일차</em></div>
-          <div class="hm-ch">제4장 · 삼국통일</div>
-          <div class="hm-title">신라 삼국통일 완성!</div>
-          <div class="hm-meta">이제는 <b>2단계 · 단어 조합</b>과 <b>6급 쓰기 60문제</b>이에요.</div>
-          <button class="hm-cta s2" id="heroStage2Btn">⚔️ 2단계 · 단어 조합 훈련</button>
-          <button class="hm-cta" id="heroEndBtn" style="margin-top:8px;font-size:14px;padding:11px 12px">🏯 삼국통일 엔딩 다시 보기</button>
-        </div>
-      </div>`;
-    document.getElementById('heroEndBtn').addEventListener('click', () => { if(planRec(S.who,30)) openEnding(); else openLockedSheet(); });
+    JOURNEY.render(box, `
+      <div class="jinfo">
+        <div class="jinfo-top"><span class="jinfo-day">대장정 완주</span><span class="jinfo-meta">${planDoneN(S.who)} / 30일차</span></div>
+        <div class="jinfo-title">신라 삼국통일 완성!</div>
+        <div class="jinfo-meta2">이제는 <b>2단계 · 단어 조합</b>과 <b>6급 쓰기 60문제</b>이에요.</div>
+        <button class="btn primary" id="heroStage2Btn" style="width:100%;margin-top:9px">⚔️ 2단계 · 단어 조합 훈련</button>
+      </div>`, { onEnding: () => { if(planRec(S.who,30)) openEnding(); else openLockedSheet(); } });
     document.getElementById('heroStage2Btn').addEventListener('click', () => { showTab('word'); startWordTrain(); });
     return;
   }
   const s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
   const wc = dayWrite(g).length;
-  const img = st.bimg || st.img;
-  const face = STORY_FACE[sd] || '50% 6%';
   const prog = loadProg(S.who, g);
   const left = prog ? leftOf(prog) : 0;
-  const doneAlready = planDoneN(S.who);
-  box.innerHTML = `
-    <div class="hero">
-      <div class="hm-shot">
-        <img src="assets/${img}" alt="${esc(st.t)}" style="object-position:${face}" decoding="async" fetchpriority="high">
-        <span class="hm-badge l">오늘의 미션 · ${g}일차</span>
-      </div>
-      <div class="hm-body">
-        <div class="hm-day">${g}일차 <em>${s.rn}회독 · 퀴즈 ${s.count}문제</em></div>
-        <div class="hm-ch">${s.rn}회독 · ${esc(st.ch)}</div>
-        <div class="hm-title">${esc(st.t)}</div>
-        <div class="hm-meta">쓰기 <b>${wc}자</b> + 퀴즈 <b>${s.count}문제</b> · 약 10분</div>
-        <button class="hm-cta" id="heroStart">${prog && !planRec(S.who,g) ? (left===0 ? '답 다 골랐어요 · 채점하기' : '이어서 하기 · '+left+'문제 남음') : g+'일차 미션 시작하기'}</button>
-        <div class="steps">
-          <div class="st on"><b>①</b>한자 미리보기<i>›</i></div>
-          <div class="st"><b>②</b>따라쓰기<i>›</i></div>
-          <div class="st"><b>③</b>퀴즈<i>›</i></div>
-          <div class="st"><b>④</b>이야기 카드</div>
-        </div>
-      </div>
-    </div>`;
-  document.getElementById('heroStart').addEventListener('click', () => startDay(g));
+  const resume = (prog && !planRec(S.who, g)) ? (left === 0 ? ' · 답 다 골랐어요' : ' · 이어서 ' + left + '문제') : '';
+  JOURNEY.render(box, `
+    <div class="jinfo">
+      <div class="jinfo-top"><span class="jinfo-day">${g}일차</span><span class="jinfo-meta">${s.rn}회독 · 퀴즈 ${s.count}문제${resume}</span></div>
+      <div class="jinfo-ch">${s.rn}회독 · ${esc(st.ch)}</div>
+      <div class="jinfo-title">${esc(st.t)}</div>
+      <div class="jinfo-meta2">쓰기 <b>${wc}자</b> + 퀴즈 <b>${s.count}문제</b> · 약 10분</div>
+      <div class="jsteps"><span class="on">① 한자 미리보기</span><span>② 따라쓰기</span><span>③ 퀴즈</span><span>④ 이야기 카드</span></div>
+    </div>`, { onStart: () => startDay(g) });
 }
 function wrongStub(q){
   if(!q) return '';
@@ -2114,7 +2147,6 @@ function renderDayList(){
     dn.innerHTML = '하루 = <b>쓰기 ' + wr + '자 + 퀴즈 ' + quizRange() + '문제 (약 10분)</b>. 이틀에 한 번, 하나의 순서로 이어지고 컨디션 좋은 날은 두 일차까지 먼저 나가도 돼요.';
   }
   box.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => openDaySheet(+b.dataset.g)));
-  if(window.MAP3D) MAP3D.sync();
 }
 function openDaySheet(g){
   const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
@@ -4141,17 +4173,14 @@ function initHall(){
 }
 
 /* =========================================================================
-   3D 삼국통일 성 정복 지도 (Three.js)
-   - 홈(오늘 미션)의 30일 목록을 로우폴리 3D 지도로 바꿔요.
-   - 완료한 성은 깃발, 오늘 깰 성은 황금빛 + 김유신 장군이 앞에 서 있어요.
-   - 세로로 끌어 1일차~마지막 일차를 오르내리고, 성을 누르면 그날 미션 창이 열려요.
-   - CDN(three.js)을 못 불러오거나 WebGL이 없으면 기존 일차 목록으로 조용히 넘어가요.
+   한국 삼국 여정 지도 (구역 일러스트 히어로 + 전체 지도 모달)
+   - 홈(오늘 미션)의 첫 화면은 오늘 일차가 속한 구역(신라·백제·고구려·삼국통일)의
+     한국 삼국 일러스트 위에 Day 알약 + 금테 원형 '여정 지도' 배지 + 미션 시작 버튼이 놓여요.
+   - '여정 지도' 배지를 누르면 1~30번 성이 그려진 전체 지도가 열리고,
+     급수별(6급 30개·7급 15개·8급 10개) 성 핀을 누르면 그날 미션 창(openDaySheet)이 열려요.
+   - 그림을 못 불러오면 기존 일차 목록(dayList)이 대신 보여요.
    ========================================================================= */
-var MAP3D = (function(){
-  const SP = 8.6;                       /* 성 사이 거리 */
-  const URLS = ['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js',
-                'https://unpkg.com/three@0.149.0/build/three.min.js'];
-
+var JOURNEY = (function(){
   /* 30일 코스 · 성 이름 (한국 삼국시대) */
   const SITES = [
     ['금성','서라벌'],['월성','왕궁'],['명활성','동쪽 고개'],['대야성','눈물의 성'],['낭당','산길'],
@@ -4162,628 +4191,161 @@ var MAP3D = (function(){
     ['매소성','큰 승리'],['기벌포','바닷길'],['당군 진영','적의 밤'],['김유신','대장군'],['계림','돌아오는 길'],
     ['통일의 길','마지막 고개'],['삼국통일','완성']
   ];
-  const BANDS = [
-    {to:10, name:'신라 · 김춘추의 시작', roof:0x4f7fc0, flag:0x3f6fc8},
-    {to:15, name:'백제',                 roof:0xb4544a, flag:0xc2544a},
-    {to:23, name:'고구려',               roof:0x4e8a63, flag:0x3f8a5a},
-    {to:30, name:'매소성 · 삼국통일',    roof:0xc79a35, flag:0xe0aa35}
+  /* 구역: 1~10 신라(파랑·금), 11~15 백제(붉은색), 16~23 고구려(초록색), 24~30 삼국통일(금빛) */
+  const ZONES = [
+    { key:'silla',    to:10, name:'신라',    img:'../hanja-assets/zone-silla.webp',    color:'#3f6fc8' },
+    { key:'baekje',   to:15, name:'백제',    img:'../hanja-assets/zone-baekje.webp',   color:'#c23a30' },
+    { key:'goguryeo', to:23, name:'고구려',  img:'../hanja-assets/zone-goguryeo.webp', color:'#2f8a56' },
+    { key:'unified',  to:30, name:'삼국통일', img:'../hanja-assets/zone-unified.webp',  color:'#c98e1f' }
   ];
-
-  const st = {
-    three:null, loading:false, failed:false,
-    renderer:null, scene:null, cam:null, root:null,
-    castles:[], today:-1, who:null, total:30, sig:'',
-    wantZ:0, curZ:0, raf:0, live:false, built:false,
-    drag:null, moved:0, badge:null, dot:null, general:null, ring:null, beam:null,
-    clock:0, w:0, hgt:0
+  const FULLMAP = '../hanja-assets/fullmap.webp';
+  /* 전체 지도(941×1672) 위 실제 성 번호 위치 (%) */
+  const POS = {
+    1:[39.4,90.9], 2:[65.2,91.6], 3:[74.2,83.3], 4:[25.0,84.6], 5:[30.8,80.7],
+    6:[44.2,72.3], 7:[37.5,76.4], 8:[46.5,67.7], 9:[61.9,72.9], 10:[71.5,78.4],
+    11:[24.6,58.9], 12:[17.5,55.4], 13:[23.1,51.1], 14:[33.2,47.3], 15:[35.0,41.9],
+    16:[73.1,54.1], 17:[64.6,52.3], 18:[70.8,47.2], 19:[76.2,41.5], 20:[68.3,38.4],
+    21:[61.9,35.1], 22:[65.4,29.9], 23:[64.6,25.5], 24:[54.5,21.6], 25:[44.5,23.8],
+    26:[52.0,17.6], 27:[44.5,16.7], 28:[33.5,14.1], 29:[45.0,10.8], 30:[52.1,10.8]
   };
-
-  /* ---------- 작은 도우미 ---------- */
   const clamp = (v,a,b) => v<a?a:(v>b?b:v);
-  function meta(i){                       /* i: 0-based 성 번호 */
-    const total = st.total;
-    let k = total >= 30 ? (i+1) : Math.round((i+1) * 30 / Math.max(1,total));
-    k = clamp(k, 1, 30);
-    const b = BANDS.find(x => k <= x.to) || BANDS[BANDS.length-1];
-    const s = SITES[k-1] || ['성',''];
-    return {name:s[0], sub:s[1], band:b, no:k};
+
+  function courseN(){
+    if(typeof courseLen === 'function'){ try{ return courseLen(); }catch(e){} }
+    return 30;
   }
-  function prng(seed){ let s = seed||7; return function(){ s = (s*16807) % 2147483647; return (s-1)/2147483646; }; }
-
-  /* ---------- three.js 불러오기 ---------- */
-  function loadThree(cb){
-    if(window.THREE){ st.three = window.THREE; return cb(null); }
-    st.loading = true;
-    let i = 0;
-    const next = () => {
-      if(i >= URLS.length){ st.loading = false; return cb(new Error('cdn')); }
-      const el = document.createElement('script');
-      el.src = URLS[i++];
-      el.async = true;
-      el.onload = () => {
-        if(window.THREE){ st.loading = false; st.three = window.THREE; cb(null); }
-        else next();
-      };
-      el.onerror = next;
-      document.head.appendChild(el);
-    };
-    next();
+  /* 그 급수의 g일차 → 30개 성 중 실제 위치 번호 (6급 30일은 그대로, 7급·8급은 고르게) */
+  function siteOf(g, N){
+    N = N || courseN();
+    const k = N >= 30 ? g : Math.round(g * 30 / Math.max(1, N));
+    return clamp(k, 1, 30);
   }
-
-  /* ---------- 지도 만들기 ---------- */
-  const M = {};   /* 재사용 재질 */
-  const G = {};   /* 재사용 도형 */
-  function initMaterials(T){
-    const L = (c, o) => new T.MeshLambertMaterial(Object.assign({color:c}, o||{}));
-    M.grass   = L(0xd3edb0);
-    M.grass2  = L(0xbfe09b);
-    M.earth   = L(0xb9a884);
-    M.sand    = L(0xefdfba);
-    M.stone   = L(0xf4ece0);
-    M.stone2  = L(0xe4d9c8);
-    M.trunk   = L(0x9c7a52);
-    M.leaf    = L(0x7cbb6b);
-    M.leaf2   = L(0x6aa95c);
-    M.leaf3   = L(0xa8d79a);
-    M.water   = L(0x9ed9f0, {transparent:true, opacity:.95});
-    M.shadow  = new T.MeshBasicMaterial({color:0x2b3a20, transparent:true, opacity:.10});
-    M.flagPole= L(0xa98d63);
-    M.skin    = L(0xf2caa0);
-    M.gold    = L(0xe6b23a);
-    M.goldLite= L(0xf6d37a, {emissive:0x6b4a00, emissiveIntensity:.35});
-    M.cape    = L(0xb2372f);
-    M.steel   = L(0xb9c2cc);
-    for(let i=0;i<BANDS.length;i++){
-      M['roof'+i] = L(BANDS[i].roof);
-      M['flag'+i] = L(BANDS[i].flag);
-    }
+  function zoneOfSite(k){
+    for(let i=0; i<ZONES.length; i++) if(k <= ZONES[i].to) return ZONES[i];
+    return ZONES[ZONES.length-1];
   }
-  function initGeometries(T){
-    G.mound  = new T.CylinderGeometry(2.35, 2.65, 0.5, 8);
-    G.wall   = new T.BoxGeometry(3.1, 1.5, 3.1);
-    G.tower  = new T.CylinderGeometry(0.52, 0.56, 2.0, 7);
-    G.keep   = new T.BoxGeometry(1.9, 1.7, 1.9);
-    G.roof   = new T.ConeGeometry(1.75, 1.25, 4);
-    G.towerRoof = new T.ConeGeometry(0.78, 0.7, 6);
-    G.pole   = new T.CylinderGeometry(0.1, 0.1, 2.9, 6);
-    G.flag   = new T.PlaneGeometry(1.7, 0.98);
-    G.shadow = new T.CircleGeometry(2.5, 16);
-    G.treeT  = new T.CylinderGeometry(0.12, 0.15, 0.9, 5);
-    G.treeL  = new T.ConeGeometry(0.95, 1.9, 6);
-    G.hill   = new T.SphereGeometry(1, 9, 6);
-    G.rock   = new T.DodecahedronGeometry(1, 0);
-    G.path   = new T.BoxGeometry(1.9, 0.14, 3.1);
-    G.ring   = new T.TorusGeometry(3.05, 0.16, 8, 28);
-    G.beam   = new T.CylinderGeometry(2.2, 2.9, 9, 14, 1, true);
-  }
+  function zoneIdx(zone){ return Math.max(0, ZONES.indexOf(zone)); }
 
-  function mesh(T, geo, mat, x, y, z){
-    const m = new T.Mesh(geo, mat);
-    m.position.set(x||0, y||0, z||0);
-    return m;
-  }
-
-  function buildCastle(T, i, done, today){
-    const T3 = T;
-    const mm = meta(i);
-    const g = new T3.Group();
-    g.position.set(0, 0, -i*SP);
-    const bi = BANDS.indexOf(mm.band);
-    const roofMat = (today ? M.goldLite : (M['roof'+bi] || M.roof0));
-
-    /* 그림자 · 흙더미 · 성벽 */
-    const sh = mesh(T3, G.shadow, M.shadow, 0, 0.02, 0);
-    sh.rotation.x = -Math.PI/2;
-    g.add(sh);
-    g.add(mesh(T3, G.mound, M.grass2, 0, 0.2, 0));
-    g.add(mesh(T3, G.wall, M.stone, 0, 1.15, 0));
-    /* 성가퀴 */
-    const bt = new T3.BoxGeometry(3.3, 0.22, 3.3);
-    g.add(mesh(T3, bt, M.stone2, 0, 1.98, 0));
-    /* 네 모서리 망루 */
-    [[-1.35,-1.35],[1.35,-1.35],[-1.35,1.35],[1.35,1.35]].forEach(p => {
-      g.add(mesh(T3, G.tower, M.stone2, p[0], 1.55, p[1]));
-      const tr = mesh(T3, G.towerRoof, roofMat, p[0], 2.85, p[1]);
-      g.add(tr);
-    });
-    /* 가운데 누각 */
-    g.add(mesh(T3, G.keep, M.stone, 0, 2.9, 0));
-    const roof = mesh(T3, G.roof, roofMat, 0, 4.25, 0);
-    roof.rotation.y = Math.PI/4;
-    g.add(roof);
-
-    /* 깃발 — 완료한 성에만 */
-    if(done){
-      const pole = mesh(T3, G.pole, M.flagPole, 0, 6.0, 0);
-      g.add(pole);
-      const flag = mesh(T3, G.flag, M['flag'+bi] || M.flag0, 0.92, 6.55, 0);
-      flag.userData.flag = true;
-      g.add(flag);
-    } else {
-      /* 아직인 성은 깃대만 짧게 */
-      const shortPole = mesh(T3, G.pole, M.flagPole, 0, 5.05, 0);
-      shortPole.scale.set(0.85, 0.5, 0.85);
-      g.add(shortPole);
-    }
-    /* 성문 · 일차 숫자 */
-    const plate = labelPlate(T3, i+1, today, done);
-    plate.position.set(0, 1.55, 1.62);
-    g.add(plate);
-
-    g.userData.day = i+1;
-    g.traverse(o => { o.userData.day = i+1; });
-    return g;
-  }
-
-  /* 성문 위에 붙는 'n일' 표찰 (캔버스 텍스처) */
-  function labelPlate(T, no, today, done){
-    {
-      const c = document.createElement('canvas');
-      c.width = 192; c.height = 108;
-      const x = c.getContext('2d');
-      x.fillStyle = today ? '#e9b53c' : (done ? '#ffffff' : '#f6efe0');
-      roundRect(x, 6, 6, 180, 96, 22); x.fill();
-      x.strokeStyle = today ? '#a87b16' : 'rgba(120,95,55,.5)';
-      x.lineWidth = 6; roundRect(x, 6, 6, 180, 96, 22); x.stroke();
-      x.fillStyle = today ? '#4a2f00' : '#7a6242';
-      x.font = '800 62px system-ui, -apple-system, sans-serif';
-      x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText(String(no), 96, 58);
-      const tex = new T.CanvasTexture(c);
-      tex.anisotropy = 2;
-      const mat = new T.MeshBasicMaterial({map:tex, transparent:true});
-      mat.__own = 1;
-      return new T.Mesh(new T.PlaneGeometry(1.9, 1.06), mat);
-    }
-  }
-  function roundRect(c, x, y, w, h, r){
-    c.beginPath();
-    c.moveTo(x+r, y);
-    c.arcTo(x+w, y, x+w, y+h, r);
-    c.arcTo(x+w, y+h, x, y+h, r);
-    c.arcTo(x, y+h, x, y, r);
-    c.arcTo(x, y, x+w, y, r);
-    c.closePath();
-  }
-
-  /* 김유신 장군 (로우폴리) */
-  function buildGeneral(T){
-    const g = new T.Group();
-    /* 망토(아래로 퍼지는 모양) → 갑옷 → 어깨 → 얼굴 → 투구 */
-    g.add(mesh(T, new T.ConeGeometry(1.05, 1.7, 9), M.cape, 0, 0.95, 0));
-    g.add(mesh(T, new T.CylinderGeometry(0.52, 0.66, 0.75, 8), M.gold, 0, 1.78, 0));
-    const sh1 = mesh(T, new T.BoxGeometry(1.5, 0.22, 0.7), M.goldLite, 0, 2.1, 0);
-    g.add(sh1);
-    g.add(mesh(T, new T.SphereGeometry(0.4, 12, 10), M.skin, 0, 2.46, 0));
-    g.add(mesh(T, new T.ConeGeometry(0.5, 0.66, 9), M.gold, 0, 2.9, 0));
-    g.add(mesh(T, new T.ConeGeometry(0.13, 0.5, 6), M.cape, 0, 3.22, 0));
-    /* 창 — 비스듬히 세움 */
-    const sp = new T.Group();
-    sp.add(mesh(T, new T.CylinderGeometry(0.06, 0.06, 3.4, 5), M.trunk, 0, 0, 0));
-    sp.add(mesh(T, new T.ConeGeometry(0.17, 0.55, 6), M.steel, 0, 1.95, 0));
-    sp.position.set(0.82, 1.9, 0.1); sp.rotation.z = -0.18;
-    g.add(sp);
-    /* 다리 */
-    g.add(mesh(T, new T.CylinderGeometry(0.17, 0.14, 0.75, 6), M.gold, -0.23, 0.36, 0));
-    g.add(mesh(T, new T.CylinderGeometry(0.17, 0.14, 0.75, 6), M.gold, 0.23, 0.36, 0));
-    const sh = mesh(T, G.shadow, M.shadow, 0, 0.03, 0);
-    sh.rotation.x = -Math.PI/2; sh.scale.set(0.8, 0.8, 0.8);
-    g.add(sh);
-    g.scale.setScalar(1.15);
-    return g;
-  }
-
-  /* ---------- 장면 구성 ---------- */
-  function disposeScene(){
-    if(!st.scene) return;
-    const shared = [];
-    for(const k in G) shared.push(G[k]);
-    st.scene.traverse(o => {
-      if(o.geometry && shared.indexOf(o.geometry) < 0) o.geometry.dispose();
-      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
-      ms.forEach(m => { if(m && m.__own){ if(m.map) m.map.dispose(); m.dispose(); } });
-    });
-    st.scene.clear();
-  }
-  function build(){
-    const T = st.three;
-    if(!T) return;
-    disposeScene();
-    const box = document.getElementById('m3dCanvas');
-    if(!box) return;
-    const W = Math.max(120, box.clientWidth), H = Math.max(120, box.clientHeight);
-    st.w = W; st.hgt = H;
-    if(!M.grass){ initMaterials(T); initGeometries(T); }
-    if(!st.renderer){
-      st.renderer = new T.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true, powerPreference:'high-performance'});
-      st.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-      box.appendChild(st.renderer.domElement);
-      st.renderer.domElement.style.width = '100%';
-      st.renderer.domElement.style.height = '100%';
-      st.renderer.domElement.style.display = 'block';
-    }
-    st.renderer.setSize(W, H, false);
-    st.scene = new T.Scene();
-    st.scene.background = null;
-
-    /* 조명 */
-    st.scene.add(new T.HemisphereLight(0xffffff, 0xd9c9a8, 0.52));
-    const dl = new T.DirectionalLight(0xfff4dd, 0.38);
-    dl.position.set(-8, 18, 12);
-    st.scene.add(dl);
-    const dl2 = new T.DirectionalLight(0xbcd8ff, 0.12);
-    dl2.position.set(10, 10, -14);
-    st.scene.add(dl2);
-
-    const F = 26;                                   /* 화면에 담기는 세로 크기(단위) */
-    const asp = W / H;
-    st.cam = new T.OrthographicCamera(-F*asp, F*asp, F, -F, 0.1, 900);
-
-    st.root = new T.Group();
-    st.scene.add(st.root);
-
-    const total = st.total;
-    const zTop = -(total-1)*SP;
-    const midZ = zTop/2;
-
-    /* 땅(디오라마 판) */
-    const plateW = Math.max(54, 2*26*(W/Math.max(1,H))*1.15), plateL = total*SP + 150;
-    const plateZ = midZ - 34;           /* 남쪽은 넉넉히(단면이 화면에 안 보이게), 북쪽도 여유 */
-    const earth = mesh(T, new T.BoxGeometry(plateW, 3.4, plateL), M.earth, 0, -2.1, plateZ);
-    st.root.add(earth);
-    const grass = mesh(T, new T.BoxGeometry(plateW-0.7, 0.5, plateL-0.7), M.grass, 0, -0.2, plateZ);
-    st.root.add(grass);
-
-    /* 길 · 언덕 · 나무 · 물 */
-    const rnd = prng(total*31+5);
-    const pos = [];
-    for(let i=0;i<total;i++){
-      const x = Math.sin(i*0.62)*6.4 + Math.sin(i*0.23+1.1)*2.6;
-      pos.push(new T.Vector2(x, -i*SP));
-    }
-    /* 길 조각 */
-    for(let i=0;i<total-1;i++){
-      const a = pos[i], b = pos[i+1];
-      const n = 3;
-      for(let k=1;k<=n;k++){
-        const t = k/(n+1);
-        const x = a.x + (b.x-a.x)*t, z = a.y + (b.y-a.y)*t;
-        const p = mesh(T, G.path, M.sand, x, 0.12, z);
-        p.rotation.y = Math.atan2(b.x-a.x, b.y-a.y);
-        st.root.add(p);
-      }
-    }
-    /* 언덕 */
-    for(let i=0;i<total+4;i++){
-      const z = -i*SP + (rnd()-0.5)*3;
-      const side = rnd() < 0.5 ? -1 : 1;
-      const x = side * (11 + rnd()*10);
-      const h = 1.1 + rnd()*1.9;
-      const hill = mesh(T, G.hill, rnd()<0.55?M.grass2:M.leaf3, x, -0.45, z);
-      hill.scale.set(3.2+rnd()*2.2, h*0.95, 3+rnd()*2);
-      st.root.add(hill);
-    }
-    /* 나무 */
-    for(let i=0;i<total*3.4;i++){
-      const z = -rnd()*((total-1)*SP) + (rnd()-0.5)*4;
-      const side = rnd() < 0.5 ? -1 : 1;
-      const x = side * (5.2 + rnd()*12);
-      const g1 = new T.Group();
-      g1.add(mesh(T, G.treeT, M.trunk, 0, 0.45, 0));
-      const lf = mesh(T, G.treeL, rnd()<0.5?M.leaf:M.leaf2, 0, 1.7, 0);
-      lf.scale.setScalar(0.75 + rnd()*0.6);
-      g1.add(lf);
-      g1.position.set(x, 0.1, z);
-      g1.rotation.y = rnd()*3;
-      st.root.add(g1);
-    }
-    /* 바위 */
-    for(let i=0;i<total*0.9;i++){
-      const z = -rnd()*((total-1)*SP);
-      const side = rnd() < 0.5 ? -1 : 1;
-      const x = side * (6.4 + rnd()*11);
-      const r = mesh(T, G.rock, M.stone2, x, 0.45, z);
-      r.scale.setScalar(0.5 + rnd()*0.6);
-      r.rotation.set(rnd(), rnd(), rnd());
-      st.root.add(r);
-    }
-    /* 꽃 — 길가에 작은 색점 */
-    const FLOWER = [0xf2a0b6, 0xf6d06a, 0xf0f0f5, 0xd9a6e6];
-    for(let i=0;i<total*2.2;i++){
-      const k = Math.min(total-2, Math.floor(rnd()*(total-1)));
-      const a = pos[k], b = pos[k+1] || a;
-      const t = rnd();
-      const x = a.x + (b.x-a.x)*t + (rnd()-0.5)*7;
-      const z = a.y + (b.y-a.y)*t + (rnd()-0.5)*4;
-      const f = mesh(T, new T.SphereGeometry(0.16, 6, 4), new T.MeshLambertMaterial({color:FLOWER[Math.floor(rnd()*4)]}), x, 0.28, z);
-      st.root.add(f);
-    }
-
-    /* 출발 마을 — 1일차 성 남쪽에 천막 몇 채 */
-    const tentMat = new T.MeshLambertMaterial({color:0xf6e6c2});
-    const tentMat2 = new T.MeshLambertMaterial({color:0xe9cf9f});
-    [[-7.4, 10.5],[-3.2, 15.2],[5.4, 12.4],[9.2, 17.2]].forEach((p, i) => {
-      const h1 = new T.Group();
-      const tf = mesh(T, new T.ConeGeometry(1.55, 1.9, 7), i%2 ? tentMat2 : tentMat, 0, 1.0, 0);
-      h1.add(tf);
-      h1.add(mesh(T, new T.CylinderGeometry(0.06, 0.06, 0.5, 4), M.trunk, 0, 2.1, 0));
-      const sh2 = mesh(T, G.shadow, M.shadow, 0, 0.04, 0);
-      sh2.rotation.x = -Math.PI/2; sh2.scale.set(0.6,0.6,0.6);
-      h1.add(sh2);
-      h1.position.set(p[0], 0, p[1]);
-      h1.rotation.y = rnd();
-      st.root.add(h1);
-    });
-
-    /* 강 — 백제 구간 옆을 흐르는 물길 */
-    const riverZ = -(Math.min(total-1, 12))*SP;
-    const river = mesh(T, new T.BoxGeometry(14, 0.16, 6.4), M.water, 12.6, 0.2, riverZ+2);
-    river.rotation.y = 0.22;
-    st.root.add(river);
-    const pond = mesh(T, new T.CircleGeometry(4.2, 18), M.water, -13.5, 0.16, -Math.min(total-1,20)*SP);
-    pond.rotation.x = -Math.PI/2;
-    st.root.add(pond);
-
-    /* 성 30개 */
-    st.castles = [];
-    for(let i=0;i<total;i++){
-      const done = !!planRec(st.who, i+1);
-      const today = (st.today === i+1);
-      const c = buildCastle(T, i, done, today);
-      c.position.x = pos[i].x;
-      c.position.z = pos[i].y;
-      c.position.y = 0;
-      st.root.add(c);
-      st.castles.push(c);
-    }
-
-    /* 오늘 성 강조(빛기둥·금빛 고리) + 김유신 장군 */
-    st.ring = new T.Mesh(G.ring, new T.MeshBasicMaterial({color:0xf0c04a, transparent:true, opacity:.85}));
-    st.ring.rotation.x = -Math.PI/2;
-    st.beam = new T.Mesh(G.beam, new T.MeshBasicMaterial({color:0xffd977, transparent:true, opacity:.22, side:T.DoubleSide, depthWrite:false}));
-    const gi = st.today - 1;
-    if(gi >= 0 && gi < total){
-      const p = pos[gi];
-      st.ring.position.set(p.x, 1.15, p.y);
-      st.beam.position.set(p.x, 4.6, p.y);
-      st.root.add(st.ring); st.root.add(st.beam);
-      st.general = buildGeneral(T);
-      st.general.position.set(p.x + 3.1, 0.35, p.y + 3.3);
-      st.general.rotation.y = -0.5;
-      st.root.add(st.general);
-    }
-
-    /* 카메라 위치 */
-    st.wantZ = st.curZ = clamp(gi >= 0 ? -gi*SP : 0, -Math.max(0,(total-1))*SP, 0);
-    st.built = true;
-    resizeCamera();
-    updateHead();
-    tickOnce();
-  }
-
-  function resizeCamera(){
-    if(!st.cam || !st.renderer) return;
-    const W = st.w, H = st.hgt;
-    const F = 26, asp = W / H;
-    st.cam.left = -F*asp; st.cam.right = F*asp; st.cam.top = F; st.cam.bottom = -F;
-    st.cam.updateProjectionMatrix();
-    st.renderer.setSize(W, H, false);
-  }
-  function placeCamera(){
-    if(!st.cam) return;
-    const z = st.curZ;
-    st.cam.position.set(0.01, 34, z + 30);
-    st.cam.lookAt(0, 0.4, z - 5.0);
-  }
-
-  /* ---------- 화면 밖 상태(진행 표시) ---------- */
-  function updateHead(){
-    const dayEl = document.getElementById('m3dDay');
-    const stEl = document.getElementById('m3dStage');
-    const cta = document.getElementById('m3dStart');
-    const note = document.getElementById('m3dNote');
-    const total = st.total;
-    const cur = clamp(Math.round(-st.wantZ/SP)+1, 1, total);
-    if(dayEl) dayEl.textContent = cur;
-    const totEl = document.getElementById('m3dTotal');
-    if(totEl) totEl.textContent = '/ ' + total;
-    const mm = meta(cur-1);
-    if(stEl) stEl.textContent = cur === st.today ? ('오늘 · ' + mm.name) : mm.band.name;
-    const doneN = (function(){ let n=0; for(let g=1; g<=total; g++) if(planRec(st.who,g)) n++; return n; })();
-    if(cta){
-      if(st.today){
-        cta.innerHTML = '⚔️ 오늘의 미션 시작 · ' + st.today + '일차';
-        cta.dataset.mode = 'start';
-      } else {
-        cta.innerHTML = '🏯 삼국통일 엔딩 보기';
-        cta.dataset.mode = 'ending';
-      }
-    }
-    if(note) note.innerHTML = '완료 <b>' + doneN + ' / ' + total + '</b>' + (st.today ? (' · 다음 성 <b>' + st.today + '일차 ' + meta(st.today-1).name + '</b>') : ' · 30일 대장정 완주');
-    const badge = document.getElementById('m3dToday');
-    if(badge){
-      if(st.today){ badge.hidden = false; badge.innerHTML = '<i>★</i> 오늘 · ' + st.today + '일차 ' + meta(st.today-1).name; }
-      else badge.hidden = true;
-    }
-  }
-
-  /* ---------- 그리기 ---------- */
-  function tickOnce(){
-    if(!st.renderer || !st.scene || !st.cam || !st.built) return;
-    st.clock += 0.016;
-    st.curZ += (st.wantZ - st.curZ) * 0.2;
-    placeCamera();
-    /* 깃발 펄럭임 · 오늘 성 표시 · 장군 숨쉬기 */
-    const t = st.clock;
-    st.root.traverse(o => {
-      if(o.userData && o.userData.flag){ o.rotation.y = Math.sin(t*2.4 + o.position.x)*0.22; }
-    });
-    if(st.ring){ const p = 1 + Math.sin(t*2.1)*0.06; st.ring.scale.set(p, p, 1); st.ring.rotation.z = t*0.5; }
-    if(st.beam){ st.beam.material.opacity = 0.16 + (Math.sin(t*1.7)+1)*0.06; }
-    if(st.general){ st.general.position.y = 0.35 + Math.sin(t*1.6)*0.045; }
-    st.badge = st.badge || document.getElementById('m3dToday');
-    st.renderer.render(st.scene, st.cam);
-  }
-  function loop(){
-    if(!st.live) return;
-    tickOnce();
-    st.raf = requestAnimationFrame(loop);
-  }
-  function start(){
-    if(st.live) return;
-    st.live = true;
-    st.raf = requestAnimationFrame(loop);
-  }
-  function stop(){
-    st.live = false;
-    if(st.raf) cancelAnimationFrame(st.raf);
-    st.raf = 0;
-  }
-
-  /* ---------- 상호작용 ---------- */
-  function bindCanvas(){
-    const box = document.getElementById('m3dCanvas');
-    if(!box || box.dataset.bound) return;
-    box.dataset.bound = '1';
-    const el = st.renderer ? st.renderer.domElement : box;
-
-    const down = e => {
-      if(!st.built) return;
-      const p = e.touches ? e.touches[0] : e;
-      st.drag = {y:p.clientY, last:p.clientY, t:Date.now()};
-      st.moved = 0;
-    };
-    const move = e => {
-      if(!st.drag || !st.built) return;
-      const p = e.touches ? e.touches[0] : e;
-      const dy = p.clientY - st.drag.last;
-      st.drag.last = p.clientY;
-      st.moved += Math.abs(dy);
-      const k = (46 / Math.max(1, st.hgt));          /* 화면 px → 지도 단위 */
-      st.wantZ = clamp(st.wantZ + dy * k * 2.2, -(st.total-1)*SP, 0.5);
-      updateHead();
-      if(e.cancelable) e.preventDefault();
-    };
-    const up = e => {
-      if(!st.drag) return;
-      const moved = st.moved;
-      st.drag = null;
-      if(moved < 8 && st.built) tap(e);
-    };
-    box.addEventListener('pointerdown', down);
-    window.addEventListener('pointermove', move, {passive:false});
-    window.addEventListener('pointerup', up);
-    box.addEventListener('touchstart', down, {passive:true});
-    window.addEventListener('touchmove', move, {passive:false});
-    window.addEventListener('touchend', up);
-    box.addEventListener('wheel', e => {
-      if(!st.built) return;
-      st.wantZ = clamp(st.wantZ + e.deltaY * 0.03, -(st.total-1)*SP, 0.5);
-      updateHead();
-      e.preventDefault();
-    }, {passive:false});
-  }
-
-  function tap(e){
-    const T = st.three;
-    const cv = st.renderer.domElement;
-    const r = cv.getBoundingClientRect();
-    const p = (e.changedTouches && e.changedTouches[0]) || e;
-    if(p.clientX === undefined) return;
-    const nx = ((p.clientX - r.left) / r.width) * 2 - 1;
-    const ny = -((p.clientY - r.top) / r.height) * 2 + 1;
-    const ray = new T.Raycaster();
-    ray.setFromCamera(new T.Vector2(nx, ny), st.cam);
-    const hits = ray.intersectObjects(st.castles, true);
-    if(!hits.length) return;
-    let o = hits[0].object, day = 0;
-    while(o && !day){ if(o.userData && o.userData.day) day = o.userData.day; o = o.parent; }
-    if(!day) return;
-    /* 누른 성이 화면 가운데로 오게 살짝 이동 */
-    st.wantZ = clamp(-(day-1)*SP, -(st.total-1)*SP, 0.5);
-    updateHead();
-    if(typeof openDaySheet === 'function') openDaySheet(day);
-  }
-
-  /* ---------- 바깥에서 부르는 것 ---------- */
-  function onCta(){
-    const btn = document.getElementById('m3dStart');
-    const mode = btn ? btn.dataset.mode : 'start';
-    if(mode === 'ending'){
-      if(typeof openEnding === 'function') openEnding();
-      return;
-    }
-    if(st.today && typeof startDay === 'function') startDay(st.today);
-  }
-  function sync(){
-    const wrap = document.getElementById('m3dWrap');
-    if(!wrap) return;
-    const cta = document.getElementById('m3dStart');
-    if(cta && !cta.dataset.bound){ cta.dataset.bound = '1'; cta.addEventListener('click', onCta); }
-    const total = (typeof courseLen === 'function') ? courseLen() : 30;
-    const who = (typeof S !== 'undefined' && S.who) ? S.who : 'p1';
+  function todayInfo(){
+    const N = courseN();
+    const who = (typeof S !== 'undefined' && S && S.who) ? S.who : 'p1';
     const next = (typeof planNext === 'function') ? planNext(who) : 1;
-    const today = next ? next : 0;      /* 0 = 30일 완주 */
-    const sig = [total, who, today,
-      (function(){ let s=''; for(let g=1; g<=total; g++) s += planRec(who,g)?'1':'0'; return s; })()
-    ].join('|');
-    st.total = total; st.who = who; st.today = today;
+    const done = (typeof planDoneN === 'function') ? planDoneN(who) : 0;
+    const complete = !next;
+    const g = next || N;              /* 완주하면 마지막 날(삼국통일) 구역을 보여줘요 */
+    const k = siteOf(g, N);
+    const zone = zoneOfSite(k);
+    return { N:N, who:who, g:g, k:k, zone:zone, complete:complete, done:done, site:SITES[k-1] || ['성',''] };
+  }
 
-    if(st.failed){ showFallback(true); updateHead(); return; }
-    if(!st.three){
-      loadThree(err => {
-        if(err || !st.three){ st.failed = true; showFallback(true); updateHead(); return; }
-        try{ build(); bindCanvas(); start(); showFallback(false); }
-        catch(e){ st.failed = true; showFallback(true); }
+  /* 홈 첫 화면 (구역 일러스트 + Day 알약 + 여정 지도 배지 + 미션 시작 버튼) */
+  function render(box, infoHtml, opts){
+    if(!box) return null;
+    opts = opts || {};
+    const info = todayInfo();
+    const z = info.zone;
+    const ctaText = info.complete ? '🏯 삼국통일 엔딩 보기' : ('⚔️ 오늘의 미션 시작 · ' + info.g + '일차');
+    box.innerHTML = `
+      <div class="jhero" data-zone="${z.key}">
+        <div class="jstage" id="jStage">
+          <img class="jbg" id="jBg" src="${z.img}" alt="${esc(z.name)} 구역 일러스트" decoding="async" fetchpriority="high">
+          <div class="jpill" id="jPill">Day <b>${info.g}</b><i> / ${info.N} · ${esc(info.site[0])}</i></div>
+          <button class="jmapbtn" id="jMapBtn" type="button" aria-label="여정 지도 열기">
+            <span class="jmapring" aria-hidden="true"></span>
+            <span class="jmaplab">여정 지도</span>
+          </button>
+          <button class="jcta" id="jCta" type="button" data-mode="${info.complete ? 'ending' : 'start'}">${ctaText}</button>
+          <div class="jfallback" id="jFallback" hidden><b>그림을 불러오지 못했어요</b><span>아래 일차 목록에서 골라 주세요</span></div>
+        </div>
+        ${infoHtml || ''}
+      </div>`;
+    const bg = document.getElementById('jBg');
+    if(bg){
+      bg.addEventListener('error', () => {
+        const fb = document.getElementById('jFallback');
+        if(fb) fb.hidden = false;
+        const hero = box.querySelector('.jhero'); if(hero) hero.classList.add('err');
+        const dl = document.getElementById('dayList');
+        if(dl){
+          dl.hidden = false;
+          if(dl.previousElementSibling !== box) box.parentNode.insertBefore(dl, box.nextSibling);
+        }
       });
-      return;
     }
-    if(!st.built || st.sig !== sig){
-      st.sig = sig;
-      try{ build(); bindCanvas(); start(); showFallback(false); }
-      catch(e){ st.failed = true; showFallback(true); }
-      return;
+    const mb = document.getElementById('jMapBtn');
+    if(mb) mb.addEventListener('click', openJourneyMap);
+    const cta = document.getElementById('jCta');
+    if(cta) cta.addEventListener('click', () => {
+      if(info.complete){
+        if(opts.onEnding) opts.onEnding();
+        else if(typeof openEnding === 'function') openEnding();
+        return;
+      }
+      if(opts.onStart) opts.onStart();
+      else if(typeof startDay === 'function') startDay(info.g);
+    });
+    /* 다른 구역 그림은 미리 받아 둬요 (프로필·급수를 바꿀 때 바로 보이게) */
+    if(!render._pre){
+      render._pre = 1;
+      setTimeout(() => { ZONES.forEach(x => { if(x.img !== z.img){ const im = new Image(); im.src = x.img; } }); }, 1200);
     }
-    updateHead();
+    return info;
   }
-  function showFallback(on){
-    const fb = document.getElementById('m3dFallback');
-    const cv = document.getElementById('m3dCanvas');
-    const list = document.getElementById('dayList');
-    const wrap = document.getElementById('m3dWrap');
-    const box = document.getElementById('m3dBox');
-    const hint = document.getElementById('m3dHint');
-    if(fb) fb.hidden = !on;
-    if(cv) cv.style.display = on ? 'none' : '';
-    if(hint) hint.hidden = !!on;
-    if(list) list.hidden = !on;             /* 지도가 안 되면 원래 일차 목록으로 */
-    if(wrap) wrap.classList.toggle('fb', !!on);
-    if(box) box.classList.toggle('off', !!on);
-    if(on){ stop(); updateHead(); }
-  }
-  function redraw(){
-    if(!st.built) return;
-    const box = document.getElementById('m3dCanvas');
-    const w = box.clientWidth, h = box.clientHeight;
-    const old = st.w / Math.max(1, st.hgt), now = w / Math.max(1, h);
-    if(Math.abs(now-old) / Math.max(0.2, old) > 0.2){ st.sig = ''; sync(); return; }
-    st.w = w; st.hgt = h; resizeCamera(); tickOnce();
-  }
-  function onShow(on){ if(on){ if(st.built) start(); } else stop(); }
 
-  window.addEventListener('resize', () => { setTimeout(redraw, 120); });
-
-  function snap(bg){
-    if(!st.built) return null;
-    const r = st.renderer, a = r.getClearAlpha();
-    r.setClearColor(bg || 0xeaf4e6, 1);
-    r.render(st.scene, st.cam);
-    const d = r.domElement.toDataURL('image/png');
-    r.setClearColor(0x000000, a);
-    r.render(st.scene, st.cam);
-    return d;
+  /* 전체 지도 모달 */
+  function openJourneyMap(){
+    const info = todayInfo();
+    const N = info.N, who = info.who;
+    const pins = [];
+    for(let g=1; g<=N; g++){
+      const k = siteOf(g, N);
+      const pos = POS[k] || [50,50];
+      const z = zoneOfSite(k);
+      const done = (typeof planRec === 'function') ? !!planRec(who, g) : false;
+      const today = !info.complete && g === info.g;
+      const site = SITES[k-1] || ['성',''];
+      const cls = ['jpin','z'+zoneIdx(z), done ? 'done' : '', today ? 'today' : ''].filter(Boolean).join(' ');
+      pins.push(`<button type="button" class="${cls}" data-g="${g}" style="left:${pos[0]}%;top:${pos[1]}%" aria-label="${g}일차 ${esc(site[0])}${done ? ' 완료' : (today ? ' 오늘' : '')}"><i>${g}</i>${done ? '<span class="ck">✓</span>' : ''}</button>`);
+      if(today){
+        pins.push(`<span class="jyushin${pos[0] < 24 ? ' left' : ''}" style="left:${pos[0]}%;top:${pos[1]}%">★ 김유신</span>`);
+      }
+    }
+    /* 이번 급수 코스에 없는 성 번호(7급 15개·8급 10개 코스의 나머지)는 흐린 자리표시로 가려 둬요 */
+    const used = {};
+    for(let g=1; g<=N; g++) used[siteOf(g, N)] = 1;
+    const offs = [];
+    for(let k=1; k<=30; k++){
+      if(used[k]) continue;
+      const pos = POS[k] || [50,50];
+      offs.push(`<i class="joff" style="left:${pos[0]}%;top:${pos[1]}%"></i>`);
+    }
+    const zones = ZONES.map(z => `<span><i class="zw-${z.key}"></i>${z.name}</span>`).join('');
+    const head = info.complete
+      ? (N + '일차 완주 · 삼국통일')
+      : ('Day ' + info.g + ' / ' + N + ' · ' + esc(info.site[0]) + ' · ' + info.zone.name);
+    openModal(`
+      <div class="jm-head"><b>🗺️ 여정 지도</b><span>${head}</span></div>
+      <div class="jmap" id="jMap">
+        <img src="${FULLMAP}" alt="한국 삼국통일 여정 지도" decoding="async">
+        ${offs.join('')}
+        ${pins.join('')}
+      </div>
+      <div class="jm-legend">
+        <span><i class="lg done"></i>완료</span>
+        <span><i class="lg today"></i>오늘</span>
+        <span><i class="lg todo"></i>예정</span>
+        <span>완료 <b>${info.done} / ${N}</b></span>
+      </div>
+      <div class="jm-zones">${zones}</div>
+      <p class="jm-tip">성을 누르면 그날 미션이 열려요</p>`);
+    document.querySelectorAll('#jMap .jpin').forEach(b => b.addEventListener('click', () => {
+      const g = +b.dataset.g;
+      closeModal();
+      if(typeof openDaySheet === 'function') openDaySheet(g);
+    }));
   }
-  return { sync, redraw, onShow, onCta, tap, snap, _st: st };
+
+  return { render, openJourneyMap, todayInfo, siteOf, zoneOfSite, ZONES, SITES };
 })();
 
 
