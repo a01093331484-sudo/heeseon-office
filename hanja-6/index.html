@@ -959,6 +959,9 @@ nav.tabs button[hidden]{display:none}
   <!-- ===== 한자 전체 ===== -->
   <section class="tab" id="tab-all">
     <div class="wrap">
+      <div id="hallResumeBar" style="display:none;position:sticky;top:62px;z-index:25;margin-bottom:10px">
+        <button type="button" id="hallResumeBtn" style="width:100%;padding:12px 16px;border:0;border-radius:14px;background:var(--navy,#1d3557);color:#fff;font:800 14.5px/1.2 inherit;box-shadow:0 6px 16px rgba(29,53,87,.24);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">← 풀던 문제로 돌아가기</button>
+      </div>
       <div class="hall-top">
         <div class="hall-ttl">
           <b>6급 배정한자<small>기출·배정 300자</small></b>
@@ -2074,9 +2077,22 @@ function closeFlow(){
   if(S.exam && S.exam.mode === 'plan') saveProg();
   showFlow(false);
   S.exam = null;
+  S.pausedExam = false;
   try{ hunStop(); }catch(e){}
   try{ bgmUnduck('preview'); }catch(e){}
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+}
+function peekAllFromFlow(){
+  if(S.exam){
+    S.pausedExam = true;
+    showFlow(false);
+  }
+  showTab('all');
+}
+function resumeExamFlow(){
+  if(!S.exam){ S.pausedExam = false; return; }
+  S.pausedExam = false;
+  showFlow(true);
 }
 function openCodex(focusG){
   document.getElementById('codexPage').classList.add('on');
@@ -2967,7 +2983,7 @@ function renderQuestionInto(q){
     if(sp) sp.style.display = sp.style.display==='none' ? 'block' : 'none';
   });
   const ab = document.getElementById('qAllHanja');
-  if(ab) ab.addEventListener('click', () => { closeFlow(); showTab('all'); });
+  if(ab) ab.addEventListener('click', peekAllFromFlow);
 }
 /* ---- 퀴즈 힌트: 부수 대신 '앞글자'만 짚어 주기 ---- */
 const HINT_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -4122,6 +4138,17 @@ function renderWriteTab(){
    ========================================================================= */
 const HALL = DATA.hanja.map(x => ({ x, key: [x.h, x.hun||'', x.eum||'', x.word||''].join('').toLowerCase() }));
 function renderAll(){
+  const rBar = document.getElementById('hallResumeBar');
+  const rBtn = document.getElementById('hallResumeBtn');
+  if(rBar){
+    const show = !!(S.pausedExam && S.exam);
+    rBar.style.display = show ? 'block' : 'none';
+    if(show && rBtn){
+      const cur = (S.exam.idx||0) + 1;
+      const tot = (S.exam.qs||[]).length;
+      rBtn.textContent = tot ? `← 풀던 문제로 돌아가기 (${cur}/${tot})` : '← 풀던 문제로 돌아가기';
+    }
+  }
   const grid = document.getElementById('hallGrid'); if(!grid) return;
   const qEl = document.getElementById('hallQ');
   const q = (qEl ? qEl.value : '').replace(/\s+/g,'').toLowerCase();
@@ -4647,7 +4674,9 @@ document.getElementById('tabs').addEventListener('click', e => {
 });
 document.getElementById('flowBack').addEventListener('click', () => { closeFlow(); if(S.tab==='word' || S.tab==='write') showTab(S.tab); else renderHome(); });
 const _flowAllBtn = document.getElementById('flowAllBtn');
-if(_flowAllBtn) _flowAllBtn.addEventListener('click', () => { closeFlow(); showTab('all'); });
+if(_flowAllBtn) _flowAllBtn.addEventListener('click', peekAllFromFlow);
+const _hallResumeBtn = document.getElementById('hallResumeBtn');
+if(_hallResumeBtn) _hallResumeBtn.addEventListener('click', resumeExamFlow);
 const _hallUnflipBtn = document.getElementById('hallUnflipBtn');
 if(_hallUnflipBtn) _hallUnflipBtn.addEventListener('click', () => {
   if(!S.flip) S.flip = {};
