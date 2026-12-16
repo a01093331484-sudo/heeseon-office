@@ -739,10 +739,10 @@ body.flowon{overflow:hidden}
   box-shadow:0 14px 30px rgba(52,32,14,.22),inset 0 0 0 1px rgba(255,255,255,.5)}
 .jbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* ===== 김유신 출정 1걸음 연출 (첫 화면 CTA → 성문) ===== */
-.jstage.sortie .jbg{transform:scale(1.12);transition:transform .8s cubic-bezier(.22,1,.36,1);will-change:transform}
+.jstage.sortie .jbg{transform:scale(1.12);transition:transform 1.65s cubic-bezier(.22,1,.36,1);will-change:transform}
 .jsortie{position:absolute;left:50%;top:69%;z-index:6;width:68px;height:68px;pointer-events:none;
   opacity:0;transform:translate(-50%,-50%) translateY(16px) scale(1.05);
-  animation:jSortieStep .82s cubic-bezier(.3,.7,.3,1) forwards}
+  animation:jSortieStep 1.75s ease-in-out forwards}
 .jsortie .jsav{display:block;width:68px;height:68px;border-radius:50%;overflow:hidden;background:#241f18;
   border:3px solid #ffe08a;box-shadow:0 0 0 2px #8a5a17,0 0 18px 4px rgba(255,206,92,.75),0 8px 18px rgba(20,15,5,.45)}
 .jsortie .jsav img{width:100%;height:100%;object-fit:cover;display:block}
@@ -750,7 +750,7 @@ body.flowon{overflow:hidden}
   padding:3px 10px 4px;border-radius:99px;white-space:nowrap;
   background:linear-gradient(180deg,#ffeead,#e0a833);color:#4a2f05;font-size:11.5px;font-weight:900;letter-spacing:-.2px;
   border:1px solid #fff3cf;box-shadow:0 3px 9px rgba(80,45,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.jsring{position:absolute;left:50%;top:calc(69% - 44px);width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;z-index:5;pointer-events:none;opacity:0;
+.jsring{position:absolute;left:50%;top:calc(69% - 64px);width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;z-index:5;pointer-events:none;opacity:0;
   border:4px solid #ffd76a;box-shadow:0 0 24px 8px rgba(255,205,80,.9),inset 0 0 16px rgba(255,235,160,.85)}
 .jstage.sortie .jsring{animation:jSortieRing .36s ease-out .46s both}
 @keyframes jSortieStep{
@@ -4298,7 +4298,7 @@ var JOURNEY = (function(){
         }
         delete cta.dataset.sortie;
         if(still) go();
-      }, 820);
+      }, 1820);
     });
     /* 다른 구역 그림은 미리 받아 둬요 (프로필·급수를 바꿀 때 바로 보이게) */
     if(!render._pre){
