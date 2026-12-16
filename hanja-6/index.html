@@ -4149,7 +4149,7 @@ function renderAll(){
     return `<div class="hcwrap">
       <div class="hc${x.w?' write':''}${S.hallHide?' hid':''}${flipped?' flipped':''}" data-h="${esc(x.h)}" role="button" tabindex="0" aria-label="${esc(x.h)} 카드">
       ${learned?'<span class="ok">✓</span>':''}
-      ${x.w?'<span class="wb">쓰기</span>':'<span class="wb" style="color:#7a6a55;border-color:rgba(122,106,85,.35);background:rgba(122,106,85,.07)">읽기</span>'}
+      ${flipped?'<span class="wb" style="color:#9e6b08;border-color:rgba(216,171,63,.55);background:rgba(246,207,106,.2)">외움</span>':(x.w?'<span class="wb">쓰기</span>':'<span class="wb" style="color:#7a6a55;border-color:rgba(122,106,85,.35);background:rgba(122,106,85,.07)">읽기</span>')}
       <div class="front-view">
         <span class="ch">${esc(x.h)}</span>
         <span class="hy"><span class="hyt">${esc(hunOf(x.hun))} <i>${esc(x.eum||'')}</i></span><span class="dots">•••</span></span>
@@ -4196,10 +4196,9 @@ function renderAll(){
       if(!was) b.classList.add('peek');
       return;
     }
-    /* 카드를 뒤집는 것 = 장군 얼굴 보기 */
-    const cur = (S.flip[h] !== undefined) ? !!S.flip[h] : isMem(h);
-    S.flip[h] = !cur;
-    try{ sfxTung(); }catch(e){}
+    /* 카드를 뒤집으면 자동으로 외움 처리, 다시 누르면 해제 */
+    const on = toggleMem(h);
+    try{ if(on) sfxCorrect(); else sfxTung(); }catch(e){}
     renderAll();
   }));
 }
@@ -4652,7 +4651,7 @@ if(_flowAllBtn) _flowAllBtn.addEventListener('click', () => { closeFlow(); showT
 const _hallUnflipBtn = document.getElementById('hallUnflipBtn');
 if(_hallUnflipBtn) _hallUnflipBtn.addEventListener('click', () => {
   if(!S.flip) S.flip = {};
-  HALL.forEach(r => { S.flip[r.x.h] = false; });
+  HALL.forEach(r => { S.flip[r.x.h] = false; LS.del(MEMKEY(S.who, r.x.h)); });
   try{ sfxTung(); }catch(e){}
   renderAll();
   showToast(nextCodex(), '뒤집힌 카드를 모두 앞면으로 풀었어요!', true);
