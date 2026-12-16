@@ -2684,9 +2684,11 @@ function gradeQ(q){
   if(q.type==='한자쓰기') return a==='o';
   if(q.type==='필순') return a===String(NUMC.indexOf(q.answer)+1);
   if(q.type==='훈음'){
-    if(!Array.isArray(a)) return false;
-    const p = (q.answer||'').split(' ');
-    return norm(a[0])===norm(p[0]) && norm(a[1])===norm(p[1]);
+    if(Array.isArray(a)){
+      const p = (q.answer||'').split(' ');
+      return norm(a[0])===norm(p[0]) && norm(a[1])===norm(p[1]);
+    }
+    return norm(a)===norm(q.answer||'');
   }
   if(q.type==='독음'){
     const cands = [q.answer, ...(q.alts||[])].map(norm);
@@ -2745,9 +2747,11 @@ function gradeWith(q, a){
   if(q.type === '한자쓰기') return a === 'o';
   if(q.type === '필순') return a === String(NUMC.indexOf(q.answer)+1);
   if(q.type === '훈음'){
-    if(!Array.isArray(a)) return false;
-    const p = (q.answer||'').split(' ');
-    return norm(a[0]) === norm(p[0]) && norm(a[1]) === norm(p[1]);
+    if(Array.isArray(a)){
+      const p = (q.answer||'').split(' ');
+      return norm(a[0]) === norm(p[0]) && norm(a[1]) === norm(p[1]);
+    }
+    return norm(a) === norm(q.answer || '');
   }
   if(q.type === '독음'){
     const cands = [q.answer, ...(q.alts||[])].map(norm);
@@ -2828,7 +2832,7 @@ function renderQuiz(){
 }
 function quizNote(q){
   const t = q ? q.type : '';
-  if(t === '훈음') return '뜻과 소리를 한 칸씩 적어요. 반 칸이면 다음으로 넘어가지 않아요.';
+  if(t === '훈음') return '뜻과 소리를 한 번에 적어요. 빈 칸이면 다음으로 넘어가지 않아요.';
   if(t === '독음') return '한자어를 읽는 소리를 적어요. 반 칸이면 넘어가지 않아요.';
   if(t === '한자쓰기') return '손으로 쓴 뒤 정답 확인 → 맞았어요를 눌러야 넘어가요.';
   if(t === '필순') return '진하게 표시한 획이 몇 번째인지 골라요.';
@@ -2850,13 +2854,10 @@ function renderQuestionInto(q){
       <input class="inp" id="ansText" inputmode="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="읽는 소리를 한글로 쓰세요 (예: 학교)" value="${esc(typeof a==='string'?a:'')}">`;
     inner += hintRow(q);
   } else if(q.type==='훈음'){
-    const v = Array.isArray(a) ? a : ['',''];
+    const val = Array.isArray(a) ? a.filter(Boolean).join(' ') : (typeof a==='string' ? a : '');
     inner += `<div class="bighj">${esc(q.hanja||'')}</div>
-      <p class="prompt" style="font-size:13.5px;text-align:center;color:var(--ink2);margin:0 0 8px">이 한자의 <b>뜻</b>과 <b>소리</b>를 한 칸씩 적어요.</p>
-      <div class="tworow">
-        <input class="inp small" id="ansHun" enterkeyhint="next" placeholder="뜻 (예: 집)" value="${esc(v[0]||'')}">
-        <input class="inp small" id="ansEum" enterkeyhint="done" placeholder="소리 (예: 가)" value="${esc(v[1]||'')}">
-      </div>`;
+      <p class="prompt" style="font-size:13.5px;text-align:center;color:var(--ink2);margin:0 0 8px">이 한자의 <b>뜻과 소리</b>를 한 번에 적어요.</p>
+      <input class="inp" id="ansText" inputmode="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="뜻과 소리를 한 번에 쓰세요 (예: 집 가)" value="${esc(val)}">`;
     inner += hintRow(q);
   } else if(q.type==='한자쓰기'){
     inner += writeWidgetHTML(q, {label:'한자 쓰기', no: ex.idx+1, hideTop:true});
