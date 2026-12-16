@@ -745,6 +745,7 @@ body.flowon{overflow:hidden}
   border:1px solid var(--line);box-shadow:0 10px 24px rgba(90,70,40,.13),inset 0 0 0 1px rgba(255,255,255,.65)}
 #m3dCanvas{position:absolute;inset:0}
 #m3dCanvas canvas{display:block;width:100%!important;height:100%!important}
+#m3dCanvas:empty::after{content:'🗺️ 지도를 그리는 중…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#7b8a6f;letter-spacing:-.2px}
 .m3d-today{position:absolute;left:50%;top:9px;transform:translateX(-50%);z-index:3;
   display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:99px;
   background:linear-gradient(180deg,#f8d98c,#e6b23a);color:#3a2604;font-size:11px;font-weight:800;letter-spacing:-.2px;
@@ -4344,7 +4345,7 @@ var MAP3D = (function(){
     const midZ = zTop/2;
 
     /* 땅(디오라마 판) */
-    const plateW = 54, plateL = total*SP + 150;
+    const plateW = Math.max(54, 2*26*(W/Math.max(1,H))*1.15), plateL = total*SP + 150;
     const plateZ = midZ - 34;           /* 남쪽은 넉넉히(단면이 화면에 안 보이게), 북쪽도 여유 */
     const earth = mesh(T, new T.BoxGeometry(plateW, 3.4, plateL), M.earth, 0, -2.1, plateZ);
     st.root.add(earth);
@@ -4682,7 +4683,14 @@ var MAP3D = (function(){
     if(box) box.classList.toggle('off', !!on);
     if(on){ stop(); updateHead(); }
   }
-  function redraw(){ if(st.built){ st.w = document.getElementById('m3dCanvas').clientWidth; st.hgt = document.getElementById('m3dCanvas').clientHeight; resizeCamera(); tickOnce(); } }
+  function redraw(){
+    if(!st.built) return;
+    const box = document.getElementById('m3dCanvas');
+    const w = box.clientWidth, h = box.clientHeight;
+    const old = st.w / Math.max(1, st.hgt), now = w / Math.max(1, h);
+    if(Math.abs(now-old) / Math.max(0.2, old) > 0.2){ st.sig = ''; sync(); return; }
+    st.w = w; st.hgt = h; resizeCamera(); tickOnce();
+  }
   function onShow(on){ if(on){ if(st.built) start(); } else stop(); }
 
   window.addEventListener('resize', () => { setTimeout(redraw, 120); });
