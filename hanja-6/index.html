@@ -759,35 +759,51 @@ nav.tabs button[hidden]{display:none}
   background:linear-gradient(180deg,#bfe2fb 0%,#e7f4ec 55%,#d9efc9 100%);
   box-shadow:0 14px 30px rgba(52,32,14,.22),inset 0 0 0 1px rgba(255,255,255,.5)}
 .jbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* ===== 김유신 출정 1걸음 연출 (첫 화면 CTA → 성문) ===== */
-.jstage.sortie .jbg{transform:scale(1.12);transition:transform 1.65s cubic-bezier(.22,1,.36,1);will-change:transform}
-.jsortie{position:absolute;left:50%;top:69%;z-index:6;width:68px;height:68px;pointer-events:none;
-  opacity:0;transform:translate(-50%,-50%) translateY(16px) scale(1.05);
-  animation:jSortieStep 1.75s ease-in-out forwards}
-.jsortie .jsav{display:block;width:68px;height:68px;border-radius:50%;overflow:hidden;background:#241f18;
-  border:3px solid #ffe08a;box-shadow:0 0 0 2px #8a5a17,0 0 18px 4px rgba(255,206,92,.75),0 8px 18px rgba(20,15,5,.45)}
-.jsortie .jsav img{width:100%;height:100%;object-fit:cover;display:block}
-.jsortie .jsbadge{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);display:inline-block;
-  padding:3px 10px 4px;border-radius:99px;white-space:nowrap;
-  background:linear-gradient(180deg,#ffeead,#e0a833);color:#4a2f05;font-size:11.5px;font-weight:900;letter-spacing:-.2px;
-  border:1px solid #fff3cf;box-shadow:0 3px 9px rgba(80,45,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.jsring{position:absolute;left:50%;top:calc(69% - 64px);width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;z-index:5;pointer-events:none;opacity:0;
-  border:4px solid #ffd76a;box-shadow:0 0 24px 8px rgba(255,205,80,.9),inset 0 0 16px rgba(255,235,160,.85)}
-.jstage.sortie .jsring{animation:jSortieRing .36s ease-out .46s both}
-@keyframes jSortieStep{
-  0%{opacity:0;transform:translate(-50%,-50%) translateY(16px) scale(1.05)}
-  10%{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1)}
-  27%{transform:translate(-50%,-50%) translateY(-19px) scale(1)}
-  40%{transform:translate(-50%,-50%) translateY(-8px) scale(.98)}
-  57%{transform:translate(-50%,-50%) translateY(-34px) scale(.96)}
-  70%{transform:translate(-50%,-50%) translateY(-22px) scale(.94)}
-  87%{transform:translate(-50%,-50%) translateY(-48px) scale(.92)}
-  100%{opacity:1;transform:translate(-50%,-50%) translateY(-44px) scale(.92)}
-}
-@keyframes jSortieRing{
-  0%{opacity:0;transform:scale(.55)}
-  28%{opacity:1;transform:scale(1.05)}
-  100%{opacity:0;transform:scale(1.85)}
+/* ===== 김유신 출정 연출 (첫 화면 → 여정 지도 확대 → 성 한 칸 이동) ===== */
+.jhero.zoomin{overflow:hidden}
+.jhero.zoomin .jstage{transform:scale(1.3);opacity:.12;transition:transform .46s cubic-bezier(.4,0,.2,1),opacity .46s}
+.jhero.zoomin .jpill,.jhero.zoomin .jmapbtn,.jhero.zoomin .jcta{opacity:0;transition:opacity .18s}
+.jhero.zoomin .jinfo{opacity:0;transition:opacity .24s}
+#modalHost.jzoom .mask{animation:jmMaskIn .4s ease both}
+#modalHost.jzoom .sheet{animation:jmZoomIn .5s cubic-bezier(.22,.9,.28,1) both;transform-origin:50% 86%}
+#modalHost.jzoomout .mask{animation:jmMaskOut .32s ease both}
+#modalHost.jzoomout .sheet{animation:jmZoomOut .34s ease both;transform-origin:50% 86%}
+@keyframes jmMaskIn{from{opacity:0}to{opacity:1}}
+@keyframes jmMaskOut{from{opacity:1}to{opacity:0}}
+@keyframes jmZoomIn{0%{opacity:0;transform:scale(.84)}55%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes jmZoomOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}
+.jmap.sorting .jpin{pointer-events:none}
+.jsm-pill{position:absolute;left:calc(50% + 30px);top:6px;transform:translateX(-50%);z-index:12;
+  display:inline-flex;align-items:center;justify-content:center;max-width:calc(100% - 18px);
+  padding:5px 11px 6px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(180deg,#2c2418,#1a150e);color:#ffe6a8;font-size:10.5px;font-weight:900;letter-spacing:-.3px;
+  border:1px solid #e2b64f;box-shadow:0 5px 14px rgba(18,12,2,.5),inset 0 1px 0 rgba(255,240,200,.16);
+  animation:jsmPillIn .34s cubic-bezier(.2,.9,.3,1.3) both}
+.jsm-pill.done{background:linear-gradient(180deg,#ffe9ad,#e3ac35);color:#3f2503;border-color:#fff3c8;
+  box-shadow:0 5px 18px rgba(226,170,45,.6),inset 0 1px 0 rgba(255,255,255,.6);
+  animation:jsmPillPop .34s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes jsmPillIn{from{opacity:0;transform:translateX(-50%) translateY(-7px) scale(.94)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes jsmPillPop{0%{transform:translateX(-50%) scale(.9)}55%{transform:translateX(-50%) scale(1.06)}100%{transform:translateX(-50%) scale(1)}}
+.jsm-dot{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;z-index:6;pointer-events:none;
+  background:#ffe28a;box-shadow:0 0 0 1px rgba(150,95,10,.45),0 0 5px 1.5px rgba(255,190,60,.7);opacity:0;transform:scale(.35);transition:opacity .16s,transform .22s}
+.jsm-dot.on{opacity:.95;transform:scale(1)}
+.jsm-mk{position:absolute;width:34px;height:34px;z-index:13;pointer-events:none;will-change:left,top,transform;
+  transform:translate(-50%,calc(-50% - 30px))}
+.jsm-mk .av{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#241f18;
+  border:2.5px solid #ffe08a;box-shadow:0 0 0 2px #8a5a17,0 0 14px 3px rgba(255,206,92,.85),0 5px 10px rgba(20,12,0,.4)}
+.jsm-mk .av img{width:100%;height:100%;object-fit:cover;display:block}
+.jsm-mk.here .av{animation:jsmHere 1s ease-in-out infinite}
+@keyframes jsmHere{
+  0%,100%{box-shadow:0 0 0 2px #8a5a17,0 0 12px 3px rgba(255,206,92,.7)}
+  50%{box-shadow:0 0 0 2px #8a5a17,0 0 22px 8px rgba(255,206,92,1)}}
+.jsm-glow{position:absolute;width:46px;height:46px;border-radius:50%;z-index:10;pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%) scale(.4);border:2px solid rgba(255,224,132,.85);
+  background:radial-gradient(circle,rgba(255,242,196,.62),rgba(255,205,80,.22) 56%,rgba(255,190,60,0) 78%)}
+.jsm-glow.on{animation:jsmGlow .72s ease-out both}
+@keyframes jsmGlow{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  22%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
 }
 .jpill{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;
   display:inline-flex;align-items:baseline;gap:4px;padding:7px 14px;border-radius:99px;
@@ -4341,40 +4357,8 @@ var JOURNEY = (function(){
       if(info.complete || cta.dataset.mode === 'ending'){ go(); return; }
       if(cta.dataset.sortie === '1') return;   /* 연속 클릭 방지 lock */
       cta.dataset.sortie = '1';
-      const stage = document.getElementById('jStage');
-      const avSrc = (typeof sdURL === 'function') ? sdURL('sd-yushin.jpg') : 'assets/sd-yushin.jpg';
-      if(stage){
-        stage.classList.add('sortie');
-        const ring = document.createElement('span');
-        ring.className = 'jsring';
-        ring.setAttribute('aria-hidden', 'true');
-        const mk = document.createElement('div');
-        mk.className = 'jsortie';
-        mk.setAttribute('aria-hidden', 'true');
-        const av = document.createElement('span');
-        av.className = 'jsav';
-        const im = document.createElement('img');
-        im.alt = '';
-        im.src = avSrc;
-        av.appendChild(im);
-        const bd = document.createElement('span');
-        bd.className = 'jsbadge';
-        bd.textContent = '⚔️ ' + ((info.site && info.site[0]) ? info.site[0] : '성') + ' 출정!';
-        mk.appendChild(av);
-        mk.appendChild(bd);
-        stage.appendChild(ring);
-        stage.appendChild(mk);
-      }
       try{ if(typeof sfxTung === 'function') sfxTung(); }catch(e){}
-      setTimeout(() => {
-        const still = cta.isConnected;
-        if(stage){
-          stage.classList.remove('sortie');
-          stage.querySelectorAll('.jsortie,.jsring').forEach(el => el.remove());
-        }
-        delete cta.dataset.sortie;
-        if(still) go();
-      }, 1820);
+      sortieTo(info.g, go);   /* 첫 화면 → 여정 지도 확대 → 한 칸 출정 → 오늘 미션 */
     });
     /* 다른 구역 그림은 미리 받아 둬요 (프로필·급수를 바꿀 때 바로 보이게) */
     if(!render._pre){
@@ -4384,9 +4368,9 @@ var JOURNEY = (function(){
     return info;
   }
 
-  /* 전체 지도 모달 */
-  function openJourneyMap(){
-    const info = todayInfo();
+  /* 전체 지도 모달 안쪽 HTML (정적 열람 · 출정 연출 공용) */
+  function mapInner(info, opt){
+    opt = opt || {};
     const N = info.N, who = info.who;
     const pins = [];
     for(let g=1; g<=N; g++){
@@ -4398,7 +4382,7 @@ var JOURNEY = (function(){
       const site = SITES[k-1] || ['성',''];
       const cls = ['jpin','z'+zoneIdx(z), done ? 'done' : '', today ? 'today' : ''].filter(Boolean).join(' ');
       pins.push(`<button type="button" class="${cls}" data-g="${g}" style="left:${pos[0]}%;top:${pos[1]}%" aria-label="${g}일차 ${esc(site[0])}${done ? ' 완료' : (today ? ' 오늘' : '')}"><i>${g}</i>${done ? '<span class="ck">✓</span>' : ''}</button>`);
-      if(today){
+      if(today && !opt.sortie){
         pins.push(`<span class="jyushin${pos[0] < 24 ? ' left' : ''}" style="left:${pos[0]}%;top:${pos[1]}%">★ 김유신</span>`);
       }
     }
@@ -4415,9 +4399,10 @@ var JOURNEY = (function(){
     const head = info.complete
       ? (N + '일차 완주 · 삼국통일')
       : ('Day ' + info.g + ' / ' + N + ' · ' + esc(info.site[0]) + ' · ' + info.zone.name);
-    openModal(`
+    return `
+      <div id="jmapModal">
       <div class="jm-head"><b>🗺️ 여정 지도</b><span>${head}</span></div>
-      <div class="jmap" id="jMap">
+      <div class="jmap${opt.sortie ? ' sorting' : ''}" id="jMap">
         <img src="${FULLMAP}" alt="한국 삼국통일 여정 지도" decoding="async">
         ${offs.join('')}
         ${pins.join('')}
@@ -4429,7 +4414,11 @@ var JOURNEY = (function(){
         <span>완료 <b>${info.done} / ${N}</b></span>
       </div>
       <div class="jm-zones">${zones}</div>
-      <p class="jm-tip">성을 누르면 그날 미션이 열려요</p>`);
+      <p class="jm-tip">성을 누르면 그날 미션이 열려요</p>
+      </div>`;
+  }
+
+  function bindMapPins(){
     document.querySelectorAll('#jMap .jpin').forEach(b => b.addEventListener('click', () => {
       const g = +b.dataset.g;
       closeModal();
@@ -4437,6 +4426,149 @@ var JOURNEY = (function(){
     }));
   }
 
+  /* 여정 지도 배지를 눌렀을 때 — 그냥 지도를 열어 봐요 (출정 연출 없음) */
+  function openJourneyMap(){
+    openModal(mapInner(todayInfo()), '');
+    bindMapPins();
+  }
+
+  /* =========================================================================
+     김유신 출정 연출 — 첫 화면이 여정 지도로 확대되고,
+     이전 성에서 오늘 성까지 금빛 점선을 따라 한 칸 걸어가 미션으로 들어가요.
+     ========================================================================= */
+  let sortieSeq = 0;
+  function heroUnzoom(){
+    const h = document.querySelector('.jhero'); if(h) h.classList.remove('zoomin');
+  }
+  function sortieFail(){
+    const c = document.getElementById('jCta'); if(c) delete c.dataset.sortie;
+    heroUnzoom();
+  }
+  function closeSortieZoom(cb){
+    const host = document.getElementById('modalHost');
+    if(!host || !host.classList.contains('on')){ if(cb) cb(); return; }
+    host.classList.add('jzoomout');
+    heroUnzoom();
+    setTimeout(() => {
+      host.classList.remove('jzoomout');
+      closeModal();
+      if(cb) cb();
+    }, 330);
+  }
+  function sortieTo(day, go){
+    const info = todayInfo();
+    const N = info.N;
+    const target = clamp(day || info.g, 1, N);
+    const kT = siteOf(target, N);
+    const kF = target > 1 ? siteOf(target-1, N) : kT;
+    const from = POS[kF] || [50,50];
+    const to   = POS[kT] || [50,50];
+    const seq = ++sortieSeq;
+    const hero = document.querySelector('.jhero');
+    if(hero) hero.classList.add('zoomin');
+
+    openModal(mapInner(info, { sortie:true }), 'jzoom');
+    bindMapPins();
+
+    const jmap = document.getElementById('jMap');
+    if(!jmap){ sortieFail(); if(go) go(); return; }
+    jmap.classList.add('sorting');   /* 연출 중에는 성 핀이 눌리지 않게 */
+
+    /* 위쪽 가운데 안내 배너 — 성 번호를 가리지 않아요 */
+    const pill = document.createElement('div');
+    pill.className = 'jsm-pill'; pill.id = 'jSortiePill';
+    pill.textContent = target > 1
+      ? ('⚔️ ' + (target-1) + '일 → ' + target + '일차 이동 중...')
+      : ('⚔️ ' + target + '일차 출정 중...');
+    jmap.appendChild(pill);
+
+    /* 성과 성 사이를 살짝 휘어 지나가는 길 */
+    const curve = [ (from[0]+to[0])/2 + (to[1]-from[1])*0.10, (from[1]+to[1])/2 - (to[0]-from[0])*0.10 ];
+    const at = f => {
+      const u = 1-f;
+      return [u*u*from[0] + 2*u*f*curve[0] + f*f*to[0], u*u*from[1] + 2*u*f*curve[1] + f*f*to[1]];
+    };
+
+    /* 금빛 점선 — 마커가 지나간 자리부터 차례로 켜져요 */
+    const mw = jmap.clientWidth || 365, mh = jmap.clientHeight || 649;
+    const dist = Math.hypot((to[0]-from[0])/100*mw, (to[1]-from[1])/100*mh);
+    const DN = Math.max(4, Math.min(24, Math.round(dist/11) || 1)), dots = [];
+    for(let i=1; i<=DN; i++){
+      const f = i/(DN+1);
+      const p = at(f);
+      const d = document.createElement('i');
+      d.className = 'jsm-dot';
+      d.style.left = p[0]+'%'; d.style.top = p[1]+'%';
+      jmap.appendChild(d);
+      dots.push({ el:d, f:f });
+    }
+
+    /* 김유신 마커 */
+    const mk = document.createElement('div');
+    mk.className = 'jsm-mk'; mk.id = 'jSortieMk';
+    mk.setAttribute('aria-hidden', 'true');
+    mk.style.left = from[0]+'%'; mk.style.top = from[1]+'%';
+    const avSrc = (typeof sdURL === 'function') ? sdURL('sd-yushin.jpg') : 'assets/sd-yushin.jpg';
+    const av = document.createElement('span');
+    av.className = 'av';
+    const im = document.createElement('img');
+    im.alt = ''; im.src = avSrc;
+    av.appendChild(im);
+    mk.appendChild(av);
+    jmap.appendChild(mk);
+
+    /* 도착 반짝임 */
+    const glow = document.createElement('span');
+    glow.className = 'jsm-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    glow.style.left = to[0]+'%'; glow.style.top = 'calc(' + to[1] + '% - 30px)';
+    jmap.appendChild(glow);
+
+    const gone = () => seq !== sortieSeq || !mk.isConnected || !document.getElementById('jMap');
+
+    function arrived(){
+      if(gone()){ sortieFail(); return; }
+      mk.style.transform = 'translate(-50%,calc(-50% - 30px))';
+      mk.classList.remove('here');
+      glow.classList.add('on');
+      pill.classList.add('done');
+      pill.textContent = '⚔️ ' + target + '일차 출정 완료!';
+      dots.forEach(o => o.el.classList.add('on'));
+      try{ if(typeof sfxCorrect === 'function') sfxCorrect(); }catch(e){}
+      setTimeout(() => {
+        if(gone()){ sortieFail(); return; }
+        closeSortieZoom(() => {
+          if(seq !== sortieSeq) return;
+          sortieSeq++;
+          if(go) go();
+        });
+      }, 520);
+    }
+
+    /* 1일차는 걸어갈 앞 성이 없어요 — 제자리에서 깃발이 반짝인 뒤 출정 */
+    if(target <= 1 || (from[0] === to[0] && from[1] === to[1])){
+      mk.classList.add('here');
+      setTimeout(() => { if(seq === sortieSeq) arrived(); }, 900);
+      return;
+    }
+
+    const DUR = 1400, WAIT = 470;
+    const t0 = performance.now() + WAIT;
+    function step(now){
+      if(gone()){ sortieFail(); return; }
+      const t = now < t0 ? 0 : Math.min(1, (now - t0)/DUR);
+      const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;   /* easeInOutQuad */
+      const p = at(e);
+      const bob = Math.abs(Math.sin(e * Math.PI * 5)) * 5;      /* 콩콩 다섯 걸음 */
+      mk.style.left = p[0].toFixed(2)+'%';
+      mk.style.top  = p[1].toFixed(2)+'%';
+      mk.style.transform = 'translate(-50%,calc(-50% - ' + (30 + bob).toFixed(2) + 'px))';
+      dots.forEach(o => { if(o.f <= e && !o.el.classList.contains('on')) o.el.classList.add('on'); });
+      if(t < 1) requestAnimationFrame(step);
+      else arrived();
+    }
+    requestAnimationFrame(step);
+  }
   return { render, openJourneyMap, todayInfo, siteOf, zoneOfSite, ZONES, SITES };
 })();
 
