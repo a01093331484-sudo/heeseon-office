@@ -1290,6 +1290,16 @@ function wrongKeys(who){
   try{ for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf(p)===0) out.push(k.slice(p.length)); } }catch(e){}
   return out.sort();
 }
+function delWrongSame(who, q){
+  if(!q) return;
+  LS.del(wKey(who, q.key));
+  const sig = qSig(q);
+  if(!sig) return;
+  wrongKeys(who).forEach(k => {
+    const oq = ALLQ_BY_KEY[k];
+    if(oq && qSig(oq) === sig) LS.del(wKey(who, k));
+  });
+}
 
 
 /* ===== day run ===== */
@@ -2853,7 +2863,7 @@ function renderQuiz(){
     }
     if(isCorrect(q)){
       ex.res[q.key] = 'o';   /* 맞힌 문제는 다시 안 나오게 즉시 오답에서도 제거 */
-      LS.del(wKey(ex.who, q.key));
+      delWrongSame(ex.who, q);
     } else {
       LS.set(wKey(ex.who, q.key), '1');
     }
@@ -3128,7 +3138,7 @@ function computeDay(ex){
   ex.pool.forEach(q => {
     const ok = isCorrect(q);
     byType[q.type] = byType[q.type] || {n:0, c:0}; byType[q.type].n++;
-    if(ok){ right++; byType[q.type].c++; LS.del(wKey(ex.who, q.key)); }
+    if(ok){ right++; byType[q.type].c++; delWrongSame(ex.who, q); }
     else { wrong.push(q); LS.set(wKey(ex.who, q.key), '1'); }
   });
   return {right, total: ex.pool.length, byType, wrongQs: wrong};
@@ -3162,7 +3172,7 @@ function submitReview(){
   ex.pool.forEach(q => {
     const ok = isCorrect(q);
     byType[q.type] = byType[q.type] || {n:0, c:0}; byType[q.type].n++;
-    if(ok){ right++; byType[q.type].c++; LS.del(wKey(ex.who, q.key)); }
+    if(ok){ right++; byType[q.type].c++; delWrongSame(ex.who, q); }
     else { wrong.push(q); LS.set(wKey(ex.who, q.key), '1'); }
   });
   S.result = {mode:'review', who: ex.who, right, total: ex.pool.length, byType, wrongQs: wrong};
