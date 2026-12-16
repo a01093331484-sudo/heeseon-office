@@ -2964,6 +2964,8 @@ function renderQuestionInto(q){
     const sp = document.getElementById('hanHintTxt');
     if(sp) sp.style.display = sp.style.display==='none' ? 'block' : 'none';
   });
+  const ab = document.getElementById('qAllHanja');
+  if(ab) ab.addEventListener('click', () => { closeFlow(); showTab('all'); });
 }
 /* ---- 퀴즈 힌트: 부수 대신 '앞글자'만 짚어 주기 ---- */
 const HINT_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -2981,20 +2983,21 @@ function hintWord(txt){
 }
 function hintRow(q){
   const open = q && q.revenge ? 'block' : 'none';
+  const allBtn = `<button type="button" id="qAllHanja" style="margin-left:6px">📖 전체 한자</button>`;
   if(q.type === '훈음'){
     const ch = (q.hanja || '').trim();
     const d = HANJA_BY[ch] || {};
     const hun = stripBr(d.hun || '').split('/')[0].replace(/\([^)]*\)/g,'').trim();
-    if(!hun) return '';
+    if(!hun) return `<div class="qhint">${allBtn}</div>`;
     const eum = (d.eum || '').trim();
-    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:${open}">뜻 <b>${hintWord(hun)}</b> · 소리 <b>${eum ? esc(choOf(eum)) : '?'}</b></span></div>`;
+    return `<div class="qhint"><button id="hanHint">💡 힌트</button>${allBtn}<span id="hanHintTxt" style="display:${open}">뜻 <b>${hintWord(hun)}</b> · 소리 <b>${eum ? esc(choOf(eum)) : '?'}</b></span></div>`;
   }
   if(q.type === '독음'){
     const a = (q.answer || '').replace(/\s+/g,'');
-    if(!a) return '';
-    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:${open}">첫 소리 <b>${esc(choOf(a.charAt(0)))}</b> · ${a.length}글자</span></div>`;
+    if(!a) return `<div class="qhint">${allBtn}</div>`;
+    return `<div class="qhint"><button id="hanHint">💡 힌트</button>${allBtn}<span id="hanHintTxt" style="display:${open}">첫 소리 <b>${esc(choOf(a.charAt(0)))}</b> · ${a.length}글자</span></div>`;
   }
-  return '';
+  return `<div class="qhint">${allBtn}</div>`;
 }
 
 /* ---- 쓰기 위젯 (일차 퀴즈 · 6급 쓰기 공용) ---- */
