@@ -669,7 +669,7 @@
 <body>
 <canvas id="confetti"></canvas>
 <audio id="bgmAudio" loop preload="auto" src="bgm.mp3"></audio>
-<audio id="newsAudio" preload="none" src="news.mp3"></audio>
+<audio id="newsAudio" preload="metadata" src="news.mp3"></audio>
 
 <div class="evo-overlay" id="evoOverlay" aria-live="polite">
   <div class="evo-card" id="evoCard"></div>
@@ -2430,6 +2430,7 @@
   // 오늘 뉴스 오디오: 재생 중에는 BGM을 잠시 멈추고, 끝나거나 정지하면 BGM을 이어서 틀어줍니다
   const newsAudio = document.getElementById("newsAudio");
   const NEWS_DATE = "2026-12-16";
+  const NEWS_FALLBACK_SEC = 53.54;
 
   function newsDateLabel() {
     const parts = NEWS_DATE.split("-").map(Number);
@@ -2442,12 +2443,20 @@
   let newsWatch = null;     // 재생 중 1초마다 확인하는 안전장치
   function newsDuration() {
     const d = newsAudio.duration;
-    return isFinite(d) && d > 0 ? d : 0;
+    if (isFinite(d) && d > 0) return d;
+    try {
+      if (newsAudio.seekable && newsAudio.seekable.length > 0) {
+        const end = newsAudio.seekable.end(newsAudio.seekable.length - 1);
+        if (isFinite(end) && end > 0) return end;
+      }
+    } catch (e) {}
+    return NEWS_FALLBACK_SEC;
   }
   function newsReachedEnd() {
+    if (newsAudio.ended) return true;
     const d = newsDuration();
     if (!d) return false;
-    const t = Math.max(newsAudio.currentTime || 0, newsMaxTime, newsAudio.ended ? d : 0);
+    const t = Math.max(newsAudio.currentTime || 0, newsMaxTime);
     return t >= d - 1.5 || t >= d * 0.95;
   }
   function updateNewsProgress() {
@@ -2521,9 +2530,12 @@
   function newsWatchStart() {
     if (newsWatch) return;
     newsWatch = setInterval(() => {
+      const t = newsAudio.currentTime || 0;
+      if (!newsAudio.paused && t > newsMaxTime) newsMaxTime = t;
+      updateNewsProgress();
       if (isNewsHeardToday()) { newsWatchStop(); return; }
       if (newsReachedEnd()) markNewsHeard();
-    }, 1000);
+    }, 500);
   }
   function newsWatchStop() {
     if (newsWatch) { clearInterval(newsWatch); newsWatch = null; }
