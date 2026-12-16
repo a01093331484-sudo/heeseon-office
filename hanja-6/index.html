@@ -2210,6 +2210,7 @@ function renderDayList(){
 function openDaySheet(g){
   const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
   const rec = planRec(who,g), wc = dayWrite(g).length;
+  const nx = planNext(who), locked = !rec && nx && g > nx;
   const rw = REWARDS[sd] ? codex(REWARDS[sd]) : null;
   const face = STORY_FACE[sd] || '50% 6%';
   openModal(`
@@ -2227,11 +2228,14 @@ function openDaySheet(g){
     </div>
     <p style="font-size:12.5px;line-height:1.75;color:var(--ink2);margin:10px 0 0">${esc(st.long)}</p>
     <div class="btnrow">
-      <button class="btn ${rec?'':'gold'}" id="dsStart">${rec?'이 일차 다시 풀기':g+'일차 시작하기'}</button>
+      ${locked
+        ? `<button class="btn" id="dsStart" disabled style="opacity:.55;cursor:not-allowed">🔒 ${nx}일차 끝나면 열려요</button>`
+        : `<button class="btn ${rec?'':'gold'}" id="dsStart">${rec?'이 일차 다시 풀기':g+'일차 시작하기'}</button>`}
       ${rec?`<button class="btn primary" id="dsStory">이야기 카드</button>`:''}
     </div>
-    <p class="note" style="text-align:center">${rec?'' : '이 일차를 마치면 <b>'+esc(histOf(g).t)+'</b> 카드가 열려요.'}</p>`);
+    <p class="note" style="text-align:center">${locked ? '아직 차례가 안 된 남은 일차예요. 순서대로 열어 봐요.' : (rec?'' : '이 일차를 마치면 <b>'+esc(histOf(g).t)+'</b> 카드가 열려요.')}</p>`);
   document.getElementById('dsStart').addEventListener('click', () => {
+    if(locked) return;
     closeModal();
     if(rec) startDay(g, 'fresh'); else startDay(g);
   });
@@ -2298,6 +2302,11 @@ function charWords(h, g){
   return out.slice(0, 4);
 }
 function startDay(g, mode){
+  const nx = planNext(S.who);
+  if(!planRec(S.who, g) && nx && g > nx){
+    showToast(nextCodex(), '아직 차례가 안 됐어요! ' + nx + '일차부터 열어 보자.', null);
+    return;
+  }
   S.g = g;
   if(mode === 'fresh'){ clearProg(S.who, g); }
   const prog = (mode === 'fresh') ? null : loadProg(S.who, g);
