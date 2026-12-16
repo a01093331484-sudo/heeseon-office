@@ -2255,25 +2255,32 @@ function dayWords(g){
   });
   return out.slice(0,8);
 }
-/* ---- 미리보기 한자: 오늘 쓰는 5자를 먼저, 이어서 그날 퀴즈(훈음·독음·쓰기)에 나오는 6급 한자까지 ---- */
+/* ---- 미리보기 한자: 복수전(어제 틀린 문제) 한자를 맨 앞에, 이어 오늘 쓰는 5자, 이어서 그날 퀴즈에 나오는 6급 한자까지 ---- */
 function dayPreviewChars(g){
   const seen = {}, out = [];
-  const add = h => {
+  const add = (h, isRev) => {
     const ch = (h || '').trim().charAt(0);
     if(!ch || !isHan(ch) || seen[ch]) return;
     const d = HANJA_BY[ch];
     if(!d) return;
-    seen[ch] = 1; out.push(d);
+    seen[ch] = 1;
+    out.push(isRev ? Object.assign({}, d, {revenge: true}) : d);
   };
-  dayWrite(g).forEach(x => add(x.h));
-  buildDayRun(g, S.who).forEach(q => {
-    if(q.type === '훈음') add(q.hanja);
-    else if(q.type === '독음') (q.target || '').split('').forEach(add);
-    else if(q.type === '한자쓰기') (q.answer || '').split('').forEach(add);
+  const run = buildDayRun(g, S.who);
+  run.filter(q => q.revenge).forEach(q => {
+    if(q.type === '훈음') add(q.hanja, true);
+    else if(q.type === '독음') (q.target || '').split('').forEach(c => add(c, true));
+    else if(q.type === '한자쓰기') (q.answer || '').split('').forEach(c => add(c, true));
+  });
+  dayWrite(g).forEach(x => add(x.h, false));
+  run.forEach(q => {
+    if(q.type === '훈음') add(q.hanja, false);
+    else if(q.type === '독음') (q.target || '').split('').forEach(c => add(c, false));
+    else if(q.type === '한자쓰기') (q.answer || '').split('').forEach(c => add(c, false));
   });
   return out;
 }
-/* ---- 미리보기 낱말 칩: 지금 보고 있는 한자에 맞춰서 (이전 한자 낱말이 남는 문제 수정) ---- */
+/* ---- 미리보기 낱말 칩: 지금 보고 있는 한자에 맞춰서 (복수전 문제의 낱말도 함께 표시) ---- */
 function charWords(h, g){
   const out = [], seen = {};
   const push = (w, rd) => {
@@ -2283,7 +2290,8 @@ function charWords(h, g){
   };
   const d = HANJA_BY[h];
   if(d && d.word) push(d.word, '');                         /* 그 글자의 대표 낱말 */
-  (sessionOf(g) ? sessionOf(g).core : []).forEach(q => {
+  const qs = (sessionOf(g) ? sessionOf(g).core : []).concat(buildDayRun(g, S.who));
+  qs.forEach(q => {
     if(q.type === '독음' && q.target && q.target.indexOf(h) > -1) push(q.target, q.answer || '');
     else if(q.type === '한자쓰기' && q.answer && q.answer.indexOf(h) > -1) push(q.answer, q.target || '');
   });
@@ -2393,7 +2401,7 @@ function renderPreview(g, prog){
 function chSlide(x, i, n){
   if(!x) return '<div class="chslide"><div class="cnum">한자 카드</div></div>';
   return `<div class="chslide">
-    <div class="cnum">${i+1} / ${n}</div>
+    <div class="cnum">${i+1} / ${n}${x.revenge?' · <b style="color:var(--seal);font-weight:800">⚔️ 다시 풀 한자</b>':''}</div>
     <div class="cg">${esc(x.h)}</div>
     <div class="cr">${esc(hunOf(x.hun))}<b>${esc(x.eum||'')}</b></div>
     <div class="cw">${x.word?`「${esc(x.word)}」 · `:''}${x.st?x.st+'획':''}${x.bu?` · 부수 ${esc(buName(x.bu))}`:''}</div>
@@ -2933,18 +2941,19 @@ function hintWord(txt){
   return esc(t.charAt(0)) + '○'.repeat(t.length - 1);
 }
 function hintRow(q){
+  const open = q && q.revenge ? 'block' : 'none';
   if(q.type === '훈음'){
     const ch = (q.hanja || '').trim();
     const d = HANJA_BY[ch] || {};
     const hun = stripBr(d.hun || '').split('/')[0].replace(/\([^)]*\)/g,'').trim();
     if(!hun) return '';
     const eum = (d.eum || '').trim();
-    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none">뜻 <b>${hintWord(hun)}</b> · 소리 <b>${eum ? esc(choOf(eum)) : '?'}</b></span></div>`;
+    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:${open}">뜻 <b>${hintWord(hun)}</b> · 소리 <b>${eum ? esc(choOf(eum)) : '?'}</b></span></div>`;
   }
   if(q.type === '독음'){
     const a = (q.answer || '').replace(/\s+/g,'');
     if(!a) return '';
-    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:none">첫 소리 <b>${esc(choOf(a.charAt(0)))}</b> · ${a.length}글자</span></div>`;
+    return `<div class="qhint"><button id="hanHint">💡 힌트</button><span id="hanHintTxt" style="display:${open}">첫 소리 <b>${esc(choOf(a.charAt(0)))}</b> · ${a.length}글자</span></div>`;
   }
   return '';
 }
