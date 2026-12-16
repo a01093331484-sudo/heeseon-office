@@ -1539,7 +1539,20 @@ const W60 = ALLQ.filter(q => q.type === '한자쓰기');
 
 function refreshHeader(){ /* 상단 고정 날짜·시험 D-day 문구는 쓰지 않습니다 */ }
 function stageCharFor(g){ const h = HIST[Math.min(30, Math.max(1, g|0)) - 1]; return h ? h.who : 'jinchunchu'; }
-function foeCharFor(g){ const me = stageCharFor(g); return me==='yeon' ? 'yushin' : me==='yushin' ? 'yeon' : 'yeon'; }
+/* 장군 말풍선은 CODEX 4명(김춘추·연개소문·의자왕·김유신)이 순서대로 골고루 나와요 */
+let codexRR = 0;
+function nextCodex(){
+  try{
+    const k = 'hj:codexRR';
+    const n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+    localStorage.setItem(k, String((n + 1) % CODEX.length));
+    return CODEX[((n % CODEX.length) + CODEX.length) % CODEX.length];
+  }catch(e){
+    const c = CODEX[((codexRR % CODEX.length) + CODEX.length) % CODEX.length];
+    codexRR = (codexRR + 1) % CODEX.length;
+    return c;
+  }
+}
 function todayStr(){ const d = new Date(); return mdz(d)+' ('+WDAY[d.getDay()]+')'; }
 
 /* =========================================================================
@@ -1963,9 +1976,9 @@ function judgePad(p){
   const bw = (bbox.maxx - bbox.minx) / p.w, bh = (bbox.maxy - bbox.miny) / p.h;
   const score = Math.round(Math.max(0, Math.min(100, Math.min(1, precision/0.7)*60 + Math.min(1, recall/0.6)*40)));
   const reasons = [];
-  if(precision < 0.52) reasons.push('글자 모양에서 벗어난 곳에 획이 있어요.');
-  if(recall < 0.42) reasons.push('글자의 일부가 비어 있어요. 빠진 획을 채워 보세요.');
-  if(ratio < 0.34) reasons.push('획이 너무 적어요. ' + p.char + '자는 ' + exp + '획이에요.');
+  if(precision < 0.58) reasons.push('글자 모양에서 벗어난 곳에 획이 있어요.');
+  const minStrokes = Math.max(1, Math.ceil(exp * 0.62));
+  if(recall < 0.58 || strokes < minStrokes) reasons.push('획이 부족해요. 빠진 획까지 끝까지 써 보세요. ' + p.char + '자는 ' + exp + '획이에요.');
   if(Math.max(bw, bh) < 0.34) reasons.push('조금 더 크게 써 보세요.');
   const ok = !reasons.length;
   return {ok, why: ok?'ok':'shape', score, precision, recall, ratio, strokes, exp, reasons,
@@ -2547,7 +2560,7 @@ function renderTrace(){
         ${chars.map((c,i)=>`<div class="chipc ${i===S.trIdx?'cur':''} ${i<S.trIdx?'done':''}"><b>${esc(c.h)}</b><span>${esc(hunOf(c.hun))} ${esc(c.eum||'')}</span></div>`).join('')}
       </div>
     </div>
-    <p class="note" style="text-align:center">모양 확인을 누르면 쓴 획이 정답 글자와 얼마나 겹치는지 봐 줘요. 한 획이라도 그어 보면 충분해요.</p>`;
+    <p class="note" style="text-align:center">모양 확인을 누르면 쓴 획이 정답 글자와 얼마나 겹치는지 봐 줘요. 빠진 획 없이 끝까지 따라 써야 통과예요.</p>`;
   ACTIVE.length = 0;
   const cv = document.getElementById('tracePad');
   const pad = initPad(cv, x.h, {guide:0.38});
@@ -2576,9 +2589,13 @@ function renderTrace(){
     /* 모양 확인은 눈으로 보는 피드백만 — 외움/오답 등록은 퀴즈 채점에서만 해요 */
     if(r.ok){
       try{ sfxCorrect(); }catch(e){}
+      showToast(nextCodex(), '모양이 정답과 잘 맞아요! ' + x.h + ' · ' + hunOf(x.hun) + ' ' + (x.eum||''), true);
       setTimeout(() => { S.trIdx++; renderTrace(); }, 900);
     } else if(r.why !== 'empty'){
       try{ sfxWrong(); }catch(e){}
+      showToast(nextCodex(), '아깝구나! 빠진 획이나 모양을 다시 보고 한 번 더 써 보자.', false);
+    } else {
+      showToast(nextCodex(), '아직 쓰지 않았어요. 한 번 써 보자.', null);
     }
   });
   document.getElementById('trNext').addEventListener('click', () => { S.trIdx++; renderTrace(); });
@@ -2662,7 +2679,7 @@ function startReview(){
     seenSig[s] = 1; pool.push(Object.assign({}, q));
     if(pool.length >= 12) break;
   }
-  if(!pool.length){ showToast(codex('jinchunchu'), '지금은 틀린 문제가 없어요. 다음 일차로!', true); return; }
+  if(!pool.length){ showToast(nextCodex(), '지금은 틀린 문제가 없어요. 다음 일차로!', true); return; }
   pool.forEach((q,i) => { q.no = i+1; });
   S.exam = {mode:'review', g:null, who, pool, res:{}, ans:{}, idx:0, revealAll:false};
   S.step = 2;
@@ -2744,8 +2761,8 @@ function renderQuiz(){
     const isLast = !(ex.idx < view.length-1);
     /* 반 답은 다음으로 넘기지 않아요 (반 답을 정답으로 처리하던 문제 수정) */
     if(!isAnswered(q)){
-      if(q.type==='한자쓰기') showToast(codex('yeon'), '먼저 손으로 써 보세요. 쓴 뒤 맞았어요 / 다시 연습을 눌러요.', null);
-      else showToast(codex('jinchunchu'), '아직 답을 적지 않았어요. 한 번 적어 보고 넘어가요.', null);
+      if(q.type==='한자쓰기') showToast(nextCodex(), '먼저 손으로 써 보세요. 쓴 뒤 맞았어요 / 다시 연습을 눌러요.', null);
+      else showToast(nextCodex(), '아직 답을 적지 않았어요. 한 번 적어 보고 넘어가요.', null);
       const el = document.getElementById('ansText') || document.getElementById('ansHun');
       if(el && el.focus) el.focus();
       return;
@@ -2799,7 +2816,7 @@ function renderQuestionInto(q){
     initWriteWidget(q, (mark) => {
       ex.ans[q.key] = mark;
       saveProg();
-      if(mark==='o') react(stageCharFor(ex.g||1), true); else react(foeCharFor(ex.g||1), false);
+      react(nextCodex().id, mark === 'o');
     }, {marked:a});
     return;
   } else if(q.type==='필순'){
@@ -2966,10 +2983,16 @@ function initWriteWidget(q, onMark, opts){
     if(out){
       out.innerHTML = shapeVerdictHTML(res);
     }
-    if(res.every(r => r.ok)){ try{ sfxCorrect(); }catch(e){} }
-    else if(res.some(r => r && r.why !== 'empty')){ try{ sfxWrong(); }catch(e){} }
-    const firstBad = res.findIndex(r => !r.ok);
-    if(firstBad >= 0) showToast(codex('yeon'), (firstBad+1)+'번째 글자, 한 번 더 써 보자. 모양을 보고 다시!', false);
+    if(res.every(r => r.ok)){
+      try{ sfxCorrect(); }catch(e){}
+      showToast(nextCodex(), '모양이 딱 맞구나! 정답 확인을 눌러 마무리하자.', true);
+    } else if(res.every(r => !r || r.why === 'empty')){
+      showToast(nextCodex(), '아직 쓰지 않았어요. 먼저 손가락으로 써 보자.', null);
+    } else {
+      try{ sfxWrong(); }catch(e){}
+      const firstBad = res.findIndex(r => !r.ok);
+      showToast(nextCodex(), (firstBad+1)+'번째 글자, 한 번 더 써 보자. 모양을 보고 다시!', false);
+    }
   }));
   /* 모양 확인은 눈으로 보는 피드백만 — 외움·오답 등록은 채점(맞았어요/다시 연습)에서만 */
 
@@ -2998,12 +3021,11 @@ function initWriteWidget(q, onMark, opts){
       if(m === 'o' && !hasInk()){
         const n = box.querySelector('.qnotice');
         if(!n){ const p = document.createElement('p'); p.className = 'qnotice'; p.textContent = '아직 쓰지 않았어요. 쓰고 나서 맞았어요를 눌러요.'; box.querySelector('.answerbox').appendChild(p); }
-        showToast(codex('jinchunchu'), '반 칸으로는 정답이 될 수 없어요. 먼저 써 보세요.', null);
+        showToast(nextCodex(), '빈 칸으로는 정답이 될 수 없어요. 먼저 써 보세요.', null);
         return;
       }
       box.querySelectorAll('[data-mk]').forEach(x => x.classList.toggle('sel', x===b));
       chars.forEach(ch => { if(m === 'o') LS.set(WKEY(ch), 'o'); if(m === 'x') LS.del(WKEY(ch)); });
-      if(m === 'o') react('yushin', true); else react('yeon', false);
       onMark(m);
     }));
     try{ setTimeout(() => box.scrollIntoView({block:'center', behavior:'smooth'}), 40); }catch(e){}
@@ -3068,7 +3090,7 @@ function renderResult(){
   const pct = r.total ? Math.round(r.right/r.total*100) : 0;
   const pass = pct >= PASS;
   const need = Math.max(0, Math.ceil(r.total * PASS / 100) - r.right);
-  const c = codex(pct>=80 ? (isDay?stageCharFor(r.g):'yushin') : (isDay?foeCharFor(r.g):'yeon'));
+  const c = nextCodex();
   const line = pct>=90 ? '완벽하다! 오늘 성 하나를 통째로 얻었구나.'
     : pct>=70 ? '좋다. 틀린 것만 다시 보면 다음 날은 더 쉽다.'
     : pct>=40 ? '절반을 넘었소. 한 고개만 더 넘으면 되오.'
@@ -3340,7 +3362,7 @@ function albumWire(g){
 }
 function albumGo(g, autoplay){
   if(g < 1 || g > 30) return;
-  if(!planRec(S.who, g)){ showToast(codex('yeon'), g + '일차 미션을 마치면 이 이야기가 열려요.', false); return; }
+  if(!planRec(S.who, g)){ showToast(nextCodex(), g + '일차 미션을 마치면 이 이야기가 열려요.', false); return; }
   albumStop();
   ALB.g = g;
   const wrap = document.getElementById('albWrap'); if(!wrap) return;
@@ -3422,7 +3444,7 @@ function albumSilent(){
   if(btn){ btn.textContent = '❚❚ 자막으로 보는 중'; btn.classList.remove('attn'); }
   const l0 = document.getElementById('albL0');
   if(l0) l0.classList.add('idle');
-  showToast(codex('jinchunchu'), '소리는 안 나오지만 자막으로 읽을 수 있어요. ▶를 다시 누르면 소리를 또 시도해요.', null);
+  showToast(nextCodex(), '소리는 안 나오지만 자막으로 읽을 수 있어요. ▶를 다시 누르면 소리를 또 시도해요.', null);
 }
 function albumTick(){
   if(!ALB.playing) return;
@@ -3793,7 +3815,7 @@ function renderTrainResult(){
   const r = S.result; if(!r) return;
   const isWord = r.mode === 'word';
   const pct = r.total ? Math.round(r.right / r.total * 100) : 0;
-  const c = codex(pct >= 80 ? 'yushin' : 'yeon');
+  const c = nextCodex();
   const line = pct >= 90 ? '완벽하다! 단어가 칼처럼 붙었구나.'
     : pct >= 70 ? '좋다. 헷갈린 조합만 다시 보면 된다.'
     : pct >= 40 ? '절반을 넘었소. 한 고개만 더 넘으면 되오.'
@@ -3964,8 +3986,8 @@ function renderWriteTab(){
       else { S.w60.idx = 0; }
       LS.set('hj6:w60:i', String(S.w60.idx));
       renderWriteTab();
-      if(mark === 'o') showToast(codex('yushin'), '좋다! 이 글자는 이제 네 것이오.', true);
-      else showToast(codex('yeon'), '다시 연습에 담아 뒀다. 다음에 또 보자.', false);
+      if(mark === 'o') showToast(nextCodex(), '좋다! 이 글자는 이제 네 것이오.', true);
+      else showToast(nextCodex(), '다시 연습에 담아 뒀다. 다음에 또 보자.', false);
       window.scrollTo({top:0, behavior:'smooth'});
     }, 460);
   }, {marked:null});
@@ -4056,8 +4078,8 @@ function renderAll(){
     try{ if(on) sfxCorrect(); }catch(err){}
     const gen = genForChar(h);
     const d = HANJA_BY[h] || {};
-    if(on) showToast(gen, '⭐ ' + h + ' (' + hunOf(d.hun) + ' ' + (d.eum||'') + ') 외웠어요!', true);
-    else showToast(gen, h + ' 외움 표시를 풀었어요.', false);
+    if(on) showToast(nextCodex(), '⭐ ' + h + ' (' + hunOf(d.hun) + ' ' + (d.eum||'') + ') 외웠어요!', true);
+    else showToast(nextCodex(), h + ' 외움 표시를 풀었어요.', false);
     renderAll();
   }));
   grid.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', e => {
@@ -4135,9 +4157,9 @@ function openHallSheet(h){
       const nowFlipped = toggleMem(x.h);
       if(nowFlipped){
         try{ sfxCorrect(); }catch(e){}
-        showToast(gen, '⭐ ' + x.h + ' (' + hunOf(x.hun) + ' ' + (x.eum||'') + ') 외웠어요!', true);
+        showToast(nextCodex(), '⭐ ' + x.h + ' (' + hunOf(x.hun) + ' ' + (x.eum||'') + ') 외웠어요!', true);
       } else {
-        showToast(gen, x.h + ' 외움 표시를 풀었어요.', false);
+        showToast(nextCodex(), x.h + ' 외움 표시를 풀었어요.', false);
       }
       renderAll();
       closeModal();
