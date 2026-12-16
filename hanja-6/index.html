@@ -967,6 +967,7 @@ nav.tabs button[hidden]{display:none}
         <div class="hall-filters" id="hallFilters">
           <button type="button" class="chipf on" data-af="read">읽기 150자</button>
           <button type="button" class="chipf" data-af="write">쓰기 150자</button>
+          <button type="button" class="chipf" id="hallUnflipBtn" style="margin-left:auto">🔄 뒤집기 전체 풀기</button>
         </div>
         <div class="hall-search" id="hallSearch">
           <span class="ic" aria-hidden="true">🔍</span>
@@ -1000,6 +1001,7 @@ nav.tabs button[hidden]{display:none}
     <button class="back" id="flowBack">‹ 오늘 미션</button>
     <span class="ttl" id="flowTitle">오늘 미션</span>
     <span class="num" id="flowNum"></span>
+    <button type="button" class="back" id="flowAllBtn" style="margin-left:6px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;background:var(--card)">📖 전체 한자</button>
   </div>
   <div class="fsteps" id="flowSteps"></div>
   <div class="fbody" id="flowBody"></div>
@@ -2326,9 +2328,22 @@ function openPreview(g, prog){
   renderPreview(g, prog);
 }
 function flowSteps(cur, labels){
+  const isCustom = !!labels;
   labels = labels || ['미리보기','따라쓰기','퀴즈','이야기'];
-  document.getElementById('flowSteps').innerHTML = labels.map((t,i) =>
-    `<div class="sp ${i<cur?'done':''} ${i===cur?'on':''}"><b>${NUMC[i]}</b>${t}</div>`).join('');
+  const el = document.getElementById('flowSteps');
+  const canJump = !isCustom && !(S.exam && S.exam.mode === 'review');
+  el.innerHTML = labels.map((t,i) => {
+    const clickable = canJump && i < 3 && i !== cur;
+    return `<div class="sp ${i<cur?'done':''} ${i===cur?'on':''}"${clickable ? ` data-fstep="${i}" role="button" tabindex="0" style="cursor:pointer"` : ''}><b>${NUMC[i]}</b>${t}</div>`;
+  }).join('');
+  if(canJump){
+    el.querySelectorAll('[data-fstep]').forEach(sp => sp.addEventListener('click', () => {
+      const i = +sp.dataset.fstep;
+      if(i === 0){ try{ bgmDuck('preview', 0); }catch(e){} renderPreview(S.g, loadProg(S.who, S.g)); }
+      else if(i === 1){ try{ bgmUnduck('preview'); }catch(e){} startTrace(S.g); }
+      else if(i === 2){ try{ bgmUnduck('preview'); }catch(e){} startQuiz(S.g); }
+    }));
+  }
 }
 function renderPreview(g, prog){
   flowSteps(0);
@@ -2836,7 +2851,12 @@ function renderQuiz(){
       if(el && el.focus) el.focus();
       return;
     }
-    if(isCorrect(q)) ex.res[q.key] = 'o';   /* 맞힌 문제는 다시 안 나오게 표시 */
+    if(isCorrect(q)){
+      ex.res[q.key] = 'o';   /* 맞힌 문제는 다시 안 나오게 즉시 오답에서도 제거 */
+      LS.del(wKey(ex.who, q.key));
+    } else {
+      LS.set(wKey(ex.who, q.key), '1');
+    }
     const ms = playJudgeSfx(q);   /* 객관식·단답: 정답/오답 소리를 먼저 */
     const go = () => {
       saveProg();
@@ -4612,6 +4632,16 @@ document.getElementById('tabs').addEventListener('click', e => {
   showTab(b.dataset.tab);
 });
 document.getElementById('flowBack').addEventListener('click', () => { closeFlow(); if(S.tab==='word' || S.tab==='write') showTab(S.tab); else renderHome(); });
+const _flowAllBtn = document.getElementById('flowAllBtn');
+if(_flowAllBtn) _flowAllBtn.addEventListener('click', () => { closeFlow(); showTab('all'); });
+const _hallUnflipBtn = document.getElementById('hallUnflipBtn');
+if(_hallUnflipBtn) _hallUnflipBtn.addEventListener('click', () => {
+  if(!S.flip) S.flip = {};
+  HALL.forEach(r => { S.flip[r.x.h] = false; });
+  try{ sfxTung(); }catch(e){}
+  renderAll();
+  showToast(nextCodex(), '뒤집힌 카드를 모두 앞면으로 풀었어요!', true);
+});
 document.getElementById('codexLink').addEventListener('click', openCodex);
 document.getElementById('codexBack').addEventListener('click', () => { closeCodex(); if(S.tab==='today') renderHome(); });
 document.addEventListener('pointerdown', () => unlockAudio(), {once:true});
