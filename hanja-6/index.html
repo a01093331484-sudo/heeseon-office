@@ -4357,7 +4357,7 @@ var JOURNEY = (function(){
       if(cta.dataset.sortie === '1') return;   /* 연속 클릭 방지 lock */
       cta.dataset.sortie = '1';
       try{ if(typeof sfxTung === 'function') sfxTung(); }catch(e){}
-      if(typeof playSortieSteps === 'function' && info.g > 1) playSortieSteps();
+      if(typeof playSortieSteps === 'function') playSortieSteps();
       sortieTo(info.g, go);   /* 첫 화면 → 여정 지도 확대 → 한 칸 출정 → 오늘 미션 */
     });
     /* 다른 구역 그림은 미리 받아 둬요 (프로필·급수를 바꿀 때 바로 보이게) */
@@ -4474,8 +4474,8 @@ var JOURNEY = (function(){
     const target = clamp(day || info.g, 1, N);
     const kT = siteOf(target, N);
     const kF = target > 1 ? siteOf(target-1, N) : kT;
-    const from = POS[kF] || [50,50];
     const to   = POS[kT] || [50,50];
+    const from = target > 1 ? (POS[kF] || [50,50]) : [Math.max(8, to[0] - 8), Math.min(92, to[1] + 7)];
     const seq = ++sortieSeq;
     const hero = document.querySelector('.jhero');
     if(hero) hero.classList.add('zoomin');
@@ -4559,12 +4559,7 @@ var JOURNEY = (function(){
       }, 1400);
     }
 
-    /* 1일차는 걸어갈 앞 성이 없어요 — 제자리에서 깃발이 반짝인 뒤 출정 */
-    if(target <= 1 || (from[0] === to[0] && from[1] === to[1])){
-      mk.classList.add('here');
-      setTimeout(() => { if(seq === sortieSeq) arrived(); }, 1250);
-      return;
-    }
+    /* 1일차도 성 앞 출발점에서 1번 성으로 한 칸 걸어 들어가며 출정 */
 
     const DUR = 2350, WAIT = 380;
     const t0 = performance.now() + WAIT;
