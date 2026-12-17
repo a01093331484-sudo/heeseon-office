@@ -779,7 +779,7 @@
 <canvas id="confetti"></canvas>
 <audio id="bgmAudio" loop preload="auto" src="bgm.mp3"></audio>
 <audio id="newsAudio" preload="metadata" src="news.mp3"></audio>
-<audio id="cryAudio" preload="auto" src="cries.mp3"></audio>
+<audio id="cryAudio" preload="auto" src="cries.mp3?v=20261217"></audio>
 
 <div class="evo-overlay" id="evoOverlay" aria-live="polite">
   <div class="evo-card" id="evoCard"></div>
@@ -1620,7 +1620,7 @@
   // 울음소리는 cries.mp3 한 파일에 포켓몬 45종을 2.2초 칸으로 이어 담았습니다.
   // (PokeAPI cries를 iPhone에서도 재생되는 mp3로 변환, 칸마다 앞 0.15초는 무음)
   // 카드 id → cries.mp3 안의 칸 번호. 진화·다른 모습 카드는 같은 종의 소리를 씁니다.
-  const CRY_FILE = "cries.mp3";
+  const CRY_FILE = "cries.mp3?v=20261217";   // 파일을 바꾸면 이 값도 올려 브라우저 캐시를 피합니다
   const CRY_SLOT = 2.2;      // 한 칸 길이(초)
   const CRY_LEAD = 0.15;     // 칸 앞 무음(초) — 오차가 있어도 앞 소리가 섞이지 않게
   const CRY_LEN = 2.05;      // 재생 길이(초)
