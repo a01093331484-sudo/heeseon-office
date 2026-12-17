@@ -563,6 +563,7 @@
   .evo-hint { margin-top: 7px; font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
   .evo-pool { display: block; margin-top: 3px; font-size: 9.5px; font-weight: 800; color: #7C3AED; line-height: 1.25; }
   .evo-dice { margin-top: 6px; font-size: 12px; font-weight: 800; color: #B45309; }
+  .dex-tap-hint { margin: -2px 0 8px; font-size: 11px; font-weight: 800; color: var(--muted); }
   .dex-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .dex-fbtn {
     border: 1.5px solid var(--border); background: #FFFFFF; color: var(--muted);
@@ -664,6 +665,114 @@
   .pika-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+  /* ── 도감 카드 360° 뷰어 (카드 탭 → 입체 회전 + 울음소리) ── */
+  .card-viewer {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    z-index: 80; padding: 24px 14px calc(16px + env(safe-area-inset-bottom));
+    background: radial-gradient(circle at 50% 28%, rgba(74, 46, 10, 0.55) 0%, rgba(16, 11, 5, 0.86) 100%);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card-viewer.open { display: flex; }
+  .cv-panel { position: relative; width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .cv-close {
+    position: absolute; right: 0; top: -40px; width: 34px; height: 34px; border: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2); color: #FFFFFF; font-size: 15px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cv-close:active { transform: scale(0.94); }
+  .cv-stage {
+    width: 100%; aspect-ratio: 5 / 7; perspective: 1200px; perspective-origin: 50% 50%;
+    touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  }
+  .cv-stage.dragging { cursor: grabbing; }
+  .cv-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+  .cv-face {
+    position: absolute; inset: 0; border-radius: 18px; overflow: hidden;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45);
+  }
+  .cv-front {
+    display: flex; flex-direction: column; padding: 10px;
+    border: 3px solid #FFFFFF; background: linear-gradient(165deg, #FFF7C2 0%, #FFD83B 55%, #FFB627 100%);
+  }
+  .cv-front.r-SSR { background: linear-gradient(165deg, #FFF6B8 0%, #FFD23B 34%, #FF9C3F 66%, #B98BFF 100%); }
+  .cv-front.r-SR  { background: linear-gradient(165deg, #FFFBE0 0%, #FFD83B 48%, #FFC0E8 100%); }
+  .cv-front.r-R   { background: linear-gradient(165deg, #FFFDF2 0%, #FFDE59 58%, #B7E8FF 100%); }
+  .cv-front.r-N   { background: linear-gradient(165deg, #FFFDF6 0%, #FFE783 62%, #D9F0C6 100%); }
+  .cv-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .cv-rar {
+    font-size: 10.5px; font-weight: 900; letter-spacing: 0.6px; color: #7A4A00;
+    background: rgba(255, 255, 255, 0.78); border: 1.5px solid rgba(122, 74, 0, 0.28);
+    border-radius: 999px; padding: 2px 9px;
+  }
+  .cv-no { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; color: rgba(90, 58, 0, 0.7); }
+  .cv-art {
+    position: relative; flex: 1; margin: 8px 0; border-radius: 14px; overflow: hidden;
+    border: 2px solid rgba(122, 74, 0, 0.16);
+    background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FFFAE2 56%, #FFE9A8 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cv-art img { width: 82%; height: 82%; object-fit: contain; position: relative; z-index: 2; filter: drop-shadow(0 8px 14px rgba(120, 80, 0, 0.22)); }
+  .cv-spark {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.5; pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.95) 1.1px, transparent 1.1px), radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1px);
+    background-size: 26px 26px, 17px 17px; background-position: 0 0, 9px 9px;
+  }
+  .cv-holo {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0.45; mix-blend-mode: screen;
+    background: linear-gradient(105deg,
+      rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.85) 36%,
+      rgba(186, 230, 253, 0.8) 45%, rgba(255, 214, 246, 0.8) 54%,
+      rgba(255, 250, 200, 0.9) 63%, rgba(255, 255, 255, 0) 82%);
+    background-size: 240% 100%; background-position: 50% 0;
+  }
+  .cv-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .cv-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 21px; line-height: 1.15; color: #452C00; }
+  .cv-count { font-size: 11px; font-weight: 900; color: #7A4A00; background: rgba(255, 255, 255, 0.78); border-radius: 999px; padding: 2px 8px; }
+  .cv-meta { margin-top: 1px; font-size: 11px; font-weight: 800; color: #6B4A16; }
+  .cv-stats { display: flex; gap: 6px; margin-top: 7px; }
+  .cv-stat {
+    flex: 1; text-align: center; padding: 4px 0; border-radius: 10px; font-size: 11px; font-weight: 900; color: #452C00;
+    background: rgba(255, 255, 255, 0.76); border: 1.5px solid rgba(122, 74, 0, 0.18);
+  }
+  .cv-back {
+    transform: rotateY(180deg); border: 3px solid #FFFFFF;
+    background: linear-gradient(150deg, #33419B 0%, #1E2B72 55%, #101B4C 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cv-ball {
+    position: relative; width: 62%; aspect-ratio: 1; border-radius: 50%; border: 6px solid #0F172A;
+    background: linear-gradient(180deg, #F43F5E 0% 46%, #1F2937 46% 54%, #F8FAFC 54% 100%);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 10px rgba(255, 255, 255, 0.07);
+  }
+  .cv-ball::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 32%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: #F8FAFC; border: 7px solid #0F172A; border-radius: 50%;
+  }
+  .cv-ball::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 10%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: #CBD5E1; border-radius: 50%;
+  }
+  .cv-back-brand {
+    position: absolute; left: 0; right: 0; bottom: 15px; text-align: center;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; letter-spacing: 2px; color: rgba(255, 255, 255, 0.75);
+  }
+  .cv-back-brand small {
+    display: block; margin-top: 2px; font-family: 'Pretendard', sans-serif;
+    font-size: 8.5px; font-weight: 800; letter-spacing: 1px; color: rgba(255, 255, 255, 0.55);
+  }
+  .cv-hint { font-size: 11.5px; font-weight: 800; color: rgba(255, 255, 255, 0.85); text-align: center; }
+  .cv-actions { display: flex; gap: 8px; width: 100%; }
+  .cv-btn {
+    flex: 1; border: 2px solid #E5B800; border-radius: 14px; background: var(--pika-yellow); color: #452C00;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; padding: 10px 6px; cursor: pointer;
+    box-shadow: 0 3px 0 rgba(122, 74, 0, 0.35);
+  }
+  .cv-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(122, 74, 0, 0.35); }
+  .cv-btn.ghost { flex: 0 0 auto; background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.45); color: #FFFFFF; box-shadow: none; }
+  .cv-btn.cry-on { animation: cvCryPop 0.5s ease; }
+  @keyframes cvCryPop { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.06); } }
+
 </style>
 </head>
 <body>
@@ -906,12 +1015,32 @@
       <span>🏛️ 오늘의 한국사 퀴즈</span>
       <button class="refresh-mini" id="closeQuiz" type="button">닫기 ✕</button>
     </h2>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:4px" id="quizMeta">조선 건국~병자호란 · 3문제 모두 맞히면 완료 ⭐</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:4px" id="quizMeta">삼국시대~근현대 · 3문제 모두 맞히면 완료 ⭐</div>
     <div class="quiz-q" id="quizQuestion"></div>
     <div class="quiz-opts" id="quizOptions"></div>
     <div class="quiz-feedback" id="quizFeedback"></div>
     <div class="modal-actions" id="quizActions" style="display:none;margin-top:12px">
       <button class="btn-primary" id="quizNextBtn" type="button">다음 문제 →</button>
+    </div>
+  </div>
+</div>
+
+<div class="card-viewer" id="cardViewer" role="dialog" aria-modal="true" aria-label="포켓몬 카드 크게 보기">
+  <div class="cv-panel">
+    <button class="cv-close" id="cvClose" type="button" aria-label="카드 닫기">✕</button>
+    <div class="cv-stage" id="cvStage">
+      <div class="cv-card" id="cvCard">
+        <div class="cv-face cv-front" id="cvFront"></div>
+        <div class="cv-face cv-back">
+          <div class="cv-ball"></div>
+          <div class="cv-back-brand">MONSTER BALL<small>PIKACHU MORNING ADVENTURE</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="cv-hint" id="cvHint">← 손가락으로 돌려 보세요 →</div>
+    <div class="cv-actions">
+      <button class="cv-btn" id="cvCryBtn" type="button">🔊 울음소리</button>
+      <button class="cv-btn ghost" id="cvFlipBtn" type="button">🔄 뒤집기</button>
     </div>
   </div>
 </div>
@@ -1356,6 +1485,17 @@
       if (cnt > 0 && evoOptions(c.id).length && cnt >= EVOLVE_COST) evolvableCount++;
     });
     renderDexFilter(owned, ownedSpecies, evolvableCount);
+    // 보유 카드를 누르면 360° 회전 카드 뷰어가 열린다는 안내
+    let tapHintEl = document.getElementById("dexTapHint");
+    if (!tapHintEl) {
+      tapHintEl = document.createElement("div");
+      tapHintEl.id = "dexTapHint";
+      tapHintEl.className = "dex-tap-hint";
+      const filterBox = document.getElementById("dexFilter");
+      if (filterBox && filterBox.parentNode) filterBox.parentNode.insertBefore(tapHintEl, filterBox);
+    }
+    tapHintEl.textContent = ownedSpecies > 0 ? "👆 카드를 누르면 크게 돌려 보고 울음소리를 들어요" : "";
+    tapHintEl.style.display = ownedSpecies > 0 ? "block" : "none";
 
     const dex = document.getElementById("dexGrid");
     dex.innerHTML = "";
@@ -1384,6 +1524,7 @@
       const poolName = evoIds.map((id) => cardById(id).name).join(", ");
       const el = document.createElement("div");
       el.className = `poke-card r-${c.rarity} ${cnt === 0 ? "locked" : ""}`;
+      if (cnt > 0) { el.dataset.card = c.id; el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", `${c.name} 카드 크게 보기`); }
       let evoRow = "";
       if (cnt > 0 && evoCard) {
         if (canEvolve) {
@@ -1461,10 +1602,253 @@
 
   document.getElementById("dexGrid").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-evolve]");
-    if (!btn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    evolveCard(btn.dataset.evolve, btn);
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      evolveCard(btn.dataset.evolve, btn);
+      return;
+    }
+    const cardEl = e.target.closest("[data-card]");
+    if (cardEl) {
+      e.preventDefault();
+      openCardViewer(cardEl.dataset.card);   // 360° 회전 카드 + 울음소리
+    }
+  });
+
+  // ── 도감 카드 360° 뷰어 + 포켓몬 울음소리 ───────────────────────────────
+  // 카드 id → 울음소리 파일 이름. 진화·다른 모습 카드는 같은 종의 소리를 씁니다.
+  // 파일은 페이지 폴더의 cries/*.mp3 (PokeAPI cries를 iPhone에서도 재생되는 mp3로 변환해 넣었습니다)
+  const CARD_CRY = {
+    pika: "pikachu", cap_pika: "pikachu", raichu: "raichu", alolan_raichu: "raichu",
+    charmander: "charmander", charmeleon: "charmeleon",
+    charizard: "charizard", megacharizardx: "charizard", megacharizardy: "charizard",
+    squirtle: "squirtle", wartortle: "wartortle", blastoise: "blastoise", megablastoise: "blastoise",
+    bulbasaur: "bulbasaur", ivysaur: "ivysaur", venusaur: "venusaur", megavenusaur: "venusaur",
+    eevee: "eevee", vaporeon: "vaporeon", jolteon: "jolteon", flareon: "flareon",
+    espeon: "espeon", umbreon: "umbreon", leafeon: "leafeon", glaceon: "glaceon", sylveon: "sylveon",
+    ralts: "ralts", kirlia: "kirlia", gardevoir: "gardevoir", gallade: "gallade",
+    gastly: "gastly", haunter: "haunter", gengar: "gengar",
+    dratini: "dratini", dragonair: "dragonair", dragonite: "dragonite",
+    froakie: "froakie", frogadier: "frogadier", greninja: "greninja",
+    snorlax: "snorlax", lucario: "lucario", megalucario: "lucario", gyarados: "gyarados",
+    mewtwo: "mewtwo", megamewtwox: "mewtwo", megamewtwoy: "mewtwo", mew: "mew",
+    rayquaza: "rayquaza", lugia: "lugia", giratina: "giratina", dialga: "dialga",
+    palkia: "palkia", zeraora: "zeraora", arceus: "arceus"
+  };
+
+  const cvEl = document.getElementById("cardViewer");
+  const cvStage = document.getElementById("cvStage");
+  const cvCardEl = document.getElementById("cvCard");
+  const cvFront = document.getElementById("cvFront");
+  const cvHint = document.getElementById("cvHint");
+  let cvAngle = 0;
+  let cvTilt = -6;
+  let cvDrag = null;
+  let cvAnim = null;
+  let cvOpenId = null;
+  let cvMoved = 0;
+
+  function cvApply(angle, tilt) {
+    cvAngle = angle;
+    cvTilt = tilt;
+    cvCardEl.style.transform = `rotateX(${tilt.toFixed(2)}deg) rotateY(${angle.toFixed(2)}deg)`;
+    const holo = cvFront.querySelector(".cv-holo");
+    if (holo) {
+      const p = ((angle % 360) + 360) % 360;
+      holo.style.backgroundPosition = `${(100 - (p / 360) * 200).toFixed(1)}% 0`;
+      holo.style.opacity = (0.22 + 0.42 * Math.abs(Math.sin((p * Math.PI) / 180))).toFixed(2);
+    }
+  }
+
+  function cvStopAnim() {
+    if (cvAnim) { cancelAnimationFrame(cvAnim); cvAnim = null; }
+  }
+
+  function cvAnimateTo(target, dur) {
+    cvStopAnim();
+    const from = cvAngle;
+    const startT = (window.performance && performance.now) ? performance.now() : Date.now();
+    const step = () => {
+      const now = (window.performance && performance.now) ? performance.now() : Date.now();
+      const t = Math.min(1, (now - startT) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      cvApply(from + (target - from) * e, cvTilt);
+      if (t < 1) cvAnim = requestAnimationFrame(step);
+      else cvAnim = null;
+    };
+    cvAnim = requestAnimationFrame(step);
+  }
+
+  // ── 울음소리 ──
+  const cryAudio = new Audio();
+  cryAudio.preload = "auto";
+  cryAudio.volume = 0.9;
+  let crySynthAt = 0;
+
+  function cryFileFor(cardId) {
+    const s = CARD_CRY[cardId];
+    return s ? `cries/${s}.mp3` : "";
+  }
+
+  function stopCry() {
+    try { cryAudio.pause(); } catch (e) {}
+  }
+
+  // 파일이 없거나 재생이 막히면(구형 브라우저·파일 누락) Web Audio로 만든 효과음
+  function synthCry(cardId) {
+    const now = Date.now();
+    if (now - crySynthAt < 300) return;   // 파일 오류와 play() 실패가 겹쳐 두 번 울리지 않게
+    crySynthAt = now;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!synthCry.ctx) synthCry.ctx = new AC();
+      const ctx = synthCry.ctx;
+      if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+      let h = 0;
+      const key = String(cardId || "pika");
+      for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 997;
+      const base = 360 + (h % 13) * 34;
+      const t0 = ctx.currentTime + 0.01;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(base, t0);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.9, t0 + 0.1);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.3, t0 + 0.24);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.68, t0 + 0.44);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.2, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.48);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.5);
+    } catch (e) {}
+  }
+
+  function playCry(cardId) {
+    const btn = document.getElementById("cvCryBtn");
+    if (btn) {
+      btn.classList.remove("cry-on");
+      void btn.offsetWidth;
+      btn.classList.add("cry-on");
+    }
+    const src = cryFileFor(cardId);
+    if (!src) { synthCry(cardId); return; }
+    try {
+      if (cryAudio.getAttribute("src") !== src) cryAudio.setAttribute("src", src);
+      cryAudio.currentTime = 0;
+      const p = cryAudio.play();
+      if (p && typeof p.catch === "function") p.catch(() => synthCry(cardId));
+    } catch (e) {
+      synthCry(cardId);
+    }
+  }
+  cryAudio.addEventListener("error", () => { if (cvOpenId) synthCry(cvOpenId); });
+
+  // ── 카드 뷰어 열기/닫기 ──
+  function openCardViewer(cardId) {
+    const card = cardById(cardId);
+    const cnt = (getCards(activeKid) || {})[cardId] || 0;
+    if (!card || cnt <= 0) return;
+    cvOpenId = cardId;
+    const no = CARDS.map((c) => c.id).indexOf(cardId) + 1;
+    cvFront.className = `cv-face cv-front r-${card.rarity}`;
+    cvFront.innerHTML = `
+      <div class="cv-top">
+        <span class="cv-rar">${card.rarity}</span>
+        <span class="cv-no">NO.${String(no).padStart(3, "0")}</span>
+      </div>
+      <div class="cv-art">
+        <div class="cv-spark"></div>
+        <img src="${card.img}" alt="${card.name}">
+        <div class="cv-holo"></div>
+      </div>
+      <div class="cv-name-row">
+        <div class="cv-name">${card.name}</div>
+        <div class="cv-count">x${cnt}</div>
+      </div>
+      <div class="cv-meta">${card.type} · ${card.skill}</div>
+      <div class="cv-stats">
+        <div class="cv-stat">HP ${card.hp}</div>
+        <div class="cv-stat">ATK ${card.atk}</div>
+      </div>
+    `;
+    cvApply(0, -6);
+    cvHint.textContent = "← 손가락으로 돌려 보세요 →";
+    cvEl.classList.add("open");
+    playCry(cardId);   // 카드를 연 그 손가락 동작에서 바로 재생해야 iPhone에서도 소리가 납니다
+  }
+
+  function closeCardViewer() {
+    cvEl.classList.remove("open");
+    cvStage.classList.remove("dragging");
+    cvDrag = null;
+    cvStopAnim();
+    stopCry();
+    cvOpenId = null;
+  }
+
+  // ── 손가락/마우스로 360° 회전 ──
+  cvStage.addEventListener("pointerdown", (e) => {
+    if (!cvEl.classList.contains("open")) return;
+    cvStopAnim();
+    cvMoved = 0;
+    cvDrag = { x: e.clientX, y: e.clientY, angle: cvAngle, tilt: cvTilt, lastX: e.clientX, lastT: Date.now(), v: 0 };
+    cvStage.classList.add("dragging");
+    try { cvStage.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  cvStage.addEventListener("pointermove", (e) => {
+    if (!cvDrag) return;
+    const dx = e.clientX - cvDrag.x;
+    const dy = e.clientY - cvDrag.y;
+    const now = Date.now();
+    const dt = Math.max(1, now - cvDrag.lastT);
+    cvDrag.v = ((e.clientX - cvDrag.lastX) / dt) * 16;
+    cvDrag.lastX = e.clientX;
+    cvDrag.lastT = now;
+    cvMoved = Math.max(cvMoved, Math.abs(dx));
+    const tilt = Math.max(-16, Math.min(16, cvDrag.tilt - dy * 0.14));
+    cvApply(cvDrag.angle + dx * 0.9, tilt);
+    if (cvMoved > 12) cvHint.textContent = "360° 자유 회전 · 뒤집으면 카드 뒷면";
+    if (e.cancelable) e.preventDefault();
+  });
+
+  function cvEndDrag() {
+    if (!cvDrag) return;
+    const v = cvDrag.v;
+    const tap = cvMoved < 8;
+    cvDrag = null;
+    cvStage.classList.remove("dragging");
+    if (tap) { if (cvOpenId) playCry(cvOpenId); return; }   // 살짝 톡 치면 울음소리
+    if (Math.abs(v) < 0.5) return;
+    let speed = v;
+    const spin = () => {
+      speed *= 0.94;
+      cvApply(cvAngle + speed, cvTilt * 0.97);
+      if (Math.abs(speed) > 0.25) cvAnim = requestAnimationFrame(spin);
+      else cvAnim = null;
+    };
+    cvStopAnim();
+    cvAnim = requestAnimationFrame(spin);
+  }
+  cvStage.addEventListener("pointerup", cvEndDrag);
+  cvStage.addEventListener("pointercancel", cvEndDrag);
+  cvStage.addEventListener("pointerleave", (e) => { if (cvDrag) cvEndDrag(); });
+
+  document.getElementById("cvCryBtn").addEventListener("click", () => { if (cvOpenId) playCry(cvOpenId); });
+  document.getElementById("cvFlipBtn").addEventListener("click", () => {
+    const norm = ((cvAngle % 360) + 360) % 360;
+    const showingBack = norm > 90 && norm < 270;
+    const base = Math.round(cvAngle / 360) * 360;
+    cvAnimateTo(showingBack ? base + 360 : base + 180, 520);
+  });
+  document.getElementById("cvClose").addEventListener("click", closeCardViewer);
+  cvEl.addEventListener("click", (e) => { if (e.target === cvEl) closeCardViewer(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && cvEl.classList.contains("open")) closeCardViewer();
   });
 
   function pickRandomCard() {
@@ -2322,7 +2706,45 @@
     { q: "광해군 때 백성들이 집집마다 내던 특산물(공납)을 땅 넓이에 따라 쌀·베·동전으로 내게 바꾼 제도는?", opts: ["균역법", "대동법", "영정법", "전시과"], ans: 1, exp: "경기도에서 처음 시행된 대동법은 가난한 백성의 세금 부담을 줄이고 상업과 상품 화폐 경제 발달을 이끌었어요." },
     { q: "광해군 때 허준이 우리 실정에 맞는 한의학 지식을 집대성해 완성한 의학 서적은?", opts: ["향약집성방", "동의보감", "자산어보", "의방유취"], ans: 1, exp: "허준의 동의보감은 동아시아 의학 발전에 큰 영향을 주었고 유네스코 세계기록유산으로도 등재되었어요." },
     { q: "인조 때 청나라가 형제 관계를 넘어 군신 관계를 요구하며 쳐들어온 전쟁(1636년)은?", opts: ["정묘호란", "병자호란", "임진왜란", "정유재란"], ans: 1, exp: "1636년 청 태종이 직접 군대를 이끌고 쳐들어오자 인조는 남한산성으로 피란해 47일간 항전했어요." },
-    { q: "병자호란 당시 남한산성에서 맞선 두 주장 중, '청과 화친해 나라를 보전하자'고 주장한 쪽과 인물은?", opts: ["척화파 - 김상헌", "주화파 - 최명길", "척화파 - 윤집", "북벌론 - 송시열"], ans: 1, exp: "최명길 등 주화파는 현실적 힘을 고려해 화친을 주장했고, 김상헌 등 척화파는 끝까지 싸울 것을 주장했어요. 결국 인조는 삼전도에서 항복했어요." }
+    { q: "병자호란 당시 남한산성에서 맞선 두 주장 중, '청과 화친해 나라를 보전하자'고 주장한 쪽과 인물은?", opts: ["척화파 - 김상헌", "주화파 - 최명길", "척화파 - 윤집", "북벌론 - 송시열"], ans: 1, exp: "최명길 등 주화파는 현실적 힘을 고려해 화친을 주장했고, 김상헌 등 척화파는 끝까지 싸울 것을 주장했어요. 결국 인조는 삼전도에서 항복했어요." },
+
+    // ── 삼국시대 ──
+    { q: "612년 수나라 대군을 살수에서 크게 물리친 고구려의 장군은 누구인가요?", opts: ["강감찬", "을지문덕", "김유신", "계백"], ans: 1, exp: "을지문덕은 거짓으로 항복하는 척하다가 수나라 군대가 살수(지금의 청천강)를 건널 때 둑을 터뜨려 큰 승리를 거두었어요." },
+    { q: "고구려 장수왕이 아버지 광개토대왕의 업적을 기리려고 414년에 세운 비석은 무엇인가요?", opts: ["충주 고구려비", "북한산 순수비", "광개토대왕릉비", "무구정광대다라니경"], ans: 2, exp: "광개토대왕릉비에는 영토를 넓힌 업적이 1,800자 가까이 새겨져 있어 삼국 시대를 알려 주는 중요한 기록이에요." },
+    { q: "백제 성왕이 도읍을 사비(지금의 부여)로 옮기고 새로 부른 나라 이름은?", opts: ["남부여", "후고구려", "탐라", "대가야"], ans: 0, exp: "성왕은 사비로 수도를 옮기고 나라 이름을 남부여라 하며 백제를 다시 일으키려 했어요." },
+    { q: "신라에서 처음으로 여성이 왕이 된 인물은 누구인가요?", opts: ["진덕여왕", "선덕여왕", "문정왕후", "소서노"], ans: 1, exp: "632년 즉위한 선덕여왕 때 첨성대를 세우고 황룡사 9층 목탑 건립을 시작했어요." },
+    { q: "신라 진흥왕이 새로 넓힌 영토를 돌아보며 세운 비석을 무엇이라 부르나요?", opts: ["첨성대", "석빙고", "삼층석탑", "순수비"], ans: 3, exp: "진흥왕은 한강 유역까지 영토를 넓히고 북한산·창녕·황초령 등에 순수비를 세웠어요." },
+    { q: "고구려가 멸망한 뒤 대조영이 고구려 유민과 말갈인을 모아 세운 나라는?", opts: ["가야", "후백제", "탐라", "발해"], ans: 3, exp: "698년 동모산에서 세운 발해는 나중에 '해동성국'이라 불릴 만큼 크게 번성했어요." },
+    { q: "신라의 장보고가 완도에 세운 해상 무역 기지 이름은 무엇인가요?", opts: ["벽란도", "당항포", "청해진", "울산항"], ans: 2, exp: "장보고는 청해진을 중심으로 중국·일본을 잇는 바닷길 무역을 장악했어요." },
+
+    // ── 고려 ──
+    { q: "고려 태조 왕건이 지방 호족들을 달래기 위해 쓴 방법으로 알맞은 것은?", opts: ["호족들을 모두 서울로 잡아오기", "호족과 혼인을 맺고 왕의 성을 나눠 주기", "호족의 땅을 모두 나라에 바치게 하기", "호족의 사병을 모두 없애기"], ans: 1, exp: "왕건은 호족과 혼인 관계를 맺고(혼인 정책) 공이 큰 호족에게 왕의 성 '왕'을 나눠 주는(사성 정책) 방법으로 나라를 안정시켰어요." },
+    { q: "고려 광종이 나라의 인재를 시험으로 뽑기 위해 처음 실시한 제도는?", opts: ["과거제", "균역법", "대동법", "호패법"], ans: 0, exp: "광종은 중국의 제도를 받아들여 과거제를 실시하고 왕권을 튼튼히 했어요." },
+    { q: "1170년 정중부 등 무신들이 일으켜 약 100년 동안 무신이 나라를 다스리게 된 사건은?", opts: ["무신정변", "인조반정", "계유정난", "기묘사화"], ans: 0, exp: "무신정변 뒤에는 무신들이 권력을 잡고 최씨 무신 정권이 오랫동안 이어졌어요." },
+    { q: "1019년 거란의 침입을 귀주에서 크게 물리친 고려의 장군은?", opts: ["을지문덕", "최영", "강감찬", "권율"], ans: 2, exp: "강감찬이 이끈 귀주대첩은 고려가 거란의 침입을 끝내 물리친 큰 승리였어요." },
+    { q: "고려의 윤관이 별무반을 이끌고 여진을 몰아내며 쌓은 성 9개를 무엇이라 하나요?", opts: ["천리장성", "강동 6주", "4군 6진", "동북 9성"], ans: 3, exp: "윤관은 별무반을 만들어 여진을 내쫓고 동북 9성을 쌓았어요. 뒤에 4군 6진은 세종 때, 강동 6주는 서희의 외교로 이루어졌어요." },
+    { q: "몽골의 침입을 부처님의 힘으로 물리치려고 강화도에서 16년 동안 새긴 목판은?", opts: ["직지심체요절", "조선왕조실록", "동의보감", "팔만대장경"], ans: 3, exp: "팔만대장경(재조대장경)은 1236년부터 1251년까지 만들어졌고 유네스코 세계기록유산으로 등재되었어요." },
+    { q: "고려의 뛰어난 공예품으로, 그릇에 무늬를 파서 다른 흙을 채워 넣은 도자기는?", opts: ["백자", "분청사기", "질그릇", "상감청자"], ans: 3, exp: "상감청자는 비취색 바탕에 무늬를 새겨 넣은 고려의 대표 공예품으로 세계적으로 이름이 높아요." },
+
+    // ── 조선 후기·실학 ──
+    { q: "영조가 붕당 싸움을 줄이려고 인재를 골고루 등용한 정책은 무엇인가요?", opts: ["탕평책", "대동법", "균역법", "북벌 정책"], ans: 0, exp: "영조는 붕당을 가리지 않고 인재를 쓰는 탕평책을 펼치고 궁궐 앞에 탕평비를 세웠어요." },
+    { q: "영조가 백성의 군포 부담을 덜어 주려고 군포를 2필에서 1필로 줄인 제도는?", opts: ["대동법", "영정법", "균역법", "호포제"], ans: 2, exp: "균역법은 군포를 1필로 줄이고 부족한 돈은 결작·선무군관포 등으로 채웠어요." },
+    { q: "정조가 아버지 사도세자의 무덤을 옮기고 그곳에 새로 지은 성곽 도시는?", opts: ["남한산성", "북한산성", "수원 화성", "한양 도성"], ans: 2, exp: "수원 화성은 정조가 1796년에 완성했고, 오늘날에도 남아 있는 조선의 대표 성곽이에요." },
+    { q: "정조가 책을 모으고 젊은 관리를 다시 공부시켜 나라의 인재로 키운 기관은?", opts: ["집현전", "성균관", "규장각", "사간원"], ans: 2, exp: "정조는 규장각을 만들고 초계문신제를 운영해 능력 있는 관리를 길러 냈어요." },
+    { q: "정조가 백성들이 서울에서 마음대로 장사할 수 있도록 육의전의 특권을 없앤 조치는?", opts: ["신해통공", "대동법 실시", "균역법 실시", "호포제 실시"], ans: 0, exp: "1791년 신해통공으로 육의전만 갖던 장사 특권을 없애 백성도 자유롭게 장사할 수 있게 했어요." },
+    { q: "정약전이 흑산도에서 물고기와 바다 생물을 조사해 쓴 책은 무엇인가요?", opts: ["열하일기", "목민심서", "자산어보", "산림경제"], ans: 2, exp: "정약전의 자산어보는 우리나라 최초의 어류 백과사전 같은 책이에요." },
+    { q: "청나라의 앞선 문물을 배우자고 주장하며 《열하일기》를 쓴 실학자는?", opts: ["정약용", "김정호", "박지원", "유형원"], ans: 2, exp: "박지원은 열하일기에서 수레와 벽돌집 같은 청의 문물을 배우자고 했어요." },
+    { q: "김정호가 전국을 22첩으로 나누어 만든 정밀한 지도는 무엇인가요?", opts: ["대동여지도", "혼일강리역대국도지도", "동국여지승람", "팔도총도"], ans: 0, exp: "김정호는 1861년 대동여지도를 목판에 새겨 펴냈고, 지도 끝에는 방향을 알려 주는 나침반도 그렸어요." },
+
+    // ── 근현대 ──
+    { q: "1876년 조선이 외국과 처음으로 맺은 조약은 무엇인가요?", opts: ["을사조약", "한일병합조약", "강화도 조약", "정묘조약"], ans: 2, exp: "강화도 조약으로 조선은 부산 등 3개 항구를 열게 되었고, 이때부터 외국과의 교류가 크게 늘었어요." },
+    { q: "1919년 3월 1일 민족 대표가 독립을 선언하고 전국에서 만세를 부른 사건은?", opts: ["3·1 운동", "6·10 만세 운동", "광주 학생 항일 운동", "4·19 혁명"], ans: 0, exp: "3·1 운동은 전국은 물론 해외까지 퍼졌고, 이 힘으로 대한민국 임시정부가 세워졌어요." },
+    { q: "일제 강점기인 1919년, 김구 등이 중국 상하이에서 세운 정부는?", opts: ["조선 총독부", "독립협회", "대한민국 임시정부", "신민회"], ans: 2, exp: "대한민국 임시정부는 1919년 상하이에서 세워져 우리 민족의 독립 운동을 이끌었어요." },
+    { q: "1945년 8월 15일 우리나라가 일본의 지배에서 벗어난 날을 기리는 국경일은?", opts: ["삼일절", "제헌절", "광복절", "개천절"], ans: 2, exp: "광복절은 빛을 되찾은 날이라는 뜻으로, 1945년 8월 15일을 기념해요." },
+    { q: "1950년 6월 25일 북한의 침략으로 시작되어 유엔군도 함께 싸운 전쟁은?", opts: ["6·25 전쟁", "베트남 전쟁", "청일 전쟁", "러일 전쟁"], ans: 0, exp: "6·25 전쟁은 3년 동안 이어졌고 1953년 휴전 협정으로 지금도 휴전선이 남아 있어요." },
+    { q: "1960년 이승만 정권의 부정 선거에 맞서 학생과 시민이 일어난 민주화 운동은?", opts: ["5·18 민주화 운동", "6월 민주 항쟁", "3·1 운동", "4·19 혁명"], ans: 3, exp: "4·19 혁명으로 이승만 정권이 물러났고, 학생과 시민의 힘으로 민주주의를 지켜 냈어요." },
+    { q: "1987년 시민들의 요구로 대통령을 국민이 직접 뽑는 제도가 만들어진 민주화 운동은?", opts: ["4·19 혁명", "6월 민주 항쟁", "5·18 민주화 운동", "3·1 운동"], ans: 1, exp: "6월 민주 항쟁으로 대통령 직선제를 담은 헌법이 만들어졌어요." }
+
   ];
 
   const quizModal = document.getElementById("quizModal");
@@ -2334,18 +2756,61 @@
   let quizWrong = [];
   let quizRetrying = false;
 
-  function buildTodayQuizSet() {
-    const d = new Date();
-    const start = (d.getFullYear() * 366 + (d.getMonth() + 1) * 31 + d.getDate()) % HISTORY_QUIZ.length;
-    const set = [];
-    for (let i = 0; i < QUIZ_COUNT; i++) {
-      set.push(HISTORY_QUIZ[(start + i * 2) % HISTORY_QUIZ.length]);
+// ── 한국사 퀴즈를 낼 문제 고르기: 아이별로 이미 푼 문제는 다시 내지 않습니다 ──
+  // pika_k{kid}_quiz_seen_v1  : 지금까지 출제한 문제 번호(HISTORY_QUIZ 인덱스) 목록
+  // pika_k{kid}_quiz_today_v1 : 오늘 낸 3문제(하루 동안 같은 문제 유지)
+  function quizSeenKey(kid) { return `pika_k${kid}_quiz_seen_v1`; }
+  function quizTodayKey(kid) { return `pika_k${kid}_quiz_today_v1`; }
+
+  function loadQuizSeen(kid) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(quizSeenKey(kid)) || "[]");
+      if (!Array.isArray(arr)) return [];
+      // 문제를 더 넣거나 줄여도 안전하도록 지금 범위 안의 번호만 사용합니다
+      return arr.filter((n) => Number.isInteger(n) && n >= 0 && n < HISTORY_QUIZ.length);
+    } catch (e) {
+      return [];
     }
-    return set;
+  }
+  function saveQuizSeen(kid, list) {
+    try { localStorage.setItem(quizSeenKey(kid), JSON.stringify(list)); } catch (e) {}
+  }
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pickQuizIndices(kid) {
+    const today = getTodayKey();
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(quizTodayKey(kid)) || "null"); } catch (e) {}
+    const valid = (n) => Number.isInteger(n) && n >= 0 && n < HISTORY_QUIZ.length;
+    if (cached && cached.date === today && Array.isArray(cached.idx) &&
+        cached.idx.length === QUIZ_COUNT && cached.idx.every(valid)) {
+      return cached.idx;   // 오늘 이미 낸 문제는 그대로 (닫았다 열어도 문제가 바뀌지 않음)
+    }
+    let seen = loadQuizSeen(kid);
+    let pool = HISTORY_QUIZ.map((_, i) => i).filter((i) => seen.indexOf(i) === -1);
+    if (pool.length < QUIZ_COUNT) {
+      seen = [];                                        // 전체를 한 바퀴 다 풀었으면 처음부터
+      pool = HISTORY_QUIZ.map((_, i) => i);
+    }
+    const idx = shuffleArr(pool).slice(0, QUIZ_COUNT);
+    saveQuizSeen(kid, seen.concat(idx));                // 낸 문제는 '푼 문제'로 기록 → 다음부터 안 나옴
+    try { localStorage.setItem(quizTodayKey(kid), JSON.stringify({ date: today, idx })); } catch (e) {}
+    return idx;
+  }
+
+  function buildTodayQuizSet(kid) {
+    const k = typeof kid === "number" ? kid : activeKid;
+    return pickQuizIndices(k).map((i) => HISTORY_QUIZ[i]);
   }
 
   function quizMetaText() {
-    const head = quizRetrying ? "🔄 틀린 문제만 다시 풀기" : "조선 건국~병자호란";
+    const head = quizRetrying ? "🔄 틀린 문제만 다시 풀기" : `${HISTORY_QUIZ.length}문제 중 골라서`;
     return `${head} · 문제 ${quizStep + 1} / ${quizSet.length}`;
   }
 
@@ -2402,7 +2867,7 @@
   function openHistoryQuiz(missionIdx, kid) {
     activeQuizKid = typeof kid === "number" ? kid : activeKid;
     activeQuizMissionIdx = missionIdx;
-    quizSet = buildTodayQuizSet();
+    quizSet = buildTodayQuizSet(activeQuizKid);
     quizWrong = [];
     quizRetrying = false;
     quizStep = 0;
