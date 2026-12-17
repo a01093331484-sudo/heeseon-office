@@ -779,6 +779,7 @@
 <canvas id="confetti"></canvas>
 <audio id="bgmAudio" loop preload="auto" src="bgm.mp3"></audio>
 <audio id="newsAudio" preload="metadata" src="news.mp3"></audio>
+<audio id="cryAudio" preload="auto" src="cries.mp3"></audio>
 
 <div class="evo-overlay" id="evoOverlay" aria-live="polite">
   <div class="evo-card" id="evoCard"></div>
@@ -1616,24 +1617,27 @@
   });
 
   // ── 도감 카드 360° 뷰어 + 포켓몬 울음소리 ───────────────────────────────
-  // 카드 id → 울음소리 파일 이름. 진화·다른 모습 카드는 같은 종의 소리를 씁니다.
-  // 파일은 페이지 폴더의 cries/*.mp3 (PokeAPI cries를 iPhone에서도 재생되는 mp3로 변환해 넣었습니다)
+  // 울음소리는 cries.mp3 한 파일에 포켓몬 45종을 2.2초 칸으로 이어 담았습니다.
+  // (PokeAPI cries를 iPhone에서도 재생되는 mp3로 변환, 칸마다 앞 0.15초는 무음)
+  // 카드 id → cries.mp3 안의 칸 번호. 진화·다른 모습 카드는 같은 종의 소리를 씁니다.
+  const CRY_FILE = "cries.mp3";
+  const CRY_SLOT = 2.2;      // 한 칸 길이(초)
+  const CRY_LEAD = 0.15;     // 칸 앞 무음(초) — 오차가 있어도 앞 소리가 섞이지 않게
+  const CRY_LEN = 2.05;      // 재생 길이(초)
   const CARD_CRY = {
-    pika: "pikachu", cap_pika: "pikachu", raichu: "raichu", alolan_raichu: "raichu",
-    charmander: "charmander", charmeleon: "charmeleon",
-    charizard: "charizard", megacharizardx: "charizard", megacharizardy: "charizard",
-    squirtle: "squirtle", wartortle: "wartortle", blastoise: "blastoise", megablastoise: "blastoise",
-    bulbasaur: "bulbasaur", ivysaur: "ivysaur", venusaur: "venusaur", megavenusaur: "venusaur",
-    eevee: "eevee", vaporeon: "vaporeon", jolteon: "jolteon", flareon: "flareon",
-    espeon: "espeon", umbreon: "umbreon", leafeon: "leafeon", glaceon: "glaceon", sylveon: "sylveon",
-    ralts: "ralts", kirlia: "kirlia", gardevoir: "gardevoir", gallade: "gallade",
-    gastly: "gastly", haunter: "haunter", gengar: "gengar",
-    dratini: "dratini", dragonair: "dragonair", dragonite: "dragonite",
-    froakie: "froakie", frogadier: "frogadier", greninja: "greninja",
-    snorlax: "snorlax", lucario: "lucario", megalucario: "lucario", gyarados: "gyarados",
-    mewtwo: "mewtwo", megamewtwox: "mewtwo", megamewtwoy: "mewtwo", mew: "mew",
-    rayquaza: "rayquaza", lugia: "lugia", giratina: "giratina", dialga: "dialga",
-    palkia: "palkia", zeraora: "zeraora", arceus: "arceus"
+    pika: 0, cap_pika: 0, raichu: 1, alolan_raichu: 1,
+    charmander: 2, charmeleon: 3, charizard: 4, megacharizardx: 4, megacharizardy: 4,
+    squirtle: 5, wartortle: 6, blastoise: 7, megablastoise: 7,
+    bulbasaur: 8, ivysaur: 9, venusaur: 10, megavenusaur: 10,
+    eevee: 11, vaporeon: 12, jolteon: 13, flareon: 14, espeon: 15, umbreon: 16,
+    leafeon: 17, glaceon: 18, sylveon: 19,
+    ralts: 20, kirlia: 21, gardevoir: 22, gallade: 23,
+    gastly: 24, haunter: 25, gengar: 26,
+    dratini: 27, dragonair: 28, dragonite: 29,
+    froakie: 30, frogadier: 31, greninja: 32,
+    snorlax: 33, lucario: 34, megalucario: 34, gyarados: 35,
+    mewtwo: 36, megamewtwox: 36, megamewtwoy: 36, mew: 37,
+    rayquaza: 38, lugia: 39, giratina: 40, dialga: 41, palkia: 42, zeraora: 43, arceus: 44
   };
 
   const cvEl = document.getElementById("cardViewer");
@@ -1680,17 +1684,19 @@
   }
 
   // ── 울음소리 ──
-  const cryAudio = new Audio();
+  const cryAudio = document.getElementById("cryAudio") || new Audio();
   cryAudio.preload = "auto";
   cryAudio.volume = 0.9;
   let crySynthAt = 0;
+  let cryStopTimer = null;
 
-  function cryFileFor(cardId) {
-    const s = CARD_CRY[cardId];
-    return s ? `cries/${s}.mp3` : "";
+  function cryCueFor(cardId) {
+    const i = CARD_CRY[cardId];
+    return typeof i === "number" ? i * CRY_SLOT + CRY_LEAD : -1;
   }
 
   function stopCry() {
+    if (cryStopTimer) { clearTimeout(cryStopTimer); cryStopTimer = null; }
     try { cryAudio.pause(); } catch (e) {}
   }
 
@@ -1734,13 +1740,24 @@
       void btn.offsetWidth;
       btn.classList.add("cry-on");
     }
-    const src = cryFileFor(cardId);
-    if (!src) { synthCry(cardId); return; }
+    const cue = cryCueFor(cardId);
+    if (cue < 0) { synthCry(cardId); return; }
+    stopCry();
     try {
-      if (cryAudio.getAttribute("src") !== src) cryAudio.setAttribute("src", src);
-      cryAudio.currentTime = 0;
+      // 아직 준비 전이면 메타데이터가 온 뒤 위치를 맞춥니다 (재생 시작은 지금 손가락 동작 안에서)
+      if (cryAudio.readyState < 1) {
+        cryAudio.addEventListener("loadedmetadata", () => {
+          try { cryAudio.currentTime = cue; } catch (e) {}
+        }, { once: true });
+      } else {
+        cryAudio.currentTime = cue;
+      }
       const p = cryAudio.play();
       if (p && typeof p.catch === "function") p.catch(() => synthCry(cardId));
+      cryStopTimer = setTimeout(() => {
+        try { cryAudio.pause(); } catch (e) {}
+        cryStopTimer = null;
+      }, CRY_LEN * 1000);
     } catch (e) {
       synthCry(cardId);
     }
