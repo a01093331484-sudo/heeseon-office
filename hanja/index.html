@@ -1154,6 +1154,32 @@ const QBY = {};
 Object.keys(SHARE).forEach(lv => SHARE[lv].forEach(d => d.qs.forEach(q => { q.lv = +lv; QBY[q.key] = q; })));
 const HANJA_BY = {}; DATA.hanja.forEach(x => { HANJA_BY[x.h] = x; });
 
+/* ---- 한 문제가 다루는 한자 (일차 매칭·미리보기 공용) ----
+   2 = 그 문제가 묻는 글자(제시어·정답 한자), 1 = 보기로만 나온 글자 */
+function isHanCh(c){ return /[\u4e00-\u9fff]/.test(c || ''); }
+function qHanjaHits(q){
+  const out = {};
+  const put = (txt, lv) => {
+    String(txt || '').split('').forEach(c => {
+      if(!isHanCh(c)) return;
+      if((out[c] || 0) < lv) out[c] = lv;
+    });
+  };
+  if(!q) return out;
+  if(q.type === '훈음') put(q.hanja, 2);
+  else if(q.type === '독음') put(q.target, 2);
+  else if(q.type === '한자쓰기') put(q.answer, 2);
+  else if(q.type === '뜻풀이'){ /* 보기가 한자어라 낱말 속 글자는 세지 않아요 */ }
+  else {
+    put(q.head, 2);
+    (q.options || []).forEach(o => {
+      if(o.mark === q.answer) put(o.text, 2);
+      else if(String(o.text || '').length === 1) put(o.text, 1);
+    });
+  }
+  return out;
+}
+
 function course(){ return SHARE[String(S.level)]; }
 function courseLen(){ return course().length; }
 function dayAt(g){ return course()[g-1] || null; }
@@ -1252,6 +1278,58 @@ function charsFor(g, lv){ const days = SHARE[String(lv || S.level)] || []; const
 function qsFor(g, lv){ const days = SHARE[String(lv || S.level)] || []; const d = days[g-1]; return d ? d.qs : []; }
 function dayQuestions(g){ return dayQuestionsFor(g, S.level); }
 const WCHARS = [];   /* 급수별 쓰기 대상은 dayWrite() 로 구합니다 */
+
+/* ---- 그날 배운 한자가 그날 퀴즈에 빠짐없이 나오게 ----
+   그날 배정 한자 중 훈음·독음·쓰기·빈칸·반의어 어느 문제에서도 묻지 않는 글자는
+   4지선다 '뜻·소리 찾기' 문제를 만들어 그날 문제 목록(그날 훈음 뒤)에 넣어요.
+   문제 키(lv-일차-h번호)가 고정이라 이어 풀기·오답 복습도 그대로 이어져요. */
+(function ensureDayCoverage(){
+  const MK = ['①','②','③','④'];
+  const cleanHun = s => (s || '').replace(/\[[^\]]*\]/g,'').split('/')[0].replace(/\([^)]*\)/g,'').trim();
+  [8, 7, 6].forEach(lv => {
+    (SHARE[String(lv)] || []).forEach(d => {
+      const covered = {};
+      dayQuestionsFor(d.g, lv).forEach(q => {
+        const h = qHanjaHits(q);
+        Object.keys(h).forEach(c => { if(h[c] >= 2) covered[c] = 1; });
+      });
+      const chars = d.chars.split('');
+      let seq = 0;
+      chars.forEach((c, ci) => {
+        if(covered[c]) return;
+        const x = HANJA_BY[c]; if(!x) return;
+        /* 보기 = 같은 날 다른 글자 3개 (그날 배운 글자 안에서만) */
+        const near = [];
+        const push = ch => { if(ch && ch !== c && near.indexOf(ch) < 0 && near.length < 3) near.push(ch); };
+        for(let k = 1; k < chars.length && near.length < 3; k++){
+          push(chars[(ci + k) % chars.length]);
+          push(chars[(ci - k + chars.length * 2) % chars.length]);
+        }
+        if(near.length < 3) return;
+        const pos = (d.g + ci) % 4;
+        const list = [null, null, null, null];
+        list[pos] = c;
+        let ni = 0;
+        for(let i = 0; i < 4; i++) if(list[i] === null) list[i] = near[ni++];
+        const hun = cleanHun(x.hun) || c;
+        const eum = (x.eum || '').trim();
+        const q = {
+          key: lv + '-' + d.g + '-h' + (seq++), lv: lv, gen: true, type: '훈음찾기', hanja: c,
+          hunOf: hun, eumOf: eum, head: hun + (eum ? ' ' + eum : ''),
+          ask: '이 뜻과 소리를 가진 한자를 골라요.',
+          answer: MK[pos],
+          options: list.map((t, i) => ({ mark: MK[i], text: t }))
+        };
+        /* 그날 훈음 문제 뒤에 넣어 문제 순서가 자연스럽고, 상한에 잘리지 않게 */
+        let at = -1;
+        d.qs.forEach((qq, i) => { if(qq.type === '훈음') at = i; });
+        d.qs.splice(at + 1, 0, q);
+        QBY[q.key] = q;
+        covered[c] = 1;
+      });
+    });
+  });
+})();
 /* ---- 하루 문제 조립 ---- */
 function buildDayRun(g, who){
   const core = dayQuestions(g).map(q => Object.assign({}, q));
@@ -1259,15 +1337,18 @@ function buildDayRun(g, who){
   core.forEach(q => { used[q.key] = 1; usedSig[qSig(q)] = 1; });
   const rev = [];
   const wk = wrongKeys(who).reverse();
-  /* 어제까지 틀린 문제를 최대 3개 먼저 → 자연스러운 망각 방지 (같은 문제는 한 번만) */
-  for(let i=0;i<wk.length && rev.length<2;i++){
+  /* 어제까지 틀린 문제를 최대 2개 먼저 → 자연스러운 망각 방지 (같은 문제는 한 번만)
+     그날 문제가 길면 복수전을 그만큼 줄여 18문항을 넘기지 않아요 */
+  const CAP = 18;
+  const revMax = Math.max(0, Math.min(2, CAP - core.length));
+  for(let i=0;i<wk.length && rev.length<revMax;i++){
     const q = QBY[wk[i]];
     if(!q || used[q.key] || usedSig[qSig(q)]) continue;
     if(q.type === '한자쓰기' && !qWritable(q)) continue;
     used[q.key] = 1; usedSig[qSig(q)] = 1;
     rev.push(Object.assign({}, q, {review:true, revenge:true}));
   }
-  const all = rev.concat(core).slice(0, 16);
+  const all = rev.concat(core).slice(0, CAP);
   all.forEach((q,i) => { q.no = i + 1; });
   return all;
 }
@@ -1477,13 +1558,13 @@ function blankTarget(s, t){
 const norm = s => (s||'').replace(/[\s·.,·\-–—()[\]/]/g,'').trim();
 const stripBr = s => (s||'').replace(/\[[^\]]*\]/g,'');
 const hunOf = s => stripBr(s||'').split('/')[0];
-const QTYPE_ORDER = ['독음','훈음','한자쓰기','반의어','완성형','동의어','동음이의어','뜻풀이','필순'];
+const QTYPE_ORDER = ['독음','훈음','훈음찾기','한자쓰기','반의어','완성형','동의어','동음이의어','뜻풀이','필순'];
 const NUMC = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬'];
 
 /* ===== 초등 눈높이 용어 · 부수 이름 · 글자 안내 ===== */
 /* 시험 용어를 아이가 아는 말로 */
 const TLABEL = {
-  '훈음':'뜻과 소리', '독음':'읽는 소리', '한자쓰기':'한자 쓰기', '완성형':'빈칸 채우기',
+  '훈음':'뜻과 소리', '훈음찾기':'뜻·소리 찾기', '독음':'읽는 소리', '한자쓰기':'한자 쓰기', '완성형':'빈칸 채우기',
   '뜻풀이':'뜻 찾기', '동의어':'같은 뜻', '반의어':'반대 뜻', '동음이의어':'같은 소리', '필순':'획순'
 };
 const tlab = t => TLABEL[t] || t || '';
@@ -2344,7 +2425,8 @@ function charWords(h, g){
   });
   return out.slice(0, 4);
 }
-/* ---- 미리보기 한자: 오늘 쓰는 한자를 먼저, 이어서 그날 퀴즈(훈음·독음·쓰기)에 나오는 한자까지 ---- */
+/* ---- 미리보기 한자: 그날 배정된 한자를 배정 순서대로 먼저,
+   이어서 그날 퀴즈가 묻는 한자(제시어·정답 한자)까지 빠짐없이 ---- */
 function dayPreviewChars(g){
   const seen = {}, out = [];
   const add = h => {
@@ -2354,11 +2436,10 @@ function dayPreviewChars(g){
     if(!d) return;
     seen[ch] = 1; out.push(d);
   };
-  dayWrite(g).forEach(x => add(x.h));
+  dayChars(g).forEach(add);
   buildDayRun(g, S.who).forEach(q => {
-    if(q.type === '훈음') add(q.hanja);
-    else if(q.type === '독음') (q.target || '').split('').forEach(add);
-    else if(q.type === '한자쓰기') (q.answer || '').split('').forEach(add);
+    const h = qHanjaHits(q);
+    Object.keys(h).forEach(c => { if(h[c] >= 2) add(c); });
   });
   return out;
 }
@@ -2783,6 +2864,10 @@ function startQuiz(g, opts){
   if(prog && Array.isArray(prog.pool) && prog.pool.length){
     pool = prog.pool.map(k => QBY[k]).filter(Boolean).map(q => Object.assign({}, q));
     if(pool.length !== prog.pool.length) pool = buildDayRun(g, who);
+    /* 새로 만든 '그날 한자' 문제가 없는 예전 저장분은 그 문제만 뒤에 보태요 */
+    const have = {};
+    pool.forEach(q => { have[q.key] = 1; });
+    dayQuestions(g).filter(q => q.gen && !have[q.key]).forEach(q => { pool.push(Object.assign({}, q)); });
   } else {
     pool = buildDayRun(g, who);
   }
@@ -2960,6 +3045,8 @@ function renderQuestionInto(q){
     let head = '';
     if(q.type==='완성형'){
       head = `<p class="prompt"><span class="hj" style="font-size:1.9em">${esc(q.head)}</span><span class="def">${esc(q.def||'')}</span></p>`;
+    } else if(q.type==='훈음찾기'){
+      head = `<p class="prompt" style="text-align:center">뜻 <b style="font-size:1.22em">${esc(q.hunOf||q.head||'')}</b>${q.eumOf?` · 소리 <b style="font-size:1.22em">${esc(q.eumOf)}</b>`:''}</p>`;
     } else if(q.type==='뜻풀이'){
       head = `<p class="prompt">${esc(q.head)}</p>`;
     } else {
