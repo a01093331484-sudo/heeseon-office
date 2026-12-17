@@ -382,6 +382,17 @@
     word-break: keep-all;
   }
   .fb-foot { font-size: 12px; color: var(--muted); margin: 11px 0 0; line-height: 1.5; }
+  .fb-note {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #ffd88a;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin: 0 0 13px;
+    word-break: keep-all;
+  }
 
   /* ── Model hint box (step 2) ────────────────── */
   .model-box {
@@ -1608,7 +1619,7 @@ function splitKoSentences(txt) {
     }
     if (buf) out.push(buf);
   });
-  return out.filter(s => s.replace(/\s/g, "").length >= 2);
+  return out.filter(s => /[가-힣]/.test(s) && s.replace(/\s/g, "").length >= 2);
 }
 
 function countSentencesKo(txt) { return splitKoSentences(txt).length; }
@@ -1918,19 +1929,149 @@ function goToStep(step) {
 const KO_REASON = /(왜냐하면|때문|거든|해서|니까|라서|이어서|기에|덕분에)/;
 const KO_RESULT = /(그래서|결국|따라서|그러니까|그 결과|앞으로|다음에는|하게 됐|하게됐|할 거예요|할거예요)/;
 
+/* 습관어(군더더기 말) — 낱말 하나로 쓰였을 때만 셉니다 */
+const KO_HABIT = ["그냥", "약간", "뭔가", "진짜", "막", "음", "어"];
+/* 같은 말 반복에서 빼는 흔한 낱말 */
+const KO_REPEAT_STOP = { "그냥": 1, "약간": 1, "뭔가": 1, "진짜": 1, "음": 1, "어": 1, "그리고": 1, "그래서": 1, "왜냐하면": 1, "때문에": 1, "하지만": 1, "그런데": 1, "제가": 1, "저는": 1, "나는": 1, "정말": 1, "너무": 1, "좀": 1, "더": 1, "잘": 1, "같아요": 1, "같습니다": 1, "있어요": 1, "없어요": 1, "했어요": 1, "해요": 1, "입니다": 1, "합니다": 1, "것": 1, "수": 1, "때": 1, "그": 1, "이": 1, "저": 1, "오늘": 1, "내일": 1, "학교": 1, "했어": 1, "있어": 1, "없어": 1, "같아": 1, "됐어": 1, "좋아": 1, "그래": 1, "왜냐": 1, "때문": 1, "그리": 1, "그런": 1, "이런": 1, "저런": 1, "하면": 1, "해서": 1, "하": 1 };
+const KO_EN_WARN = "영어가 섞여 있어요! 키보드 왼쪽 아래 지구본(🌐)을 눌러 한글 키보드로 바꾼 뒤 한국어로 다시 말해 주세요.";
+
+/* 낱말 단위로 쪼개기 (문장부호는 버립니다) */
+function koTokens(txt) {
+  return String(txt == null ? "" : txt).toLowerCase()
+    .replace(/[^가-힣a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/* 습관어 세기 — '어제·어려워요'처럼 낱말 속에 들어간 글자는 세지 않아요 */
+function koHabitHits(txt) {
+  const hits = {};
+  koTokens(txt).forEach(t => {
+    let key = "";
+    if (/^음+$/.test(t)) key = "음";
+    else if (/^어+$/.test(t)) key = "어";
+    else if (KO_HABIT.indexOf(t) >= 0) key = t;
+    if (key) hits[key] = (hits[key] || 0) + 1;
+  });
+  return hits;
+}
+
+function koHabitTotal(hits) {
+  return Object.keys(hits).reduce((n, k) => n + hits[k], 0);
+}
+
+/* 같은 말 반복 세기 — '발표를·발표가'처럼 조사만 달라도 같은 말로 보고, 3번 이상이면 반복이에요 */
+function koRepeats(txt) {
+  const counts = {};
+  const sample = {};
+  koTokens(txt).forEach(t => {
+    if (t.length < 2 || /^[0-9]+$/.test(t) || /[a-z]/.test(t)) return;
+    if (KO_REPEAT_STOP[t]) return;
+    const key = t.length >= 3 ? t.slice(0, 2) : t;
+    if (KO_REPEAT_STOP[key]) return;
+    counts[key] = (counts[key] || 0) + 1;
+    if (!sample[key] || t.length > sample[key].length) sample[key] = t;
+  });
+  return Object.keys(counts)
+    .filter(k => counts[k] >= 3)
+    .sort((a, b) => counts[b] - counts[a])
+    .map(k => ({ w: sample[k], n: counts[k] }));
+}
+
+/* 영어가 섞였는지 — 한글 글자 수·영문 알파벳 수·연속 영어 단어 수 */
+function koEnglishStats(txt) {
+  let koCount = 0, enLetters = 0, run = 0, maxRun = 0;
+  String(txt == null ? "" : txt).split(/\s+/).filter(Boolean).forEach(tok => {
+    koCount += (tok.match(/[가-힣]/g) || []).length;
+    const letters = tok.replace(/[^A-Za-z]/g, "");
+    const isEn = letters.length >= 2 && !/[0-9]/.test(tok);
+    if (isEn) {
+      enLetters += letters.length;
+      run += 1;
+      if (run > maxRun) maxRun = run;
+    } else {
+      run = 0;
+    }
+  });
+  return { koCount: koCount, enLetters: enLetters, maxRun: maxRun };
+}
+
+function koMixedEnglish(st) {
+  if (!st.enLetters) return false;
+  if (st.maxRun >= 3) return true;                                        // I like avengers because ...
+  if (st.koCount < 10 && st.enLetters >= 3) return true;                  // 한글이 거의 없어요
+  if (st.koCount >= 10 && st.enLetters >= 4 && st.enLetters >= st.koCount * 0.25) return true; // 영문이 한글의 25% 이상
+  return false;
+}
+
+/* 무슨 일(결론) · 왜냐하면(이유) · 그래서(다음 행동) 세 칸이 다 찼는지 */
 function koParts(txt) {
+  const t = String(txt == null ? "" : txt);
+  const sentences = splitKoSentences(t);
+  const hangul = s => (s.match(/[가-힣]/g) || []).length;
+  const sitYes = sentences.some(s => hangul(s) >= 4 && !KO_REASON.test(s.slice(0, 6)) && !KO_RESULT.test(s.slice(0, 6)));
   return {
-    sit: txt.replace(/\s/g, "").length >= 12,
-    reason: KO_REASON.test(txt),
-    result: KO_RESULT.test(txt)
+    sit: sitYes,
+    reason: KO_REASON.test(t),
+    result: KO_RESULT.test(t),
+    sentences: sentences.length
   };
 }
 
 function koVerdict(p) {
-  if (!p.reason && !p.result) return "무슨 일은 말했어요. '왜냐하면'으로 이유를 붙이면 조리가 확 살아나요.";
-  if (!p.reason) return "'왜냐하면'이 빠졌어요. 왜 그런지 한마디만 붙여 보세요.";
-  if (!p.result) return "이유는 좋아요. 마지막에 '그래서'로 어떻게 됐는지 맺어 주세요.";
-  return "무슨 일 → 왜냐하면 → 그래서, 세 가지가 다 들어갔어요. 아주 조리 있어요.";
+  if (!p.sit && !p.reason && !p.result) return "무슨 일부터 말해 볼까요? 결론 → 왜냐하면(이유) → 그래서(다음 행동) 세 칸을 차례로 채우면 조리가 확 살아나요.";
+  if (!p.reason && !p.result) return "무슨 일은 말했어요. '왜냐하면'으로 이유를 붙이고, 마지막에 '그래서'로 어떻게 됐는지 맺어 주세요.";
+  if (!p.reason) return "이유가 빠졌어요. '왜냐하면 ~기 때문이에요' 한 문장만 붙여도 조리가 확 살아나요.";
+  if (!p.result) return "이유는 좋아요. 마지막에 '그래서 앞으로는 ~할 거예요'로 다음 행동을 맺어 주세요.";
+  if (!p.sit) return "결론이 흐려요. 첫 문장에서 무슨 일이 있었는지 또렷하게 말해 보세요.";
+  return "결론 → 왜냐하면 → 그래서, 세 가지가 다 들어갔어요. 아주 조리 있어요.";
+}
+
+/* 습관어·반복을 어떻게 고칠지 알려 주는 한 줄 */
+function koNoteLine(habit, habitTotal, repeats) {
+  const out = [];
+  if (habitTotal >= 2) {
+    const list = Object.keys(habit).map(k => k + " " + habit[k] + "번").join(" · ");
+    out.push("습관어(" + list + ")는 빼고 바로 본론을 말해 보세요.");
+  }
+  if (repeats.length) {
+    const list = repeats.slice(0, 2).map(x => "'" + x.w + "' " + x.n + "번").join(" · ");
+    out.push("같은 말이 반복돼요(" + list + "). 다른 낱말로 바꿔 보세요.");
+  }
+  return out.join(" ");
+}
+
+function koAnalyze(txt) {
+  const t = String(txt == null ? "" : txt).trim();
+  const p = koParts(t);
+  const habit = koHabitHits(t);
+  const habitTotal = koHabitTotal(habit);
+  const repeats = koRepeats(t);
+  const connectors = ["해서", "지만", "때문에", "왜냐하면", "그런데", "그래서", "결국", "덕분에", "비록", "만약", "후에", "할 때", "보다", "대신", "뿐만 아니라"];
+  const used = connectors.filter(c => t.includes(c));
+  const hasPolite = /(요|다|죠|네|까)[.!?]?$/.test(t);
+  const koCount = (t.match(/[가-힣]/g) || []).length;
+
+  /* 점수: 결론·이유·다음 행동 3단 구조가 점수의 대부분을 차지해요 */
+  let score = 0;
+  if (p.sit) score += 20;
+  if (p.reason) score += 25;
+  if (p.result) score += 25;
+  if (p.sentences >= 3) score += 12;
+  if (koCount >= 25) score += 6;
+  if (koCount >= 45) score += 4;
+  if (hasPolite) score += 4;
+  score += Math.min(used.length * 2, 4);
+  /* 습관어가 2번 이상이면 감점 */
+  if (habitTotal >= 2) score -= Math.min(habitTotal * 4, 16);
+  /* 같은 말이 3번 이상 반복되면 감점 */
+  if (repeats.length) score -= Math.min(repeats.length * 5, 10);
+  score = Math.max(0, Math.min(100, score));
+
+  return {
+    score: score, parts: p, habit: habit, habitTotal: habitTotal,
+    repeats: repeats, hasPolite: hasPolite, koCount: koCount, used: used
+  };
 }
 
 /* 문장 하나를 '~요.' 형태로 다듬기 (마침표가 없으면 붙여 문장 경계를 만듭니다) */
@@ -1944,6 +2085,20 @@ function polishKoSentence(part) {
   if (/하$/.test(t)) return t.slice(0, -1) + "해요.";
   if (/[가-힣]$/.test(t)) return t + "요.";
   return t + ".";
+}
+
+/* 습관어(그냥·약간·뭔가·음·어·진짜·막)는 추천 문장에서 빼고 깔끔하게 보여 줘요 */
+function stripKoTicks(sentence) {
+  return String(sentence == null ? "" : sentence).split(/\s+/)
+    .filter(w => {
+      const t = w.replace(/[^가-힣]/g, "");
+      if (!t) return true;
+      if (/^음+$/.test(t) || /^어+$/.test(t)) return false;
+      return ["그냥", "약간", "뭔가", "진짜", "막"].indexOf(t) < 0;
+    })
+    .join(" ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 /* 예하가 이미 비슷한 말을 했으면 같은 뜻의 보완 문장을 또 붙이지 않아요 */
@@ -1960,42 +2115,69 @@ function buildKoreanSuggestion(txt) {
   const m = currentMission();
   const raw = String(txt == null ? "" : txt).trim().replace(/\s+/g, " ");
   if (!raw) return "";
+  /* 영어가 섞였으면 추천 문장을 만들지 않아요 */
+  if (koMixedEnglish(koEnglishStats(raw))) return "";
 
-  /* 1) 마침표가 없어도 문장마다 마침표를 붙여 경계를 명확하게 */
-  const sentences = splitKoSentences(raw).map(polishKoSentence).filter(Boolean);
-  if (!sentences.length) return raw;
+  /* 1) 마침표가 없어도 문장마다 마침표를 붙이고, 습관어는 빼서 다듬어요 */
+  const sentences = splitKoSentences(raw).map(stripKoTicks).map(polishKoSentence).filter(Boolean);
+  if (!sentences.length) return "";
 
   const joined = sentences.join(" ");
   const hasReason = KO_REASON.test(joined);
   const hasResult = KO_RESULT.test(joined);
 
-  /* 2) 이미 3문장이면 이유·결과가 없어도 억지로 붙이지 않고 다듬기만 */
-  if (sentences.length >= 3) return sentences.join(" ");
-
-  /* 3) 문장이 모자란 때만, 그날 주제에 맞는 문장으로 채웁니다 */
+  /* 2) 이유·다음 행동이 빠졌으면 그날 주제에 맞는 문장을 채워 넣어요
+        (추천 문장으로 바꿨을 때 그대로 80점을 넘도록 세 칸을 다 채웁니다) */
   const reason = polishKoSentence(m.koReason || "왜냐하면 제가 그 일을 끝까지 해 보고 싶었기 때문이에요.");
   const result = polishKoSentence(m.koResult || "그래서 다음에도 같은 마음으로 다시 해 볼 거예요.");
 
   const out = sentences.slice();
   if (!hasReason && !koTooSimilar(reason, joined)) {
-    if (hasResult) {
-      // 결과 문장 앞에 이유를 끼워 넣어 '무슨 일 → 이유 → 결과' 순서를 지켜요
-      const idx = out.findIndex(s => KO_RESULT.test(s));
-      out.splice(idx < 0 ? out.length : idx, 0, reason);
-    } else {
-      out.push(reason);
-    }
+    /* 결과 문장 앞(없으면 결론 다음)에 이유를 끼워 넣어 '무슨 일 → 이유 → 결과' 순서를 지켜요 */
+    const idx = out.findIndex(s => KO_RESULT.test(s));
+    const at = idx < 0 ? Math.min(1, out.length) : idx;
+    out.splice(at, 0, reason);
   }
-  if (!hasResult && out.length < 3 && !koTooSimilar(result, joined)) out.push(result);
+  if (!hasResult && !koTooSimilar(result, joined)) out.push(result);
 
-  /* 4) 3문장 규칙 — 그래도 모자라면 문맥을 해치지 않는 한 문장만 */
+  /* 3) 3문장 규칙 — 그래도 모자라면 문맥을 해치지 않는 한 문장만 */
   if (out.length < 3) out.push(polishKoSentence("앞으로도 오늘처럼 차근차근 해 볼 거예요."));
+
+  /* 4) 네 문장을 넘으면 이유·결과가 아닌 가운데 문장부터 덜어 내요 */
+  while (out.length > 4) {
+    let k = -1;
+    for (let i = out.length - 2; i >= 1; i--) {
+      if (KO_REASON.test(out[i]) || KO_RESULT.test(out[i])) continue;
+      k = i; break;
+    }
+    if (k < 0) break;
+    out.splice(k, 1);
+  }
   return out.join(" ");
 }
 
 /* ── 한국어 채점 ──────────────────────────────── */
 function evaluateKorean() {
   const txt = document.getElementById("koInput").value.trim();
+  const fb = document.getElementById("koFeedback");
+
+  /* 1) 영어가 섞였으면 채점도, 교정 문장도 하지 않아요 */
+  const enStats = koEnglishStats(txt);
+  if (koMixedEnglish(enStats)) {
+    tempKoScore = 0;
+    lastKoSuggestion = "";
+    fb.classList.remove("hidden");
+    fb.innerHTML = `
+      <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span></div>
+      <p class="fb-verdict">${escapeHtml(KO_EN_WARN)}</p>
+      <p class="fb-foot">지금 한국어 ${enStats.koCount}자에 영어가 ${enStats.enLetters}글자 섞여 있어요. 영어는 2단계에서 연습해요!</p>
+    `;
+    updateCoach("ko");
+    showToast("영어가 섞여 있어요! 한글 키보드로 바꿔 다시 말해 주세요.");
+    fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
   if (txt.length < 10) {
     showToast("조금 더 길게 3문장 정도로 말해보세요!");
     updateCoach("ko");
@@ -2003,25 +2185,16 @@ function evaluateKorean() {
     return;
   }
 
-  const connectors = ["해서", "지만", "때문에", "왜냐하면", "그런데", "그래서", "결국", "덕분에", "비록", "만약", "후에", "할 때", "보다", "대신", "뿐만 아니라"];
-  const used = connectors.filter(c => txt.includes(c));
-  const hasPolite = /(요|다)[.!?]?$/.test(txt);
+  const a = koAnalyze(txt);
+  tempKoScore = a.score;
+  const score = a.score;
+  const p = a.parts;
+  const koSent = p.sentences;
+  const note = koNoteLine(a.habit, a.habitTotal, a.repeats);
 
-  let score = 66;
-  if (txt.length >= 35) score += 10;
-  if (txt.length >= 60) score += 8;
-  if (hasPolite) score += 4;
-  score += Math.min(used.length * 5, 12);
-  if (score > 100) score = 100;
-  tempKoScore = score;
-
-  const p = koParts(txt);
-  const koSent = countSentencesKo(txt);
   let verdict = koVerdict(p);
-  if (p.reason && p.result && !hasPolite) verdict += " 끝을 '~했어요'로 맺으면 더 또박또박 들려요.";
-  if (score >= 80 && koSent < 3) {
-    verdict += ` 지금 ${koSent}문장이에요. ${3 - koSent}문장 더 말해야 다음 단계로 넘어갈 수 있어요.`;
-  }
+  if (p.reason && p.result && !a.hasPolite) verdict += " 끝을 '~했어요'로 맺으면 더 또박또박 들려요.";
+  if (koSent < 3) verdict += ` 지금 ${koSent}문장이에요. ${3 - koSent}문장을 더 채워야 다음 단계로 넘어갈 수 있어요.`;
   lastKoSuggestion = buildKoreanSuggestion(txt);
 
   const passed = score >= 80 && koSent >= 3;
@@ -2033,7 +2206,6 @@ function evaluateKorean() {
 
   const heroName = HEROES[currentMission().hero].name;
 
-  const fb = document.getElementById("koFeedback");
   fb.classList.remove("hidden");
   fb.innerHTML = `
     <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span><span class="fb-score">${score}점</span></div>
@@ -2044,6 +2216,7 @@ function evaluateKorean() {
       <span class="part ${p.result ? 'ok' : ''}">그래서</span>
       <span class="part ${koSent >= 3 ? 'ok' : ''}">3문장</span>
     </div>
+    ${note ? `<p class="fb-note">🔁 ${escapeHtml(note)}</p>` : ""}
     <div class="sugg-label">이렇게 고치면 더 조리 있어요</div>
     <div class="sugg">${escapeHtml(lastKoSuggestion)}</div>
     <div class="btn-row">
