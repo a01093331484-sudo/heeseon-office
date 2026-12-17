@@ -4866,7 +4866,9 @@ window.LIVESYNC_CFG = {
 function onSyncApplied() {
   try {
     refreshHeader();
-    if (!S.exam && S.tab === 'today') renderHome();
+    if (S.exam || S.pausedExam) return;      /* 문제 푸는 중에는 화면을 건드리지 않음 */
+    if (S.tab === 'today') renderHome();
+    else if (S.tab === 'all') renderAll();   /* 한자 전체 · 장군 카드 뒤집힘 반영 */
   } catch (e) {}
 }
 (function () {
