@@ -1233,47 +1233,149 @@ const ALLQ = (function(){
   return out;
 })();
 const ALLQ_BY_KEY = {}; ALLQ.forEach(q => { ALLQ_BY_KEY[q.key] = q; });
-const TYPE_RANK = {'훈음':1,'독음':2,'반의어':3,'동의어':4,'동음이의어':5,'뜻풀이':6,'완성형':7,'한자쓰기':8,'필순':9};
-/* 한 회차 기출 87문항(필순 제외)을 그 회독 10일차에 빠짐없이 고르게 나눈다.
-   하루 = 한자쓰기 2문항 + 나머지 6~7문항 = 8~9문항 (+ 오답 복습 최대 2문항) */
-(function buildCores(){
-  const by = (pool, t) => pool.filter(q => q.type === t);
-  const alternate = (a,b) => { const o=[], n=Math.max(a.length,b.length);
-    for(let i=0;i<n;i++){ if(i<a.length)o.push(a[i]); if(i<b.length)o.push(b[i]); } return o; };
-  const cycle = lists => { const cp = lists.map(l => l.slice()), o=[]; let more=true;
-    while(more){ more=false; cp.forEach(p => { if(p.length){ o.push(p.shift()); more=true; } }); } return o; };
-  const spread = (base, sp) => {
-    const total = base.length + sp.length, o=[]; let bi=0, si=0;
-    for(let i=0;i<total;i++){
-      if(si<sp.length && Math.floor(i*sp.length/total) > Math.floor((i-1)*sp.length/total)) o.push(sp[si++]);
-      else if(bi<base.length) o.push(base[bi++]);
-      else o.push(sp[si++]);
-    }
-    while(bi<base.length) o.push(base[bi++]);
-    while(si<sp.length) o.push(sp[si++]);
-    return o;
+const TYPE_RANK = {'훈음':1,'훈음찾기':1,'독음':2,'반의어':3,'동의어':4,'동음이의어':5,'뜻풀이':6,'완성형':7,'한자쓰기':8,'필순':9};
+
+/* ---- 한 문제가 다루는 한자 (일차 매칭·미리보기 공용) ----
+   2 = 그 문제가 묻는 글자(제시어·정답), 1 = 보기로만 나온 글자 */
+function isHanCh(c){ return /[\u4e00-\u9fff]/.test(c || ''); }
+function qHanjaHits(q){
+  const out = {};
+  const put = (txt, lv) => {
+    String(txt || '').split('').forEach(c => {
+      if(!isHanCh(c)) return;
+      if((out[c] || 0) < lv) out[c] = lv;
+    });
   };
+  if(!q) return out;
+  if(q.type === '훈음') put(q.hanja, 2);
+  else if(q.type === '독음') put(q.target, 2);
+  else if(q.type === '한자쓰기') put(q.answer, 2);
+  else if(q.type === '뜻풀이'){ /* 보기가 한자어라 낱말 속 글자는 세지 않아요 */ }
+  else {
+    put(q.head, 2);
+    (q.options || []).forEach(o => {
+      if(o.mark === q.answer) put(o.text, 2);
+      else if(String(o.text || '').length === 1) put(o.text, 1);
+    });
+  }
+  return out;
+}
+/* 한 회차 기출 87문항(필순 제외)을 그 회독 10일차에 빠짐없이 나눈다.
+   그날 따라쓰기로 배운 5자(dayWrite)가 그날 퀴즈에 반드시 나오도록 배정하고,
+   기출 87문항에 아예 없는 글자는 그 글자만 확인하는 문제를 만들어 넣는다.
+   하루 = 한자쓰기 2 + 나머지 6~8 + 만든 문제 (오답 복수전을 더해도 12문항을 넘지 않게) */
+(function buildCores(){
+  const HB = {}; DATA.hanja.forEach(x => { HB[x.h] = x; });
+  const MK = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨'];
+  const cleanHun = s => (s || '').replace(/\[[^\]]*\]/g,'').split('/')[0].replace(/\([^)]*\)/g,'').trim();
+  const DAY = {};
+  for(let g=1; g<=30; g++) DAY[g] = dayWrite(g).map(x => x.h);
   for(let ri=0; ri<3; ri++){
     const sess = PLAN_SESSIONS.filter(s => s.ri === ri);
     const pool = ALLQ.filter(q => q.ri === ri && q.type !== '필순');
-    const W = by(pool,'한자쓰기');
-    const base = alternate(by(pool,'훈음'), by(pool,'독음'));
-    const spec = cycle([by(pool,'반의어'), by(pool,'동의어'), by(pool,'동음이의어'), by(pool,'완성형'), by(pool,'뜻풀이')]);
-    const M = spread(base, spec);
-    let mi = 0, wi = 0;
-    sess.forEach((s, i) => {
-      const n = Math.floor((i+1)*M.length/sess.length) - Math.floor(i*M.length/sess.length);
-      s.core = M.slice(mi, mi+n).concat(W.slice(wi, wi+2));
-      mi += n; wi += 2;
+    const HIT = {}; pool.forEach(q => { HIT[q.key] = qHanjaHits(q); });
+    const core = {}, sigs = {}, usedQ = {}, cov = {};
+    sess.forEach(s => { core[s.g] = []; sigs[s.g] = {}; cov[s.g] = {}; });
+    const take = (g, q) => {
+      const cp = Object.assign({}, q);
+      core[g].push(cp);
+      sigs[g][qSig(cp)] = 1;
+      usedQ[q.key] = 1;
+      const h = HIT[q.key] || {};
+      Object.keys(h).forEach(c => { if(!cov[g][c] || cov[g][c] < h[c]) cov[g][c] = h[c]; });
+      return cp;
+    };
+    /* ① 한자쓰기 2문항씩 — 그날 배운 글자가 많이 들어간 문제부터 */
+    const WS = pool.filter(q => q.type === '한자쓰기');
+    const pairs = [];
+    sess.forEach((s, di) => WS.forEach((q, qi) => {
+      pairs.push({g:s.g, di:di, qi:qi,
+        ov: DAY[s.g].filter(c => (HIT[q.key][c] || 0) >= 2).length});
+    }));
+    pairs.sort((a,b) => b.ov - a.ov || a.di - b.di || a.qi - b.qi);
+    pairs.forEach(p => {
+      const q = WS[p.qi];
+      if(usedQ[q.key] || core[p.g].length >= 2 || sigs[p.g][qSig(q)]) return;
+      take(p.g, q);
+    });
+    /* ② 그날 배운 글자가 나오는 기출을 먼저 — 그 글자를 다룬 문제가 적은 날부터 */
+    const rest = pool.filter(q => q.type !== '한자쓰기');
+    for(let guard=0; guard<200; guard++){
+      let best = null;
+      sess.forEach(s => {
+        DAY[s.g].forEach(c => {
+          if(cov[s.g][c]) return;
+          let n = 0, lv2 = false;
+          rest.forEach(q => {
+            if(usedQ[q.key] || !HIT[q.key][c] || sigs[s.g][qSig(q)]) return;
+            n++; if(HIT[q.key][c] >= 2) lv2 = true;
+          });
+          if(!n) return;
+          if(!best || n < best.n || (n === best.n && lv2 && !best.lv2)) best = {g:s.g, c:c, n:n};
+        });
+      });
+      if(!best) break;
+      let pick = null, pickScore = -1;
+      rest.forEach(q => {
+        if(usedQ[q.key] || !HIT[q.key][best.c] || sigs[best.g][qSig(q)]) return;
+        let sc = (HIT[q.key][best.c] >= 2) ? 3 : 0;
+        DAY[best.g].forEach(c => {
+          if(cov[best.g][c]) return;
+          if((HIT[q.key][c] || 0) >= 2) sc += 4;
+          else if(HIT[q.key][c]) sc += 1;
+        });
+        if(sc > pickScore){ pick = q; pickScore = sc; }
+      });
+      if(!pick) break;
+      take(best.g, pick);
+    }
+    /* ③ 기출에 아예 없는 글자는 그 글자의 훈음만 묻는 문제를 만들어 넣는다 */
+    sess.forEach(s => {
+      DAY[s.g].forEach((c, ci) => {
+        if(cov[s.g][c]) return;
+        const d = HB[c] || {};
+        const eum = (d.eum || '').trim();
+        const head = (cleanHun(d.hun) + (eum ? ' ' + eum : '')).trim() || c;
+        const near = [];
+        for(let k=1; k<=4 && near.length<3; k++){
+          const row = DAY[s.g];
+          [row[(ci + k) % row.length], row[(ci - k + row.length * 2) % row.length]].forEach(x => {
+            if(x && x !== c && near.indexOf(x) < 0 && near.length < 3) near.push(x);
+          });
+        }
+        if(near.length < 3) return;
+        const pos = (s.g + ci) % 4;
+        const list = [null, null, null, null];
+        list[pos] = c;
+        let ni = 0;
+        for(let i=0; i<4; i++) if(list[i] === null) list[i] = near[ni++];
+        const gq = {key:'gen|' + s.g + '|' + c, gen:true, type:'훈음찾기', hanja:c, head:head,
+          ask:'이 뜻과 소리를 가진 한자를 골라요.', answer:MK[pos],
+          options:list.map((t, i) => ({mark:MK[i], text:t}))};
+        ALLQ_BY_KEY[gq.key] = gq;
+        HIT[gq.key] = qHanjaHits(gq);
+        take(s.g, gq);
+      });
+    });
+    /* ④ 남은 기출은 문제가 적게 담긴 날부터 고르게 */
+    pool.filter(q => !usedQ[q.key]).forEach(q => {
+      const order = sess.slice().sort((a,b) => core[a.g].length - core[b.g].length || a.g - b.g);
+      for(let i=0; i<order.length; i++){
+        if(sigs[order[i].g][qSig(q)]) continue;
+        take(order[i].g, q);
+        break;
+      }
+    });
+    /* ⑤ 그날 core 확정 — 쉬운 유형부터 차례로 */
+    sess.forEach(s => {
+      const seen = {}, arr = [];
+      (core[s.g] || []).forEach(q => { if(q && q.key && !seen[q.key]){ seen[q.key] = 1; arr.push(Object.assign({}, q)); } });
+      arr.sort((a,b) => (TYPE_RANK[a.type]||9) - (TYPE_RANK[b.type]||9));
+      s.core = arr; s.count = arr.length;
     });
   }
-  PLAN_SESSIONS.forEach(s => {
-    const seen = {}, arr = [];
-    s.core.forEach(q => { if(q && q.key && !seen[q.key]){ seen[q.key]=1; arr.push(Object.assign({}, q)); } });
-    arr.sort((a,b) => (TYPE_RANK[a.type]||9) - (TYPE_RANK[b.type]||9));
-    s.core = arr; s.count = arr.length;
-  });
 })();
+
 
 
 /* ===== progress storage ===== */
@@ -1334,8 +1436,10 @@ function buildDayRun(g, who){
   core.forEach(q => { used[q.key] = 1; usedSig[qSig(q)] = 1; });
   const rev = [];
   const wk = wrongKeys(who).reverse();
-  /* 어제까지 틀린 문제를 최대 2개 먼저 — 같은 문제는 한 번만 */
-  for(let i=0;i<wk.length && rev.length<2;i++){
+  /* 어제까지 틀린 문제를 최대 2개 먼저 — 같은 문제는 한 번만
+     오늘 core가 길면 복수전을 그만큼 줄여 12문항을 넘기지 않아요 */
+  const revMax = Math.max(0, Math.min(2, 12 - core.length));
+  for(let i=0;i<wk.length && rev.length<revMax;i++){
     const q = ALLQ_BY_KEY[wk[i]];
     if(!q || q.type === '필순' || used[q.key] || usedSig[qSig(q)]) continue;
     used[q.key] = 1; usedSig[qSig(q)] = 1;
@@ -1508,14 +1612,15 @@ function blankTarget(s, t){
 const norm = s => (s||'').replace(/[\s·.,·\-–—()[\]/]/g,'').trim();
 const stripBr = s => (s||'').replace(/\[[^\]]*\]/g,'');
 const hunOf = s => stripBr(s||'').split('/')[0];
-const QTYPE_ORDER = ['독음','훈음','한자쓰기','반의어','완성형','동의어','동음이의어','뜻풀이','필순'];
+const QTYPE_ORDER = ['독음','훈음','훈음찾기','한자쓰기','반의어','완성형','동의어','동음이의어','뜻풀이','필순'];
 const NUMC = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬'];
 
 /* ===== 초등 뇌높이 용어 · 부수 이름 · 글자 안내 ===== */
 /* 시험 용어를 아이가 아는 말로 */
 const TLABEL = {
   '훈음':'뜻과 소리', '독음':'읽는 소리', '한자쓰기':'한자 쓰기', '완성형':'빈간 채우기',
-  '뜻풀이':'뜻 찾기', '동의어':'같은 뜻', '반의어':'반대 뜻', '동음이의어':'같은 소리', '필순':'획순'
+  '뜻풀이':'뜻 찾기', '동의어':'같은 뜻', '반의어':'반대 뜻', '동음이의어':'같은 소리', '필순':'획순',
+  '훈음찾기':'뜻·소리 찾기'
 };
 const tlab = t => TLABEL[t] || t || '';
 /* 부수 이름 (훈 + 음) */
@@ -2310,17 +2415,14 @@ function dayPreviewChars(g){
     out.push(isRev ? Object.assign({}, d, {revenge: true}) : d);
   };
   const run = buildDayRun(g, S.who);
-  run.filter(q => q.revenge).forEach(q => {
-    if(q.type === '훈음') add(q.hanja, true);
-    else if(q.type === '독음') (q.target || '').split('').forEach(c => add(c, true));
-    else if(q.type === '한자쓰기') (q.answer || '').split('').forEach(c => add(c, true));
-  });
+  /* 문제 유형을 가리지 않고 그 문제가 묻는 글자를 모두 모아요 (반의어·동의어·완성형 포함) */
+  const addQ = (q, isRev) => {
+    const h = qHanjaHits(q);
+    Object.keys(h).forEach(c => { if(h[c] >= 2) add(c, isRev); });
+  };
+  run.filter(q => q.revenge).forEach(q => addQ(q, true));
   dayWrite(g).forEach(x => add(x.h, false));
-  run.forEach(q => {
-    if(q.type === '훈음') add(q.hanja, false);
-    else if(q.type === '독음') (q.target || '').split('').forEach(c => add(c, false));
-    else if(q.type === '한자쓰기') (q.answer || '').split('').forEach(c => add(c, false));
-  });
+  run.forEach(q => addQ(q, false));
   return out;
 }
 /* ---- 미리보기 낱말 칩: 지금 보고 있는 한자에 맞춰서 (복수전 문제의 낱말도 함께 표시) ---- */
