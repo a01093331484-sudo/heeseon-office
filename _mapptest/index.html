@@ -3088,7 +3088,12 @@ function loadMomRecords() {
     .catch(() => {
       done();
       const st2 = document.getElementById("momStatus");
-      if (st2) st2.textContent = "⚪ 예하 패드 기록을 불러오지 못했어요. 잠시 뒤 🔄 새로고침을 눌러 주세요.";
+      if (st2) {
+        const at = MOM_DATA ? momFmtTime(MOM_DATA.fetched_at) : "";
+        st2.textContent = MOM_DATA
+          ? "⚪ 새 기록은 못 받았어요. 앱을 열 때 받아 둔 기록을 보여 주고 있어요" + (at ? " (" + at + " 기준)" : "")
+          : "⚪ 예하 패드 기록을 불러오지 못했어요. 잠시 뒤 🔄 새로고침을 눌러 주세요.";
+      }
       return false;
     });
 }
