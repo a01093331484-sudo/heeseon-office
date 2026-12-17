@@ -2217,13 +2217,14 @@ function evaluateKorean() {
       <span class="part ${koSent >= 3 ? 'ok' : ''}">3문장</span>
     </div>
     ${note ? `<p class="fb-note">🔁 ${escapeHtml(note)}</p>` : ""}
+    ${lastKoSuggestion ? `
     <div class="sugg-label">이렇게 고치면 더 조리 있어요</div>
     <div class="sugg">${escapeHtml(lastKoSuggestion)}</div>
     <div class="btn-row">
       <button class="btn-main btn-ghost btn-sm" onclick="speakText(lastKoSuggestion, 'ko-KR')">🔊 자비스 목소리로 듣기</button>
       <button class="btn-main btn-sm" onclick="applyKoreanCorrection()">이 문장으로 바꾸고 듣기</button>
     </div>
-    <p class="fb-foot">교정한 문장을 자비스 목소리로 읽어 줘요. 듣고 따라 말해 봐요!</p>
+    <p class="fb-foot">교정한 문장을 자비스 목소리로 읽어 줘요. 듣고 따라 말해 봐요!</p>` : `<p class="fb-foot">한국어로 무슨 일이 있었는지 3문장으로 말해 주면 교정 문장을 만들어 줄게요.</p>`}
     <div style="margin-top:10px;">${nextBtn}</div>
   `;
   updateCoach("ko");
