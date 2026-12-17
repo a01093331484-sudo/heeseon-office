@@ -75,6 +75,26 @@
     color: var(--amber);
     letter-spacing: 0.02em;
   }
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hud-mom {
+    background: transparent;
+    border: 1px solid var(--cyan-28);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--cyan);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.12s, background 0.18s;
+  }
+  .hud-mom:active { transform: scale(0.95); background: rgba(34, 211, 238, 0.1); }
 
   /* ── Tabs ───────────────────────────────────── */
   .tabs {
@@ -943,6 +963,20 @@
   }
   .mom-refresh:active { transform: scale(0.96); background: rgba(34, 211, 238, 0.1); }
   .mom-refresh[disabled] { opacity: 0.5; }
+  .mom-back {
+    background: transparent;
+    border: 1px solid var(--cyan-28);
+    border-radius: 10px;
+    padding: 7px 11px;
+    margin-bottom: 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--cyan);
+    cursor: pointer;
+    transition: transform 0.12s, background 0.18s;
+  }
+  .mom-back:active { transform: scale(0.96); background: rgba(34, 211, 238, 0.1); }
   .mom-status {
     margin-top: 11px;
     font-size: 11.5px;
@@ -1072,9 +1106,11 @@
   <!-- HUD -->
   <div class="hud">
     <button class="hud-day" onclick="switchTab('list')">J.A.R.V.I.S. · DAY <span id="hudDay">1</span></button>
-    <button class="hud-wallet" onclick="switchTab('wallet')"><span id="hudWallet">0</span> 코인</button>
+    <div class="hud-right">
+      <button class="hud-mom" id="hudMomBtn" type="button" onclick="openMomView()">엄마 확인</button>
+      <button class="hud-wallet" onclick="switchTab('wallet')"><span id="hudWallet">0</span> 코인</button>
+    </div>
   </div>
-
   <!-- Tabs -->
   <nav class="tabs">
     <button class="active" data-tab="mission" onclick="switchTab('mission')">훈련</button>
@@ -1267,6 +1303,7 @@
 <section class="mom" id="momView">
   <div class="mom-head">
     <div>
+      <button class="mom-back" id="momBack" type="button" onclick="closeMomView()">← 학습 화면</button>
       <div class="mom-eyebrow">J.A.R.V.I.S. · 엄마 확인</div>
       <h1 class="mom-title">예하의 어벤져스 스피킹</h1>
     </div>
@@ -2994,6 +3031,34 @@ function momRefresh() {
   } else {
     setTimeout(done, 700);
   }
+}
+
+/* ── 학습 화면 ↔ 엄마 확인 화면 전환 ─────────── */
+function openMomView() {
+  document.body.classList.add("mom-mode");
+  document.title = "어벤져스 스피킹 · 엄마 확인";
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.get("mom") !== "1") {
+      u.searchParams.set("mom", "1");
+      history.replaceState(null, "", u.toString());
+    }
+  } catch (e) {}
+  renderMom();
+  momRefresh();
+}
+
+function closeMomView() {
+  document.body.classList.remove("mom-mode");
+  document.title = "어벤져스 스피킹";
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.get("mom") === "1") {
+      u.searchParams.delete("mom");
+      history.replaceState(null, "", u.toString());
+    }
+  } catch (e) {}
+  try { renderAll(); } catch (e) {}
 }
 
 (function bootSync() {
