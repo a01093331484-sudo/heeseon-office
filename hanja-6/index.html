@@ -4845,5 +4845,34 @@ renderAll();
 try{ hunAudio(); }catch(e){}   /* 훈·음 오디오 미리 받기 시작 */
 
 </script>
+<script>
+/* ── 태블릿 기록 공유 설정 (Supabase 직접 — 태블릿 웹용) ─────────────
+   예하·유하가 각자 패드에서 푼 진도·오답·장군 도감 카드·외운 한자·쓰기 통과가
+   Supabase(kids_board_state)에 오르고, 피클 미니앱도 같은 기록을 봅니다.
+   기기마다 다른 설정(소리·시험 인덱스)은 올리지 않습니다. */
+window.LIVESYNC_CFG = {
+  prefix: "hanja6:",
+  transport: "supabase",
+  seed: true,
+  pollMs: 4000,
+  track: function (k) {
+    return /^hj6:(plan:(done|stamp):[^:]+:\d+|plan:w:[^:]+:.+|star:[^:]+|mem:[^:]+:.+|write:.+|w60:wrong|word:(n|last):[^:]+)$/.test(k);
+  }
+};
+</script>
+<script src="livesync.js?v=1"></script>
+<script>
+/* ── 적용되면 화면 다시 그리기 (문제 푸는 중에는 건드리지 않음) ───── */
+function onSyncApplied() {
+  try {
+    refreshHeader();
+    if (!S.exam && S.tab === 'today') renderHome();
+  } catch (e) {}
+}
+(function () {
+  if (!window.LiveSync) return;
+  window.LiveSync.start({ onApply: onSyncApplied });
+})();
+</script>
 </body>
 </html>
