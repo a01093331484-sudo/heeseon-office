@@ -3333,12 +3333,16 @@ function submitExam(){
   const revOk = revQs.filter(q => isCorrect(q));
   if(revOk.length) addStars(who, revOk.length, stageCharFor(g));
   const prev = planRec(who, g);
-  const rec = {s: sc.right, t: sc.total, at: Date.now()};
-  if(!prev || rec.s >= (prev.s||0)) LS.set(gKey(who,g), JSON.stringify(rec));
-  LS.set(pkKey(who, storyDayOf(g)), '1');
+  /* 100% 통과 규칙 — 틀린 문제가 하나도 없어야(만점) 그 일차를 완료로 저장해요.
+     틀린 문제 다시 풀기(retry)로 남은 오답까지 모두 맞히면 그때 완료! */
+  const perfect = sc.wrongQs.length === 0;
+  const dayN = ex.retry ? (ex.dayN || (prev && prev.t) || sc.total) : sc.total;
+  const rec = {s: perfect ? dayN : sc.right, t: dayN, at: Date.now()};
+  if(perfect && (!prev || rec.s >= (prev.s||0))) LS.set(gKey(who,g), JSON.stringify(rec));
+  if(perfect) LS.set(pkKey(who, storyDayOf(g)), '1');
   LS.del(PROGKEY(who,g));
   S.result = {mode:'plan', g, who, right: sc.right, total: sc.total, byType: sc.byType,
-    wrongQs: sc.wrongQs, first: !prev, prevScore: prev ? prev.s : null, retry: !!ex.retry, revStars: revOk.length};
+    wrongQs: sc.wrongQs, first: !prev, prevScore: prev ? prev.s : null, retry: !!ex.retry, revStars: revOk.length, dayN};
   renderResult();
   refreshHeader();
   S.exam = null;
@@ -3365,10 +3369,11 @@ function submitReview(){
 function renderResult(){
   const r = S.result; if(!r) return;
   const isDay = r.mode === 'plan';
-  const PASS = 80;
+  /* 통과 기준 100% — 틀린 문제가 하나도 없어야(0개) 통과예요 */
+  const PASS = 100;
   const pct = r.total ? Math.round(r.right/r.total*100) : 0;
-  const pass = pct >= PASS;
-  const need = Math.max(0, Math.ceil(r.total * PASS / 100) - r.right);
+  const pass = r.wrongQs.length === 0 && r.total > 0;
+  const need = Math.max(0, r.total - r.right);
   const c = nextCodex();
   const line = pct>=90 ? '완벽하다! 오늘 성 하나를 통째로 얻었구나.'
     : pct>=70 ? '좋다. 틀린 것만 다시 보면 다음 날은 더 쉽다.'
@@ -3394,7 +3399,7 @@ function renderResult(){
         <div><b>${isDay?dayChars(r.g).length:r.wrongQs.length}</b><span>${isDay?'오늘 한자':'남은 오답'}</span></div>
       </div>
       ${isDay && r.revStars?`<p class="revwon">⚔️ 복수전 성공! ${esc(codex(stageCharFor(r.g)).name)} 카드에 <b>★ ${r.revStars}</b></p>`:''}
-      <p class="note" style="text-align:center;margin:9px 0 0">통과 기준은 <b>${PASS}%</b>예요. ${pass?'오늘은 통과! 이제 이야기 카드를 열어요.':`${need}문제만 더 맞히면 통과예요.`}</p>
+      <p class="note" style="text-align:center;margin:9px 0 0">통과 기준은 <b>${PASS}%</b>예요. ${pass?(isDay?'오늘은 통과! 이제 이야기 카드를 열어요.':'틀린 문제를 모두 맞혔어요!'):`틀린 ${r.wrongQs.length}문제를 모두 맞혀야 통과예요.`}</p>
       <div class="leadbar">
         <div class="av"><img src="assets/${c.sd}" alt=""></div>
         <div class="bb"><span class="nm">${esc(c.name)} · ${esc(c.shortT)}</span><p>${esc(line)}</p></div>
@@ -3408,15 +3413,16 @@ function renderResult(){
         <div class="wronglist">${r.wrongQs.map(q=>`<div class="wr"><b>${q.no}</b><span class="t">${esc(tlab(q.type))}</span><span>${answerLabel(q)}</span></div>`).join('')}</div></details>`:''}
     </div>
     <div class="btnrow" style="gap:7px">
-      ${r.wrongQs.length?`<button class="btn gold" id="resRetry" style="flex:1.4">틀린 ${r.wrongQs.length}문제 다시 풀기</button>`:''}
-      ${isDay?`<button class="btn primary" id="resStory" style="flex:1">🎴 이야기 카드 보기</button>`:''}
+      ${pass
+        ? (isDay?`<button class="btn primary" id="resStory" style="flex:1">🎴 이야기 카드 보기</button>`:'')
+        : `<button class="btn gold" id="resRetry" style="width:100%">틀린 ${r.wrongQs.length}문제 다시 풀기</button>`}
     </div>
-    ${isDay && lastDay?`<button class="btn gold" id="resEnding" style="width:100%;margin-top:8px">🏯 삼국통일 엔딩 보기</button>`:''}
-    ${isDay && nx?`<button class="btn ${pass?'':'ghost'}" id="resNext" style="width:100%;margin-top:8px">${pass?'다음 · ' + nx + '일차':'그래도 ' + nx + '일차로 넘어가기'}</button>`:''}
-    ${isDay && r.g % 5 === 0 ? `<button class="btn gold" id="resMid" style="width:100%;margin-top:8px">🔁 ${r.g}일차 중간 점검 복습</button>` : ''}
+    ${isDay && lastDay && pass?`<button class="btn gold" id="resEnding" style="width:100%;margin-top:8px">🏯 삼국통일 엔딩 보기</button>`:''}
+    ${isDay && nx && pass?`<button class="btn primary" id="resNext" style="width:100%;margin-top:8px">다음 · ${nx}일차</button>`:''}
+    ${isDay && pass && r.g % 5 === 0 ? `<button class="btn gold" id="resMid" style="width:100%;margin-top:8px">🔁 ${r.g}일차 중간 점검 복습</button>` : ''}
     ${isDay?`<button class="btn ghost" id="resAgain" style="width:100%;margin-top:8px">이 일차 처음부터 다시 풀기</button>`:''}
     <button class="btn ghost" id="resCodex" style="width:100%;margin-top:8px">${S.level === 8 ? '🏯 이야기 모아보기 · 고조선·삼국 건국' : '🏯 장군 도감 · 이야기 모아보기'}</button>
-    <p class="note" style="text-align:center">${r.wrongQs.length?'틀린 문제는 다음 일차 <b>오답 복습</b>으로 먼저 나와요.':'모두 맞혔어요. 다음 일차로 가볍게 넘어가요!'}</p>`;
+    <p class="note" style="text-align:center">${r.wrongQs.length?'틀린 문제를 모두 맞혀 <b>0개</b>가 되면 이야기 카드와 다음 일차가 열려요.':'모두 맞혔어요! 이야기 카드를 보고 다음 일차로 넘어가요.'}</p>`;
   const wb = document.getElementById('resRetry');
   if(wb) wb.addEventListener('click', () => { closeFlow(); retryWrong(r); });
   const nb = document.getElementById('resNext');
@@ -3437,7 +3443,7 @@ function retryWrong(r){
   const pool = r.wrongQs.map(q => Object.assign({}, q));
   pool.forEach((q,i) => { q.no = i+1; });
   S.exam = {mode:(r.mode === 'plan' ? 'plan' : 'review'), g:r.g, who:r.who, pool, res:{}, ans:{}, idx:0, retry:true,
-    dayTotal:(r.mode === 'plan' ? planRec(r.who, r.g) : null)};
+    dayN:(r.dayN || r.total), dayTotal:(r.mode === 'plan' ? planRec(r.who, r.g) : null)};
   S.g = r.g;
   showFlow(true);
   renderQuiz();
