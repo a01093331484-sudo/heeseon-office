@@ -871,6 +871,18 @@ body.flowon{overflow:hidden}
 .jm-zones .zw-goguryeo{background:#2f8a56}
 .jm-zones .zw-unified{background:linear-gradient(135deg,#f6cf6a,#c98e1f)}
 .jm-tip{text-align:center;font-size:11px;color:var(--ink2);margin:8px 0 0}
+/* ===== 8급 3D 여정 지도 (10개 거점 이름표) ===== */
+.jm-zones .zw-gojoseon{background:linear-gradient(135deg,#f6cf6a,#c98e1f)}
+.jp8l{position:absolute;z-index:3;transform:translate(0,-50%);margin-left:17px;pointer-events:none;
+  display:inline-block;padding:2px 7px 3px;border-radius:99px;white-space:nowrap;
+  background:rgba(255,249,235,.95);color:#2a1d0e;font-size:10px;font-weight:800;letter-spacing:-.2px;
+  border:1px solid #b98a3c;box-shadow:0 2px 6px rgba(20,12,2,.35)}
+.jp8l.lp-l{transform:translate(-100%,-50%);margin-left:-17px}
+.jp8l.lp-b{transform:translate(-50%,0);margin-top:16px}
+.jp8l.lp-t{transform:translate(-50%,-100%);margin-top:-16px}
+@media (prefers-color-scheme: dark){
+  .jp8l{background:rgba(46,38,28,.94);color:#f6eeda;border-color:#8a6a24}
+}
 /* ===== 오답 복수전 · 금별 ===== */
 .qrev.rev2{background:linear-gradient(180deg,#f7d98f,#e2a833);color:#3a2504;border:1px solid #c8931f;font-weight:800}
 .revbar{margin:0 0 9px;padding:8px 11px;border-radius:11px;font-size:11.5px;font-weight:700;line-height:1.5;
@@ -4321,6 +4333,20 @@ var JOURNEY = (function(){
     { key:'unified',  to:30, name:'삼국통일', img:'../hanja-assets/zone-unified.webp',  color:'#c98e1f' }
   ];
   const FULLMAP = '../hanja-assets/fullmap.webp';
+  /* 8급(10일 · 고조선~삼국 건국): 3D 메인 일러스트 + 10개 거점 */
+  const IMG8 = '../hanja-assets/zone8-main.webp';
+  const ZONE8 = { key:'main8', to:10, name:'삼국 건국', img:IMG8, color:'#3f6fc8' };
+  const SITES8 = ['태백산','아사달','부여','졸본성','한강','위례성','나정','서라벌','구지봉','삼국의 하늘'];
+  /* 8급 지도(800×1422) 위 거점 위치 (%) — 돌길·성채·신단수에 맞춤 */
+  const POS8 = {
+    1:[74.5,50.0], 2:[47.5,60.5], 3:[32.5,30.0], 4:[22.0,16.3], 5:[40.6,35.0],
+    6:[19.4,33.2], 7:[58.0,38.5], 8:[70.4,28.7], 9:[86.0,35.5], 10:[78.0,10.5]
+  };
+  /* 거점 색: 고조선 금 · 고구려 초록 · 백제 빨강 · 신라·가야 파랑 */
+  const ZCLASS8 = [3,3,2,2,1,1,0,0,0,3];
+  /* 이름표 방향: l 왼쪽 · r 오른쪽 · b 아래 */
+  const LABEL8 = ['l','l','r','r','b','r','r','r','b','b'];
+  function is8(){ return typeof S !== 'undefined' && S && S.level === 8; }
   /* 전체 지도(941×1672) 위 실제 성 번호 위치 (%) */
   const POS = {
     1:[39.4,90.9], 2:[65.2,91.6], 3:[74.2,83.3], 4:[25.0,84.6], 5:[30.8,80.7],
@@ -4349,11 +4375,16 @@ var JOURNEY = (function(){
   function zoneIdx(zone){ return Math.max(0, ZONES.indexOf(zone)); }
 
   function todayInfo(){
-    const N = courseN();
     const who = (typeof S !== 'undefined' && S && S.who) ? S.who : 'p1';
     const next = (typeof planNext === 'function') ? planNext(who) : 1;
     const done = (typeof planDoneN === 'function') ? planDoneN(who) : 0;
     const complete = !next;
+    /* 8급은 3D 일러스트와 10개 거점(고조선~삼국 건국)을 써요 */
+    if(is8()){
+      const g8 = next || 10;
+      return { N:10, who:who, g:g8, k:g8, zone:ZONE8, complete:complete, done:done, site:[SITES8[g8-1] || '거점',''] };
+    }
+    const N = courseN();
     const g = next || N;              /* 완주하면 마지막 날(삼국통일) 구역을 보여줘요 */
     const k = siteOf(g, N);
     const zone = zoneOfSite(k);
@@ -4366,12 +4397,16 @@ var JOURNEY = (function(){
     opts = opts || {};
     const info = todayInfo();
     const z = info.zone;
-    const ctaText = info.complete ? '🏯 삼국통일 엔딩 보기' : ('⚔️ 오늘의 미션 시작 · ' + info.g + '일차');
+    const eight = is8();
+    const ctaText = info.complete
+      ? (eight ? '🏯 삼국 건국 엔딩 보기' : '🏯 삼국통일 엔딩 보기')
+      : (eight ? ('⚔️ Day ' + info.g + ' 모험 시작') : ('⚔️ 오늘의 미션 시작 · ' + info.g + '일차'));
+    const bgAlt = eight ? '8급 삼국 건국 여정 일러스트' : (z.name + ' 구역 일러스트');
     const dl0 = document.getElementById('dayList'); if(dl0) dl0.hidden = true;
     box.innerHTML = `
       <div class="jhero" data-zone="${z.key}">
         <div class="jstage" id="jStage">
-          <img class="jbg" id="jBg" src="${z.img}" alt="${esc(z.name)} 구역 일러스트" decoding="async" fetchpriority="high">
+          <img class="jbg" id="jBg" src="${z.img}" alt="${esc(bgAlt)}" decoding="async" fetchpriority="high">
           <div class="jpill" id="jPill">Day <b>${info.g}</b><i> / ${info.N} · ${esc(info.site[0])}</i></div>
           <button class="jmapbtn" id="jMapBtn" type="button" aria-label="여정 지도 열기">
             <span class="jmapring" aria-hidden="true"></span>
@@ -4446,16 +4481,63 @@ var JOURNEY = (function(){
         if(still) go();
       }, 1820);
     });
-    /* 다른 구역 그림은 미리 받아 둬요 (프로필·급수를 바꿀 때 바로 보이게) */
-    if(!render._pre){
+    /* 다른 구역 그림은 미리 받아 둬요 (프로필·급수를 바꿀 때 바로 보이게) — 8급은 전용 그림 1장이라 건너뜀 */
+    if(!eight && !render._pre){
       render._pre = 1;
       setTimeout(() => { ZONES.forEach(x => { if(x.img !== z.img){ const im = new Image(); im.src = x.img; } }); }, 1200);
     }
     return info;
   }
 
+  /* 8급 여정 지도 모달 (3D 일러스트 위 10개 거점) */
+  function openJourneyMap8(){
+    const info = todayInfo();
+    const who = info.who;
+    const pins = [];
+    for(let g=1; g<=10; g++){
+      const pos = POS8[g] || [50,50];
+      const done = (typeof planRec === 'function') ? !!planRec(who, g) : false;
+      const today = !info.complete && g === info.g;
+      const name = SITES8[g-1];
+      const cls = ['jpin','z'+ZCLASS8[g-1], done ? 'done' : '', today ? 'today' : ''].filter(Boolean).join(' ');
+      pins.push(`<button type="button" class="${cls}" data-g="${g}" style="left:${pos[0]}%;top:${pos[1]}%" aria-label="${g}일차 ${esc(name)}${done ? ' 완료' : (today ? ' 오늘' : '')}"><i>${g}</i>${done ? '<span class="ck">✓</span>' : ''}</button>`);
+      pins.push(`<span class="jp8l lp-${LABEL8[g-1]}" style="left:${pos[0]}%;top:${pos[1]}%" aria-hidden="true">${esc(name)}</span>`);
+      if(today && pos[1] >= 20){
+        pins.push(`<span class="jyushin${pos[0] < 24 ? ' left' : ''}" style="left:${pos[0]}%;top:${pos[1]}%">★ 주몽</span>`);
+      }
+    }
+    const head = info.complete
+      ? '10일차 완주 · 삼국 건국'
+      : ('Day ' + info.g + ' / 10 · ' + esc(info.site[0]) + ' · ' + info.zone.name);
+    openModal(`
+      <div class="jm-head"><b>🗺️ 여정 지도</b><span>${head}</span></div>
+      <div class="jmap" id="jMap">
+        <img src="${IMG8}" alt="8급 삼국 건국 여정 지도" decoding="async">
+        ${pins.join('')}
+      </div>
+      <div class="jm-legend">
+        <span><i class="lg done"></i>완료</span>
+        <span><i class="lg today"></i>오늘</span>
+        <span><i class="lg todo"></i>예정</span>
+        <span>완료 <b>${info.done} / 10</b></span>
+      </div>
+      <div class="jm-zones">
+        <span><i class="zw-gojoseon"></i>고조선</span>
+        <span><i class="zw-goguryeo"></i>고구려</span>
+        <span><i class="zw-baekje"></i>백제</span>
+        <span><i class="zw-silla"></i>신라·가야</span>
+      </div>
+      <p class="jm-tip">거점을 누르면 그날 미션이 열려요</p>`);
+    document.querySelectorAll('#jMap .jpin').forEach(b => b.addEventListener('click', () => {
+      const g = +b.dataset.g;
+      closeModal();
+      if(typeof openDaySheet === 'function') openDaySheet(g);
+    }));
+  }
+
   /* 전체 지도 모달 */
   function openJourneyMap(){
+    if(is8()){ openJourneyMap8(); return; }
     const info = todayInfo();
     const N = info.N, who = info.who;
     const pins = [];
