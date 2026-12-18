@@ -905,7 +905,7 @@ body.flowon{overflow:hidden}
 
       <button class="codexlink" id="codexLink">
         <span class="ic">🏯</span>
-        <span><b>장군 도감 · 이야기 모아보기</b><span class="sub">삼국 이야기 30장과 네 장군의 카드</span></span>
+        <span><b id="codexLinkT">장군 도감 · 이야기 모아보기</b><span class="sub" id="codexLinkS">삼국 이야기 30장과 네 장군의 카드</span></span>
         <i>›</i>
       </button>
 
@@ -968,7 +968,7 @@ body.flowon{overflow:hidden}
 <div class="codexpage" id="codexPage">
   <div class="fbar">
     <button class="back" id="codexBack">‹ 오늘 미션</button>
-    <span class="ttl">장군 도감 · 삼국 이야기</span>
+    <span class="ttl" id="codexTtl">장군 도감 · 삼국 이야기</span>
     <span class="num" id="codexNum"></span>
   </div>
   <div class="cxbody" id="codexBody"></div>
@@ -1099,6 +1099,47 @@ const STORY = [
    s:'문무왕은 죽어서도 나라를 지키겠다고 했다. 海(바다 해)·王(임금 왕) — 왕의 마지막 자리는 바다가 되었다.',
    long:'“내 몸을 동해에 묻어, 용이 되어 나라를 지키겠다.” 문무왕의 유언대로 대왕암이 바다 위에 섰다. 30일의 대장정이 여기서 끝나고, 통일의 이야기가 그대의 것이 된다.'}
 ];
+/* 8급(10일 · 50자) 고조선 ~ 삼국 건국 이야기 10장 — 7·6급은 기존 삼국통일 30장(STORY)을 써요 */
+const STORY8 = [
+  {d:1, ch:'제1장 · 고조선', t:'단군왕검과 고조선', img:'story8-d01.jpg',
+   s:'아홉 고을이 모여 나라(國)를 세웠다. 校·敎·九·國·軍 — 가르치고(敎) 모여(九) 지키는(軍) 나라.',
+   long:'하늘의 아들 환웅이 태백산 신단수 아래로 빛과 함께 내려왔다. 환웅은 백성들에게 농사짓기와 예절을 가르쳤고, 곰에서 사람이 된 웅녀와 만나 단군왕검을 낳았다. 단군은 아홉 고을을 하나로 모아 나라 고조선을 세웠다. 학교에서 가르치고(校·敎) 군사(軍)가 나라(國)를 지키는 첫 이야기가 시작된다.'},
+  {d:2, ch:'제1장 · 고조선', t:'홍익인간과 여덟 가지 법', img:'story8-d02.jpg',
+   s:'쇠(金)로 농기구를 만들고, 남쪽(南)까지 소문이 퍼진 큰(大) 나라 — 10일차 八에서 다시 만나는 ‘여덟 조 법’.',
+   long:'단군왕검은 “사람을 널리 이롭게 하라”는 홍익인간의 마음으로 나라를 다스렸다. 반짝이는 쇠로 괭이와 낫을 만들어 백성들이 농사짓기 편하게 했고, 남자와 여자 모두에게 고른 여덟 가지 법을 정했다. 그 소문은 남녘 마을까지 퍼졌고, 고조선은 오랜 세월 큰 나라로 자라났다.'},
+  {d:3, ch:'제2장 · 고구려', t:'해모수와 유화, 알을 낳다', img:'story8-d03.jpg',
+   s:'동녘(東)에서 내려온 아버지와 큰 나무(木) 아래 어머니(母) — 별이 만(萬) 개 쏟아지던 유월(六月)의 밤.',
+   long:'동녘에서 내려온 하늘의 아들 해모수가 큰 나무 그늘에서 하백의 딸 유화를 만났다. 유화는 금와왕의 궁에 머물다가, 햇빛이 비치는 곳에서 달처럼 둥근 알 하나를 낳았다. 별이 만 개 쏟아질 듯 빛나던 유월의 밤, 이 알 속에 훗날 고구려를 세울 주몽이 잠들어 있었다.'},
+  {d:4, ch:'제2장 · 고구려', t:'주몽, 고구려를 세우다', img:'story8-d04.jpg',
+   s:'궁의 문(門)을 나서 강을 건너 북녘(北)으로 — 아버지(父)를 닮은 활로 백성(民)을 모았다.',
+   long:'알에서 깨어난 주몽은 아버지 해모수를 닮은 활솜씨로 이름났다. 형들의 시기를 피해 궁의 문을 나와 강을 건널 때, 물고기와 자라가 다리를 놓아 주었다. 북녘 졸본에 이른 주몽은 친구 오이·마리·협보와 백성을 모아 나라 고구려를 세웠다.'},
+  {d:5, ch:'제3장 · 백제', t:'비류와 온조, 남쪽으로 떠난 형제', img:'story8-d05.jpg',
+   s:'산(山)을 넘어 서녘(西) 바다로 — 어머니와 두 아들, 셋(三)이 새로 살아갈(生) 곳을 찾아 사방(四)을 둘러보았다.',
+   long:'어머니 소서노가 두 아들 비류와 온조를 데리고 남쪽으로 새 나라를 찾아 떠났다. 셋은 겹겹이 산을 넘으며 사방을 둘러보았고, 멀리 파란 서쪽 바다가 반짝이는 새 터를 찾았다. 형 비류는 서녘 바다를 향하고, 동생 온조는 살아갈 곳을 찾아 나섰다.'},
+  {d:6, ch:'제3장 · 백제', t:'온조와 백제의 시작', img:'story8-d06.jpg',
+   s:'열(十) 명의 신하와 한강 물(水)가에 세운 작은(小) 나라 — 먼저(先) 궁실(室)을 짓고, 십제가 백제가 되었다.',
+   long:'형 비류가 먼저 서쪽 바다에 터를 잡았지만 땅이 거칠어 살기 어려웠다. 온조는 열 명의 신하와 한강 물가로 가서 나무로 궁실을 짓고, 작은 나라 ‘십제’를 세웠다. 사람들이 하나둘 모여 들자, 나라 이름을 ‘백제’로 바꾸었다.'},
+  {d:7, ch:'제4장 · 신라와 가야', t:'알에서 태어난 박혁거세', img:'story8-d07.jpg',
+   s:'마을 바깥(外) 우물가의 달(月) 같은 알 — 오색(五) 빛 속에서 왕(王)이 태어났다.',
+   long:'진한 땅 서라벌의 여섯 촌장이 마을 바깥 우물가에서 달처럼 둥근 알을 발견했다. 오색 빛이 알을 감싸 안았고, 알에서 환한 아이가 태어났다. 촌장들은 이 아이를 왕으로 모시고 박혁거세라 불렀다. 계룡이 낳은 딸 알영과 함께, 두 사람이 나라를 이끌게 되었다.'},
+  {d:8, ch:'제4장 · 신라와 가야', t:'서라벌, 신라의 시작', img:'story8-d08.jpg',
+   s:'사람(人)이 모여 하나(一)가 된 나라 — 해 뜨는 날(日)마다, 긴(長) 세월 아우(弟)처럼 사이좋게.',
+   long:'혁거세는 여러 마을을 하나로 묶어 나라 ‘서라벌’을 다스렸다. 해가 뜨는 날마다 사람들은 함께 모여 일하고 노래했고, 나라는 아우처럼 사이좋게 긴 세월 자라났다. 뒤를 이은 아들 남해와 백성들이 힘을 모아, 서라벌은 점점 큰 나라가 되었다.'},
+  {d:9, ch:'제4장 · 신라와 가야', t:'김수로왕과 가야', img:'story8-d09.jpg',
+   s:'하늘 한가운데(中) 내려온 푸른(靑) 빛 속 알 — 흙(土)의 땅에 가야를 세웠다.',
+   long:'구지봉에 아홉 간이 모여 노래하고 춤을 추자, 하늘 한가운데에서 일곱 빛깔 빛이 내려왔다. 그 빛 속에서 황금빛 알 여섯이 떨어졌고, 첫째 알에서 태어난 아이가 김수로왕이 되었다. 김수로왕은 푸른 바다와 흙의 땅, 가야를 세우고 여섯 동생들에게 고을을 나누어 주었다.'},
+  {d:10, ch:'제4장 · 신라와 가야', t:'세 나라가 뻗어 나가다', img:'story8-d10.jpg',
+   s:'팔월(八月) 보름의 불(火)처럼 세 나라는 형제(兄弟)처럼 나란히 자랐다. 배움(學)이 이어진 한국(韓)의 시작 — 다음 이야기는 7급에서!',
+   long:'팔월 보름, 고구려·백제·신라 세 나라 사람들이 한 해의 수확을 함께 나누고 산봉우리에 봉화를 올렸다. 아이들은 학교에서 글을 배우고, 세 나라는 형과 아우처럼 나란히 뻗어 나갔다. 이렇게 세 나라가 이어진 오늘날의 ‘한국’, 다음 이야기는 7급 삼국 전성기에서 이어진다.'}
+];
+/* 급수에 맞는 이야기 목록·길이·한 장 (8급 = 고조선~삼국 건국 10장 / 7·6급 = 삼국통일 30장) */
+function isStory8(){ return S.level === 8; }
+function storyList(){ return isStory8() ? STORY8 : STORY; }
+function storyLen(){ return storyList().length; }
+function storyAt(sd){ const L = storyList(); const i = Math.min(L.length, Math.max(1, sd|0)) - 1; return L[i] || L[0]; }
+function storyFace(sd){ return isStory8() ? '50% 50%' : (STORY_FACE[sd] || '50% 6%'); }
+function storyReward(sd){ return isStory8() ? null : REWARDS[sd]; }
+function storyNarr(sd){ return isStory8() ? null : NARR[sd]; }
 const STORY_FACE = {1:'50% 0%',2:'50% 8%',3:'50% 4%',4:'50% 12%',5:'50% 38%',6:'50% 30%',7:'50% 8%',8:'50% 16%',9:'50% 18%',10:'50% 40%',11:'50% 18%',12:'50% 14%',13:'50% 0%',14:'50% 26%',15:'50% 0%',16:'50% 34%',17:'50% 40%',18:'50% 35%',19:'50% 30%',20:'50% 30%',21:'50% 40%',22:'50% 35%',23:'50% 40%',24:'50% 30%',25:'50% 35%',26:'50% 35%',27:'50% 30%',28:'50% 35%',29:'50% 30%',30:'50% 42%'};
 const REWARDS = {10:'jinchunchu', 15:'uija', 20:'yeon', 30:'yushin'};
 const CODEX = [
@@ -1214,8 +1255,9 @@ function planRoundDone(who, s){
   for(let g = s*10+1; g <= Math.min(len, s*10+10); g++) if(planRec(who,g)) n++;
   return n;
 }
-/* 코스 일차 → 삼국 이야기 30장 (첫날 대야성 → 마지막 날 문무왕의 유언) */
+/* 코스 일차 → 이야기 장 번호 (8급은 10일 = 10장 그대로 / 7급은 15일을 30장에 고르게) */
 function storyDayOf(g){
+  if(isStory8()) return Math.min(10, Math.max(1, g|0));
   const N = courseLen();
   if(N <= 1) return 30;
   return Math.min(30, Math.max(1, 1 + Math.round((g-1) * 29 / (N-1))));
@@ -2176,6 +2218,11 @@ function renderLevelBar(){
   /* 8급은 쓰기 시험이 없으니 하단 쓰기 탭을 감춥니다 */
   const wtab = document.querySelector('#tabs [data-tab="write"]');
   if(wtab) wtab.classList.toggle('hide', S.level === 8);
+  /* 이야기 모아보기 링크 문구도 급수에 맞춰요 (8급 = 고조선·삼국 건국 10장) */
+  const is8 = S.level === 8;
+  const clt = document.getElementById('codexLinkT'), cls = document.getElementById('codexLinkS');
+  if(clt) clt.textContent = is8 ? '이야기 모아보기 · 고조선·삼국 건국' : '장군 도감 · 이야기 모아보기';
+  if(cls) cls.textContent = is8 ? '고조선·삼국 건국 이야기 10장' : '삼국 이야기 30장과 네 장군의 카드';
   const box = document.getElementById('lvlBar'); if(!box) return;
   box.innerHTML = '';
 }
@@ -2186,6 +2233,7 @@ function setLevel(lv, force){
   S.w60 = { mode:'all', idx:0, hint:false, marked:null, checking:false };
   closeFlow(); closeCodex();
   S.level = lv;
+  ALB.g = 0;   /* 급수가 바뀌면 이야기 앨범도 그 급수의 첫 장부터 (8급 10장 / 6·7급 30장) */
   S.w60Wrong = loadW60Wrong();
   refreshHeader(); renderHome(); renderAll(); renderWriteTab();
   /* 보던 탭을 유지해요 (쓰기는 8급에 없으니 한자 전체로) */
@@ -2264,7 +2312,7 @@ function renderHero(){
     document.getElementById('heroCodex').addEventListener('click', () => openCodex());
     return;
   }
-  const s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
+  const s = sessionOf(g), sd = storyDayOf(g), st = storyAt(sd);
   const wc = dayWrite(g).length, rc = dayChars(g).length;
   const prog = loadProg(S.who, g);
   const left = prog ? leftOf(prog) : 0;
@@ -2331,19 +2379,19 @@ function renderDayList(){
   const dn = document.getElementById('dayNote');
   if(dn) dn.innerHTML = '하루 = <b>한자 ' + LEVELS[S.level].per + '자 + 퀴즈 ' + quizRange(S.level) + '문제 (약 ' + (S.level === 8 ? 8 : 10) + '분)</b>. '
     + (S.level === 8 ? '8급은 <b>쓰기 시험이 없어요</b>. ' : '쓰기는 <b>' + (S.level === 7 ? '8급 50자' : '8급·7급 150자') + '</b>만 해요. ')
-    + '하루치를 마치면 그날의 삼국 이야기 카드가 열려요.';
+    + '하루치를 마치면 그날의 ' + (S.level === 8 ? '고조선·삼국 건국' : '삼국') + ' 이야기 카드가 열려요.';
   box.innerHTML = sessions().map(s => {
     const rec = planRec(who,s.g);
     const cls = rec ? 'done' : (s.g===nx ? 'today' : '');
     const badge = rec ? '<span class="dc-badge done">완료</span>'
                 : s.g===nx ? '<span class="dc-badge today">오늘</span>'
                 : '<span class="dc-badge todo">예정</span>';
-    const sd = storyDayOf(s.g), st = STORY[sd-1];
+    const sd = storyDayOf(s.g), st = storyAt(sd);
     const wc = dayWrite(s.g).length, rc = dayChars(s.g).length;
-    const rw = REWARDS[sd] ? ' · ' + esc(codex(REWARDS[sd]).name) + ' 카드' : '';
+    const rw = storyReward(sd) ? ' · ' + esc(codex(storyReward(sd)).name) + ' 카드' : '';
     const score = rec && rec.s!==undefined ? ' · '+rec.s+'/'+rec.t : '';
     return `<button class="daycard ${cls}" data-g="${s.g}">
-      <span class="dc-thumb"><img src="assets/${st.bimg||st.img}" alt="" style="object-position:${STORY_FACE[sd]||'50% 6%'}"></span>
+      <span class="dc-thumb"><img src="assets/${st.bimg||st.img}" alt="" style="object-position:${storyFace(sd)}"></span>
       <span class="dc-body">
         <span class="dc-line"><b>${s.g}일차</b><span>${s.stage}${s.g % 5 === 0 ? ' · 🔁 중간 점검' : ''}</span></span>
         <span class="dc-title">${esc(st.ch.split(' · ')[0])} · ${esc(st.t)}</span>
@@ -2354,10 +2402,10 @@ function renderDayList(){
   box.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => openDaySheet(+b.dataset.g)));
 }
 function openDaySheet(g){
-  const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
+  const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = storyAt(sd);
   const rec = planRec(who,g), rc = dayChars(g).length, wc = dayWrite(g).length;
-  const rw = REWARDS[sd] ? codex(REWARDS[sd]) : null;
-  const face = STORY_FACE[sd] || '50% 6%';
+  const rw = storyReward(sd) ? codex(storyReward(sd)) : null;
+  const face = storyFace(sd);
   openModal(`
     <div style="border-radius:14px;overflow:hidden;position:relative;background:#1b1411;height:180px">
       <img src="assets/${st.img}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${face}">
@@ -2381,7 +2429,7 @@ function openDaySheet(g){
       <button class="btn ${rec?'':'gold'}" id="dsStart">${rec?'이 일차 다시 풀기':g+'일차 시작하기'}</button>
       ${rec?`<button class="btn primary" id="dsStory">이야기 카드</button>`:''}
     </div>
-    <p class="note" style="text-align:center">${rec?'' : '이 일차를 마치면 <b>'+esc(histOf(sd).t)+'</b> 카드가 열려요.'}</p>`);
+    <p class="note" style="text-align:center">${rec?'' : '이 일차를 마치면 <b>'+esc(st.t)+'</b> 카드가 열려요.'}</p>`);
   document.getElementById('dsStart').addEventListener('click', () => {
     closeModal();
     if(rec) startDay(g, 'fresh'); else startDay(g);
@@ -2476,7 +2524,7 @@ function flowSteps(cur, labels){
 }
 function renderPreview(g, prog){
   flowSteps('preview');
-  const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = STORY[sd-1];
+  const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = storyAt(sd);
   const wchars = dayWrite(g), chars = dayPreviewChars(g);
   const chips = x => {
     const ws = x ? charWords(x.h, g) : [];
@@ -2486,7 +2534,7 @@ function renderPreview(g, prog){
   const left = prog ? leftOf(prog) : 0;
   S.pvIdx = Math.min(Math.max(0, S.pvIdx|0), Math.max(0, chars.length-1));
   document.getElementById('flowTitle').textContent = g+'일차 · 한자 미리보기';
-  document.getElementById('flowNum').textContent = '이야기 ' + sd + ' / 30장';
+  document.getElementById('flowNum').textContent = '이야기 ' + sd + ' / ' + storyLen() + '장';
   document.getElementById('flowBody').innerHTML = `
     <div class="card prevcard">
       <div class="kicker">${g}일차 · ${s.stage} · ${esc(st.ch)}</div>
@@ -3355,7 +3403,7 @@ function renderResult(){
     ${isDay && nx?`<button class="btn ${pass?'':'ghost'}" id="resNext" style="width:100%;margin-top:8px">${pass?'다음 · ' + nx + '일차':'그래도 ' + nx + '일차로 넘어가기'}</button>`:''}
     ${isDay && r.g % 5 === 0 ? `<button class="btn gold" id="resMid" style="width:100%;margin-top:8px">🔁 ${r.g}일차 중간 점검 복습</button>` : ''}
     ${isDay?`<button class="btn ghost" id="resAgain" style="width:100%;margin-top:8px">이 일차 처음부터 다시 풀기</button>`:''}
-    <button class="btn ghost" id="resCodex" style="width:100%;margin-top:8px">🏯 장군 도감 · 이야기 모아보기</button>
+    <button class="btn ghost" id="resCodex" style="width:100%;margin-top:8px">${S.level === 8 ? '🏯 이야기 모아보기 · 고조선·삼국 건국' : '🏯 장군 도감 · 이야기 모아보기'}</button>
     <p class="note" style="text-align:center">${r.wrongQs.length?'틀린 문제는 다음 일차 <b>오답 복습</b>으로 먼저 나와요.':'모두 맞혔어요. 다음 일차로 가볍게 넘어가요!'}</p>`;
   const wb = document.getElementById('resRetry');
   if(wb) wb.addEventListener('click', () => { closeFlow(); retryWrong(r); });
@@ -3477,6 +3525,7 @@ const ALB = {g:0, playing:false, silent:false, done:false, t0:0, raf:0, total:0,
   capSeg:-1, cutSeg:-1, layer:0, capChars:[], audio:null};
 
 function albCuts(sd){
+  if(isStory8()) return [storyAt(sd).img];   /* 8급은 하루 그림 한 장 */
   if(STORY_CUTS[sd]) return STORY_CUTS[sd].slice();
   const pool = [STORY[sd-1].img];
   [sd % 30, (sd+27) % 30, (sd+1) % 30].forEach(k => {
@@ -3491,22 +3540,25 @@ function albDefaultDay(){
   return last ? storyDayOf(last) : 1;
 }
 function albumHTML(g){
-  const sd = g, st = STORY[sd-1], hist = histOf(sd), c = codex(hist.who);
-  const sj = SAJA[(g-1) % SAJA.length], rd = SAJA_READ[(g-1) % SAJA.length];
-  const vid = STORY_MOTION[sd], un = true;
-  const face = STORY_FACE[sd] || '50% 6%';
-  const cday = chapterDay(sd), opened = cday ? !!planRec(S.who, cday) : false;
-  const chars = cday ? dayWrite(cday) : [];
-  const tm = NARR[sd];
-  const first = tm ? tm.segs[0].t : '';
-  const dots = Array.from({length:30}, (_, i) => {
+  const sd = g, st = storyAt(sd), is8 = isStory8();
+  const hist = is8 ? null : histOf(sd), c = is8 ? null : codex(hist.who);
+  const sj = is8 ? null : SAJA[(g-1) % SAJA.length], rd = is8 ? null : SAJA_READ[(g-1) % SAJA.length];
+  const vid = is8 ? null : STORY_MOTION[sd], un = true;
+  const face = storyFace(sd);
+  const cday = chapterDay(sd);
+  const chars = cday ? (is8 ? dayRead(cday) : dayWrite(cday)) : [];
+  const tm = storyNarr(sd);
+  const first = tm ? tm.segs[0].t : (st.s || '');
+  const LEN = storyLen();
+  const dots = Array.from({length:LEN}, (_, i) => {
     const gg = i+1, dg = chapterDay(gg), ok = dg ? !!planRec(S.who, dg) : false;
     return `<i class="${gg===g ? 'on' : (ok ? 'seen' : '')}"></i>`;
   }).join('');
-  const cells = Array.from({length:30}, (_, i) => {
+  const cells = Array.from({length:LEN}, (_, i) => {
     const gg = i+1, dg = chapterDay(gg), ok = dg ? !!planRec(S.who, dg) : false;
     return `<button class="alb-cell ${gg===g ? 'on' : (ok ? 'seen' : '')}" data-albg="${gg}">${gg}</button>`;
   }).join('');
+  const chapName = st.ch.split(' · ').pop();
   return `
   <div class="alb-card" id="albCard">
     <div class="alb-stage" id="albStage">
@@ -3515,13 +3567,13 @@ function albumHTML(g){
       ${vid && un ? `<img class="alb-vid" id="albVid" data-src="assets/${vid}" alt="" style="opacity:0" onload="albVidLoaded()" onerror="albVideoFallback()">` : ''}
       <div class="alb-veil"></div>
       <div class="alb-badges">
-        <span class="alb-day">${g}장 삼국 이야기</span>
-        <span class="alb-year">${esc(hist.d)}년</span>
+        <span class="alb-day">${g}장 ${is8 ? esc(chapName) + ' 이야기' : '삼국 이야기'}</span>
+        <span class="alb-year">${is8 ? '고조선~삼국 건국' : esc(hist.d) + '년'}</span>
       </div>
       ${g > 1 ? `<button class="alb-arrow l" data-albgo="${g-1}" aria-label="이전 이야기">‹</button>` : ''}
-      ${g < 30 ? `<button class="alb-arrow r" data-albgo="${g+1}" aria-label="다음 이야기">›</button>` : ''}
-      <div class="alb-cap"><div class="k">${esc(c.name)} · ${esc(st.ch.split(' · ')[0])}</div><p id="albCapP">${esc(first)}</p></div>
-      <button class="alb-play" id="albPlay">▶ 이야기 듣기</button>
+      ${g < LEN ? `<button class="alb-arrow r" data-albgo="${g+1}" aria-label="다음 이야기">›</button>` : ''}
+      <div class="alb-cap"><div class="k">${is8 ? `${g}일차 · ${esc(st.ch)}` : esc(c.name) + ' · ' + esc(st.ch.split(' · ')[0])}</div><p id="albCapP">${tm ? esc(first) : `<span class="on">${esc(first)}</span>`}</p></div>
+      ${tm ? `<button class="alb-play" id="albPlay">▶ 이야기 듣기</button>` : ''}
       ${vid && un ? `<span class="alb-aiv">AI 영상 5초 → 무빙툰</span>` : ''}
       <div class="alb-prog"><i id="albProgI"></i></div>
 
@@ -3532,16 +3584,18 @@ function albumHTML(g){
       <p class="alb-p">${esc(un ? st.long : '아직은 잠겨 있는 이야기예요. 오늘 미션을 마치면 장면과 나레이션이 함께 열립니다.')}</p>
       ${glossHTML(st.long)}
       ${un && chars.length ? `<div class="alb-hj">${chars.map(x=>`<span><b>${esc(x.h)}</b>${esc(hunOf(x.hun))} ${esc(x.eum||'')}</span>`).join('')}</div>` : ''}
-      <div class="alb-saja ${un ? '' : 'dim'}" id="albSaja">
+      ${sj ? `<div class="alb-saja ${un ? '' : 'dim'}" id="albSaja">
         <div class="lb">오늘의 사자성어</div>
         <div class="rr"><b>${esc(sj[0])}</b><em>${esc(rd)}</em></div>
         <div class="mm">${esc(sj[1])}</div>
         <span class="seal">${esc(sj[0].slice(-1))}</span>
-      </div>
+      </div>` : ''}
       <div class="alb-dots">${dots}</div>
-      <div class="alb-cap2"><b>${g}장</b> · 옆으로 넘겨 1~30장 이야기를 이어 읽어요</div>
+      <div class="alb-cap2"><b>${g}장</b> · 옆으로 넘겨 1~${LEN}장 이야기를 이어 읽어요</div>
       <div class="alb-grid">${cells}</div>
-      <p class="note" style="margin-top:8px">카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>642년 대야성부터 681년 문무왕의 유언까지</b> 시대 순서로 이어집니다.</p>
+      <p class="note" style="margin-top:8px">${is8
+        ? '카드를 누르면 그날 이야기를 다시 읽을 수 있어요. <b>단군왕검의 고조선부터 세 나라의 건국까지</b> 10일 이야기가 순서대로 이어집니다.'
+        : '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>642년 대야성부터 681년 문무왕의 유언까지</b> 시대 순서로 이어집니다.'}</p>
     </div>
   </div>`;
 }
@@ -3562,7 +3616,7 @@ function albVidLoaded(){
 }
 function albumWire(g){
   const stage = document.getElementById('albStage'); if(!stage) return;
-  const sd = g, un = true, tm = NARR[sd];
+  const sd = g, un = true, tm = storyNarr(sd);
   ALB.g = g;
   ALB.segs = (tm && un) ? tm.segs : [];
   ALB.total = (tm && un) ? tm.total : 0;
@@ -3588,7 +3642,7 @@ function albumWire(g){
   if(un){ albumSubs(0); const cp = document.getElementById('albCapP'); if(cp) cp.classList.add('static'); }
 }
 function albumGo(g, autoplay){
-  if(g < 1 || g > 30) return;
+  if(g < 1 || g > storyLen()) return;
   albumStop();
   ALB.g = g;
   const wrap = document.getElementById('albWrap'); if(!wrap) return;
@@ -3607,7 +3661,7 @@ function albumGo(g, autoplay){
   if(autoplay) setTimeout(() => { if(ALB.g === g && !ALB.playing) albumStart(true); }, 160);
 }
 function albumStart(auto){
-  const g = ALB.g, sd = g, tm = NARR[sd];
+  const g = ALB.g, sd = g, tm = storyNarr(sd);
   ALB.auto = !!auto;
   if(!tm) return;
   const btn = document.getElementById('albPlay');
@@ -3778,17 +3832,20 @@ function albumToggle(){
 
 function renderCodex(){
   const body = document.getElementById('codexBody'); if(!body) return;
-  const who = S.who, total = planDoneN(who), N = courseLen(), lv = LEVELS[S.level];
+  const who = S.who, total = planDoneN(who), N = courseLen();
+  const is8 = isStory8();
   const allChars = course().reduce((a,d) => a + d.chars.length, 0);
   const doneChars = course().reduce((a,d) => a + d.chars.split('').filter(h => storeGet(WKEY(h)) === 'o').length, 0);
   const memChars = course().reduce((a,d) => a + d.chars.split('').filter(h => isMem(h)).length, 0);
   const wkStat = !!LEVELS[S.level].w;
   const wrongN = wrongKeys(who).length;
   document.getElementById('codexNum').textContent = total + ' / ' + N + '일차';
+  const ttl = document.getElementById('codexTtl');
+  if(ttl) ttl.textContent = is8 ? '이야기 모아보기 · 고조선·삼국 건국' : '장군 도감 · 삼국 이야기';
   let g = ALB.g || albDefaultDay();
-  g = Math.min(30, Math.max(1, g));
+  g = Math.min(storyLen(), Math.max(1, g));
   ALB.g = g;
-  const cards = CODEX.map(cn => {
+  const cards = is8 ? '' : CODEX.map(cn => {
     const n = histCount(who, cn.id), top = histTopRank(who, cn.id), first = histFirstDay(cn.id);
     const un = n > 0;
     return `<button class="cx ${un?'':'locked'}" data-cx="${cn.id}">
@@ -3801,7 +3858,7 @@ function renderCodex(){
       <div class="txt"><b>${un?esc(cn.name):'???'}</b><span>${un?esc(cn.shortT)+' · '+n+'장 수집':first+'일차에 처음 만나는 인물'}</span></div>
     </button>`;
   }).join('');
-  const sums = CODEX.map(cn => `<span><b>${esc(cn.name)}</b> ${histCount(who,cn.id)}장${histTopRank(who,cn.id)?' · 최고 '+histTopRank(who,cn.id)+'성':''}</span>`).join('');
+  const sums = is8 ? '' : CODEX.map(cn => `<span><b>${esc(cn.name)}</b> ${histCount(who,cn.id)}장${histTopRank(who,cn.id)?' · 최고 '+histTopRank(who,cn.id)+'성':''}</span>`).join('');
   const stampGroups = planRounds().map((r, si) => {
     let cells = '';
     for(let d = r.from; d <= r.to; d++){
@@ -3811,32 +3868,34 @@ function renderCodex(){
     return `<p class="h" style="margin-top:13px">${r.name} · ${r.kind} <span style="font-weight:400;letter-spacing:0">${planRoundDone(who,si)}/${r.to - r.from + 1}</span></p>
       <div class="stamps">${cells}</div>`;
   }).join('');
-  const endUn = !!planRec(who, N);
+  const endUn = is8 ? false : !!planRec(who, N);
   body.innerHTML = `
     <div id="albWrap">${albumHTML(g)}</div>
     <div class="cx-hero" style="margin-top:2px">
-      <div class="k">삼국통일 ${N}일 대장정 · ${esc(pfName(who))} 기준</div>
+      <div class="k">${is8 ? '고조선·삼국 건국' : '삼국통일'} ${N}일 대장정 · ${esc(pfName(who))} 기준</div>
       <div class="big">${total}일 <span style="font-size:13px;color:#b7a88e">/ ${N}일차 완주</span></div>
-      <div class="sub">한 일차(${LEVELS[S.level].w ? '퀴즈 ' + quizRange(S.level) + ' + 쓰기 ' + LEVELS[S.level].w + '자 범위' : '퀴즈 ' + quizRange(S.level) + ' + 읽기 ' + LEVELS[S.level].per + '자'})를 끝내면 그날의 삼국 이야기가 카드로 남아요.</div>
+      <div class="sub">한 일차(${LEVELS[S.level].w ? '퀴즈 ' + quizRange(S.level) + ' + 쓰기 ' + LEVELS[S.level].w + '자 범위' : '퀴즈 ' + quizRange(S.level) + ' + 읽기 ' + LEVELS[S.level].per + '자'})를 끝내면 그날의 ${is8 ? '고조선·삼국 건국' : '삼국'} 이야기가 카드로 남아요.</div>
       <div class="row2">
         <div><b>${wkStat ? doneChars : memChars} / ${allChars}</b><span>${wkStat ? '쓰기 통과 한자' : '외운 한자'}</span></div>
         <div><b>${total} / ${N}</b><span>모은 이야기 카드</span></div>
         <div><b>${wrongN}</b><span>틀린 문제</span></div>
       </div>
     </div>
-    <div class="alb-head"><b>장군 도감</b><span>이야기 카드로 만나는 네 장군</span></div>
+    ${is8 ? '' : `<div class="alb-head"><b>장군 도감</b><span>이야기 카드로 만나는 네 장군</span></div>
     <div class="codexgrid">${cards}</div>
     <p class="h" style="margin-top:15px">모은 이야기 요약</p>
-    <div class="hist-sum">${sums}</div>
+    <div class="hist-sum">${sums}</div>`}
     ${stampGroups}
-    <p class="h" style="margin-top:16px">마지막 장면</p>
+    ${is8 ? '' : `<p class="h" style="margin-top:16px">마지막 장면</p>
     <button class="endcard ${endUn?'':'locked'}" data-end="1" style="width:100%">
       <img src="assets/story-ending.jpg" alt="신라 삼국통일 엔딩">
       <div class="veil"></div>
       ${endUn?'<span class="vidbadge">▶ 엔딩</span>':'<div class="lk">🔒 '+N+'일차 완주 시 해금</div>'}
       <div class="txt"><b>신라 삼국통일 완성!</b><span>${endUn?'대사·음향이 들어간 삼국통일 엔딩 ›':N+'일 대장정의 마지막 장면'}</span></div>
-    </button>
-    <p class="note" style="margin-top:10px">삼국 이야기 30장은 언제든 다시 읽고 들을 수 있어요. 그림은 「문무」 사극 컷으로 새로 그렸습니다.</p>`;
+    </button>`}
+    <p class="note" style="margin-top:10px">${is8
+      ? '고조선·삼국 건국 이야기 10장은 언제든 다시 읽을 수 있어요. 그림은 8급 전용 일러스트로 새로 그렸습니다.'
+      : '삼국 이야기 30장은 언제든 다시 읽고 들을 수 있어요. 그림은 「문무」 사극 컷으로 새로 그렸습니다.'}</p>`;
   albumWire(g);
   body.querySelectorAll('[data-cx]').forEach(el => el.addEventListener('click', () => openCodexSheet(el.dataset.cx)));
   const end = body.querySelector('[data-end]');
