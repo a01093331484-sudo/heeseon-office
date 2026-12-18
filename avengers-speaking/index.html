@@ -155,8 +155,30 @@
   /* ── Keyword chips ──────────────────────────── */
   .chips {
     display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+  .chips-guide {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin: 0 0 7px;
+    letter-spacing: 0.01em;
+  }
+  .chip-group {
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
+  }
+  .chip-group-label {
+    flex: 0 0 auto;
+    min-width: 52px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--muted);
   }
   .chip {
     flex: 0 0 auto;
@@ -437,6 +459,45 @@
     color: #fde68a;
     font-weight: 700;
     word-break: break-word;
+  }
+
+  /* ── 2단계 되새김 상자 (예문 없이 스스로 말하기) ── */
+  .remember-box {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px dashed rgba(34, 211, 238, 0.42);
+    border-radius: 12px;
+    background: rgba(34, 211, 238, 0.05);
+  }
+  .remember-box .model-label { color: var(--cyan); }
+  .remember-box .model-text { color: #c9f4fc; }
+
+  /* ── AI 코치 피드백 추가 요소 ────────────────── */
+  .fb-fix {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin: 0 0 12px;
+    word-break: keep-all;
+  }
+  .fb-fix b {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+  .fb-used {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--cyan);
+    margin: 0 0 10px;
+    word-break: keep-all;
   }
 
   /* ── Reward (step 3) ────────────────────────── */
@@ -1129,6 +1190,7 @@
       </div>
       <h1 class="ask"><span id="ask1a"></span><br><span class="cyan" id="ask1b"></span></h1>
 
+      <div class="chips-guide">이런 단어나 연결어를 사용해서 말해 봐!</div>
       <div class="chips" id="koChips"></div>
       <div class="coach-line" id="koCoach"><span class="cl-dot"></span><span id="koCoachText"></span></div>
 
@@ -1159,7 +1221,7 @@
 
       <p class="input-note"><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</p>
       <textarea class="say-input" id="koInput" lang="ko" autocapitalize="sentences" placeholder="여기에 내가 말한 내용이 들어와요"></textarea>
-      <button class="btn-main" onclick="evaluateKorean()">말한 내용 확인하기</button>
+      <button class="btn-main" id="koCheckBtn" onclick="evaluateKorean()">말한 내용 확인하기</button>
       <div id="koFeedback" class="fb hidden"></div>
     </div>
 
@@ -1171,13 +1233,14 @@
       </div>
       <h1 class="ask">영어로 한 번에<br><span class="cyan">이어서 말해 보세요</span></h1>
 
+      <div class="remember-box">
+        <span class="model-label">🎙️ 1단계에서 내가 한 말을 떠올려요</span>
+        <span class="model-text">아까 한국어로 말한 그 이야기를 스스로 생각해서 영어 3문장으로 말해 보세요. 교정 문장은 채점한 뒤에 보여 줘요.</span>
+      </div>
+
+      <div class="chips-guide" style="margin-top:16px;">이런 단어나 연결어를 사용해서 말해 봐!</div>
       <div class="chips" id="enChips"></div>
       <div class="coach-line" id="enCoach"><span class="cl-dot"></span><span id="enCoachText"></span></div>
-
-      <div class="model-box" id="enModelBox" onclick="speakText(currentMission().enModel, 'en-US')">
-        <span class="model-label" id="modelLabel">이렇게 말해 봐요 · 자비스 목소리 🔊</span>
-        <span class="model-text" id="enModelHint"></span>
-      </div>
 
       <div class="reactor" id="enReactor">
         <svg viewBox="0 0 320 320" aria-hidden="true">
@@ -1206,7 +1269,7 @@
 
       <p class="input-note"><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</p>
       <textarea class="say-input" id="enInput" lang="en" autocapitalize="sentences" autocorrect="on" placeholder="여기에 영어로 말한 내용이 들어와요"></textarea>
-      <button class="btn-main" onclick="evaluateEnglish()">말한 내용 확인하기</button>
+      <button class="btn-main" id="enCheckBtn" onclick="evaluateEnglish()">말한 내용 확인하기</button>
       <div id="enFeedback" class="fb hidden"></div>
 
       <div class="btn-row" style="margin-top:14px;">
@@ -1355,6 +1418,8 @@ const MISSIONS = [
     koModel: "오늘 학교에서 수학 시험을 봤어요. 어려운 문제가 나와서 조금 긴장했기 때문이에요. 그래서 다음에는 미리 준비해서 더 침착하게 풀어 볼 거예요.",
     enGuide: "상황 + 이유(because / therefore)를 넣어 중학생 수준 문장으로 말해보세요.",
     enKeywords: ["because", "experience", "although", "challenge"],
+    enWords: ["challenge", "experience", "effort"],
+    enLinkers: ["because", "although", "so"],
     enModel: "Today I had a tough challenge in math class. I felt proud because I solved it through my own experience and effort. Although it was hard, I will try the next one with more courage.",
     enTip: "'Although(비록 ~이지만)'와 'challenge(도전 과제)'를 함께 쓰면 중등 수준 문장이 완성돼요.",
     quoteEn: "Part of the journey is the end.",
@@ -1380,6 +1445,8 @@ const MISSIONS = [
     koModel: "저는 주말마다 과학 만화책을 읽는 것을 좋아해요. 새로운 세상을 알게 되어서 상상력이 자라기 때문이에요. 그래서 앞으로도 그 취미를 꾸준히 이어 가고 싶어요.",
     enGuide: "'I prefer ~ because it helps me ~' 패턴으로 이유와 장점을 말해보세요.",
     enKeywords: ["prefer", "because", "creative", "improve"],
+    enWords: ["prefer", "creative", "improve"],
+    enLinkers: ["because", "when", "so"],
     enModel: "I prefer reading science comics in my free time. They improve my imagination because every story shows me a new world. Reading them makes me more creative every day.",
     enTip: "'like' 대신 'prefer(더 선호하다)'와 'improve(향상시키다)'를 쓰면 어휘력이 확 올라가요!",
     quoteEn: "With great power comes great responsibility.",
@@ -1405,6 +1472,8 @@ const MISSIONS = [
     koModel: "저는 매일 저녁 책상을 정리하기로 약속했어요. 스스로 정한 약속을 지킬 때 제가 더 믿음직해지기 때문이에요. 그래서 힘든 날에도 작은 것부터 하나씩 지켜 볼 거예요.",
     enGuide: "'Even though ~, I am determined to ~' 구조로 말해보세요.",
     enKeywords: ["even though", "determined", "promise", "accomplish"],
+    enWords: ["promise", "determined", "accomplish"],
+    enLinkers: ["even though", "because", "so"],
     enModel: "I promised to finish my homework before dinner today. Even though the assignment looks difficult, I am determined to accomplish it. I will keep my promise without giving up.",
     enTip: "'be determined to(~하기로 결심하다)'와 'accomplish(성취하다)'는 중학 필수 숙어·어휘예요!",
     quoteEn: "The price of freedom is high, and it is a price I am willing to pay.",
@@ -1430,6 +1499,8 @@ const MISSIONS = [
     koModel: "지난주에 모둠 숙제가 너무 어려워서 피하고 싶었어요. 피하기만 하면 문제가 더 커진다는 걸 알았기 때문이에요. 그래서 용기를 내어 친구에게 먼저 물어보고 해결했어요.",
     enGuide: "'Instead of avoiding ~, I chose to ~' 구조로 말해보세요.",
     enKeywords: ["instead of", "courage", "solution", "eventually"],
+    enWords: ["courage", "solution", "problem"],
+    enLinkers: ["instead of", "eventually", "because"],
     enModel: "Last week I faced a difficult problem in our group project. Instead of avoiding it, I had the courage to ask my friends for help. Eventually we found a smart solution together.",
     enTip: "'instead of + ~ing(~하는 대신에)'와 'eventually(결국)'를 함께 써보세요.",
     quoteEn: "I choose to run towards my problems, not away from them.",
@@ -1455,6 +1526,8 @@ const MISSIONS = [
     koModel: "친구와 모둠 이름을 정할 때 생각이 달랐어요. 서로의 생각을 끝까지 들어야 더 좋은 답이 나오기 때문이에요. 그래서 싸우지 않고 같이 이야기해서 좋은 이름을 정했어요.",
     enGuide: "'Although we had different ideas, ~' 처럼 접속사 Although나 Even though를 써보세요.",
     enKeywords: ["although", "different", "together", "agreed"],
+    enWords: ["different", "idea", "agree"],
+    enLinkers: ["although", "because", "together"],
     enModel: "My friend and I had different ideas about our team project. Although we disagreed at first, we listened to each other carefully. Together we agreed on a better way in the end.",
     enTip: "'Although(비록 ~일지라도)'를 쓰면 두 가지 반대 상황을 하나의 고급 문장으로 묶을 수 있어요.",
     quoteEn: "Part of the journey is the end.",
@@ -1475,6 +1548,8 @@ const MISSIONS = [
     koModel: "처음에는 줄넘기 이중 뛰기가 너무 어려웠어요. 끝까지 해내면 제가 어디까지 해낼 수 있는지 알게 되기 때문이에요. 그래서 매일 조금씩 연습해서 이제는 열 번까지 할 수 있어요.",
     enGuide: "'Even if it is hard, ~' (비록 어렵더라도 ~) 패턴으로 말해보세요.",
     enKeywords: ["even if", "difficult", "proud", "kept"],
+    enWords: ["difficult", "proud", "challenge"],
+    enLinkers: ["even if", "when", "so"],
     enModel: "My first piano practice was difficult and slow. Even if a challenge looks hard at first, I kept trying every day. Now I feel proud when I play the whole song.",
     enTip: "'Even if'와 'when'을 한 문장에 함께 쓰면 중학교 수준의 완성도 높은 문장이 됩니다!",
     quoteEn: "Anyone can wear the mask.",
@@ -1495,6 +1570,8 @@ const MISSIONS = [
     koModel: "만약 제가 우리 반 리더가 된다면 친구들 이야기를 먼저 듣고 싶어요. 리더가 먼저 믿어 주면 친구들이 더 힘을 내기 때문이에요. 그래서 먼저 듣고 먼저 칭찬하는 리더가 되고 싶어요.",
     enGuide: "'If I were the leader, I would ~' (내가 리더라면 ~할 것이다)를 연습해보세요.",
     enKeywords: ["if", "leader", "would", "teamwork"],
+    enWords: ["leader", "teamwork", "trust"],
+    enLinkers: ["if", "would", "because"],
     enModel: "If I were the team leader of our class, I would listen to every friend first. I would encourage them because teamwork makes us much stronger. If we trust each other, we can finish anything together.",
     enTip: "'If I were ~, I would ~'는 고학년 영어에서 꼭 알아두면 멋진 가정법 표현이에요.",
     quoteEn: "Even if everyone gives up, I can do this all day.",
@@ -1515,6 +1592,8 @@ const MISSIONS = [
     koModel: "지난번 수학 숙제에서 실수를 해서 속상했어요. 실수는 다음에 더 잘하라는 신호라고 생각하기 때문이에요. 그래서 다음에는 답을 한 번 더 확인하고 넘어갈 거예요.",
     enGuide: "'Instead of giving up, I ~' (포기하는 대신에 나는 ~)를 써보세요.",
     enKeywords: ["instead of", "mistake", "learn", "better"],
+    enWords: ["mistake", "learn", "better"],
+    enLinkers: ["instead of", "next time", "because"],
     enModel: "Last week I made a mistake in my math test. Instead of worrying about it all day, I tried to learn from it. Next time I will check my answers and do better.",
     enTip: "'Instead of ~ing'를 문장 맨 앞에 놓으면 아주 세련된 영어 표현이 됩니다.",
     quoteEn: "I choose to run towards my problems, not away from them.",
@@ -1535,6 +1614,8 @@ const MISSIONS = [
     koModel: "저는 바닷속 쓰레기를 모으는 로봇을 만들고 싶어요. 바다에 사는 동물들이 플라스틱 때문에 아파하기 때문이에요. 그래서 커서 꼭 그 로봇을 직접 만들어 보고 싶어요.",
     enGuide: "'I want to invent a machine which can ~ in order to ~' 구조에 도전해 보세요!",
     enKeywords: ["invent", "which", "in order to", "future"],
+    enWords: ["invent", "future", "plastic"],
+    enLinkers: ["which", "in order to", "so"],
     enModel: "I want to invent a smart robot which can clean our ocean. It would collect plastic in order to protect sea animals. In the future, I hope my robot makes the sea clean and safe.",
     enTip: "'which can ~'으로 로봇을 설명하고, 'in order to ~'로 목적까지 붙인 완벽한 고학년 문장이에요!",
     quoteEn: "If you're nothing without this suit, then you shouldn't have it.",
@@ -1555,6 +1636,8 @@ const MISSIONS = [
     koModel: "우리 동네에 놀이터가 더 많아졌으면 좋겠어요. 아이들이 뛰어놀 곳이 있으면 더 건강해지기 때문이에요. 그래서 다음에는 우리 반 친구들과 함께 의견을 모아 볼 거예요.",
     enGuide: "'I believe that ~ because ~' 패턴으로 내 의견과 근거를 이어 말해보세요.",
     enKeywords: ["believe", "that", "improve", "important"],
+    enWords: ["park", "improve", "important"],
+    enLinkers: ["believe", "because", "if"],
     enModel: "I believe that we need more green parks in our town. Students need safe places to rest and play because health is important. If we make more parks, our town will improve for everyone.",
     enTip: "'I think' 대신 'I believe that ~'를 쓰면 훨씬 설득력 있는 발표 영어가 돼요.",
     quoteEn: "No matter how buried it gets, the truth finds a way.",
@@ -1575,6 +1658,8 @@ const MISSIONS = [
     koModel: "제가 생각하는 진짜 영웅은 조용히 남을 돕는 사람이에요. 특별한 힘보다 따뜻한 마음이 더 중요하기 때문이에요. 그래서 저도 눈에 띄지 않아도 도움을 주는 사람이 되고 싶어요.",
     enGuide: "'A true hero is someone who ~' 표현을 사용해서 영어로 말해보세요.",
     enKeywords: ["hero", "someone who", "helps", "courage"],
+    enWords: ["hero", "courage", "kind"],
+    enLinkers: ["someone who", "even when", "because"],
     enModel: "A true hero is someone who helps people in trouble. My hero does kind things even when nobody is watching. I think quiet courage is what makes a real hero.",
     enTip: "'someone who ~'는 사람을 꾸며줄 때 쓰는 가장 핵심적인 관계대명사 패턴이에요.",
     quoteEn: "The price of freedom is high, and it's a price I'm willing to pay.",
@@ -1595,6 +1680,8 @@ const MISSIONS = [
     koModel: "일 년 뒤 중학생이 될 나에게 지금 말하고 싶어요. 지금의 작은 습관이 그때의 나를 만들기 때문이에요. 그래서 하루에 하나씩 꾸준히 해서 멋진 중학생이 되어 있을 거예요.",
     enGuide: "접속사를 2개 이상 넣어서 미래의 나에게 전하는 영어 메시지를 말해보세요.",
     enKeywords: ["future", "require", "strong", "will"],
+    enWords: ["future", "require", "strong"],
+    enLinkers: ["although", "will", "because"],
     enModel: "Middle school might require harder work than now. Although it will be busy, I will stay curious and brave. I will keep my strong will so I can achieve my dreams.",
     enTip: "고학년 필수 단어 require(요구하다)와 curious(호기심 많은)까지 완벽히 활용했어요!",
     quoteEn: "The hardest choices require the strongest wills.",
@@ -1609,7 +1696,14 @@ let curStep = 1;
 let tempKoScore = 0;
 let tempEnScore = 0;
 let lastKoSuggestion = "";
+let lastEnSuggestion = "";
+let lastKoText = "";
 let liveTimer = null;
+
+/* ── AI 코치 (Supabase Edge Function avengers-coach) ── */
+const COACH_URL = "https://dpdccnkscoqxknmqiklp.supabase.co/functions/v1/avengers-coach";
+const SB_KEY = "sb_publishable_iqNuhr1MIJlaPyxnB23yzQ_4jB1fQIB";
+const coachBusy = { ko: false, en: false };
 
 /* ── 저장값 (기존 키 그대로 유지) ─────────────── */
 function getAllowance() {
@@ -1809,15 +1903,45 @@ function renderHUD() {
   document.getElementById("quoteCountText").textContent = qCount;
 }
 
-function renderChips(targetId, words, mode) {
+function chipHtml(w) {
+  const label = String(w).replace(/^~/, "");
+  return `<button class="chip" data-word="${escapeHtml(w)}">${escapeHtml(label)}</button>`;
+}
+
+function renderChipGroups(targetId, groups, mode) {
   const box = document.getElementById(targetId);
-  box.innerHTML = words.map(w => {
-    const label = w.replace(/^~/, "");
-    return `<button class="chip" data-word="${escapeHtml(w)}">${escapeHtml(label)}</button>`;
+  box.innerHTML = (groups || []).map(g => {
+    const chips = (g.words || []).map(chipHtml).join("");
+    if (!chips) return "";
+    const label = g.label ? `<span class="chip-group-label">${escapeHtml(g.label)}</span>` : "";
+    return `<div class="chip-group">${label}${chips}</div>`;
   }).join("");
   box.querySelectorAll(".chip").forEach(btn => {
     btn.addEventListener("click", () => toggleChip(btn, mode));
   });
+}
+
+function renderChips(targetId, words, mode) {
+  renderChipGroups(targetId, [{ label: "", words: words }], mode);
+}
+
+/* 1단계 한국어 — 주제 연결어 칩 + 기본 연결어(왜냐하면·그래서·결국)를 빠짐없이 */
+function koChipWords(m) {
+  const base = ["왜냐하면", "그래서", "결국"];
+  const out = (m.koConnectors || []).slice();
+  base.forEach(w => {
+    if (!out.some(x => String(x).replace(/^~/, "") === w)) out.push(w);
+  });
+  return out;
+}
+/* 2단계 영어 — 미리 만든 완성 예문 대신, 스스로 조합해 말할 핵심 단어 + 연결어 칩 */
+function enWordsOf(m) {
+  if (m.enWords && m.enWords.length) return m.enWords;
+  return (m.vocab || []).slice(0, 3).map(v => v.w);
+}
+function enLinkersOf(m) {
+  if (m.enLinkers && m.enLinkers.length) return m.enLinkers;
+  return (m.enKeywords || []).slice();
 }
 
 function toggleChip(btn, mode) {
@@ -1896,10 +2020,11 @@ function renderMission() {
 
   document.getElementById("ask1a").textContent = m.ask[0];
   document.getElementById("ask1b").textContent = m.ask[1];
-  renderChips("koChips", m.koConnectors, "ko");
-  renderChips("enChips", m.enKeywords, "en");
-  document.getElementById("enModelHint").textContent = m.enModel;
-  document.getElementById("modelLabel").textContent = "이렇게 말해 봐요 · 자비스 목소리 🔊";
+  renderChipGroups("koChips", [{ label: "연결어", words: koChipWords(m) }], "ko");
+  renderChipGroups("enChips", [
+    { label: "핵심 단어", words: enWordsOf(m) },
+    { label: "연결어", words: enLinkersOf(m) }
+  ], "en");
   document.getElementById("quoteListenBtn").textContent = "🔊 자비스 목소리로 듣기";
   resetMicHints();
 
@@ -1945,6 +2070,8 @@ function selectMission(id) {
   tempKoScore = 0;
   tempEnScore = 0;
   lastKoSuggestion = "";
+  lastEnSuggestion = "";
+  lastKoText = "";
   document.getElementById("koInput").value = "";
   document.getElementById("enInput").value = "";
   document.getElementById("koFeedback").classList.add("hidden");
@@ -2149,71 +2276,157 @@ function koTooSimilar(sentence, joined) {
 }
 
 function buildKoreanSuggestion(txt) {
-  const m = currentMission();
-  const raw = String(txt == null ? "" : txt).trim().replace(/\s+/g, " ");
-  if (!raw) return "";
-  /* 영어가 섞였으면 추천 문장을 만들지 않아요 */
-  if (koMixedEnglish(koEnglishStats(raw))) return "";
-
-  /* 1) 마침표가 없어도 문장마다 마침표를 붙이고, 습관어는 빼서 다듬어요 */
-  const sentences = splitKoSentences(raw).map(stripKoTicks).map(polishKoSentence).filter(Boolean);
-  if (!sentences.length) return "";
-
-  const joined = sentences.join(" ");
-  const hasReason = KO_REASON.test(joined);
-  const hasResult = KO_RESULT.test(joined);
-
-  /* 2) 이유·다음 행동이 빠졌으면 그날 주제에 맞는 문장을 채워 넣어요
-        (추천 문장으로 바꿨을 때 그대로 80점을 넘도록 세 칸을 다 채웁니다) */
-  const reason = polishKoSentence(m.koReason || "왜냐하면 제가 그 일을 끝까지 해 보고 싶었기 때문이에요.");
-  const result = polishKoSentence(m.koResult || "그래서 다음에도 같은 마음으로 다시 해 볼 거예요.");
-
-  const out = sentences.slice();
-  if (!hasReason && !koTooSimilar(reason, joined)) {
-    /* 결과 문장 앞(없으면 결론 다음)에 이유를 끼워 넣어 '무슨 일 → 이유 → 결과' 순서를 지켜요 */
-    const idx = out.findIndex(s => KO_RESULT.test(s));
-    const at = idx < 0 ? Math.min(1, out.length) : idx;
-    out.splice(at, 0, reason);
-  }
-  if (!hasResult && !koTooSimilar(result, joined)) out.push(result);
-
-  /* 3) 3문장 규칙 — 그래도 모자라면 문맥을 해치지 않는 한 문장만 */
-  if (out.length < 3) out.push(polishKoSentence("앞으로도 오늘처럼 차근차근 해 볼 거예요."));
-
-  /* 4) 네 문장을 넘으면 이유·결과가 아닌 가운데 문장부터 덜어 내요 */
-  while (out.length > 4) {
-    let k = -1;
-    for (let i = out.length - 2; i >= 1; i--) {
-      if (KO_REASON.test(out[i]) || KO_RESULT.test(out[i])) continue;
-      k = i; break;
-    }
-    if (k < 0) break;
-    out.splice(k, 1);
-  }
-  return out.join(" ");
+  /* 장애 시 폴백에서도 엉뚱한 고정 문장을 끼워 넣지 않고, 예하가 말한 내용만 다듬어 보여 줘요. */
+  return buildLocalSuggestion(txt);
 }
 
-/* ── 한국어 채점 ──────────────────────────────── */
-function evaluateKorean() {
+/* ── AI 코치 호출 (Supabase Edge Function avengers-coach) ── */
+async function callCoach(payload) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 28000);
+  try {
+    const r = await fetch(COACH_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SB_KEY,
+        "Authorization": "Bearer " + SB_KEY
+      },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return (d && d.ok) ? d : null;
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function setCoachBusy(mode, busy) {
+  coachBusy[mode] = busy;
+  const btn = document.getElementById(mode === "ko" ? "koCheckBtn" : "enCheckBtn");
+  if (!btn) return;
+  if (busy) {
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "🤖 J.A.R.V.I.S.가 채점 중...";
+  } else {
+    btn.disabled = false;
+    if (btn.dataset.label) btn.textContent = btn.dataset.label;
+  }
+}
+
+function clampScore(n) {
+  const v = Math.round(Number(n));
+  if (!isFinite(v)) return 0;
+  return Math.max(0, Math.min(100, v));
+}
+
+/* 교정 문장 듣기 — 연습용으로 읽어 주기만 해요.
+   입력창을 덮어쓰거나 점수를 다시 매기지 않아요. 예하가 직접 다시 말해서 통과해야 해요. */
+function playCorrection(mode) {
+  const text = mode === "ko" ? lastKoSuggestion : lastEnSuggestion;
+  if (!text) return;
+  speakText(text, mode === "ko" ? "ko-KR" : "en-US");
+}
+
+/* ── 장애 시 폴백: 기본 규칙 채점 ─────────────────
+   · 예하가 말한 내용만 다듬어 보여 주고, 엉뚱한 고정 문장을 끼워 넣지 않아요.
+   · 교정 문장을 넣어 다시 채점하는 점수 속임수 통로도 없어요. */
+function buildLocalSuggestion(txt) {
+  const raw = String(txt == null ? "" : txt).trim().replace(/\s+/g, " ");
+  if (!raw) return "";
+  if (koMixedEnglish(koEnglishStats(raw))) return "";
+  const sentences = splitKoSentences(raw).map(stripKoTicks).map(polishKoSentence).filter(Boolean);
+  return sentences.slice(0, 4).join(" ");
+}
+
+function localKoreanResult(txt) {
+  const a = koAnalyze(txt);
+  const p = a.parts;
+  const mixed = koMixedEnglish(koEnglishStats(txt));
+  let score = a.score;
+  let verdict = koVerdict(p);
+  if (p.reason && p.result && !a.hasPolite) verdict += " 끝을 '~했어요'로 맺으면 더 또박또박 들려요.";
+  if (p.sentences < 3) verdict += ` 지금 ${p.sentences}문장이에요. ${3 - p.sentences}문장을 더 채워야 다음 단계로 넘어갈 수 있어요.`;
+  if (mixed) { score = Math.min(score, 30); verdict = KO_EN_WARN; }
+  return {
+    ok: false,
+    score: score,
+    sentenceCount: p.sentences,
+    hasGrammarError: false,
+    koreanMixed: mixed,
+    logic: { situation: !!p.sit, reason: !!p.reason, result: !!p.result },
+    usedWords: [],
+    usedConnectors: [],
+    verdict: verdict,
+    grammarFix: "",
+    suggestion: buildLocalSuggestion(txt),
+    localNote: koNoteLine(a.habit, a.habitTotal, a.repeats)
+  };
+}
+
+function localEnglishResult(txt) {
+  const m = currentMission();
+  const lower = txt.toLowerCase();
+  const words = lower.split(/\s+/).filter(Boolean);
+  const enConnectors = ["because", "although", "even though", "even if", "when", "after", "if", "instead", "therefore", "however", "which", "that", "and", "so", "but", "order to"];
+  const usedEn = enConnectors.filter(c => lower.includes(c));
+  const matchedKw = (m.enKeywords || []).filter(k => lower.includes(k.toLowerCase()));
+  const hasReason = /(because|so |so,|therefore|since)/.test(lower);
+  let score = 62;
+  if (words.length >= 8) score += 10;
+  if (words.length >= 13) score += 8;
+  score += Math.min(usedEn.length * 7, 14);
+  score += Math.min(matchedKw.length * 3, 6);
+  score = Math.min(100, score);
+  const enSent = countSentencesEn(txt);
+  let verdict;
+  if (score >= 80 && words.length >= 8) {
+    verdict = matchedKw.length > 0
+      ? "문장이 길고 이유도 들어갔어요. 오늘의 단어까지 잘 살렸어요."
+      : "문장이 길고 자연스러워요. 오늘의 단어를 하나 더 넣으면 한 단계 위 문장이 돼요.";
+  }
+  else if (words.length < 8) verdict = "문장이 조금 짧아요. 이유를 하나 더 붙이면 훨씬 조리 있어요.";
+  else if (!hasReason) verdict = "좋아요. 'because' 하나만 붙여도 이유가 또렷해져요.";
+  else if (matchedKw.length === 0) verdict = "이유가 들어갔어요. 오늘의 단어를 하나만 더 넣으면 한 단계 위 문장이 돼요.";
+  else verdict = "이유와 오늘의 단어가 다 들어갔어요. 아주 좋아요.";
+  if (score >= 80 && enSent < 3) verdict += ` 지금 ${enSent}문장이에요. ${3 - enSent}문장 더 말해야 +500코인을 받을 수 있어요.`;
+  return {
+    ok: false,
+    score: score,
+    sentenceCount: enSent,
+    hasGrammarError: false,
+    koreanMixed: false,
+    logic: { situation: words.length >= 8, reason: hasReason, result: words.length >= 13 },
+    usedWords: matchedKw.filter(k => enWordsOf(m).indexOf(k) >= 0),
+    usedConnectors: usedEn,
+    verdict: verdict,
+    grammarFix: "",
+    suggestion: txt.trim()
+  };
+}
+
+function partChips(parts) {
+  return `<div class="parts">${parts.map(p => `<span class="part ${p.ok ? 'ok' : ''}">${escapeHtml(p.label)}</span>`).join("")}</div>`;
+}
+
+function usedLine(words, connectors) {
+  const list = [];
+  if (words && words.length) list.push("핵심 단어 " + words.slice(0, 4).join(", "));
+  if (connectors && connectors.length) list.push("연결어 " + connectors.slice(0, 4).join(", "));
+  if (!list.length) return "";
+  return `<p class="fb-used">✅ 직접 쓴 표현 · ${escapeHtml(list.join(" / "))}</p>`;
+}
+
+/* ── 한국어 채점 (Gemini AI 실시간 + 장애 시 규칙 폴백) ── */
+async function evaluateKorean() {
+  if (coachBusy.ko) return;
   const txt = document.getElementById("koInput").value.trim();
   const fb = document.getElementById("koFeedback");
-
-  /* 1) 영어가 섞였으면 채점도, 교정 문장도 하지 않아요 */
-  const enStats = koEnglishStats(txt);
-  if (koMixedEnglish(enStats)) {
-    tempKoScore = 0;
-    lastKoSuggestion = "";
-    fb.classList.remove("hidden");
-    fb.innerHTML = `
-      <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span></div>
-      <p class="fb-verdict">${escapeHtml(KO_EN_WARN)}</p>
-      <p class="fb-foot">지금 한국어 ${enStats.koCount}자에 영어가 ${enStats.enLetters}글자 섞여 있어요. 영어는 2단계에서 연습해요!</p>
-    `;
-    updateCoach("ko");
-    showToast("영어가 섞여 있어요! 한글 키보드로 바꿔 다시 말해 주세요.");
-    fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    return;
-  }
 
   if (txt.length < 10) {
     showToast("조금 더 길게 3문장 정도로 말해보세요!");
@@ -2222,63 +2435,103 @@ function evaluateKorean() {
     return;
   }
 
-  const a = koAnalyze(txt);
-  tempKoScore = a.score;
-  const score = a.score;
-  const p = a.parts;
-  const koSent = p.sentences;
-  const note = koNoteLine(a.habit, a.habitTotal, a.repeats);
+  fb.classList.remove("hidden");
+  fb.innerHTML = `
+    <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span></div>
+    <p class="fb-verdict">🤖 예하의 말을 듣고 채점하고 있어요. 잠깐만요...</p>
+  `;
 
-  let verdict = koVerdict(p);
-  if (p.reason && p.result && !a.hasPolite) verdict += " 끝을 '~했어요'로 맺으면 더 또박또박 들려요.";
-  if (koSent < 3) verdict += ` 지금 ${koSent}문장이에요. ${3 - koSent}문장을 더 채워야 다음 단계로 넘어갈 수 있어요.`;
-  lastKoSuggestion = buildKoreanSuggestion(txt);
+  setCoachBusy("ko", true);
+  const m = currentMission();
+  let res = null;
+  try {
+    res = await callCoach({
+      step: "ko",
+      topicTitle: m.title,
+      topicPrompt: m.koPrompt,
+      keywords: koChipWords(m),
+      userText: txt,
+      koContext: ""
+    });
+  } catch (e) { res = null; }
+  setCoachBusy("ko", false);
 
-  const passed = score >= 80 && koSent >= 3;
+  const offline = !res;
+  if (!res) res = localKoreanResult(txt);
+  renderKoreanFeedback(txt, res, offline);
+}
+
+function renderKoreanFeedback(txt, res, offline) {
+  const fb = document.getElementById("koFeedback");
+  lastKoText = txt;
+
+  const localSent = countSentencesKo(txt);
+  const aiSent = Number(res.sentenceCount);
+  const sent = (isFinite(aiSent) && aiSent > 0) ? Math.min(localSent, aiSent) : localSent;
+
+  const enStats = koEnglishStats(txt);
+  const mixedLocal = koMixedEnglish(enStats);
+  const mixed = mixedLocal || !!res.koreanMixed;
+
+  let score = clampScore(res.score);
+  if (mixed) score = Math.min(score, 30);
+  if (res.hasGrammarError) score = Math.min(score, 85);
+  if (sent < 3 || !(res.logic && res.logic.situation && res.logic.reason && res.logic.result)) score = Math.min(score, 79);
+
+  tempKoScore = score;
+
+  let verdict = String(res.verdict || "").trim();
+  if (mixed && !res.koreanMixed) verdict = KO_EN_WARN;
+  if (!verdict) verdict = koVerdict(koParts(txt));
+
+  lastKoSuggestion = (mixed && offline) ? "" : String(res.suggestion || "").trim();
+
+  const p = res.logic || { situation: false, reason: false, result: false };
+  const grammarFix = String(res.grammarFix || "").trim();
+  const note = offline && res.localNote ? res.localNote : "";
+  const passed = score >= 80 && sent >= 3 && !mixed;
+
   const nextBtn = passed
     ? `<button class="btn-main btn-amber btn-sm" onclick="goToStep(2)">영어로 넘어가기 ➔</button>`
-    : score < 80
-      ? `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 넘어갈 수 있어요</button>`
-      : `<button class="btn-main btn-disabled btn-sm" disabled>${koSent}문장 · 3문장 이상 말해야 넘어갈 수 있어요</button>`;
-
-  const heroName = HEROES[currentMission().hero].name;
+    : mixed
+      ? `<button class="btn-main btn-disabled btn-sm" disabled>영어가 섞여서 통과할 수 없어요 · 한국어로 다시 말해요</button>`
+      : score < 80
+        ? `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 넘어갈 수 있어요</button>`
+        : `<button class="btn-main btn-disabled btn-sm" disabled>${sent}문장 · 3문장 이상 말해야 넘어갈 수 있어요</button>`;
 
   fb.classList.remove("hidden");
   fb.innerHTML = `
     <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span><span class="fb-score">${score}점</span></div>
     <p class="fb-verdict">${escapeHtml(verdict)}</p>
-    <div class="parts">
-      <span class="part ${p.sit ? 'ok' : ''}">무슨 일</span>
-      <span class="part ${p.reason ? 'ok' : ''}">왜냐하면</span>
-      <span class="part ${p.result ? 'ok' : ''}">그래서</span>
-      <span class="part ${koSent >= 3 ? 'ok' : ''}">3문장</span>
-    </div>
+    ${partChips([
+      { label: "무슨 일", ok: !!p.situation },
+      { label: "왜냐하면", ok: !!p.reason },
+      { label: "그래서", ok: !!p.result },
+      { label: "3문장", ok: sent >= 3 },
+      { label: "문법", ok: !res.hasGrammarError && !mixed }
+    ])}
+    ${usedLine(res.usedWords, res.usedConnectors)}
     ${note ? `<p class="fb-note">🔁 ${escapeHtml(note)}</p>` : ""}
+    ${grammarFix ? `<div class="fb-fix"><b>✏️ 문법 교정</b>${escapeHtml(grammarFix)}</div>` : ""}
     ${lastKoSuggestion ? `
     <div class="sugg-label">이렇게 고치면 더 조리 있어요</div>
     <div class="sugg">${escapeHtml(lastKoSuggestion)}</div>
     <div class="btn-row">
-      <button class="btn-main btn-ghost btn-sm" onclick="speakText(lastKoSuggestion, 'ko-KR')">🔊 자비스 목소리로 듣기</button>
-      <button class="btn-main btn-sm" onclick="applyKoreanCorrection()">이 문장으로 바꾸고 듣기</button>
+      <button class="btn-main btn-ghost btn-sm" onclick="playCorrection('ko')">🔊 교정 문장 들어보기</button>
     </div>
-    <p class="fb-foot">교정한 문장을 자비스 목소리로 읽어 줘요. 듣고 따라 말해 봐요!</p>` : `<p class="fb-foot">한국어로 무슨 일이 있었는지 3문장으로 말해 주면 교정 문장을 만들어 줄게요.</p>`}
+    <p class="fb-foot">교정 문장은 듣고 따라 말하는 연습용이에요. 통과하려면 예하가 직접 다시 말해서 채점받아요!</p>` : `<p class="fb-foot">한국어로 무슨 일이 있었는지 3문장으로 말해 주면 교정 문장을 만들어 줄게요.</p>`}
     <div style="margin-top:10px;">${nextBtn}</div>
+    ${offline ? `<p class="fb-foot">지금은 AI 연결이 잠깐 안 돼서 기본 규칙으로 채점했어요.</p>` : ""}
   `;
   updateCoach("ko");
-  if (!passed && score >= 80) showToast(`${koSent}문장이에요. 3문장 이상 말해야 넘어갈 수 있어요!`);
+  if (!passed && !mixed && score >= 80) showToast(`${sent}문장이에요. 3문장 이상 말해야 넘어갈 수 있어요!`);
+  if (mixed) showToast("영어가 섞여 있어요! 한글 키보드로 바꿔 다시 말해 주세요.");
   fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-function applyKoreanCorrection() {
-  if (!lastKoSuggestion) return;
-  document.getElementById("koInput").value = lastKoSuggestion;
-  speakText(lastKoSuggestion, "ko-KR", currentMission().hero);
-  evaluateKorean();
-  showToast("추천 문장으로 바꿨어요. 소리 내어 한 번 읽어 보세요!");
-}
-
-/* ── 영어 채점 ────────────────────────────────── */
-function evaluateEnglish() {
+/* ── 영어 채점 (Gemini AI 실시간 + 장애 시 규칙 폴백) ── */
+async function evaluateEnglish() {
+  if (coachBusy.en) return;
   const txt = document.getElementById("enInput").value.trim();
   const fb = document.getElementById("enFeedback");
 
@@ -2297,24 +2550,50 @@ function evaluateEnglish() {
     return;
   }
 
-  const m = currentMission();
-  const lower = txt.toLowerCase();
-  const words = lower.split(/\s+/).filter(Boolean);
-  const enConnectors = ["because", "although", "even though", "even if", "when", "after", "if", "instead", "therefore", "however", "which", "that", "and", "so", "but", "order to"];
-  const usedEn = enConnectors.filter(c => lower.includes(c));
-  const matchedKw = m.enKeywords.filter(k => lower.includes(k.toLowerCase()));
-  const hasReason = /(because|so |so,|therefore|since)/.test(lower);
+  fb.classList.remove("hidden");
+  fb.innerHTML = `
+    <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span></div>
+    <p class="fb-verdict">🤖 예하의 영어를 듣고 채점하고 있어요. 잠깐만요...</p>
+  `;
 
-  let score = 62;
-  if (words.length >= 8) score += 10;
-  if (words.length >= 13) score += 8;
-  score += Math.min(usedEn.length * 7, 14);
-  score += Math.min(matchedKw.length * 3, 6);
-  if (score > 100) score = 100;
+  setCoachBusy("en", true);
+  const m = currentMission();
+  const koContext = lastKoText || (document.getElementById("koInput").value || "").trim();
+  let res = null;
+  try {
+    res = await callCoach({
+      step: "en",
+      topicTitle: m.title,
+      topicPrompt: m.koPrompt + (m.enGuide ? " / " + m.enGuide : ""),
+      keywords: enWordsOf(m).concat(enLinkersOf(m)),
+      userText: txt,
+      koContext: koContext
+    });
+  } catch (e) { res = null; }
+  setCoachBusy("en", false);
+
+  const offline = !res;
+  if (!res) res = localEnglishResult(txt);
+  renderEnglishFeedback(txt, res, offline);
+}
+
+function renderEnglishFeedback(txt, res, offline) {
+  const m = currentMission();
+  const fb = document.getElementById("enFeedback");
+
+  const localSent = countSentencesEn(txt);
+  const aiSent = Number(res.sentenceCount);
+  const sent = (isFinite(aiSent) && aiSent > 0) ? Math.min(localSent, aiSent) : localSent;
+
+  const mixed = !!res.koreanMixed || /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(txt);
+  let score = clampScore(res.score);
+  if (mixed) score = Math.min(score, 30);
+  if (res.hasGrammarError) score = Math.min(score, 85);
+  if (sent < 3) score = Math.min(score, 79);
   tempEnScore = score;
 
-  const enSent = countSentencesEn(txt);
-  const passed = score >= 80 && enSent >= 3;
+  const p = res.logic || { situation: false, reason: false, result: false };
+  const passed = score >= 80 && sent >= 3 && !mixed;
   const firstClear = passed && !isDone(m.id);
   if (firstClear) {
     localStorage.setItem("av_done_" + m.id, "1");
@@ -2325,57 +2604,46 @@ function evaluateEnglish() {
     saveSpeechRecord(m.id);
   }
 
-  let verdict;
-  if (score >= 80 && words.length >= 8) {
-    verdict = matchedKw.length > 0
-      ? "문장이 길고 이유도 들어갔어요. 오늘의 키워드까지 잘 살렸어요."
-      : "문장이 길고 자연스러워요. 오늘의 키워드를 하나 더 넣으면 한 단계 위 문장이 돼요.";
-  }
-  else if (words.length < 8) verdict = "문장이 조금 짧아요. 이유를 하나 더 붙이면 훨씬 조리 있어요.";
-  else if (!hasReason) verdict = "좋아요. 'because' 하나만 붙여도 이유가 또렷해져요.";
-  else if (matchedKw.length === 0) verdict = "이유가 들어갔어요. 오늘의 키워드를 하나만 더 넣으면 한 단계 위 문장이 돼요.";
-  else verdict = "이유와 오늘의 키워드가 다 들어갔어요. 아주 좋아요.";
-  if (score >= 80 && enSent < 3) {
-    verdict += ` 지금 ${enSent}문장이에요. ${3 - enSent}문장 더 말해야 +500코인을 받을 수 있어요.`;
-  }
+  let verdict = String(res.verdict || "").trim();
+  if (!verdict) verdict = passed ? "좋아요! 3문장으로 잘 말했어요." : "조금 더 길게, 이유까지 이어서 말해 봐요.";
+  const grammarFix = String(res.grammarFix || "").trim();
+  lastEnSuggestion = String(res.suggestion || "").trim() || txt.trim();
 
   const nextBtn = passed
     ? `<button class="btn-main btn-amber btn-sm" onclick="finishToReward(${firstClear})">${firstClear ? "+500코인 받고 명대사 보기 ➔" : "명대사 보고 복습 마무리 ➔"}</button>`
-    : score < 80
-      ? `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 완료돼요</button>`
-      : `<button class="btn-main btn-disabled btn-sm" disabled>${enSent}문장 · 3문장 이상 말해야 완료돼요</button>`;
-
-  const heroName = HEROES[m.hero].name;
+    : mixed
+      ? `<button class="btn-main btn-disabled btn-sm" disabled>한국어가 섞여서 통과할 수 없어요 · 영어로 다시 말해요</button>`
+      : score < 80
+        ? `<button class="btn-main btn-disabled btn-sm" disabled>${score}점 · 80점부터 완료돼요</button>`
+        : `<button class="btn-main btn-disabled btn-sm" disabled>${sent}문장 · 3문장 이상 말해야 완료돼요</button>`;
 
   fb.classList.remove("hidden");
   fb.innerHTML = `
     <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span><span class="fb-score">${score}점</span></div>
     <p class="fb-verdict">${escapeHtml(verdict)}</p>
-    <div class="parts">
-      <span class="part ${words.length >= 8 ? 'ok' : ''}">문장 길이</span>
-      <span class="part ${hasReason ? 'ok' : ''}">이유(because)</span>
-      <span class="part ${matchedKw.length > 0 ? 'ok' : ''}">오늘의 키워드</span>
-      <span class="part ${enSent >= 3 ? 'ok' : ''}">3문장</span>
-    </div>
-    <div class="sugg-label">어벤져스 추천 문장</div>
-    <div class="sugg">${escapeHtml(m.enModel)}</div>
+    ${partChips([
+      { label: "3문장", ok: sent >= 3 },
+      { label: "이유", ok: !!p.reason },
+      { label: "결과·다음 행동", ok: !!p.result },
+      { label: "1단계 내용 연결", ok: !!p.situation },
+      { label: "문법", ok: !res.hasGrammarError && !mixed }
+    ])}
+    ${usedLine(res.usedWords, res.usedConnectors)}
+    ${grammarFix ? `<div class="fb-fix"><b>✏️ 문법 교정</b>${escapeHtml(grammarFix)}</div>` : ""}
+    <div class="sugg-label">이렇게 고치면 더 자연스러워요</div>
+    <div class="sugg">${escapeHtml(lastEnSuggestion)}</div>
     <div class="btn-row">
-      <button class="btn-main btn-ghost btn-sm" onclick="speakText(currentMission().enModel, 'en-US')">🔊 자비스 목소리로 듣기</button>
-      <button class="btn-main btn-sm" onclick="applyEnglishCorrection()">이 문장으로 바꾸고 듣기</button>
+      <button class="btn-main btn-ghost btn-sm" onclick="playCorrection('en')">🔊 교정 문장 들어보기</button>
     </div>
+    <p class="fb-foot">교정 문장은 듣고 따라 말하는 연습용이에요. 통과하려면 예하가 직접 다시 말해서 채점받아요!</p>
     <div style="margin-top:10px;">${nextBtn}</div>
+    ${offline ? `<p class="fb-foot">지금은 AI 연결이 잠깐 안 돼서 기본 규칙으로 채점했어요.</p>` : ""}
   `;
   updateCoach("en");
   renderHUD();
-  if (!passed && score >= 80) showToast(`${enSent}문장이에요. 3문장 이상 말해야 완료돼요!`);
+  if (!passed && !mixed && score >= 80) showToast(`${sent}문장이에요. 3문장 이상 말해야 완료돼요!`);
+  if (mixed) showToast("영어로만 말해야 채점돼요!");
   fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function applyEnglishCorrection() {
-  document.getElementById("enInput").value = currentMission().enModel;
-  speakText(currentMission().enModel, "en-US", currentMission().hero);
-  evaluateEnglish();
-  showToast("추천 문장으로 바꿨어요. 따라 말해 보세요!");
 }
 
 function finishToReward(firstClear) {
