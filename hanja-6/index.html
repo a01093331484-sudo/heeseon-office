@@ -345,6 +345,40 @@ body.flowon{overflow:hidden}
 .leadbar .bb{min-width:0}
 .leadbar .nm{display:block;font-size:10.5px;font-weight:800;color:var(--ink2)}
 .leadbar p{margin:1px 0 0;font-size:12.5px;line-height:1.4}
+/* 결과 화면 금테 양피지 게임 대사창 */
+.resdlg{position:relative;display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 14px 12px 13px;border-radius:16px;
+  background:linear-gradient(180deg,#fffdf5 0%,#fbf4e1 58%,#f6ecd2 100%);
+  border:2px solid #c9a45c;color:#241f18;text-align:left;
+  box-shadow:0 10px 22px rgba(90,62,20,.18), 0 2px 0 rgba(255,255,255,.9) inset, 0 0 0 4px rgba(201,164,92,.16)}
+.resdlg::before{content:"";position:absolute;inset:5px;border-radius:11px;border:1px solid rgba(201,164,92,.6);pointer-events:none}
+.resdlg-port{position:relative;flex:0 0 auto;width:78px;height:78px;border-radius:11px;overflow:hidden;background:#fdf2dc;
+  border:3px solid #d9b463;box-shadow:0 0 0 1px #8a5a17, 0 5px 12px rgba(40,25,5,.32)}
+.resdlg-port img{width:100%;height:100%;object-fit:cover;display:block}
+.resdlg-body{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.resdlg-name{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:5px;row-gap:0}
+.resdlg-name b{font-family:var(--serif);font-size:17.5px;font-weight:900;letter-spacing:-.5px;line-height:1.25;color:#241f18;white-space:nowrap}
+.resdlg-name .role::before{content:"·";margin-right:4px;font-size:.92em;font-weight:800;color:#b58a1c}
+.resdlg-name .role{font-size:12.5px;font-weight:800;letter-spacing:-.1px;line-height:1.3;color:#8a5a17}
+.resdlg-text{margin:5px 0 0;font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.55;letter-spacing:-.3px;color:#241f18;word-break:keep-all}
+@media (min-width:600px){
+  .resdlg{gap:16px;margin-top:14px;padding:16px 18px 15px 16px;border-radius:18px}
+  .resdlg::before{inset:6px;border-radius:13px}
+  .resdlg-port{width:96px;height:96px;border-radius:13px}
+  .resdlg-name{column-gap:6px}
+  .resdlg-name b{font-size:20.5px}
+  .resdlg-name .role{font-size:13.5px}
+  .resdlg-text{margin-top:6px;font-size:18px;letter-spacing:-.35px}
+}
+@media (prefers-color-scheme: dark){
+  .resdlg{background:linear-gradient(180deg,#332b21 0%,#2b2419 58%,#241d14 100%);border-color:#b8914a;color:#f4ead6;
+    box-shadow:0 10px 22px rgba(0,0,0,.4), 0 2px 0 rgba(255,240,200,.08) inset, 0 0 0 4px rgba(201,164,92,.12)}
+  .resdlg::before{border-color:rgba(201,164,92,.42)}
+  .resdlg-port{background:#3a3226;border-color:#c9a45c;box-shadow:0 0 0 1px #6d4c16, 0 5px 12px rgba(0,0,0,.45)}
+  .resdlg-name b{color:#f6ecd6}
+  .resdlg-name .role::before{color:#d9b463}
+  .resdlg-name .role{color:#e3bd6a}
+  .resdlg-text{color:#f4ead6}
+}
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
 .tbl td{padding:5px 0;border-bottom:1px solid var(--line)}
 .tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
@@ -3352,9 +3386,12 @@ function renderResult(){
       </div>
       ${isDay && r.revStars?`<p class="revwon">⚔️ 복수전 성공! ${esc(codex(stageCharFor(r.g)).name)} 카드에 <b>★ ${r.revStars}</b></p>`:''}
       ${isDay?`<p class="note" style="text-align:center;margin:9px 0 0">통과 기준은 <b>${PASS}%</b>예요. ${pass?'오늘은 통과! 이제 이야기 카드를 열어요.':`틀린 ${r.wrongQs.length}문제를 모두 맞혀야 통과예요.`}</p>`:''}
-      <div class="leadbar">
-        <div class="av"><img src="assets/${c.sd}" alt=""></div>
-        <div class="bb"><span class="nm">${esc(c.name)} · ${esc(c.shortT)}</span><p>${esc(line)}</p></div>
+      <div class="resdlg">
+        <div class="resdlg-port"><img src="assets/${esc(c.sd)}" alt=""></div>
+        <div class="resdlg-body">
+          <div class="resdlg-name"><b>${esc(c.name)}</b><span class="role">${esc(c.shortT)}</span></div>
+          <p class="resdlg-text">"${esc(line)}"</p>
+        </div>
       </div>
       <div class="hr"></div>
       <table class="tbl">
@@ -4075,9 +4112,12 @@ function renderTrainResult(){
         <div><b>${isWord ? wordServed(S.who) : r.right}</b><span>${isWord ? '푼 조합' : '맞힌 문제'}</span></div>
         <div><b>${r.wrongQs.length}</b><span>남은 오답</span></div>
       </div>
-      <div class="leadbar">
-        <div class="av"><img src="assets/${c.sd}" alt=""></div>
-        <div class="bb"><span class="nm">${esc(c.name)} · ${esc(c.shortT)}</span><p>${esc(line)}</p></div>
+      <div class="resdlg">
+        <div class="resdlg-port"><img src="assets/${esc(c.sd)}" alt=""></div>
+        <div class="resdlg-body">
+          <div class="resdlg-name"><b>${esc(c.name)}</b><span class="role">${esc(c.shortT)}</span></div>
+          <p class="resdlg-text">"${esc(line)}"</p>
+        </div>
       </div>
       <div class="hr"></div>
       <table class="tbl">
