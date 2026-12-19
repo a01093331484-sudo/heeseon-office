@@ -1157,6 +1157,296 @@
     text-align: center;
   }
 
+
+  /* ── 시안 1: 오늘의 패턴 미니 박스 ───────────── */
+  .pattern-mini {
+    margin-top: 12px;
+    padding: 11px 13px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(103, 232, 249, 0.42);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(34, 211, 238, 0.03) 75%);
+    box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.07);
+  }
+  .pattern-mini .pm-pattern {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--cyan);
+    letter-spacing: 0.005em;
+  }
+  .pattern-mini .pm-pattern .pm-phrase {
+    color: #f2feff;
+    font-size: 15px;
+    letter-spacing: -0.005em;
+    text-shadow: 0 0 14px rgba(103, 232, 249, 0.35);
+  }
+  .pattern-mini .pm-desc {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #a9c3cd;
+    word-break: keep-all;
+  }
+
+  /* ── 시안 2: J.A.R.V.I.S. 꼬리 질문 화면 ───────── */
+  .jb-bubble {
+    position: relative;
+    margin-top: 22px;
+    padding: 15px 16px 14px;
+    border: 1px solid rgba(34, 211, 238, 0.36);
+    border-radius: 16px 16px 16px 4px;
+    background: linear-gradient(180deg, rgba(6, 20, 30, 0.96), rgba(3, 9, 16, 0.99));
+    box-shadow: 0 16px 36px -22px rgba(34, 211, 238, 0.6), inset 0 0 22px rgba(34, 211, 238, 0.05);
+  }
+  .jb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .jb-who {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: rgba(103, 232, 249, 0.78);
+  }
+  .jb-who .dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--cyan-bright);
+    box-shadow: 0 0 7px rgba(103, 232, 249, 0.9);
+  }
+  .jb-badge {
+    flex: 0 0 auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    background: rgba(251, 191, 36, 0.1);
+    color: var(--amber);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+  .jb-en {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #f4fdff;
+    word-break: break-word;
+  }
+  .jb-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 11px;
+  }
+  .jb-bar .ja-eq i { transform: scaleY(0.42); }
+  .jb-bubble.playing .ja-eq i { animation: ja-eq 0.92s ease-in-out infinite; }
+  .jb-bubble.playing .ja-eq i:nth-child(2) { animation-delay: 0.13s; }
+  .jb-bubble.playing .ja-eq i:nth-child(3) { animation-delay: 0.26s; }
+  .jb-bubble.playing .ja-eq i:nth-child(4) { animation-delay: 0.08s; }
+  .jb-bubble.playing .ja-eq i:nth-child(5) { animation-delay: 0.21s; }
+  .jb-listen {
+    flex: 1 1 auto;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan-bright);
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .jb-time {
+    flex: 0 0 auto;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #7f9aa6;
+  }
+  .jb-ko {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(34, 211, 238, 0.18);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #93aeb9;
+    word-break: keep-all;
+  }
+  .jb-ko .ko-tag {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    border: 1px solid rgba(124, 149, 162, 0.35);
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #9fb8c3;
+    letter-spacing: 0.05em;
+  }
+  .fu-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    margin-top: 30px;
+  }
+  .fu-reactor { width: 188px; margin: 0; flex: 0 0 auto; }
+  .fu-side { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .fu-skip {
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    background: transparent;
+    color: #bfeef8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .fu-skip:active { background: rgba(34, 211, 238, 0.08); }
+  .fu-skip-note {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #7891a0;
+    word-break: keep-all;
+  }
+  .fq-bonus {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 10px;
+    background: rgba(251, 191, 36, 0.1);
+    color: #ffe6a3;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  /* ── 용돈 정산 요청 (1,000코인 단위) ─────────── */
+  .settle {
+    margin-bottom: 18px;
+    padding: 16px 14px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+  }
+  .settle-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #9fc2ce;
+    margin-bottom: 10px;
+  }
+  .settle-locked {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px dashed rgba(124, 149, 162, 0.45);
+    border-radius: 11px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #8aa3ae;
+    word-break: keep-all;
+  }
+  .settle-locked b { color: var(--amber); }
+  .settle-locked .settle-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(124, 149, 162, 0.22);
+    overflow: hidden;
+  }
+  .settle-locked .settle-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.5), var(--amber));
+  }
+  .settle-guide {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .settle-units {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .settle-unit {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    background: transparent;
+    color: #ffe6a3;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: all 0.15s;
+  }
+  .settle-unit.on {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #1b1204;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+  }
+  .settle-hint {
+    margin: 0 0 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #93aeb9;
+    word-break: keep-all;
+  }
+  .settle-hint b { color: #ffe6a3; }
+  .settle-btn { margin-top: 0; display: block; text-align: center; text-decoration: none; }
+  .settle-confirm {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 10px;
+    background: rgba(251, 191, 36, 0.08);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #ffe6a3;
+    word-break: keep-all;
+  }
+  .settle-confirm b { color: #fff3cd; }
+  .settle-cancel {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(124, 149, 162, 0.35);
+    background: transparent;
+    color: #93aeb9;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
@@ -1277,6 +1567,69 @@
       </div>
     </div>
 
+    <!-- STEP 2.5 : J.A.R.V.I.S. 꼬리 질문 1번 (보너스 +100코인) -->
+    <div id="stepFqBox" class="hidden">
+      <div class="eyebrow-row">
+        <span class="eyebrow">지금 할 일</span>
+        <span class="step-tag">보너스 · 꼬리 질문 1 / 1</span>
+      </div>
+      <h1 class="ask">한 가지만 더<br><span class="cyan">받아쳐 볼까요?</span></h1>
+
+      <div class="jb-bubble" id="fqBubble">
+        <div class="jb-top">
+          <span class="jb-who"><span class="dot"></span>J.A.R.V.I.S.</span>
+          <span class="jb-badge">꼬리 질문 1번</span>
+        </div>
+        <p class="jb-en" id="fqEn">That's a great promise! How will you keep it when things get busy?</p>
+        <div class="jb-bar">
+          <button class="ja-play" id="fqPlayBtn" type="button" onclick="playFollowupQuestion()" aria-label="꼬리 질문 다시 듣기">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="ja-eq"><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="jb-listen" type="button" onclick="playFollowupQuestion()">자비스 목소리로 듣기</button>
+          <span class="jb-time" id="fqTime">0:04</span>
+        </div>
+        <div class="jb-ko"><span class="ko-tag">뜻</span><span id="fqKo">좋은 약속이야! 바쁠 때는 그 약속을 어떻게 지킬 거야?</span></div>
+      </div>
+
+      <div class="fu-row">
+        <div class="reactor fu-reactor" id="fqReactor">
+          <svg viewBox="0 0 320 320" aria-hidden="true">
+            <g class="ring-spin">
+              <circle cx="160" cy="160" r="150" fill="none" stroke="rgba(34,211,238,0.16)" stroke-width="1" stroke-dasharray="2 8"/>
+            </g>
+            <circle cx="160" cy="160" r="132" fill="none" stroke="rgba(34,211,238,0.42)" stroke-width="1.3" stroke-dasharray="176 44 58 42"/>
+            <circle cx="160" cy="160" r="112" fill="none" stroke="rgba(34,211,238,0.2)" stroke-width="1"/>
+            <circle class="ring-soft" cx="160" cy="160" r="94" fill="none" stroke="rgba(103,232,249,0.45)" stroke-width="1.2" stroke-dasharray="118 52 28 40"/>
+            <circle cx="160" cy="160" r="76" fill="none" stroke="rgba(103,232,249,0.22)" stroke-width="1"/>
+            <path class="arc-amber" d="M32.1 216.9 A140 140 0 0 1 32.1 103.1" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <path class="arc-amber" d="M287.9 103.1 A140 140 0 0 1 287.9 216.9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <button class="core-btn" id="fqMicBtn" type="button" onclick="startMic('fq')" aria-label="꼬리 질문에 영어로 대답하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e8fdff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+              <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="8" y1="22" x2="16" y2="22"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="fu-side">
+          <button class="fu-skip" id="fqSkipBtn" type="button" onclick="skipFollowup()">건너뛰기 →</button>
+          <p class="fu-skip-note">보너스 대화라서<br>안 해도 괜찮아요</p>
+        </div>
+      </div>
+      <p class="hint-main" id="fqHintMain">🎙️ 말로 대답하기</p>
+      <p class="hint-sub" id="fqHintSub">마이크를 누르고 1~2문장만 짧게 말해요</p>
+
+      <div id="fqAnswerBox" class="hidden">
+        <p class="input-note"><b>🎙️ 받아친 내용</b>이 여기에 자동으로 들어가요</p>
+        <textarea class="say-input" id="fqInput" lang="en" autocapitalize="sentences" autocorrect="on" placeholder="여기에 내가 받아친 영어가 들어와요"></textarea>
+        <button class="btn-main" id="fqCheckBtn" onclick="evaluateFollowup()">받아친 내용 확인하기</button>
+      </div>
+      <div id="fqFeedback" class="fb hidden"></div>
+    </div>
+
     <!-- STEP 3 : Reward + quote -->
     <div id="step3Box" class="hidden">
       <div class="eyebrow-row">
@@ -1354,8 +1707,19 @@
       <div class="wallet-sub"><span id="doneCountText">0 / 12</span> 미션 완료 · 한 미션 +500코인</div>
     </div>
 
-    <a id="payRequestLink" href="prompt:어벤져스 스피킹 앱에서 모은 용돈 코인 정산해 주세요! 제 지갑에 500코인씩 쌓였어요." class="btn-main btn-ghost" style="display:block; text-align:center; text-decoration:none; margin-top:0;">엄마에게 용돈 정산 요청하기</a>
-    <p id="payRequestFallback" class="pay-fallback hidden"></p>
+    <div class="settle" id="settleBox">
+      <div class="settle-title">엄마에게 용돈 정산 요청</div>
+      <div class="settle-locked hidden" id="settleLocked"></div>
+      <div id="settleReady" class="hidden">
+        <p class="settle-guide">1,000코인 단위로 정산 요청할 수 있어요</p>
+        <div class="settle-units" id="settleUnits"></div>
+        <p class="settle-hint" id="settleHint"></p>
+        <p class="settle-confirm hidden" id="settleConfirm"></p>
+        <a id="payRequestLink" href="prompt:어벤져스 스피킹 앱에서 모은 용돈 코인을 정산해 주세요! 지갑에 표시된 정산 금액을 확인할 수 있어요." class="btn-main btn-amber settle-btn">엄마에게 정산 요청하기</a>
+        <button class="settle-cancel hidden" id="settleCancel" type="button" onclick="cancelSettlement()">취소</button>
+        <p id="payRequestFallback" class="pay-fallback hidden"></p>
+      </div>
+    </div>
 
     <div class="section-title">모은 명대사 카드 · <span id="quoteCountText">0</span> / 12</div>
     <div class="quote-grid" id="quoteGrid"></div>
@@ -1699,11 +2063,17 @@ let lastKoSuggestion = "";
 let lastEnSuggestion = "";
 let lastKoText = "";
 let liveTimer = null;
+let fqQuestionEn = "";
+let fqQuestionKo = "";
+let fqFirstClear = false;
+let sessionFollowupBonus = 0;
+let lastFqSuggestion = "";
+const STEP_FQ = 4;
 
 /* ── AI 코치 (Supabase Edge Function avengers-coach) ── */
 const COACH_URL = "https://dpdccnkscoqxknmqiklp.supabase.co/functions/v1/avengers-coach";
 const SB_KEY = "sb_publishable_iqNuhr1MIJlaPyxnB23yzQ_4jB1fQIB";
-const coachBusy = { ko: false, en: false };
+const coachBusy = { ko: false, en: false, fq: false };
 
 /* ── 저장값 (기존 키 그대로 유지) ─────────────── */
 function getAllowance() {
@@ -1715,6 +2085,8 @@ function isDone(id) {
 function isQuoteCollected(id) {
   return localStorage.getItem("av_quote_" + id) === "1";
 }
+function followupDoneKey(m) { return "av_followup_done_" + (m || currentMission()).day; }
+function isFollowupDone(m) { return localStorage.getItem(followupDoneKey(m)) === "1"; }
 
 function currentMission() {
   return MISSIONS.find(m => m.id === curMissionId) || MISSIONS[0];
@@ -1809,17 +2181,32 @@ function showToast(msg) {
   showToast._h = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
-/* ── 용돈 정산 요청 ──────────────────────────────
-   Pickle 앱 안에서는 파일에 쓴 prompt: 링크가 그대로 메시지 시트를 연다.
-   GitHub Pages·파일로 연 일반 브라우저에서는 prompt: 링크가 열리지 않으므로
-   같은 문장을 클립보드에 복사하고 토스트로 알려 준다. */
+/* ── 용돈 정산 요청 (1,000코인 단위) ──────────────
+   · 보유 코인이 1,000코인 미만이면 정산 요청 버튼이 잠겨요.
+   · 1,000코인 이상이면 1,000코인 단위로 금액을 고르고, 확인을 한 번 더 누르면
+     요청이 나가면서 지갑에서 고른 금액만 차감돼요(100단위 나머지는 그대로).
+   · Pickle 앱 안에서는 파일에 쓴 prompt: 링크가 그대로 메시지 시트를 연다.
+     GitHub Pages·파일로 연 일반 브라우저에서는 prompt: 링크가 열리지 않으므로
+     같은 문장을 클립보드에 복사하고 토스트로 알려 준다. */
 function isPlainBrowserPage() {
   return location.protocol === "file:" || /(^|\.)github\.io$/.test(location.hostname);
 }
 
-function allowanceRequestText() {
-  return "어벤져스 스피킹 앱에서 모은 용돈 코인 정산해 주세요! 제 지갑에 지금 " +
-    getAllowance().toLocaleString() + "코인 쌓였어요.";
+let settleAmount = 0;
+let settleArmed = false;
+
+function settleUnitList() {
+  const maxUnit = Math.floor(getAllowance() / 1000) * 1000;
+  const units = [];
+  for (let v = 1000; v <= maxUnit; v += 1000) units.push(v);
+  return units;
+}
+
+function allowanceRequestText(amount) {
+  const amt = Number(amount) || settleAmount || 0;
+  const after = Math.max(0, getAllowance() - amt);
+  return "어벤져스 스피킹 앱에서 모은 용돈 코인 " + amt.toLocaleString() + "코인을 정산해 주세요! " +
+    "(지갑에 " + after.toLocaleString() + "코인은 그대로 남아요)";
 }
 
 function copyTextFallback(text) {
@@ -1841,8 +2228,7 @@ function copyTextFallback(text) {
   }
 }
 
-function copyAllowanceRequest() {
-  const text = allowanceRequestText();
+function copyAllowanceRequest(text) {
   const fail = () => {
     const box = document.getElementById("payRequestFallback");
     box.textContent = text;
@@ -1858,13 +2244,105 @@ function copyAllowanceRequest() {
   done(copyTextFallback(text));
 }
 
+function renderSettle() {
+  const locked = document.getElementById("settleLocked");
+  const ready = document.getElementById("settleReady");
+  if (!locked || !ready) return;
+  const a = getAllowance();
+  const units = settleUnitList();
+  const fallbackBox = document.getElementById("payRequestFallback");
+  if (fallbackBox) { fallbackBox.classList.add("hidden"); fallbackBox.textContent = ""; }
+
+  if (!units.length) {
+    locked.classList.remove("hidden");
+    ready.classList.add("hidden");
+    settleAmount = 0;
+    settleArmed = false;
+    const need = 1000 - a;
+    const pct = Math.max(0, Math.min(100, Math.round(a / 10)));
+    locked.innerHTML =
+      '<div>💡 <b>1,000코인부터</b> 정산 요청할 수 있어요 (현재 <b>' + a.toLocaleString() + '코인</b>)</div>' +
+      '<div class="settle-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div>1,000코인까지 <b>' + need.toLocaleString() + '코인</b> 남았어요. 미션을 마치면 +500코인!</div>' +
+      '<button class="btn-main btn-disabled btn-sm settle-btn" type="button" disabled>엄마에게 용돈 정산 요청하기</button>';
+    return;
+  }
+
+  locked.classList.add("hidden");
+  ready.classList.remove("hidden");
+  if (units.indexOf(settleAmount) < 0) { settleAmount = units[units.length - 1]; settleArmed = false; }
+
+  const box = document.getElementById("settleUnits");
+  box.innerHTML = units.map(v =>
+    '<button type="button" class="settle-unit' + (v === settleAmount ? " on" : "") + '" data-amount="' + v + '">' + v.toLocaleString() + '코인</button>'
+  ).join("");
+  box.querySelectorAll(".settle-unit").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const v = parseInt(btn.dataset.amount, 10) || 0;
+      if (v === settleAmount && !settleArmed) return;
+      settleAmount = v;
+      settleArmed = false;
+      renderSettle();
+    });
+  });
+
+  const remain = a - settleAmount;
+  document.getElementById("settleHint").innerHTML =
+    "요청하면 지갑에서 <b>" + settleAmount.toLocaleString() + "코인</b>이 차감되고 <b>" + remain.toLocaleString() + "코인</b>이 남아요.";
+
+  const confirmEl = document.getElementById("settleConfirm");
+  const link = document.getElementById("payRequestLink");
+  const cancel = document.getElementById("settleCancel");
+  confirmEl.classList.toggle("hidden", !settleArmed);
+  cancel.classList.toggle("hidden", !settleArmed);
+  if (settleArmed) {
+    confirmEl.innerHTML = "한 번 더 누르면 엄마에게 <b>" + settleAmount.toLocaleString() + "코인</b> 정산 요청이 가고, 지갑에서 <b>" + settleAmount.toLocaleString() + "코인</b>이 차감돼요.";
+    link.textContent = "네, " + settleAmount.toLocaleString() + "코인 정산 요청 보내기";
+  } else {
+    confirmEl.textContent = "";
+    link.textContent = "엄마에게 " + settleAmount.toLocaleString() + "코인 정산 요청하기";
+  }
+}
+
+function cancelSettlement() {
+  settleArmed = false;
+  renderSettle();
+}
+
+function finalizeSettlement(amount) {
+  const before = getAllowance();
+  const amt = Math.min(before, Math.max(0, Number(amount) || 0));
+  if (!amt) return;
+  const after = before - amt;
+  localStorage.setItem("av_allowance", String(after));
+  try {
+    localStorage.setItem("av_settle_last", JSON.stringify({ amount: amt, before: before, after: after, at: new Date().toISOString() }));
+  } catch (e) {}
+  settleArmed = false;
+  settleAmount = 0;
+  renderHUD();
+  showToast(amt.toLocaleString() + "코인 정산 요청을 보냈어요! 지갑에 " + after.toLocaleString() + "코인이 남았어요");
+}
+
 (function bindPayRequest() {
   const link = document.getElementById("payRequestLink");
   if (!link) return;
   link.addEventListener("click", function (ev) {
-    if (!isPlainBrowserPage()) return;  // Pickle 앱: prompt: 메시지 시트
-    ev.preventDefault();
-    copyAllowanceRequest();
+    if (!settleAmount) { ev.preventDefault(); return; }
+    if (!settleArmed) {
+      ev.preventDefault();          // 첫 번째 누름: 확인 단계만 열어요
+      settleArmed = true;
+      renderSettle();
+      return;
+    }
+    // 두 번째 누름 = 정산 요청 확정
+    const amount = settleAmount;
+    if (isPlainBrowserPage()) {
+      ev.preventDefault();
+      copyAllowanceRequest(allowanceRequestText(amount));
+    }
+    finalizeSettlement(amount);
+    // Pickle 앱에서는 prompt: 링크가 그대로 메시지 시트를 열어요.
   });
 })();
 
@@ -1901,6 +2379,7 @@ function renderHUD() {
   document.getElementById("doneCountText").textContent = doneTxt;
   document.getElementById("doneTag").textContent = doneTxt;
   document.getElementById("quoteCountText").textContent = qCount;
+  renderSettle();
 }
 
 function chipHtml(w) {
@@ -2031,9 +2510,11 @@ function renderMission() {
   document.getElementById("koCoach").classList.remove("show");
   document.getElementById("enCoach").classList.remove("show");
 
-  ["step1Box", "step2Box", "step3Box"].forEach((id, idx) => {
-    document.getElementById(id).classList.toggle("hidden", curStep !== idx + 1);
+  const showBoxId = curStep === 1 ? "step1Box" : curStep === 2 ? "step2Box" : curStep === STEP_FQ ? "stepFqBox" : "step3Box";
+  ["step1Box", "step2Box", "stepFqBox", "step3Box"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== showBoxId);
   });
+  if (curStep === STEP_FQ) renderFollowupQuestion();
 
   // Step 3
   document.getElementById("quoteHeroImg").src = h.img;
@@ -2064,6 +2545,7 @@ function renderMission() {
 function selectMission(id) {
   stopMic("ko");
   stopMic("en");
+  stopMic("fq");
   curMissionId = id;
   localStorage.setItem("av_last_mission", String(id));
   curStep = 1;
@@ -2072,10 +2554,18 @@ function selectMission(id) {
   lastKoSuggestion = "";
   lastEnSuggestion = "";
   lastKoText = "";
+  fqQuestionEn = "";
+  fqQuestionKo = "";
+  fqFirstClear = false;
+  sessionFollowupBonus = 0;
+  lastFqSuggestion = "";
   document.getElementById("koInput").value = "";
   document.getElementById("enInput").value = "";
+  document.getElementById("fqInput").value = "";
   document.getElementById("koFeedback").classList.add("hidden");
   document.getElementById("enFeedback").classList.add("hidden");
+  document.getElementById("fqFeedback").classList.add("hidden");
+  document.getElementById("fqAnswerBox").classList.add("hidden");
   resetMicHints();
   renderAll();
   switchTab("mission");
@@ -2422,6 +2912,16 @@ function usedLine(words, connectors) {
   return `<p class="fb-used">✅ 직접 쓴 표현 · ${escapeHtml(list.join(" / "))}</p>`;
 }
 
+function patternBoxHtml(pattern, tip) {
+  const p = String(pattern || "").trim();
+  const t = String(tip || "").trim();
+  if (!p) return "";
+  return `<div class="pattern-mini">
+      <p class="pm-pattern">💡 오늘의 패턴&nbsp; <span class="pm-phrase">"${escapeHtml(p)}"</span></p>
+      ${t ? `<p class="pm-desc">${escapeHtml(t)}</p>` : ""}
+    </div>`;
+}
+
 /* ── 한국어 채점 (Gemini AI 실시간 + 장애 시 규칙 폴백) ── */
 async function evaluateKorean() {
   if (coachBusy.ko) return;
@@ -2516,6 +3016,7 @@ function renderKoreanFeedback(txt, res, offline) {
     ${lastKoSuggestion ? `
     <div class="sugg-label">이렇게 고치면 더 조리 있어요</div>
     <div class="sugg">${escapeHtml(lastKoSuggestion)}</div>
+    ${patternBoxHtml(res.pattern, res.patternTip)}
     <div class="btn-row">
       <button class="btn-main btn-ghost btn-sm" onclick="playCorrection('ko')">🔊 교정 문장 들어보기</button>
     </div>
@@ -2602,6 +3103,7 @@ function renderEnglishFeedback(txt, res, offline) {
   if (passed) {
     localStorage.setItem("av_scores_" + m.id, JSON.stringify({ ko: tempKoScore, en: tempEnScore }));
     saveSpeechRecord(m.id);
+    setFollowupQuestion(res.followupEn, res.followupKo);
   }
 
   let verdict = String(res.verdict || "").trim();
@@ -2609,8 +3111,12 @@ function renderEnglishFeedback(txt, res, offline) {
   const grammarFix = String(res.grammarFix || "").trim();
   lastEnSuggestion = String(res.suggestion || "").trim() || txt.trim();
 
+  const fqOpen = passed && !isFollowupDone(m);
+  const passLabel = fqOpen
+    ? (firstClear ? "+500코인 받고 꼬리 질문 받아치기 ➔" : "꼬리 질문 받아치고 명대사 보기 ➔")
+    : (firstClear ? "+500코인 받고 명대사 보기 ➔" : "명대사 보고 복습 마무리 ➔");
   const nextBtn = passed
-    ? `<button class="btn-main btn-amber btn-sm" onclick="finishToReward(${firstClear})">${firstClear ? "+500코인 받고 명대사 보기 ➔" : "명대사 보고 복습 마무리 ➔"}</button>`
+    ? `<button class="btn-main btn-amber btn-sm" onclick="afterEnglishPass(${firstClear})">${passLabel}</button>`
     : mixed
       ? `<button class="btn-main btn-disabled btn-sm" disabled>한국어가 섞여서 통과할 수 없어요 · 영어로 다시 말해요</button>`
       : score < 80
@@ -2632,6 +3138,7 @@ function renderEnglishFeedback(txt, res, offline) {
     ${grammarFix ? `<div class="fb-fix"><b>✏️ 문법 교정</b>${escapeHtml(grammarFix)}</div>` : ""}
     <div class="sugg-label">이렇게 고치면 더 자연스러워요</div>
     <div class="sugg">${escapeHtml(lastEnSuggestion)}</div>
+    ${patternBoxHtml(res.pattern, res.patternTip)}
     <div class="btn-row">
       <button class="btn-main btn-ghost btn-sm" onclick="playCorrection('en')">🔊 교정 문장 들어보기</button>
     </div>
@@ -2646,18 +3153,234 @@ function renderEnglishFeedback(txt, res, offline) {
   fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+/* ── 2단계 통과 후: J.A.R.V.I.S. 꼬리 질문 1번 (보너스 +100코인) ── */
+function followupFallback() {
+  return {
+    en: "That's a great answer! Can you tell me one more thing about it?",
+    ko: "정말 좋은 대답이야! 그것에 대해 한 가지 더 말해 줄 수 있어?"
+  };
+}
+
+function setFollowupQuestion(en, ko) {
+  const fb = followupFallback();
+  let e = String(en || "").trim();
+  let k = String(ko || "").trim();
+  if (!e || /[가-힣]/.test(e)) e = fb.en;
+  if (!k) k = fb.ko;
+  fqQuestionEn = e;
+  fqQuestionKo = k;
+}
+
+function fqEstimateTime(en) {
+  const words = String(en || "").split(/\s+/).filter(Boolean).length;
+  const sec = Math.max(2, Math.round(words / 2.1));
+  return "0:" + String(sec).padStart(2, "0");
+}
+
+function renderFollowupQuestion() {
+  if (!fqQuestionEn) setFollowupQuestion("", "");
+  document.getElementById("fqEn").textContent = fqQuestionEn;
+  document.getElementById("fqKo").textContent = fqQuestionKo;
+  document.getElementById("fqTime").textContent = fqEstimateTime(fqQuestionEn);
+  document.getElementById("fqInput").value = "";
+  const fb = document.getElementById("fqFeedback");
+  fb.classList.add("hidden");
+  fb.innerHTML = "";
+  document.getElementById("fqAnswerBox").classList.add("hidden");
+  const btn = document.getElementById("fqCheckBtn");
+  btn.disabled = false;
+  btn.textContent = "받아친 내용 확인하기";
+  document.getElementById("fqBubble").classList.remove("playing");
+  resetMicHints();
+}
+
+function playFollowupQuestion() {
+  const text = fqQuestionEn;
+  if (!text) return;
+  const box = document.getElementById("fqBubble");
+  if (box) {
+    box.classList.add("playing");
+    clearTimeout(playFollowupQuestion._t);
+    playFollowupQuestion._t = setTimeout(() => box.classList.remove("playing"), Math.min(20000, 1500 + text.length * 80));
+  }
+  speakText(text, "en-US");
+}
+
+function playFollowupSuggestion() {
+  if (lastFqSuggestion) speakText(lastFqSuggestion, "en-US");
+}
+
+function afterEnglishPass(firstClear) {
+  const m = currentMission();
+  fqFirstClear = !!firstClear;
+  if (!isFollowupDone(m)) {
+    stopMic("ko"); stopMic("en");
+    curStep = STEP_FQ;
+    renderMission();
+    renderHUD();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  finishToReward(firstClear);
+}
+
+function skipFollowup() {
+  stopMic("fq");
+  sessionFollowupBonus = 0;
+  showToast("보너스 질문은 건너뛰고 명대사로 갈게요!");
+  finishToReward(fqFirstClear);
+}
+
+function setFollowupBusy(busy) {
+  coachBusy.fq = busy;
+  const btn = document.getElementById("fqCheckBtn");
+  if (!btn) return;
+  if (busy) {
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "🤖 J.A.R.V.I.S.가 듣고 있어요...";
+  } else {
+    btn.disabled = false;
+    if (btn.dataset.label) btn.textContent = btn.dataset.label;
+  }
+}
+
+function localFollowupResult(txt) {
+  const koreanMixed = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(txt);
+  const words = txt.split(/\s+/).filter(Boolean).length;
+  const pass = !koreanMixed && words >= 3 && /[a-zA-Z]{2,}/.test(txt);
+  return {
+    ok: false, step: "followup", pass: pass, score: pass ? 75 : 20, koreanMixed: koreanMixed,
+    verdict: pass
+      ? "질문에 맞게 잘 받아쳤어요! 1~2문장으로 받아치면 대화가 더 자연스러워져요."
+      : "질문에 맞게 영어로 1~2문장 받아쳐 볼까요?",
+    pattern: "", patternTip: "", suggestion: txt.trim()
+  };
+}
+
+async function evaluateFollowup() {
+  if (coachBusy.fq) return;
+  const txt = document.getElementById("fqInput").value.trim();
+  const fb = document.getElementById("fqFeedback");
+
+  if (/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(txt)) {
+    fb.classList.remove("hidden");
+    fb.innerHTML = `
+      <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span></div>
+      <p class="fb-verdict">보너스 대화는 영어로 받아쳐요. 키보드 왼쪽 아래 지구본(🌐)을 눌러 영문 키보드로 바꾼 뒤 🎙️ 마이크로 다시 말해요.</p>
+    `;
+    showToast("영어로만 받아칠 수 있어요!");
+    return;
+  }
+  if (txt.length < 3) {
+    showToast("영어로 1~2문장 짧게 받아쳐 보세요!");
+    document.getElementById("fqInput").focus();
+    return;
+  }
+
+  fb.classList.remove("hidden");
+  fb.innerHTML = `
+    <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span></div>
+    <p class="fb-verdict">🤖 예하의 대답을 듣고 있어요. 잠깐만요...</p>
+  `;
+  setFollowupBusy(true);
+  const m = currentMission();
+  let res = null;
+  try {
+    res = await callCoach({
+      step: "followup",
+      mode: "followup",
+      topicTitle: m.title,
+      topicPrompt: m.koPrompt,
+      keywords: [],
+      userText: txt,
+      koContext: lastKoText || (document.getElementById("koInput").value || "").trim(),
+      enContext: (document.getElementById("enInput").value || "").trim(),
+      followupEn: fqQuestionEn,
+      followupKo: fqQuestionKo
+    });
+  } catch (e) { res = null; }
+  setFollowupBusy(false);
+  const offline = !res;
+  if (!res) res = localFollowupResult(txt);
+  renderFollowupFeedback(txt, res, offline);
+}
+
+function renderFollowupFeedback(txt, res, offline) {
+  const m = currentMission();
+  const fb = document.getElementById("fqFeedback");
+  const koreanMixed = !!res.koreanMixed || /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(txt);
+  const words = txt.split(/\s+/).filter(Boolean).length;
+  const passed = !!res.pass && !koreanMixed && words >= 3;
+
+  let verdict = String(res.verdict || "").trim();
+  if (!verdict) verdict = passed ? "질문에 맞게 잘 받아쳤어요!" : "질문에 맞게 영어로 다시 받아쳐 볼까요?";
+  const pattern = String(res.pattern || "").trim();
+  const patternTip = String(res.patternTip || "").trim();
+  const suggestion = String(res.suggestion || "").trim() || txt.trim();
+  lastFqSuggestion = suggestion;
+
+  let bonusLine = "";
+  let nextBtn = "";
+  if (passed) {
+    let fresh = false;
+    if (!isFollowupDone(m)) {
+      localStorage.setItem(followupDoneKey(m), "1");
+      localStorage.setItem("av_allowance", String(getAllowance() + 100));
+      sessionFollowupBonus = 100;
+      fresh = true;
+      renderHUD();
+      playSuccessDing();
+    }
+    bonusLine = fresh
+      ? `<p class="fq-bonus">🎉 보너스 +100코인 적립! 이제 지갑에 ${getAllowance().toLocaleString()}코인이 있어요.</p>`
+      : `<p class="fq-bonus">이미 받은 보너스 질문이에요. 멋진 복습이었어요!</p>`;
+    nextBtn = `<button class="btn-main btn-amber btn-sm" onclick="finishToReward(fqFirstClear)">${fresh ? "보너스 +100코인 받고 명대사 보기 ➔" : "명대사 보러 가기 ➔"}</button>`;
+  } else {
+    nextBtn = `<button class="btn-main btn-disabled btn-sm" disabled>${koreanMixed ? "영어로 다시 받아쳐 볼까요" : "질문에 맞게 1~2문장 영어로 받아쳐 볼까요"}</button>`;
+  }
+
+  fb.classList.remove("hidden");
+  fb.innerHTML = `
+    <div class="fb-head"><span class="fb-who">J.A.R.V.I.S. 코치</span><span class="fb-score">${passed ? "받아치기 성공" : ""}</span></div>
+    <p class="fb-verdict">${escapeHtml(verdict)}</p>
+    ${bonusLine}
+    ${patternBoxHtml(pattern, patternTip)}
+    ${suggestion ? `
+    <div class="sugg-label">이렇게 말해 보면 더 자연스러워요</div>
+    <div class="sugg">${escapeHtml(suggestion)}</div>
+    <div class="btn-row">
+      <button class="btn-main btn-ghost btn-sm" onclick="playFollowupSuggestion()">🔊 교정 문장 들어보기</button>
+    </div>` : ""}
+    <div style="margin-top:10px;">${nextBtn}</div>
+    ${offline ? `<p class="fb-foot">지금은 AI 연결이 잠깐 안 돼서 기본 규칙으로 판정했어요.</p>` : ""}
+  `;
+  fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (!passed) showToast(koreanMixed ? "영어로만 받아칠 수 있어요!" : "질문에 맞게 영어로 다시 받아쳐 보세요!");
+}
+
 function finishToReward(firstClear) {
   document.getElementById("finalKoScore").textContent = tempKoScore + "점";
   document.getElementById("finalEnScore").textContent = tempEnScore + "점";
   if (firstClear) {
     document.getElementById("rewardLabel").textContent = "오늘의 미션 완료 보상";
-    document.getElementById("rewardAmount").textContent = "+500코인";
-    document.getElementById("rewardSub").textContent = "내 코인 지갑에 적립했어요";
+    if (sessionFollowupBonus > 0) {
+      document.getElementById("rewardAmount").textContent = "+" + (500 + sessionFollowupBonus) + "코인";
+      document.getElementById("rewardSub").textContent = "미션 +500 · 꼬리 질문 보너스 +" + sessionFollowupBonus + "코인 적립!";
+    } else {
+      document.getElementById("rewardAmount").textContent = "+500코인";
+      document.getElementById("rewardSub").textContent = "내 코인 지갑에 적립했어요";
+    }
+  } else if (sessionFollowupBonus > 0) {
+    document.getElementById("rewardLabel").textContent = "꼬리 질문 보너스";
+    document.getElementById("rewardAmount").textContent = "+" + sessionFollowupBonus + "코인";
+    document.getElementById("rewardSub").textContent = "복습 + 꼬리 질문 보너스를 적립했어요";
   } else {
     document.getElementById("rewardLabel").textContent = "복습 완료";
     document.getElementById("rewardAmount").textContent = "복습";
     document.getElementById("rewardSub").textContent = "이미 받은 미션이에요. 멋진 복습!";
   }
+  renderHUD();
   goToStep(3);
   playSuccessDing();
 }
@@ -3010,11 +3733,13 @@ function isIOS() {
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 }
 
-function micIdleMain() {
+function micIdleMain(mode) {
+  if (mode === "fq") return "🎙️ 말로 대답하기";
   return isIOS() ? "🎙️ 말하기 (키보드 열기)" : "🎙️ 말하기";
 }
 
 function micIdleSub(mode) {
+  if (mode === "fq") return "마이크를 누르고 1~2문장만 짧게 말해요";
   if (isIOS()) {
     return mode === "ko"
       ? "누르면 받아쓰기 칸이 열려요. 아이폰 키보드 오른쪽 아래 🎙️를 눌러 말해요"
@@ -3026,10 +3751,10 @@ function micIdleSub(mode) {
 }
 
 function resetMicHints() {
-  ["ko", "en"].forEach(mode => {
+  ["ko", "en", "fq"].forEach(mode => {
     const main = document.getElementById(mode + "HintMain");
     const sub = document.getElementById(mode + "HintSub");
-    if (main) main.textContent = micIdleMain();
+    if (main) main.textContent = micIdleMain(mode);
     if (sub) sub.textContent = micIdleSub(mode);
   });
 }
@@ -3038,8 +3763,14 @@ function resetMicHints() {
    · 12초 자동 종료 없음 — 3문장을 천천히 말해도 끊기지 않아요
    · 듣는 중에 마이크 버튼을 다시 누르면 멈춤(말한 내용은 그대로 둡니다)
    · 새로 누를 때만 앞서 말한 내용을 비웁니다 */
-const micOn = { ko: false, en: false };
-const micRec = { ko: null, en: null };
+const micOn = { ko: false, en: false, fq: false };
+const micRec = { ko: null, en: null, fq: null };
+
+function micEls(mode) {
+  if (mode === "fq") return { btn: "fqMicBtn", reactor: "fqReactor", main: "fqHintMain", sub: "fqHintSub", target: "fqInput", fb: "fqFeedback" };
+  if (mode === "ko") return { btn: "koMicBtn", reactor: "koReactor", main: "koHintMain", sub: "koHintSub", target: "koInput", fb: "koFeedback" };
+  return { btn: "enMicBtn", reactor: "enReactor", main: "enHintMain", sub: "enHintSub", target: "enInput", fb: "enFeedback" };
+}
 
 function stopMic(mode) {
   micOn[mode] = false;
@@ -3048,22 +3779,24 @@ function stopMic(mode) {
   if (rec) {
     try { rec.onend = null; rec.onerror = null; rec.onresult = null; rec.stop(); } catch (e) {}
   }
-  const btn = document.getElementById(mode === "ko" ? "koMicBtn" : "enMicBtn");
-  const reactor = document.getElementById(mode === "ko" ? "koReactor" : "enReactor");
-  const main = document.getElementById(mode === "ko" ? "koHintMain" : "enHintMain");
-  const sub = document.getElementById(mode === "ko" ? "koHintSub" : "enHintSub");
+  const els = micEls(mode);
+  const btn = document.getElementById(els.btn);
+  const reactor = document.getElementById(els.reactor);
+  const main = document.getElementById(els.main);
+  const sub = document.getElementById(els.sub);
   if (btn) btn.classList.remove("listening");
   if (reactor) reactor.classList.remove("listening");
-  if (main) main.textContent = micIdleMain();
+  if (main) main.textContent = micIdleMain(mode);
   if (sub) sub.textContent = micIdleSub(mode);
 }
 
 function startMic(mode) {
-  const btn = document.getElementById(mode === "ko" ? "koMicBtn" : "enMicBtn");
-  const reactor = document.getElementById(mode === "ko" ? "koReactor" : "enReactor");
-  const main = document.getElementById(mode === "ko" ? "koHintMain" : "enHintMain");
-  const sub = document.getElementById(mode === "ko" ? "koHintSub" : "enHintSub");
-  const target = document.getElementById(mode === "ko" ? "koInput" : "enInput");
+  const els = micEls(mode);
+  const btn = document.getElementById(els.btn);
+  const reactor = document.getElementById(els.reactor);
+  const main = document.getElementById(els.main);
+  const sub = document.getElementById(els.sub);
+  const target = document.getElementById(els.target);
 
   // 이미 듣고 있으면 → 멈추기 (말한 내용은 지우지 않아요)
   if (micOn[mode]) { stopMic(mode); playDing(1.15); return; }
@@ -3072,12 +3805,17 @@ function startMic(mode) {
 
   /* 새로 시작할 때만 앞서 말한 내용·코치 피드백·키워드 선택을 비웁니다 */
   if (target) target.value = "";
-  const fbBox = document.getElementById(mode === "ko" ? "koFeedback" : "enFeedback");
+  const fbBox = document.getElementById(els.fb);
   if (fbBox) { fbBox.classList.add("hidden"); fbBox.innerHTML = ""; }
-  const coachBox = document.getElementById(mode === "ko" ? "koCoach" : "enCoach");
-  if (coachBox) coachBox.classList.remove("show");
-  const chipBox = document.getElementById(mode === "ko" ? "koChips" : "enChips");
-  if (chipBox) chipBox.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
+  if (mode === "fq") {
+    const ansBox = document.getElementById("fqAnswerBox");
+    if (ansBox) ansBox.classList.remove("hidden");
+  } else {
+    const coachBox = document.getElementById(mode + "Coach");
+    if (coachBox) coachBox.classList.remove("show");
+    const chipBox = document.getElementById(mode + "Chips");
+    if (chipBox) chipBox.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
+  }
 
   micOn[mode] = true;
   btn.classList.add("listening");
@@ -3105,7 +3843,7 @@ function startMic(mode) {
           else interim += r[0].transcript;
         }
         target.value = (finalBuf + (interim ? " " + interim : "")).replace(/\s+/g, " ").trim();
-        updateCoach(mode);
+        if (mode !== "fq") updateCoach(mode);
       };
       rec.onerror = (ev) => {
         const code = (ev && ev.error) || "";
@@ -3130,11 +3868,13 @@ function startMic(mode) {
   }
 
   main.textContent = "이제 키보드 🎙️를 눌러 말하세요!";
-  sub.textContent = mode === "ko"
-    ? "다 말하면 확인 버튼을 누르면 돼요. 키보드 오른쪽 아래 🎙️로 이어서 말해도 돼요"
-    : "다 말하면 확인 버튼을 누르면 돼요. 영문 키보드 오른쪽 아래 🎙️로 이어서 말해도 돼요";
+  sub.textContent = mode === "fq"
+    ? "다 말하면 확인 버튼을 누르면 돼요. 1~2문장만 짧게 말해요"
+    : mode === "ko"
+      ? "다 말하면 확인 버튼을 누르면 돼요. 키보드 오른쪽 아래 🎙️로 이어서 말해도 돼요"
+      : "다 말하면 확인 버튼을 누르면 돼요. 영문 키보드 오른쪽 아래 🎙️로 이어서 말해도 돼요";
 
-  // 아이폰: 자동으로 끊지 않고, 입력칸에서 포커스가 빠지거나 확인을 누를 때까지 기다립니다
+  // 아이폰: 자동으로 끊지 않고, 입력칸에서 포커스가 빠지거나 확인을 누를 때까지 붙잡습니다
   const onBlur = () => { target.removeEventListener("blur", onBlur); if (micOn[mode]) stopMic(mode); };
   target.addEventListener("blur", onBlur);
 }
@@ -3180,7 +3920,7 @@ function switchTab(tabName) {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
   if (tabName === "list") renderMissionList();
-  if (tabName === "wallet") renderWallet();
+  if (tabName === "wallet") { renderWallet(); renderSettle(); }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -3214,7 +3954,7 @@ function renderAll() {
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="sync.js?v=1"></script>
+<script src="sync.js?v=2"></script>
 <script>
 /* ── 엄마 확인 화면(?mom=1) + 기기 간 동기화 ───── */
 const MOM_MODE = (function () {
