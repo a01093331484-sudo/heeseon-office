@@ -1881,6 +1881,8 @@ function unlockAudio(){
     const C = window.AudioContext || window.webkitAudioContext;
     if(C){ if(!AC) AC = new C(); if(AC.state === 'suspended') AC.resume(); }
   }catch(e){}
+  /* 처음 한 번, 훈·음 스프라이트를 미리 받아 디코딩해 둬요 — 미리보기 첫 카드 소리가 늦게 나오지 않게 */
+  if(!HUN_A.warm){ HUN_A.warm = 1; setTimeout(hunWarm, 0); }
 }
 function synthFanfare(){
   try{
@@ -2718,6 +2720,26 @@ function hunLoadBuf(){
   })).then(b => { HUN_A.buf = b; return b; }).catch(e => { HUN_A.bufP = null; throw e; });
   return HUN_A.bufP;
 }
+/* 첫 터치 때 스프라이트를 미리 디코딩해 두는 준비 작업 (소리는 내지 않아요).
+   이게 없으면 미리보기 첫 카드에서 2.4MB 스프라이트를 받고 푸는 동안 잠깐 조용해요. */
+function hunWarm(){
+  if(HUN_A.buf || HUN_A.bufP) return;
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    if(!AC) AC = new C();
+    if(AC.state === 'suspended'){ const r = AC.resume(); if(r && r.catch) r.catch(()=>{}); }
+    HUN_A.bufP = fetch(HUN_SRC).then(r => {
+      if(!r.ok) throw new Error('fetch');
+      return r.arrayBuffer();
+    }).then(ab => new Promise((res, rej) => {
+      try{
+        const p = AC.decodeAudioData(ab, b => res(b), e => rej(e));
+        if(p && typeof p.then === 'function') p.then(res, rej);
+      }catch(e){ rej(e); }
+    })).then(b => { HUN_A.buf = b; return b; }).catch(e => { HUN_A.bufP = null; throw e; });
+  }catch(e){}
+}
 function hunOneHtmlAudio(x, seg, done){
   const a = hunAudio();
   const my = ++HUN_A.play;
@@ -2826,8 +2848,10 @@ function pvAutoReset(on){ pvAutoClear(); PV_AUTO.on = !!on; pvAutoLabel(); }
 function pvAutoOff(){ pvAutoReset(false); }
 function speakHunEum(x, force, onEnd){
   if(!x || !x.h) return false;
-  /* 이미 그 글자를 읽는 중이면 다시 걸지 않아요 (탭 직후 이중 재생 방지) */
-  if(!force && HUN_A.cur === x.h && HUN_A.el && !HUN_A.el.paused && !HUN_A.el.ended){
+  /* 이미 그 글자를 읽는 중이면 다시 걸지 않아요 (탭 직후 이중 재생 방지)
+     — Web Audio로 읽는 중(srcNode 살아 있음)일 때도 똑같이 건너뛰어, 같은 글자가 두 번 시작되지 않게 해요. */
+  const reading = (HUN_A.cur === x.h) && (!!HUN_A.srcNode || (HUN_A.el && !HUN_A.el.paused && !HUN_A.el.ended));
+  if(!force && reading){
     if(onEnd) HUN_A.onEnd = onEnd;   /* 지금 읽고 있으면 끝났을 때 이어서 불러요 */
     return true;
   }
