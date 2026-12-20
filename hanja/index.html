@@ -923,6 +923,56 @@ body.flowon{overflow:hidden}
 @media (prefers-color-scheme: dark){
   .jp8l{background:rgba(46,38,28,.94);color:#f6eeda;border-color:#8a6a24}
 }
+/* ===== 8급 전체 여정 지도(fullmap8) — 주몽 마커 · 출정 걷기 ===== */
+.jp8av{position:absolute;z-index:6;width:36px;height:36px;pointer-events:none;transform:translate(-50%,calc(-50% - 37px));
+  border-radius:50%;overflow:hidden;background:#241f18;border:2.5px solid #ffe08a;
+  box-shadow:0 0 0 2px #8a5a17,0 0 14px 3px rgba(255,206,92,.8),0 5px 10px rgba(20,12,0,.4)}
+.jp8av img{width:100%;height:100%;object-fit:cover;display:block}
+.jyushin.jp8nm{transform:translate(-50%,-100%);margin-top:-57px}
+.jhero.zoomin{overflow:hidden}
+.jhero.zoomin .jstage{transform:scale(1.3);opacity:.12;transition:transform .46s cubic-bezier(.4,0,.2,1),opacity .46s}
+.jhero.zoomin .jpill,.jhero.zoomin .jmapbtn,.jhero.zoomin .jcta{opacity:0;transition:opacity .18s}
+.jhero.zoomin .jinfo{opacity:0;transition:opacity .24s}
+#modalHost.jzoom .mask{animation:jmMaskIn .4s ease both}
+#modalHost.jzoom .sheet{animation:jmZoomIn .5s cubic-bezier(.22,.9,.28,1) both;transform-origin:50% 86%}
+#modalHost.jzoomout .mask{animation:jmMaskOut .32s ease both}
+#modalHost.jzoomout .sheet{animation:jmZoomOut .34s ease both;transform-origin:50% 86%}
+@keyframes jmMaskIn{from{opacity:0}to{opacity:1}}
+@keyframes jmMaskOut{from{opacity:1}to{opacity:0}}
+@keyframes jmZoomIn{0%{opacity:0;transform:scale(.84)}55%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes jmZoomOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}
+.jmap.sorting .jpin{pointer-events:none}
+.jsm-pill{position:absolute;left:calc(50% + 30px);top:6px;transform:translateX(-50%);z-index:12;
+  display:inline-flex;align-items:center;justify-content:center;max-width:calc(100% - 18px);
+  padding:5px 11px 6px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(180deg,#2c2418,#1a150e);color:#ffe6a8;font-size:10.5px;font-weight:900;letter-spacing:-.3px;
+  border:1px solid #e2b64f;box-shadow:0 5px 14px rgba(18,12,2,.5),inset 0 1px 0 rgba(255,240,200,.16);
+  animation:jsmPillIn .34s cubic-bezier(.2,.9,.3,1.3) both}
+.jsm-pill.done{background:linear-gradient(180deg,#ffe9ad,#e3ac35);color:#3f2503;border-color:#fff3c8;
+  box-shadow:0 5px 18px rgba(226,170,45,.6),inset 0 1px 0 rgba(255,255,255,.6);
+  animation:jsmPillPop .34s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes jsmPillIn{from{opacity:0;transform:translateX(-50%) translateY(-7px) scale(.94)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes jsmPillPop{0%{transform:translateX(-50%) scale(.9)}55%{transform:translateX(-50%) scale(1.06)}100%{transform:translateX(-50%) scale(1)}}
+.jsm-dot{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;z-index:6;pointer-events:none;
+  background:#ffe28a;box-shadow:0 0 0 1px rgba(150,95,10,.45),0 0 5px 1.5px rgba(255,190,60,.7);opacity:0;transform:scale(.35);transition:opacity .16s,transform .22s}
+.jsm-dot.on{opacity:.95;transform:scale(1)}
+.jsm-mk{position:absolute;width:34px;height:34px;z-index:13;pointer-events:none;will-change:left,top,transform;
+  transform:translate(-50%,calc(-50% - 30px))}
+.jsm-mk .av{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#241f18;
+  border:2.5px solid #ffe08a;box-shadow:0 0 0 2px #8a5a17,0 0 14px 3px rgba(255,206,92,.85),0 5px 10px rgba(20,12,0,.4)}
+.jsm-mk .av img{width:100%;height:100%;object-fit:cover;display:block}
+.jsm-mk.here .av{animation:jsmHere 1s ease-in-out infinite}
+@keyframes jsmHere{
+  0%,100%{box-shadow:0 0 0 2px #8a5a17,0 0 12px 3px rgba(255,206,92,.7)}
+  50%{box-shadow:0 0 0 2px #8a5a17,0 0 22px 8px rgba(255,206,92,1)}}
+.jsm-glow{position:absolute;width:46px;height:46px;border-radius:50%;z-index:10;pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%) scale(.4);border:2px solid rgba(255,224,132,.85);
+  background:radial-gradient(circle,rgba(255,242,196,.62),rgba(255,205,80,.22) 56%,rgba(255,190,60,0) 78%)}
+.jsm-glow.on{animation:jsmGlow .72s ease-out both}
+@keyframes jsmGlow{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  22%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
 /* ===== 오답 복수전 · 금별 ===== */
 .qrev.rev2{background:linear-gradient(180deg,#f7d98f,#e2a833);color:#3a2504;border:1px solid #c8931f;font-weight:800}
 .revbar{margin:0 0 9px;padding:8px 11px;border-radius:11px;font-size:11.5px;font-weight:700;line-height:1.5;
@@ -1228,7 +1278,47 @@ const CODEX = [
    ask:'아직 검을 뽑지 않았구나. 답을 적어라.',
    stamp:'오늘의 전장을 점령했다! 승리 도장이다!'}
 ];
-const codex = id => CODEX.find(c => c.id === id) || CODEX[0];
+/* 8급(고조선~삼국 건국) 말풍선 캐릭터 4명 — 주몽·단군왕검·온조왕·박혁거세 */
+const CODEX8 = [
+  {id:'jumong', name:'주몽', title:'고구려를 세운 활의 명궁', shortT:'고구려의 시조', day:4,
+   sd:'sd8-jumong.webp',
+   quote:'강을 건너 북녘에 서면, 활처럼 곧은 마음이 필요해요.',
+   bio:'알에서 태어나 활솜씨로 이름난 고구려의 시조. 오늘의 한자를 하나씩 모아 나라를 세웠습니다.',
+   right:['활이 백발백중이구나!','그 기세면 새 거점도 금방 얻겠어!','한 글자에 한 걸음, 정확해!','좋아, 내 화살보다 반듯한데?','시원하게 맞혔어! 다음 글자로 가자!'],
+   wrong:['아깝다! 화살을 다시 시위에 올리자.','한 걸음 물러서서 다시 보자.','틀린 글자는 다시 만나면 돼. 한 번 더!','서두르지 말고 한 글자부터 다시!'],
+   ask:'아직 답을 고르지 않았어. 천천히 생각해 봐!',
+   stamp:'오늘의 거점을 활시위처럼 명중했어! 도장 받자!',
+   res:['완벽해! 오늘 거점을 통째로 얻었어.','좋아! 틀린 것만 다시 보면 다음 날은 더 쉬워.','절반을 넘었어! 한 고개만 더 넘으면 돼.','아직 성문이 안 열렸어. 오답부터 다시 풀자!']},
+  {id:'dangun', name:'단군왕검', title:'고조선을 세운 첫 임금', shortT:'고조선의 시조', day:1,
+   sd:'sd8-dangun.webp',
+   quote:'사람을 널리 이롭게 하는 마음, 홍익인간을 기억하렴.',
+   bio:'태백산 신단수 아래에서 태어나 아홉 고을을 모아 고조선을 세운 첫 임금.',
+   right:['홍익인간! 백성에게 이로운 글자를 익혔구나.','옳다, 나라가 반듯해지고 있구나.','그 마음이면 고조선을 이끌겠어!','훌륭하다! 쇠처럼 단단한 실력이구나.'],
+   wrong:['허허, 농사짓듯 천천히 다시 해 보렴.','틀려도 괜찮단다. 여덟 가지 법처럼 하나씩 고쳐 보자.','아깝구나. 다음에는 맞힐 수 있어.'],
+   ask:'아직 답이 없구나. 천천히 골라 보렴.',
+   stamp:'오늘 거점을 다스렸구나! 도장을 받으렴.',
+   res:['참 훌륭하구나! 오늘 거점을 통째로 얻었어.','잘했단다. 틀린 것만 고치면 더 튼튼해져.','절반을 넘었구나. 한 고개만 더 넘어 보렴.','아직 성문이 안 열렸구나. 오답부터 다시 보자.']},
+  {id:'onjo', name:'온조왕', title:'한강에 백제를 세운 왕', shortT:'백제의 시조', day:6,
+   sd:'sd8-onjo.webp',
+   quote:'작은 씨앗이 모여 큰 나라 백제가 되었어.',
+   bio:'형 비류와 남쪽으로 내려와 한강 가에 궁실을 짓고 백제를 세운 왕.',
+   right:['좋아! 백제의 첫 거점을 얻었구나!','씩씩하구나! 그 기세로 앞으로 나가자!','한강 물처럼 시원하게 맞혔어!','훌륭해! 작은 것이 모여 큰 성이 된다.'],
+   wrong:['괜찮아! 다시 한 번 도전해 보자.','한 글자만 더 다듬으면 돼. 다시!','작은 실수야. 씩씩하게 다시 가자!'],
+   ask:'아직 답을 고르지 않았어. 힘차게 골라 봐!',
+   stamp:'오늘 거점을 세웠어! 도장을 받아 가!',
+   res:['최고야! 오늘 거점을 통째로 세웠어.','좋아! 틀린 것만 고치면 백제처럼 튼튼해져.','절반을 넘었어! 한 고개만 더 넘어 보자.','아직 성문이 안 열렸어. 오답부터 다시 풀자!']},
+  {id:'hyeokgeose', name:'박혁거세', title:'알에서 태어난 신라의 시조', shortT:'신라의 시조', day:7,
+   sd:'sd8-hyeokgeose.webp',
+   quote:'오색 빛 속에서 태어난 것처럼, 오늘도 반짝이게 배워 보자.',
+   bio:'서라벌 우물가의 오색 알에서 태어나 신라를 세운 왕.',
+   right:['반짝반짝! 오늘도 참 잘했어!','해처럼 환하게 맞혔구나!','좋아, 서라벌의 시작처럼 힘차구나!','정확해! 알영처럼 맑은 답이야.'],
+   wrong:['아쉽다! 달처럼 천천히 다시 생각해 보자.','괜찮아, 한 번 더 하면 할 수 있어.','조금만 더 집중하면 맞힐 수 있어!'],
+   ask:'아직 답을 고르지 않았어. 천천히 골라 봐!',
+   stamp:'오늘 거점을 반짝이게 얻었어! 도장 받자!',
+   res:['반짝반짝! 오늘 거점을 통째로 얻었어.','좋아! 틀린 것만 다시 보면 더 밝아질 거야.','절반을 넘었어! 한 고개만 더 넘으면 돼.','아직 성문이 안 열렸어. 오답부터 다시 풀자!']}
+];
+function codexPool(){ try{ return (typeof S !== 'undefined' && S && S.level === 8) ? CODEX8 : CODEX; }catch(e){ return CODEX; } }
+const codex = id => { const P = codexPool(); return P.find(c => c.id === id) || P[0]; };
 /* AI 영상(애니메이션 WebP)은 이야기 도입부 5초만 — 그 뒤에는 이야기에 맞는 일러스트 컷이 무빙툰으로 이어진다 */
 const STORY_MOTION = {1:'story-v01.webp', 3:'story-v03.webp', 15:'story-v15.webp', 30:'story-v30.webp'};
 const STORY_CUTS = {
@@ -1620,9 +1710,10 @@ function toggleMem(h){
   else { LS.set(MEMKEY(S.who, h), 'o'); S.flip[h] = true; return true; }
 }
 function genForChar(h){
+  const P = codexPool();
   let sum = 0;
   for(let i=0; i<h.length; i++) sum = (sum * 31 + h.charCodeAt(i)) >>> 0;
-  return CODEX[sum % CODEX.length];
+  return P[sum % P.length];
 }
 const HAN = /[\u4e00-\u9fff\u3400-\u4dbf]/;
 const isHan = c => HAN.test(c||'');
@@ -1753,18 +1844,23 @@ const S = {
 S.w60Wrong = loadW60Wrong();
 
 function refreshHeader(){ /* 상단 고정 날짜·시험 D-day 문구는 쓰지 않습니다 */ }
-function stageCharFor(g){ const h = HIST[Math.min(30, Math.max(1, g|0)) - 1]; return h ? h.who : 'jinchunchu'; }
-/* 장군 말풍선은 CODEX 4명(김춘추·연개소문·의자왕·김유신)이 순서대로 골고루 나와요 */
+function stageCharFor(g){
+  /* 8급은 고조선~삼국 건국 영웅 4명(단군왕검·주몽·온조왕·박혁거세) 중 그날 이야기의 주인공 */
+  if(codexPool() === CODEX8) return g <= 2 ? 'dangun' : (g <= 4 ? 'jumong' : (g <= 6 ? 'onjo' : 'hyeokgeose'));
+  const h = HIST[Math.min(30, Math.max(1, g|0)) - 1]; return h ? h.who : 'jinchunchu';
+}
+/* 말풍선 캐릭터 — 6급은 CODEX 4명(김춘추·연개소문·의자왕·김유신), 8급은 CODEX8 4명(주몽·단군왕검·온조왕·박혁거세)이 순서대로 골고루 나와요 */
 let codexRR = 0;
 function nextCodex(){
+  const P = codexPool();
   try{
     const k = 'hj:codexRR';
     const n = parseInt(localStorage.getItem(k) || '0', 10) || 0;
-    localStorage.setItem(k, String((n + 1) % CODEX.length));
-    return CODEX[((n % CODEX.length) + CODEX.length) % CODEX.length];
+    localStorage.setItem(k, String((n + 1) % P.length));
+    return P[((n % P.length) + P.length) % P.length];
   }catch(e){
-    const c = CODEX[((codexRR % CODEX.length) + CODEX.length) % CODEX.length];
-    codexRR = (codexRR + 1) % CODEX.length;
+    const c = P[((codexRR % P.length) + P.length) % P.length];
+    codexRR = (codexRR + 1) % P.length;
     return c;
   }
 }
@@ -1978,12 +2074,15 @@ function playFanfare(){
    토스트 · 모달
    ========================================================================= */
 let toastTimer = null;
+/* 에셋 경로 — 웹은 assets/ 파일, 피클 미니앱은 내장 data URI(sdURL)가 있으면 그걸 씁니다 */
+function assetURL(name){ return (typeof sdURL === 'function') ? sdURL(name) : ('assets/' + name); }
+function sdSrcOf(sd){ return assetURL(sd); }
 function showToast(c, line, ok){
   const host = document.getElementById('toastHost'); if(!host) return;
   host.innerHTML = '';
   const el = document.createElement('div');
   el.className = 'toast ' + (ok===true?'yes':ok===false?'no':'');
-  el.innerHTML = '<div class="av"><img src="assets/'+c.sd+'" alt=""></div>'
+  el.innerHTML = '<div class="av"><img src="'+esc(sdSrcOf(c.sd))+'" alt=""></div>'
     + '<div class="bb"><span class="nm">'+esc(c.name)+' · '+esc(c.shortT)+'</span><p>'+esc(line)+'</p></div>';
   host.appendChild(el);
   if(Date.now() > sfxJudgeUntil) sfxTung();
@@ -2445,7 +2544,7 @@ function renderDayList(){
     const rw = storyReward(sd) ? ' · ' + esc(codex(storyReward(sd)).name) + ' 카드' : '';
     const score = rec && rec.s!==undefined ? ' · '+rec.s+'/'+rec.t : '';
     return `<button class="daycard ${cls}" data-g="${s.g}">
-      <span class="dc-thumb"><img src="assets/${st.bimg||st.img}" alt="" style="object-position:${storyFace(sd)}"></span>
+      <span class="dc-thumb"><img src="${esc(assetURL(st.bimg||st.img))}" alt="" style="object-position:${storyFace(sd)}"></span>
       <span class="dc-body">
         <span class="dc-line"><b>${s.g}일차</b><span>${s.stage}${s.g % 5 === 0 ? ' · 🔁 중간 점검' : ''}</span></span>
         <span class="dc-title">${esc(st.ch.split(' · ')[0])} · ${esc(st.t)}</span>
@@ -2462,7 +2561,7 @@ function openDaySheet(g){
   const face = storyFace(sd);
   openModal(`
     <div style="border-radius:14px;overflow:hidden;position:relative;background:#1b1411;height:180px">
-      <img src="assets/${st.img}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${face}">
+      <img src="${esc(assetURL(st.img))}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${face}">
       <div style="position:absolute;left:0;right:0;bottom:0;padding:24px 13px 10px;background:linear-gradient(rgba(20,14,11,0),rgba(20,14,11,.9));color:#fff8e6">
         <span style="font-size:10px;color:#c9a45c;font-weight:800">${s.stage} · 퀴즈 ${s.count}문제</span>
         <b style="display:block;font-family:var(--serif);font-size:20px;letter-spacing:-.4px;line-height:1.25">${esc(st.t)}</b>
@@ -3529,10 +3628,12 @@ function renderResult(){
   const pass = r.wrongQs.length === 0 && r.total > 0;
   const need = Math.max(0, r.total - r.right);
   const c = nextCodex();
-  const line = pct>=90 ? '완벽하다! 오늘 성 하나를 통째로 얻었구나.'
+  const band = pct>=90 ? 0 : pct>=70 ? 1 : pct>=40 ? 2 : 3;
+  const line = (c.res && c.res[band]) ? c.res[band]
+    : (pct>=90 ? '완벽하다! 오늘 성 하나를 통째로 얻었구나.'
     : pct>=70 ? '좋다. 틀린 것만 다시 보면 다음 날은 더 쉽다.'
     : pct>=40 ? '절반을 넘었소. 한 고개만 더 넘으면 되오.'
-    : '아직 성문이 안 열렸다. 오답부터 다시 보자!';
+    : '아직 성문이 안 열렸다. 오답부터 다시 보자!');
   const nx = isDay ? planNext(r.who) : null;
   const lastDay = isDay && r.g === courseLen();
   const s = isDay ? sessionOf(r.g) : null;
@@ -3555,7 +3656,7 @@ function renderResult(){
       ${isDay && r.revStars?`<p class="revwon">⚔️ 복수전 성공! ${esc(codex(stageCharFor(r.g)).name)} 카드에 <b>★ ${r.revStars}</b></p>`:''}
       <p class="note" style="text-align:center;margin:9px 0 0">통과 기준은 <b>${PASS}%</b>예요. ${pass?(isDay?'오늘은 통과! 이제 이야기 카드를 열어요.':'틀린 문제를 모두 맞혔어요!'):`틀린 ${r.wrongQs.length}문제를 모두 맞혀야 통과예요.`}</p>
       <div class="resdlg">
-        <div class="resdlg-port"><img src="assets/${esc(c.sd)}" alt=""></div>
+        <div class="resdlg-port"><img src="${esc(sdSrcOf(c.sd))}" alt=""></div>
         <div class="resdlg-body">
           <div class="resdlg-name"><b>${esc(c.name)}</b><span class="role">${esc(c.shortT)}</span></div>
           <p class="resdlg-text">"${esc(line)}"</p>
@@ -3737,9 +3838,9 @@ function albumHTML(g){
   return `
   <div class="alb-card" id="albCard">
     <div class="alb-stage" id="albStage">
-      <div class="alb-layer idle" id="albL0"><img src="assets/${st.img}" alt="${esc(st.t)}" style="object-position:${face}"></div>
-      <div class="alb-layer" id="albL1"><img src="assets/${st.img}" alt="" style="object-position:${face}"></div>
-      ${vid && un ? `<img class="alb-vid" id="albVid" data-src="assets/${vid}" alt="" style="opacity:0" onload="albVidLoaded()" onerror="albVideoFallback()">` : ''}
+      <div class="alb-layer idle" id="albL0"><img src="${esc(assetURL(st.img))}" alt="${esc(st.t)}" style="object-position:${face}"></div>
+      <div class="alb-layer" id="albL1"><img src="${esc(assetURL(st.img))}" alt="" style="object-position:${face}"></div>
+      ${vid && un ? `<img class="alb-vid" id="albVid" data-src="${esc(assetURL(vid))}" alt="" style="opacity:0" onload="albVidLoaded()" onerror="albVideoFallback()">` : ''}
       <div class="alb-veil"></div>
       <div class="alb-badges">
         <span class="alb-day">${g}장 ${is8 ? esc(chapName) + ' 이야기' : '삼국 이야기'}</span>
@@ -3958,7 +4059,7 @@ function albumCuts(t){
   const img = el.querySelector('img'); if(!img) return;
   const cuts = ALB.cuts && ALB.cuts.length ? ALB.cuts : albCuts(ALB.g);
   const n = ALB.cutN || 0;
-  img.src = 'assets/' + cuts[n % cuts.length];
+  img.src = assetURL(cuts[n % cuts.length]);
   ALB.cutN = n + 1;
   const dur = Math.max(0.9, (segs[i+1] ? segs[i+1].start : ALB.total) - Math.max(segs[i].start, t));
   /* 영상이 클로즈업으로 끝나므로 첫 컷은 줌아웃으로 이어 받는다 */
@@ -4024,7 +4125,7 @@ function renderCodex(){
     const n = histCount(who, cn.id), top = histTopRank(who, cn.id), first = histFirstDay(cn.id);
     const un = n > 0;
     return `<button class="cx ${un?'':'locked'}" data-cx="${cn.id}">
-      <img src="assets/${cn.img}" alt="${esc(cn.name)}">
+      <img src="${esc(assetURL(cn.img))}" alt="${esc(cn.name)}">
       <div class="veil"></div>
       <span class="dayb">${first}일차부터</span>
       ${un?`<span class="dayb" style="left:auto;right:7px;background:rgba(168,50,42,.9);color:#fff">${top}성</span>`:''}
@@ -4081,14 +4182,14 @@ function openCodexSheet(id){
   const c = codex(id), n = histCount(S.who, c.id), top = histTopRank(S.who, c.id), first = histFirstDay(c.id);
   if(!n){
     openModal(`<div style="border-radius:14px;overflow:hidden;height:200px;background:linear-gradient(150deg,#e5d6ba,#c9b393 60%,#a8916f)">
-      <img src="assets/${c.img}" alt="" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.8) blur(3px)">
+      <img src="${esc(assetURL(c.img))}" alt="" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.8) blur(3px)">
     </div>
     <p class="note" style="text-align:center;margin:14px 0 4px;font-size:13px"><b>${first}일차</b> 이야기 카드를 모으면<br>이 장수가 도감에서 깨어납니다.</p>
     <button class="btn primary" data-close="1" style="width:100%;margin-top:12px">알겠어요</button>`);
     return;
   }
   openModal(`<div style="border-radius:14px;overflow:hidden;position:relative;aspect-ratio:3/3.6;max-height:46vh;background:linear-gradient(150deg,#e5d6ba,#c9b393 60%,#a8916f)">
-      <img src="assets/${c.img}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 6%">
+      <img src="${esc(assetURL(c.img))}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 6%">
       <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(rgba(20,13,9,0),rgba(20,13,9,.92));color:#fff8e6">
         <span style="font-size:10px;background:rgba(168,50,42,.92);border-radius:99px;padding:2px 8px;font-weight:800">${top}성</span>
         <b style="display:block;font-family:var(--serif);font-size:21px;margin-top:5px">${esc(c.name)}</b>
@@ -4264,7 +4365,7 @@ function renderAll(){
         <span class="wd">${esc(x.word||'')}</span>
       </div>
       <div class="back-view">
-        <div class="gen-avatar"><img src="assets/${esc(gen.sd)}" alt="${esc(gen.name)}" loading="lazy"></div>
+        <div class="gen-avatar"><img src="${esc(sdSrcOf(gen.sd))}" alt="${esc(gen.name)}" loading="lazy"></div>
         <div class="gen-name">${esc(gen.name)}</div>
         <div class="gen-sub">${esc(x.h)} (${esc(x.eum||'')})</div>
         ${wr?`<button type="button" class="hwbtn" data-w="${esc(x.h)}">✍️ 써 보기</button>`:''}
@@ -4496,19 +4597,22 @@ var JOURNEY = (function(){
     { key:'unified',  to:30, name:'삼국통일', img:'../hanja-assets/zone-unified.webp',  color:'#c98e1f' }
   ];
   const FULLMAP = '../hanja-assets/fullmap.webp';
-  /* 8급(10일 · 고조선~삼국 건국): 3D 메인 일러스트 + 10개 거점 */
+  /* 8급(10일 · 고조선~삼국 건국): 3D 메인 일러스트 + 10개 거점 + 8급 전용 전체 여정 지도(fullmap8) */
   const IMG8 = '../hanja-assets/zone8-main.webp';
+  const FULLMAP8 = '../hanja-assets/fullmap8.webp';
+  const SORTIE_STEPS_SRC = '../hanja-assets/sortie-steps.m4a';
   const ZONE8 = { key:'main8', to:10, name:'삼국 건국', img:IMG8, color:'#3f6fc8' };
   const SITES8 = ['태백산','아사달','부여','졸본성','한강','위례성','나정','서라벌','구지봉','삼국의 하늘'];
-  /* 8급 지도(800×1422) 위 거점 위치 (%) — 돌길·성채·신단수에 맞춤 */
+  /* 8급 전체 지도(fullmap8, 800×1422) 위 1~10일 거점 위치 (%) — 확정 시안 좌표
+     1 태백산 신단수 → 2 아사달 → 3 부여 → 4 졸본성 → 5 한강 → 6 위례성 → 7 나정 → 8 서라벌 → 9 구지봉 → 10 삼국의 하늘 봉화탑 */
   const POS8 = {
-    1:[74.5,50.0], 2:[47.5,60.5], 3:[32.5,30.0], 4:[22.0,16.3], 5:[40.6,35.0],
-    6:[19.4,33.2], 7:[58.0,38.5], 8:[70.4,28.7], 9:[86.0,35.5], 10:[78.0,10.5]
+    1:[27,13], 2:[27,28], 3:[77,23], 4:[62,37], 5:[26,44],
+    6:[73,52], 7:[22,62], 8:[68,72], 9:[22,81], 10:[73,87]
   };
   /* 거점 색: 고조선 금 · 고구려 초록 · 백제 빨강 · 신라·가야 파랑 */
   const ZCLASS8 = [3,3,2,2,1,1,0,0,0,3];
   /* 이름표 방향: l 왼쪽 · r 오른쪽 · b 아래 */
-  const LABEL8 = ['l','l','r','r','b','r','r','r','b','b'];
+  const LABEL8 = ['r','l','b','b','l','b','l','b','b','l'];
   function is8(){ return typeof S !== 'undefined' && S && S.level === 8; }
   /* 전체 지도(941×1672) 위 실제 성 번호 위치 (%) */
   const POS = {
@@ -4609,6 +4713,12 @@ var JOURNEY = (function(){
       if(info.complete || cta.dataset.mode === 'ending'){ go(); return; }
       if(cta.dataset.sortie === '1') return;   /* 연속 클릭 방지 lock */
       cta.dataset.sortie = '1';
+      if(eight){
+        /* 8급: 홈이 여정 지도(fullmap8)로 커지고, 주몽 마커가 어제 거점 → 오늘 거점으로 걸어가요 */
+        playSortieSteps8();   /* iOS는 사용자 제스처 안에서 재생해야 소리가 나요 */
+        sortieTo8(info.g, () => { delete cta.dataset.sortie; go(); });
+        return;
+      }
       const stage = document.getElementById('jStage');
       const avSrc = (typeof sdURL === 'function') ? sdURL('sd-yushin.jpg') : 'assets/sd-yushin.jpg';
       if(stage){
@@ -4652,9 +4762,9 @@ var JOURNEY = (function(){
     return info;
   }
 
-  /* 8급 여정 지도 모달 (3D 일러스트 위 10개 거점) */
-  function openJourneyMap8(){
-    const info = todayInfo();
+  /* 8급 여정 지도 모달 내용 (fullmap8.webp 위 10개 거점 + 주몽 마커) */
+  function map8Inner(info, opt){
+    opt = opt || {};
     const who = info.who;
     const pins = [];
     for(let g=1; g<=10; g++){
@@ -4665,17 +4775,18 @@ var JOURNEY = (function(){
       const cls = ['jpin','z'+ZCLASS8[g-1], done ? 'done' : '', today ? 'today' : ''].filter(Boolean).join(' ');
       pins.push(`<button type="button" class="${cls}" data-g="${g}" style="left:${pos[0]}%;top:${pos[1]}%" aria-label="${g}일차 ${esc(name)}${done ? ' 완료' : (today ? ' 오늘' : '')}"><i>${g}</i>${done ? '<span class="ck">✓</span>' : ''}</button>`);
       pins.push(`<span class="jp8l lp-${LABEL8[g-1]}" style="left:${pos[0]}%;top:${pos[1]}%" aria-hidden="true">${esc(name)}</span>`);
-      if(today && pos[1] >= 20){
-        pins.push(`<span class="jyushin${pos[0] < 24 ? ' left' : ''}" style="left:${pos[0]}%;top:${pos[1]}%">★ 주몽</span>`);
+      if(today && !opt.sortie){
+        pins.push(`<span class="jp8av" style="left:${pos[0]}%;top:${pos[1]}%" aria-hidden="true"><img src="${esc(sdSrcOf('sd8-jumong.webp'))}" alt=""></span>`);
+        pins.push(`<span class="jyushin jp8nm" style="left:${pos[0]}%;top:${pos[1]}%">★ 주몽</span>`);
       }
     }
     const head = info.complete
       ? '10일차 완주 · 삼국 건국'
       : ('Day ' + info.g + ' / 10 · ' + esc(info.site[0]) + ' · ' + info.zone.name);
-    openModal(`
+    return `
       <div class="jm-head"><b>🗺️ 여정 지도</b><span>${head}</span></div>
-      <div class="jmap" id="jMap">
-        <img src="${IMG8}" alt="8급 삼국 건국 여정 지도" decoding="async">
+      <div class="jmap${opt.sortie ? ' sorting' : ''}" id="jMap">
+        <img src="${FULLMAP8}" alt="8급 고조선~삼국 건국 여정 지도" decoding="async">
         ${pins.join('')}
       </div>
       <div class="jm-legend">
@@ -4690,12 +4801,128 @@ var JOURNEY = (function(){
         <span><i class="zw-baekje"></i>백제</span>
         <span><i class="zw-silla"></i>신라·가야</span>
       </div>
-      <p class="jm-tip">거점을 누르면 그날 미션이 열려요</p>`);
+      <p class="jm-tip">거점을 누르면 그날 미션이 열려요</p>`;
+  }
+  function bind8Pins(){
     document.querySelectorAll('#jMap .jpin').forEach(b => b.addEventListener('click', () => {
       const g = +b.dataset.g;
       closeModal();
       if(typeof openDaySheet === 'function') openDaySheet(g);
     }));
+  }
+  /* 8급 여정 지도 모달 (fullmap8 + 10개 거점) */
+  function openJourneyMap8(){
+    openModal(map8Inner(todayInfo()), '');
+    bind8Pins();
+  }
+
+  /* =========================================================================
+     8급 출정 연출 — 홈이 여정 지도로 확대되고 주몽 마커가 어제 거점 → 오늘 거점으로 한 칸 걸어가요
+     ========================================================================= */
+  let sortieSeq8 = 0;
+  let sortieAudio8 = null;
+  let sortie8AudioTried = false;
+  function sortieStepsSrc8(){
+    return SORTIE_STEPS_SRC;   /* 웹: ../hanja-assets/sortie-steps.m4a · 피클 미니앱: 내장 data URI */
+  }
+  function playSortieSteps8(){
+    try{
+      if(!sortieAudio8){ sortieAudio8 = new Audio(sortieStepsSrc8()); sortieAudio8.preload = 'auto'; }
+      sortieAudio8.currentTime = 0;
+      const p = sortieAudio8.play();
+      if(p && p.catch) p.catch(()=>{});
+    }catch(e){}
+  }
+  function stopSortieSteps8(){ try{ if(sortieAudio8){ sortieAudio8.pause(); sortieAudio8.currentTime = 0; } }catch(e){} }
+  function heroUnzoom8(){ const h = document.querySelector('.jhero'); if(h) h.classList.remove('zoomin'); }
+  function sortieFail8(){
+    stopSortieSteps8();
+    const c = document.getElementById('jCta'); if(c) delete c.dataset.sortie;
+    heroUnzoom8();
+    sortieSeq8++;
+  }
+  function closeSortieZoom8(cb){
+    const host = document.getElementById('modalHost');
+    if(!host || !host.classList.contains('on')){ if(cb) cb(); return; }
+    host.classList.add('jzoomout');
+    heroUnzoom8();
+    setTimeout(() => { host.classList.remove('jzoomout'); closeModal(); if(cb) cb(); }, 330);
+  }
+  function sortieTo8(day, go){
+    const info = todayInfo();
+    const target = clamp(day || info.g, 1, 10);
+    const to = POS8[target] || [50,50];
+    const from = target > 1 ? (POS8[target-1] || [50,50]) : [Math.max(8, to[0] - 8), Math.min(92, to[1] + 7)];
+    const seq = ++sortieSeq8;
+    const hero = document.querySelector('.jhero'); if(hero) hero.classList.add('zoomin');
+    const infoS = Object.assign({}, info, { g: target, complete: false, site: [SITES8[target-1] || '거점', ''] });
+    openModal(map8Inner(infoS, { sortie: true }), 'jzoom');
+    bind8Pins();
+    const jmap = document.getElementById('jMap');
+    if(!jmap){ sortieFail8(); if(go) go(); return; }
+    jmap.classList.add('sorting');   /* 연출 중에는 거점 핀이 눌리지 않게 */
+    const pill = document.createElement('div');
+    pill.className = 'jsm-pill'; pill.id = 'jSortiePill';
+    pill.textContent = target > 1 ? ('⚔️ ' + (target-1) + '일 → ' + target + '일차 이동 중...') : ('⚔️ ' + target + '일차 출정 중...');
+    jmap.appendChild(pill);
+    /* 거점 사이를 살짝 휘어 지나가는 길 */
+    const curve = [ (from[0]+to[0])/2 + (to[1]-from[1])*0.10, (from[1]+to[1])/2 - (to[0]-from[0])*0.10 ];
+    const at = f => { const u = 1-f; return [u*u*from[0] + 2*u*f*curve[0] + f*f*to[0], u*u*from[1] + 2*u*f*curve[1] + f*f*to[1]]; };
+    /* 금빛 점선 — 마커가 지나간 자리부터 차례로 켜져요 */
+    const mw = jmap.clientWidth || 365, mh = jmap.clientHeight || 649;
+    const dist = Math.hypot((to[0]-from[0])/100*mw, (to[1]-from[1])/100*mh);
+    const DN = Math.max(4, Math.min(24, Math.round(dist/11) || 1)), dots = [];
+    for(let i=1; i<=DN; i++){
+      const f = i/(DN+1); const p = at(f);
+      const d = document.createElement('i'); d.className = 'jsm-dot';
+      d.style.left = p[0]+'%'; d.style.top = p[1]+'%';
+      jmap.appendChild(d); dots.push({ el:d, f:f });
+    }
+    /* 주몽 마커 */
+    const mk = document.createElement('div');
+    mk.className = 'jsm-mk'; mk.id = 'jSortieMk';
+    mk.setAttribute('aria-hidden', 'true');
+    mk.style.left = from[0]+'%'; mk.style.top = from[1]+'%';
+    const av = document.createElement('span'); av.className = 'av';
+    const im = document.createElement('img'); im.alt = ''; im.src = sdSrcOf('sd8-jumong.webp');
+    av.appendChild(im); mk.appendChild(av); jmap.appendChild(mk);
+    /* 도착 반짝임 */
+    const glow = document.createElement('span');
+    glow.className = 'jsm-glow'; glow.setAttribute('aria-hidden', 'true');
+    glow.style.left = to[0]+'%'; glow.style.top = 'calc(' + to[1] + '% - 30px)';
+    jmap.appendChild(glow);
+    const gone = () => seq !== sortieSeq8 || !mk.isConnected || !document.getElementById('jMap');
+    function arrived(){
+      if(gone()){ sortieFail8(); return; }
+      stopSortieSteps8();
+      mk.style.transform = 'translate(-50%,calc(-50% - 30px))';
+      mk.classList.remove('here'); glow.classList.add('on');
+      pill.classList.add('done');
+      pill.textContent = '⚔️ ' + target + '일차 출정 완료!';
+      dots.forEach(o => o.el.classList.add('on'));
+      try{ if(typeof sfxCorrect === 'function') sfxCorrect(); }catch(e){}
+      setTimeout(() => {
+        if(gone()){ sortieFail8(); return; }
+        closeSortieZoom8(() => { if(seq !== sortieSeq8) return; sortieSeq8++; if(go) go(); });
+      }, 1400);
+    }
+    /* 1일차도 1번 거점 앞 출발점에서 한 칸 걸어 들어가며 출정 */
+    const DUR = 2350, WAIT = 380;
+    const t0 = performance.now() + WAIT;
+    function step(now){
+      if(gone()){ sortieFail8(); return; }
+      const t = now < t0 ? 0 : Math.min(1, (now - t0)/DUR);
+      const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;   /* easeInOutQuad */
+      const p = at(e);
+      const bob = Math.abs(Math.sin(e * Math.PI * 9)) * 5;      /* 콩콩 아홉 걸음 */
+      mk.style.left = p[0].toFixed(2)+'%';
+      mk.style.top  = p[1].toFixed(2)+'%';
+      mk.style.transform = 'translate(-50%,calc(-50% - ' + (30 + bob).toFixed(2) + 'px))';
+      dots.forEach(o => { if(o.f <= e && !o.el.classList.contains('on')) o.el.classList.add('on'); });
+      if(t < 1) requestAnimationFrame(step);
+      else arrived();
+    }
+    requestAnimationFrame(step);
   }
 
   /* 전체 지도 모달 */
