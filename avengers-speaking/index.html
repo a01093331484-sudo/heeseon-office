@@ -2634,6 +2634,7 @@ function selectMission(id) {
 }
 
 function goToStep(step) {
+  stopMic("ko"); stopMic("en"); stopMic("fq");
   curStep = step;
   renderMission();
   renderHUD();
@@ -2986,6 +2987,8 @@ function patternBoxHtml(pattern, tip) {
 /* ── 한국어 채점 (Gemini AI 실시간 + 장애 시 규칙 폴백) ── */
 async function evaluateKorean() {
   if (coachBusy.ko) return;
+  /* 채점을 시작하면 마이크는 끝난 상태 — 아이폰에서 '듣는 중' 표시가 남아 재시도 마이크를 막지 않게 정리해요 */
+  stopMic("ko"); stopMic("en"); stopMic("fq");
   const txt = document.getElementById("koInput").value.trim();
   const fb = document.getElementById("koFeedback");
 
@@ -3095,6 +3098,7 @@ function renderKoreanFeedback(txt, res, offline) {
 /* ── 영어 채점 (Gemini AI 실시간 + 장애 시 규칙 폴백) ── */
 async function evaluateEnglish() {
   if (coachBusy.en) return;
+  stopMic("ko"); stopMic("en"); stopMic("fq");
   const txt = document.getElementById("enInput").value.trim();
   const fb = document.getElementById("enFeedback");
 
@@ -3323,6 +3327,7 @@ function localFollowupResult(txt) {
 
 async function evaluateFollowup() {
   if (coachBusy.fq) return;
+  stopMic("ko"); stopMic("en"); stopMic("fq");
   const txt = document.getElementById("fqInput").value.trim();
   const fb = document.getElementById("fqFeedback");
 
@@ -3832,6 +3837,7 @@ function resetMicHints() {
    · 새로 누를 때만 앞서 말한 내용을 비웁니다 */
 const micOn = { ko: false, en: false, fq: false };
 const micRec = { ko: null, en: null, fq: null };
+const micBlurH = { ko: null, en: null, fq: null };   // 입력칸 blur 리스너 (하나만 유지)
 
 function micEls(mode) {
   if (mode === "fq") return { btn: "fqMicBtn", reactor: "fqReactor", main: "fqHintMain", sub: "fqHintSub", target: "fqInput", fb: "fqFeedback" };
@@ -3855,6 +3861,8 @@ function stopMic(mode) {
   if (reactor) reactor.classList.remove("listening");
   if (main) main.textContent = micIdleMain(mode);
   if (sub) sub.textContent = micIdleSub(mode);
+  const target = document.getElementById(els.target);
+  if (target && micBlurH[mode]) { target.removeEventListener("blur", micBlurH[mode]); micBlurH[mode] = null; }
 }
 
 /* 입력칸을 비우고 처음부터 다시 말하기 — 이 버튼을 눌렀을 때만 앞서 말한 글자를 지웁니다. */
@@ -3892,8 +3900,16 @@ function startMic(mode) {
   const target = document.getElementById(els.target);
   if (!target) return;
 
+  let SpeechRec = null;
+  try { SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { SpeechRec = null; }
+  /* 실제로 음성인식을 켜는 기기(안드로이드·PC)에서만 마이크 버튼이 '듣기 시작 ↔ 멈춤' 토글이에요.
+     아이폰·아이패드는 받아쓰기 칸에 커서를 놓아 주는 버튼이라, 채점 뒤처럼 '듣는 중' 표시가 남아 있어도
+     누를 때마다 커서를 끝에 다시 놓고 키보드를 열어 줍니다. */
+  const useSpeech = !isIOS() && typeof SpeechRec === "function";
+
   // 이미 듣고 있으면 → 멈추기 (말한 내용은 지우지 않아요)
-  if (micOn[mode]) { stopMic(mode); playDing(1.15); return; }
+  if (micOn[mode] && useSpeech) { stopMic(mode); playDing(1.15); return; }
+  if (micOn[mode]) stopMic(mode);
 
   playDing();  // 탭 즉시 '띵~' — iOS는 이 제스처 안에서만 재생돼요
 
@@ -3917,9 +3933,7 @@ function startMic(mode) {
     if (typeof target.setSelectionRange === "function") target.setSelectionRange(endPos, endPos);
   } catch (e) {}
 
-  let SpeechRec = null;
-  try { SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { SpeechRec = null; }
-  if (!isIOS() && typeof SpeechRec === "function") {
+  if (useSpeech) {
     if (main) main.textContent = "🎙️ 듣고 있어요. 이제 말해 보세요";
     if (sub) sub.textContent = baseText
       ? "다 말했으면 🎙️를 한 번 더 눌러 멈춰요. 앞에 적힌 내용 뒤에 이어서 붙어요"
@@ -3969,7 +3983,14 @@ function startMic(mode) {
     : ("다 말하면 확인 버튼을 누르면 돼요. " + KB_GUIDE[mode]);
 
   // 아이폰: 자동으로 끊지 않고, 입력칸에서 포커스가 빠지거나 확인을 누를 때까지 붙잡습니다
-  const onBlur = () => { target.removeEventListener("blur", onBlur); if (micOn[mode]) stopMic(mode); };
+  // (여러 번 눌러도 blur 리스너가 쌓이지 않게 하나만 붙입니다)
+  if (micBlurH[mode]) target.removeEventListener("blur", micBlurH[mode]);
+  const onBlur = () => {
+    target.removeEventListener("blur", onBlur);
+    if (micBlurH[mode] === onBlur) micBlurH[mode] = null;
+    if (micOn[mode]) stopMic(mode);
+  };
+  micBlurH[mode] = onBlur;
   target.addEventListener("blur", onBlur);
 }
 
