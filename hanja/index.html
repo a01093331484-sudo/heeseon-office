@@ -1245,7 +1245,11 @@ function storyLen(){ return storyList().length; }
 function storyAt(sd){ const L = storyList(); const i = Math.min(L.length, Math.max(1, sd|0)) - 1; return L[i] || L[0]; }
 function storyFace(sd){ return isStory8() ? '50% 50%' : (STORY_FACE[sd] || '50% 6%'); }
 function storyReward(sd){ return isStory8() ? null : REWARDS[sd]; }
-function storyNarr(sd){ return isStory8() ? null : NARR[sd]; }
+/* 8급 10일 이야기 나레이션 — 한 파일 스프라이트(audio/story8-sprite.m4a)에서 그날 구간만 잘라 재생 */
+const STORY8_SRC = 'audio/story8-sprite.m4a';
+const STORY8_SPRITE = {"total":219.643,"gapWithin":0.25,"gapDays":0.3,"days":{"1":{"start":0.0,"end":22.904,"total":22.904,"segs":[{"t":"첫째 날, 단군왕검과 고조선.","start":0.0,"dur":2.75},{"t":"하늘의 아들 환웅이 태백산 신단수 아래로 빛과 함께 내려왔다.","start":3.0,"dur":4.304},{"t":"환웅은 백성들에게 농사짓기와 예절을 가르쳤고, 곰에서 사람이 된 웅녀와 만나 단군왕검을 낳았다.","start":7.553,"dur":7.047},{"t":"단군은 아홉 고을을 하나로 모아 나라 고조선을 세웠다.","start":14.85,"dur":3.548},{"t":"학교에서 가르치고 군사가 나라를 지키는 첫 이야기가 시작된다.","start":18.648,"dur":4.256}]},"2":{"start":23.204,"end":46.189,"total":22.985,"segs":[{"t":"둘째 날, 홍익인간과 여덟 가지 법.","start":0.0,"dur":2.83},{"t":"단군왕검은 사람을 널리 이롭게 하라는 홍익인간의 마음으로 나라를 다스렸다.","start":3.08,"dur":5.131},{"t":"반짝이는 쇠로 괭이와 낫을 만들어 백성들이 농사짓기 편하게 했고, 남자와 여자 모두에게 고른 여덟 가지 법을 정했다.","start":8.462,"dur":8.561},{"t":"그 소문은 남녘 마을까지 퍼졌고, 고조선은 오랜 세월 큰 나라로 자라났다.","start":17.273,"dur":5.712}]},"3":{"start":46.489,"end":68.825,"total":22.336,"segs":[{"t":"셋째 날, 해모수와 유화, 알을 낳다.","start":0.0,"dur":3.235},{"t":"동녘에서 내려온 하늘의 아들 해모수가 큰 나무 그늘에서 하백의 딸 유화를 만났다.","start":3.485,"dur":5.583},{"t":"유화는 금와왕의 궁에 머물다가, 햇빛이 비치는 곳에서 달처럼 둥근 알 하나를 낳았다.","start":9.318,"dur":6.043},{"t":"별이 만 개 쏟아질 듯 빛나던 유월의 밤, 이 알 속에 훗날 고구려를 세울 주몽이 잠들어 있었다.","start":15.612,"dur":6.725}]},"4":{"start":69.125,"end":89.468,"total":20.343,"segs":[{"t":"넷째 날, 주몽, 고구려를 세우다.","start":0.0,"dur":3.199},{"t":"알에서 깨어난 주몽은 아버지 해모수를 닮은 활솜씨로 이름났다.","start":3.449,"dur":4.205},{"t":"형들의 시기를 피해 궁의 문을 나와 강을 건널 때, 물고기와 자라가 다리를 놓아 주었다.","start":7.904,"dur":6.074},{"t":"북녘 졸본에 이른 주몽은 친구 오이, 마리, 협보와 백성을 모아 나라 고구려를 세웠다.","start":14.228,"dur":6.115}]},"5":{"start":89.768,"end":111.869,"total":22.101,"segs":[{"t":"다섯째 날, 비류와 온조, 남쪽으로 떠난 형제.","start":0.0,"dur":4.07},{"t":"어머니 소서노가 두 아들 비류와 온조를 데리고 남쪽으로 새 나라를 찾아 떠났다.","start":4.32,"dur":5.548},{"t":"셋은 겹겹이 산을 넘으며 사방을 둘러보았고, 멀리 파란 서쪽 바다가 반짝이는 새 터를 찾았다.","start":10.118,"dur":6.743},{"t":"형 비류는 서녘 바다를 향하고, 동생 온조는 살아갈 곳을 찾아 나섰다.","start":17.112,"dur":4.99}]},"6":{"start":112.169,"end":130.768,"total":18.599,"segs":[{"t":"여섯째 날, 온조와 백제의 시작.","start":0.0,"dur":2.704},{"t":"형 비류가 먼저 서쪽 바다에 터를 잡았지만 땅이 거칠어 살기 어려웠다.","start":2.954,"dur":4.686},{"t":"온조는 열 명의 신하와 한강 물가로 가서 나무로 궁실을 짓고, 작은 나라 십제를 세웠다.","start":7.89,"dur":6.285},{"t":"사람들이 하나둘 모여 들자, 나라 이름을 백제로 바꾸었다.","start":14.425,"dur":4.174}]},"7":{"start":131.068,"end":153.027,"total":21.958,"segs":[{"t":"일곱째 날, 알에서 태어난 박혁거세.","start":0.0,"dur":2.999},{"t":"진한 땅 서라벌의 여섯 촌장이 마을 바깥 우물가에서 달처럼 둥근 알을 발견했다.","start":3.249,"dur":5.705},{"t":"오색 빛이 알을 감싸 안았고, 알에서 환한 아이가 태어났다.","start":9.204,"dur":4.237},{"t":"촌장들은 이 아이를 왕으로 모시고 박혁거세라 불렀다.","start":13.691,"dur":3.862},{"t":"계룡이 낳은 딸 알영과 함께, 두 사람이 나라를 이끌게 되었다.","start":17.803,"dur":4.156}]},"8":{"start":153.327,"end":173.633,"total":20.306,"segs":[{"t":"여덟째 날, 서라벌, 신라의 시작.","start":0.0,"dur":3.145},{"t":"혁거세는 여러 마을을 하나로 묶어 나라 서라벌을 다스렸다.","start":3.395,"dur":3.952},{"t":"해가 뜨는 날마다 사람들은 함께 모여 일하고 노래했고, 나라는 아우처럼 사이좋게 긴 세월 자라났다.","start":7.597,"dur":7.125},{"t":"뒤를 이은 아들 남해와 백성들이 힘을 모아, 서라벌은 점점 큰 나라가 되었다.","start":14.971,"dur":5.335}]},"9":{"start":173.933,"end":196.38,"total":22.447,"segs":[{"t":"아홉째 날, 김수로왕과 가야.","start":0.0,"dur":2.67},{"t":"구지봉에 아홉 간이 모여 노래하고 춤을 추자, 하늘 한가운데에서 일곱 빛깔 빛이 내려왔다.","start":2.92,"dur":6.371},{"t":"그 빛 속에서 황금빛 알 여섯이 떨어졌고, 첫째 알에서 태어난 아이가 김수로왕이 되었다.","start":9.54,"dur":6.034},{"t":"김수로왕은 푸른 바다와 흙의 땅, 가야를 세우고 여섯 동생들에게 고을을 나누어 주었다.","start":15.825,"dur":6.623}]},"10":{"start":196.68,"end":219.643,"total":22.963,"segs":[{"t":"열째 날, 세 나라가 뻗어 나가다.","start":0.0,"dur":2.492},{"t":"팔월 보름, 고구려, 백제, 신라 세 나라 사람들이 한 해의 수확을 함께 나누고 산봉우리에 봉화를 올렸다.","start":2.742,"dur":8.08},{"t":"아이들은 학교에서 글을 배우고, 세 나라는 형과 아우처럼 나란히 뻗어 나갔다.","start":11.072,"dur":5.437},{"t":"이렇게 세 나라가 이어진 오늘날의 한국, 다음 이야기는 칠급 삼국 전성기에서 이어진다.","start":16.759,"dur":6.204}]}}};
+function storyNarr8(sd){ const d = STORY8_SPRITE.days[sd|0]; if(!d) return null; return {sprite:true, file:STORY8_SRC, start:d.start, end:d.end, total:d.total, segs:d.segs}; }
+function storyNarr(sd){ return isStory8() ? storyNarr8(sd) : NARR[sd]; }
 const STORY_FACE = {1:'50% 0%',2:'50% 8%',3:'50% 4%',4:'50% 12%',5:'50% 38%',6:'50% 30%',7:'50% 8%',8:'50% 16%',9:'50% 18%',10:'50% 40%',11:'50% 18%',12:'50% 14%',13:'50% 0%',14:'50% 26%',15:'50% 0%',16:'50% 34%',17:'50% 40%',18:'50% 35%',19:'50% 30%',20:'50% 30%',21:'50% 40%',22:'50% 35%',23:'50% 40%',24:'50% 30%',25:'50% 35%',26:'50% 35%',27:'50% 30%',28:'50% 35%',29:'50% 30%',30:'50% 42%'};
 const REWARDS = {10:'jinchunchu', 15:'uija', 20:'yeon', 30:'yushin'};
 const CODEX = [
@@ -3894,7 +3898,7 @@ function openEnding(auto){
    ========================================================================= */
 const ALB = {g:0, playing:false, silent:false, done:false, t0:0, raf:0, total:0, segs:[], cuts:[],
   hasVideo:false, vidUntil:ALB_INTRO, vidOff:false, cutN:0,
-  capSeg:-1, cutSeg:-1, layer:0, capChars:[], audio:null};
+  capSeg:-1, cutSeg:-1, layer:0, capChars:[], audio:null, sprite:false, base:0, seekC:null};
 
 function albCuts(sd){
   if(isStory8()) return [storyAt(sd).img];   /* 8급은 하루 그림 한 장 */
@@ -3967,7 +3971,7 @@ function albumHTML(g){
       <div class="alb-cap2"><b>${g}장</b> · 옆으로 넘겨 1~${LEN}장 이야기를 이어 읽어요</div>
       <div class="alb-grid">${cells}</div>
       <p class="note" style="margin-top:8px">${is8
-        ? '카드를 누르면 그날 이야기를 다시 읽을 수 있어요. <b>단군왕검의 고조선부터 세 나라의 건국까지</b> 10일 이야기가 순서대로 이어집니다.'
+        ? '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>단군왕검의 고조선부터 세 나라의 건국까지</b> 10일 이야기가 순서대로 이어집니다.'
         : '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>642년 대야성부터 681년 문무왕의 유언까지</b> 시대 순서로 이어집니다.'}</p>
     </div>
   </div>`;
@@ -4040,6 +4044,7 @@ function albumStart(auto){
   if(!tm || !albUnlocked(g)) return;
   const btn = document.getElementById('albPlay');
   ALB.segs = tm.segs; ALB.total = tm.total; ALB.cuts = albCuts(sd);
+  ALB.sprite = !!tm.sprite; ALB.base = tm.sprite ? tm.start : 0;
   ALB.hasVideo = !!STORY_MOTION[sd] && !!document.getElementById('albVid') && !ALB.videoBroken;
   ALB.vidUntil = ALB_INTRO; ALB.vidOff = !ALB.hasVideo; ALB.cutN = 0;
   ALB.capSeg = -1; ALB.cutSeg = -1;
@@ -4058,7 +4063,20 @@ function albumStart(auto){
     a.addEventListener('error', () => { if(ALB.playing && !ALB.silent) albumSilent(); });
     ALB.audio = a;
   }
-  if(a.dataset.day !== String(sd) || ALB.done){ a.src = 'assets/' + tm.file; a.dataset.day = String(sd); try{ a.currentTime = 0; }catch(e){} }
+  const prevDone = ALB.done;
+  let seekTo = null;   /* 8급 스프라이트: 이번에 맞춰야 할 시작 초 */
+  if(ALB.sprite){
+    /* 8급은 한 파일 안에서 그날 구간(tm.start~tm.end)만 재생 — 멈췄다 이어 들을 때는 자리 유지 */
+    const same = a.dataset.sprDay === String(sd) && !prevDone;
+    const inRange = same && a.currentTime >= tm.start - 0.05 && a.currentTime < tm.end - 0.02;
+    a.dataset.day = String(sd); a.dataset.sprDay = String(sd);
+    if(a.getAttribute('src') !== STORY8_SRC){ a.src = STORY8_SRC; seekTo = tm.start; }
+    else if(!inRange){ seekTo = tm.start; }
+  } else if(a.dataset.day !== String(sd) || prevDone || a.dataset.sprDay){
+    a.src = 'assets/' + tm.file; a.dataset.day = String(sd);
+    try{ delete a.dataset.sprDay; }catch(e){ a.dataset.sprDay = ''; }
+    try{ a.currentTime = 0; }catch(e){}
+  }
   ALB.done = false;
   ALB.playing = true; ALB.silent = false;
   ALB.t0 = performance.now();
@@ -4075,11 +4093,47 @@ function albumStart(auto){
       if(!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
     }
   }
-  const pr = a.play();
-  if(pr && pr.catch) pr.catch(() => {
-    if(!ALB.playing || ALB.silent) return;
-    if(ALB.auto) albumAutoBlocked(); else albumSilent();
-  });
+  const startPlay = () => {
+    if(!ALB.playing) return;
+    let pr = null;
+    try{ pr = a.play(); }catch(e){ pr = null; }
+    if(pr && pr.catch) pr.catch(() => {
+      if(!ALB.playing || ALB.silent) return;
+      if(ALB.auto) albumAutoBlocked(); else albumSilent();
+    });
+  };
+  if(ALB.seekC){ try{ ALB.seekC(); }catch(e){} ALB.seekC = null; }
+  if(seekTo !== null){
+    /* 자리가 실제로 옮겨지기 전에는 play()를 부르지 않는다 — 스프라이트 맨 앞(1일차) 음성이 새는 걸 막는 가드.
+       기기·서버에 따라 loadedmetadata 때는 seek 구간이 아직 없어 무시될 수 있어, 자리가 옮겨질 때까지 몇 가지 이벤트에서 다시 시도한다. */
+    const evs = ['loadedmetadata','loadeddata','durationchange','canplay','progress','seeked'];
+    let landed = false, giveUp = 0;
+    const cleanup = () => { evs.forEach(e => { try{ a.removeEventListener(e, jump); }catch(err){} }); clearTimeout(giveUp); };
+    const jump = () => {
+      if(landed || !ALB.playing || a.readyState < 1) return;
+      /* 아직 그 위치까지 탐색 구간(seekable)이 없으면 건드리지 않는다 — 서버가 Range를 지원하지 않을 때 불필요한 탐색으로 로딩이 멈추는 걸 막는다 */
+      let canSeek = false;
+      try{ const n = a.seekable ? a.seekable.length : 0; canSeek = !!n && a.seekable.end(n - 1) >= seekTo + 0.05; }catch(e){}
+      if(!canSeek) return;
+      try{ a.currentTime = seekTo; }catch(e){}
+      if(Math.abs(a.currentTime - seekTo) < 0.5){
+        landed = true; cleanup(); if(ALB.seekC === cleanup) ALB.seekC = null; startPlay();
+      }
+    };
+    ALB.seekC = cleanup;
+    evs.forEach(e => a.addEventListener(e, jump));
+    if(a.readyState >= 1) jump();
+    if(!landed){
+      try{ a.load(); }catch(e){}
+      giveUp = setTimeout(() => {
+        if(landed || !ALB.playing) return;
+        jump();
+        if(!landed){ cleanup(); if(ALB.seekC === cleanup) ALB.seekC = null; albumAutoBlocked(); }   /* 자리를 못 잡으면 엉뚱한 날 음성을 틀지 않고 버튼만 다시 깜빡인다 */
+      }, 8000);
+    }
+  } else {
+    startPlay();
+  }
   if(ALB.raf) cancelAnimationFrame(ALB.raf);
   ALB.raf = requestAnimationFrame(albumTick);
 }
@@ -4103,7 +4157,7 @@ function albumSilent(){
 function albumTick(){
   if(!ALB.playing) return;
   const a = ALB.audio;
-  const t = ALB.silent ? (performance.now() - ALB.t0) / 1000 : (a ? a.currentTime : 0);
+  const t = ALB.silent ? (performance.now() - ALB.t0) / 1000 : (a ? (ALB.sprite ? Math.max(0, a.currentTime - ALB.base) : a.currentTime) : 0);
   const bar = document.getElementById('albProgI');
   if(bar && ALB.total) bar.style.width = Math.min(100, (t / ALB.total) * 100).toFixed(2) + '%';
   albumVideo(t);
@@ -4181,12 +4235,15 @@ function albumCuts(t){
 function albumEnd(){
   ALB.playing = false; ALB.done = true;
   if(ALB.raf){ cancelAnimationFrame(ALB.raf); ALB.raf = 0; }
+  /* 8급 스프라이트는 하루 구간 끝에서 반드시 멈춰야 다음 날 음성이 이어서 새지 않는다 */
+  if(ALB.sprite){ const a = ALB.audio; if(a){ try{ a.pause(); }catch(e){} } }
   const bar = document.getElementById('albProgI'); if(bar) bar.style.width = '100%';
   const btn = document.getElementById('albPlay'); if(btn) btn.textContent = '↻ 다시 들려주기';
   try{ bgmUnduck('narr'); }catch(e){}
 }
 function albumPause(){
   ALB.playing = false;
+  if(ALB.seekC){ try{ ALB.seekC(); }catch(e){} ALB.seekC = null; }
   if(ALB.raf){ cancelAnimationFrame(ALB.raf); ALB.raf = 0; }
   const a = ALB.audio; if(a){ try{ a.pause(); }catch(e){} }
   const btn = document.getElementById('albPlay'); if(btn) btn.textContent = '▶ 이어 듣기';
@@ -4268,7 +4325,7 @@ function renderCodex(){
       <div class="txt"><b>신라 삼국통일 완성!</b><span>${endUn?'대사·음향이 들어간 삼국통일 엔딩 ›':N+'일 대장정의 마지막 장면'}</span></div>
     </button>`}
     <p class="note" style="margin-top:10px">${is8
-      ? '고조선·삼국 건국 이야기 10장은 언제든 다시 읽을 수 있어요. 그림은 8급 전용 일러스트로 새로 그렸습니다.'
+      ? '고조선·삼국 건국 이야기 10장은 언제든 다시 읽고 들을 수 있어요. 그림은 8급 전용 일러스트로 새로 그렸습니다.'
       : '삼국 이야기 30장은 언제든 다시 읽고 들을 수 있어요. 그림은 「문무」 사극 컷으로 새로 그렸습니다.'}</p>`;
   albumWire(g);
   body.querySelectorAll('[data-cx]').forEach(el => el.addEventListener('click', () => openCodexSheet(el.dataset.cx)));
