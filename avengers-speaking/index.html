@@ -323,6 +323,61 @@
   }
   .input-note + .say-input { margin-top: 0; }
   .input-note b { color: #9fc2ce; font-weight: 800; }
+  .input-note > span { min-width: 0; }
+  .input-clear-btn {
+    margin-left: auto;
+    padding: 7px 10px;
+    border: 1px solid rgba(124, 149, 162, 0.45);
+    border-radius: 9px;
+    background: transparent;
+    color: #bfeef8;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .input-clear-btn:active { transform: scale(0.97); }
+
+  /* 2단계 상단 · 영문 키보드 + 받아쓰기 안내 배너 */
+  .kbd-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.1);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fde9b0;
+  }
+  .kbd-guide .kg-step { flex: none; display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .kbd-guide .kg-num {
+    flex: none;
+    width: 19px; height: 19px;
+    border-radius: 50%;
+    background: var(--amber);
+    color: #1b1204;
+    font-size: 11.5px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+  }
+  .kbd-guide .kg-arrow {
+    flex: none;
+    align-self: flex-start;
+    margin-left: 6px;
+    color: var(--amber);
+    font-weight: 900;
+    line-height: 1;
+    transform: rotate(90deg);
+    width: 19px;
+    text-align: center;
+  }
+  .kbd-guide b { color: #fff7df; font-weight: 900; }
 
   /* ── Buttons ────────────────────────────────── */
   .btn-main {
@@ -1507,9 +1562,9 @@
       </div>
 
       <p class="hint-main" id="koHintMain">🎙️ 말하기 (키보드 열기)</p>
-      <p class="hint-sub" id="koHintSub">누르면 받아쓰기 칸이 열려요. 아이폰 키보드 오른쪽 아래 🎙️를 눌러 말해요</p>
+      <p class="hint-sub" id="koHintSub">누르면 받아쓰기 칸이 열려요. 🌐 한글 키보드 확인 → 키보드 오른쪽 아래 🎙️로 말해요</p>
 
-      <p class="input-note"><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</p>
+      <p class="input-note"><span><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</span><button class="input-clear-btn" id="koClearBtn" type="button" onclick="clearAndSpeak('ko')">🧹 지우고 다시 말하기</button></p>
       <textarea class="say-input" id="koInput" lang="ko" autocapitalize="sentences" placeholder="여기에 내가 말한 내용이 들어와요"></textarea>
       <button class="btn-main" id="koCheckBtn" onclick="evaluateKorean()">말한 내용 확인하기</button>
       <div id="koFeedback" class="fb hidden"></div>
@@ -1522,6 +1577,12 @@
         <span class="step-tag">2 / 3 · 영어</span>
       </div>
       <h1 class="ask">영어로 한 번에<br><span class="cyan">이어서 말해 보세요</span></h1>
+
+      <div class="kbd-guide" id="enKbdGuide">
+        <span class="kg-step"><span class="kg-num">1</span><span>🌐 지구본으로 <b>영문 키보드</b> 확인</span></span>
+        <span class="kg-arrow">→</span>
+        <span class="kg-step"><span class="kg-num">2</span><span>키보드 오른쪽 아래 <b>🎙️ 마이크</b>로 말하기</span></span>
+      </div>
 
       <div class="remember-box">
         <span class="model-label">🎙️ 1단계에서 내가 한 말을 떠올려요</span>
@@ -1555,9 +1616,9 @@
       </div>
 
       <p class="hint-main" id="enHintMain">🎙️ 말하기 (키보드 열기)</p>
-      <p class="hint-sub" id="enHintSub">누르면 받아쓰기 칸이 열려요. 영문 키보드 오른쪽 아래 🎙️로 영어로 말해요</p>
+      <p class="hint-sub" id="enHintSub">누르면 받아쓰기 칸이 열려요. ① 🌐 영문 키보드 확인 → ② 키보드 오른쪽 아래 🎙️로 영어로 말해요</p>
 
-      <p class="input-note"><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</p>
+      <p class="input-note"><span><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</span><button class="input-clear-btn" id="enClearBtn" type="button" onclick="clearAndSpeak('en')">🧹 지우고 다시 말하기</button></p>
       <textarea class="say-input" id="enInput" lang="en" autocapitalize="sentences" autocorrect="on" placeholder="여기에 영어로 말한 내용이 들어와요"></textarea>
       <button class="btn-main" id="enCheckBtn" onclick="evaluateEnglish()">말한 내용 확인하기</button>
       <div id="enFeedback" class="fb hidden"></div>
@@ -1623,7 +1684,7 @@
       <p class="hint-sub" id="fqHintSub">마이크를 누르고 1~2문장만 짧게 말해요</p>
 
       <div id="fqAnswerBox" class="hidden">
-        <p class="input-note"><b>🎙️ 받아친 내용</b>이 여기에 자동으로 들어가요</p>
+        <p class="input-note"><span><b>🎙️ 받아친 내용</b>이 여기에 자동으로 들어가요</span><button class="input-clear-btn" id="fqClearBtn" type="button" onclick="clearAndSpeak('fq')">🧹 지우고 다시 말하기</button></p>
         <textarea class="say-input" id="fqInput" lang="en" autocapitalize="sentences" autocorrect="on" placeholder="여기에 내가 받아친 영어가 들어와요"></textarea>
         <button class="btn-main" id="fqCheckBtn" onclick="evaluateFollowup()">받아친 내용 확인하기</button>
       </div>
@@ -2129,7 +2190,7 @@ function countSentencesKo(txt) { return splitKoSentences(txt).length; }
 
 /* 영어: 마침표·줄바꿈으로 나누고, 마침표 없이 길게 이어 말한 한 덩어리만
    접속사 앞에서 한 번 더 나눠 셉니다. 다섯 단어가 안 되는 조각은 앞뒤 문장에 붙여요. */
-const EN_CLAUSE_SPLIT = /\s+(?=(?:and then|because|although|though|even though|even if|however|therefore|so that|but|since|while)\b)/i;
+const EN_CLAUSE_SPLIT = /\s+(?=(?:and then|even though|even if|so that|because|although|though|however|therefore|finally|together|since|while|then|next|but|and|so)\b)/i;
 function enWordCount(s) { return s.split(/\s+/).filter(Boolean).length; }
 
 function countSentencesEn(txt) {
@@ -2967,7 +3028,8 @@ function renderKoreanFeedback(txt, res, offline) {
 
   const localSent = countSentencesKo(txt);
   const aiSent = Number(res.sentenceCount);
-  const sent = (isFinite(aiSent) && aiSent > 0) ? Math.min(localSent, aiSent) : localSent;
+  /* AI가 의미·접속사 단위로 센 문장 수를 우선 믿어요. 로컬 카운터는 AI 연결 실패 시 폴백 */
+  const sent = (isFinite(aiSent) && aiSent > 0) ? Math.round(aiSent) : localSent;
 
   const enStats = koEnglishStats(txt);
   const mixedLocal = koMixedEnglish(enStats);
@@ -3084,7 +3146,8 @@ function renderEnglishFeedback(txt, res, offline) {
 
   const localSent = countSentencesEn(txt);
   const aiSent = Number(res.sentenceCount);
-  const sent = (isFinite(aiSent) && aiSent > 0) ? Math.min(localSent, aiSent) : localSent;
+  /* AI가 의미·접속사 단위로 센 문장 수를 우선 믿어요. 로컬 카운터는 AI 연결 실패 시 폴백 */
+  const sent = (isFinite(aiSent) && aiSent > 0) ? Math.round(aiSent) : localSent;
 
   const mixed = !!res.koreanMixed || /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(txt);
   let score = clampScore(res.score);
@@ -3739,11 +3802,15 @@ function micIdleMain(mode) {
 }
 
 function micIdleSub(mode) {
-  if (mode === "fq") return "마이크를 누르고 1~2문장만 짧게 말해요";
+  if (mode === "fq") {
+    return isIOS()
+      ? "누르면 받아쓰기 칸이 열려요. 🌐 영문 키보드 확인 → 키보드 오른쪽 아래 🎙️로 1~2문장만 짧게 말해요"
+      : "마이크를 누르고 1~2문장만 짧게 말해요";
+  }
   if (isIOS()) {
     return mode === "ko"
-      ? "누르면 받아쓰기 칸이 열려요. 아이폰 키보드 오른쪽 아래 🎙️를 눌러 말해요"
-      : "누르면 받아쓰기 칸이 열려요. 영문 키보드 오른쪽 아래 🎙️로 영어로 말해요";
+      ? "누르면 받아쓰기 칸이 열려요. 🌐 한글 키보드 확인 → 키보드 오른쪽 아래 🎙️로 말해요"
+      : "누르면 받아쓰기 칸이 열려요. ① 🌐 영문 키보드 확인 → ② 키보드 오른쪽 아래 🎙️로 영어로 말해요";
   }
   return mode === "ko"
     ? "누르면 듣기 시작해요. 말이 끝나면 받아쓰기 칸에 들어가요"
@@ -3790,20 +3857,11 @@ function stopMic(mode) {
   if (sub) sub.textContent = micIdleSub(mode);
 }
 
-function startMic(mode) {
+/* 입력칸을 비우고 처음부터 다시 말하기 — 이 버튼을 눌렀을 때만 앞서 말한 글자를 지웁니다. */
+function clearAndSpeak(mode) {
+  stopMic(mode);
   const els = micEls(mode);
-  const btn = document.getElementById(els.btn);
-  const reactor = document.getElementById(els.reactor);
-  const main = document.getElementById(els.main);
-  const sub = document.getElementById(els.sub);
   const target = document.getElementById(els.target);
-
-  // 이미 듣고 있으면 → 멈추기 (말한 내용은 지우지 않아요)
-  if (micOn[mode]) { stopMic(mode); playDing(1.15); return; }
-
-  playDing();  // 탭 즉시 '띵~' — iOS는 이 제스처 안에서만 재생돼요
-
-  /* 새로 시작할 때만 앞서 말한 내용·코치 피드백·키워드 선택을 비웁니다 */
   if (target) target.value = "";
   const fbBox = document.getElementById(els.fb);
   if (fbBox) { fbBox.classList.add("hidden"); fbBox.innerHTML = ""; }
@@ -3816,19 +3874,56 @@ function startMic(mode) {
     const chipBox = document.getElementById(mode + "Chips");
     if (chipBox) chipBox.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
   }
+  startMic(mode);
+}
+
+const KB_GUIDE = {
+  ko: "🌐 한글 키보드 확인 → 키보드 오른쪽 아래 🎙️로 말해요",
+  en: "① 🌐 영문 키보드 확인 → ② 키보드 오른쪽 아래 🎙️로 영어로 말해요",
+  fq: "① 🌐 영문 키보드 확인 → ② 키보드 오른쪽 아래 🎙️로 1~2문장만 짧게 말해요"
+};
+
+function startMic(mode) {
+  const els = micEls(mode);
+  const btn = document.getElementById(els.btn);
+  const reactor = document.getElementById(els.reactor);
+  const main = document.getElementById(els.main);
+  const sub = document.getElementById(els.sub);
+  const target = document.getElementById(els.target);
+  if (!target) return;
+
+  // 이미 듣고 있으면 → 멈추기 (말한 내용은 지우지 않아요)
+  if (micOn[mode]) { stopMic(mode); playDing(1.15); return; }
+
+  playDing();  // 탭 즉시 '띵~' — iOS는 이 제스처 안에서만 재생돼요
+
+  /* 다시 눌러도 앞서 말한 글자는 지우지 않아요. 커서를 끝에 놓아 이어서 말하면
+     뒤에 붙고, 고쳐 말하고 싶으면 직접 지우거나 '지우고 다시 말하기' 버튼을 눌러요. */
+  const baseText = String(target.value || "").trim();
+  if (mode === "fq") {
+    const ansBox = document.getElementById("fqAnswerBox");
+    if (ansBox) ansBox.classList.remove("hidden");
+  }
 
   micOn[mode] = true;
-  btn.classList.add("listening");
-  reactor.classList.add("listening");
+  if (btn) btn.classList.add("listening");
+  if (reactor) reactor.classList.add("listening");
 
-  // 아이폰: 앱은 마이크를 직접 켜지 못해요. 입력칸에 커서를 놓아 키보드를 올려 주고,
-  // 키보드 오른쪽 아래 🎙️(받아쓰기)를 누르면 말한 글자가 입력칸에 들어와요.
-  target.focus();
+  // 아이폰: 앱은 마이크를 직접 켜지 못해요. 입력칸에 커서를 끝에 놓아 키보드를 올려 주고,
+  // 키보드 오른쪽 아래 🎙️(받아쓰기)를 누르면 말한 글자가 입력칸 뒤에 붙어 들어와요.
+  try {
+    target.focus();
+    const endPos = String(target.value || "").length;
+    if (typeof target.setSelectionRange === "function") target.setSelectionRange(endPos, endPos);
+  } catch (e) {}
 
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!isIOS() && SpeechRec) {
-    main.textContent = "🎙️ 듣고 있어요. 이제 말해 보세요";
-    sub.textContent = "다 말했으면 🎙️를 한 번 더 눌러 멈춰요";
+  let SpeechRec = null;
+  try { SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { SpeechRec = null; }
+  if (!isIOS() && typeof SpeechRec === "function") {
+    if (main) main.textContent = "🎙️ 듣고 있어요. 이제 말해 보세요";
+    if (sub) sub.textContent = baseText
+      ? "다 말했으면 🎙️를 한 번 더 눌러 멈춰요. 앞에 적힌 내용 뒤에 이어서 붙어요"
+      : "다 말했으면 🎙️를 한 번 더 눌러 멈춰요";
     try {
       const rec = new SpeechRec();
       rec.lang = mode === "ko" ? "ko-KR" : "en-US";
@@ -3842,7 +3937,8 @@ function startMic(mode) {
           if (r.isFinal) finalBuf += (finalBuf ? " " : "") + r[0].transcript.trim();
           else interim += r[0].transcript;
         }
-        target.value = (finalBuf + (interim ? " " + interim : "")).replace(/\s+/g, " ").trim();
+        const said = (finalBuf + (interim ? " " + interim : "")).replace(/\s+/g, " ").trim();
+        target.value = (baseText + (said ? " " + said : "")).trim();
         if (mode !== "fq") updateCoach(mode);
       };
       rec.onerror = (ev) => {
@@ -3867,12 +3963,10 @@ function startMic(mode) {
     }
   }
 
-  main.textContent = "이제 키보드 🎙️를 눌러 말하세요!";
-  sub.textContent = mode === "fq"
-    ? "다 말하면 확인 버튼을 누르면 돼요. 1~2문장만 짧게 말해요"
-    : mode === "ko"
-      ? "다 말하면 확인 버튼을 누르면 돼요. 키보드 오른쪽 아래 🎙️로 이어서 말해도 돼요"
-      : "다 말하면 확인 버튼을 누르면 돼요. 영문 키보드 오른쪽 아래 🎙️로 이어서 말해도 돼요";
+  if (main) main.textContent = "이제 키보드 🎙️를 눌러 말하세요!";
+  if (sub) sub.textContent = baseText
+    ? ("앞에 적힌 내용은 그대로 남아요. " + KB_GUIDE[mode])
+    : ("다 말하면 확인 버튼을 누르면 돼요. " + KB_GUIDE[mode]);
 
   // 아이폰: 자동으로 끊지 않고, 입력칸에서 포커스가 빠지거나 확인을 누를 때까지 붙잡습니다
   const onBlur = () => { target.removeEventListener("blur", onBlur); if (micOn[mode]) stopMic(mode); };
