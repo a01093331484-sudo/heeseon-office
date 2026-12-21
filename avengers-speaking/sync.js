@@ -5,6 +5,7 @@
    avengers_yeha: 를 붙여 피카츄·고질라 기록과 섞이지 않게 합니다.
 
      avengers_yeha:av_allowance   → 예하가 모은 코인
+     avengers_yeha:av_settle_pending → 엄마에게 보낸 용돈 정산 요청 { id, amount, remain, requestedAt }
      avengers_yeha:av_done_3      → 3일차 완료 여부
    avengers_yeha:av_followup_done_3 → 3일차 꼬리 질문 보너스(+100코인) 받았는지
      avengers_yeha:av_quote_3     → 3일차 명대사 카드
@@ -32,7 +33,7 @@
   var RETRY_MS = 20000;
 
   /* 서버와 공유하는 localStorage 키 (av_last_mission 은 기기마다 다른 값이라 제외) */
-  var SHARED_RE = /^av_(allowance|done_\d+|quote_\d+|scores_\d+|rec_\d+|followup_done_\d+)$/;
+  var SHARED_RE = /^av_(allowance|settle_pending|done_\d+|quote_\d+|scores_\d+|rec_\d+|followup_done_\d+)$/;
   function shardKey(k) { return SHARED_RE.test(k); }
   function isFlag(k) { return /^av_(done|quote|followup_done)_\d+$/.test(k); }
   function isRecord(k) { return /^av_(scores|rec)_\d+$/.test(k); }
