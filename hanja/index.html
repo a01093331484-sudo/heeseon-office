@@ -190,6 +190,8 @@ body.flowon{overflow:hidden}
 .fbar .back{font-size:14px;color:var(--ink2);font-weight:700;letter-spacing:-.2px;padding:4px 6px 4px 0}
 .fbar .ttl{font-family:var(--serif);font-size:16px;letter-spacing:-.3px}
 .fbar .num{margin-left:auto;font-size:11px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.codexpage .fbar .back,.codexpage .fbar .num{white-space:nowrap;flex:0 0 auto}
+.codexpage .fbar .ttl{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fsteps{display:flex;gap:5px;padding:0 14px 10px;max-width:600px;margin:0 auto}
 .sp{flex:1;text-align:center;font-size:9.5px;letter-spacing:-.3px;padding:5px 0 4px;border-radius:8px;
   border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:700}
@@ -4359,6 +4361,7 @@ function albumHTML(g){
       <p class="note" style="margin-top:8px">${is8
         ? '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>단군왕검의 고조선부터 세 나라의 건국까지</b> 10일 이야기가 순서대로 이어집니다.'
         : '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>642년 대야성부터 681년 문무왕의 유언까지</b> 시대 순서로 이어집니다.'}</p>
+      ${is8 && g === LEN && un && planDoneN(S.who) >= courseLen() ? `<button type="button" class="s8-nextbtn" id="albExam8">🏆 8급 실전 모의고사 →</button>` : ''}
     </div>
   </div>`;
 }
@@ -4403,6 +4406,8 @@ function albumWire(g){
     if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) albumGo(g + (dx < 0 ? 1 : -1));
   }, {passive:true});
   if(un){ albumSubs(0); const cp = document.getElementById('albCapP'); if(cp) cp.classList.add('static'); }
+  const ex8 = document.getElementById('albExam8');
+  if(ex8) ex8.addEventListener('click', () => { closeCodex(); startExam8(); });
 }
 function albumGo(g, autoplay){
   if(g < 1 || g > storyLen()) return;
@@ -4425,6 +4430,7 @@ function albumGo(g, autoplay){
   if(autoplay) setTimeout(() => { if(ALB.g === g && !ALB.playing) albumStart(true); }, 160);
 }
 function albumStart(auto){
+  if(!document.getElementById('codexPage').classList.contains('on')) return;
   const g = ALB.g, sd = g, tm = storyNarr(sd);
   ALB.auto = !!auto;
   if(!tm || !albUnlocked(g)) return;
@@ -5559,7 +5565,6 @@ const S8 = {
   g: 0, who: 'p1', step: 'meet', done: false,
   met: [0,0,0,0,0], gameDone: false, game: null,
   quiz: null, exam: null, result: null, examRes: null,
-  playing: false, silent: false, audio: null, raf: 0, subIdx: -1, tm: null, t0: 0,
   timer: 0
 };
 
@@ -5618,10 +5623,15 @@ function s8GoStep(i){
     s8StartQuiz(); return;
   }
   if(i === 3){
-    const ok = S8.done || !!(S8.result && S8.result.pass) || S8.quiz;
+    const ok = S8.done || !!planRec(S8.who, S8.g);
     if(!ok){ showToast(nextCodex(), '퀴즈에서 80점 이상을 받으면 이야기 카드가 열려요!', null); return; }
-    S8.step = 'story'; renderS8(); return;
+    s8OpenStory(S8.g); return;
   }
+}
+/* 4단계 이야기 카드 — 6급과 똑같은 이야기 모아보기(codexPage) 무빙툰 플레이어를 바로 열어 자동 재생 */
+function s8OpenStory(g){
+  closeFlow();
+  showStory(g, { autoplay: true });
 }
 
 /* ---- 시작 진입 ---- */
@@ -5632,7 +5642,6 @@ function startDay8(g, mode){
     showToast(nextCodex(), '아직 차례가 안 됐어요! ' + nx + '일차부터 열어 보세요.', null);
     return;
   }
-  s8StopStory(true);
   if(mode === 'fresh'){ clearProg(who, g); storeDel('shm:8:meet:' + who + ':' + g); }
   S8.g = g; S8.who = who;
   S8.done = !!planRec(who, g);
@@ -5656,7 +5665,6 @@ function renderS8(){
   if(st === 'game') return s8RenderGame();
   if(st === 'quiz') return s8RenderQuiz();
   if(st === 'result') return s8RenderResult();
-  if(st === 'story'){ s8StopStory(true); return s8RenderStory(); }
   if(st === 'exam') return s8RenderExam();
   if(st === 'examres') return s8RenderExamResult();
   return s8RenderMeet();
@@ -6139,19 +6147,15 @@ function s8RenderResult(){
       ? `<button type="button" class="s8-nextbtn" id="s8ResStory">🎴 이야기 카드 보기 →</button>
          ${nextG ? `<button type="button" class="s8-cta alt" id="s8ResNext">다음 날로 → ${nextG}일차</button>`
                  : `<button type="button" class="s8-cta alt" id="s8ResExam">🏆 8급 실전 모의고사 →</button>`}`
-      : `<button type="button" class="s8-nextbtn" id="s8ResRetry">틀린 ${r.wrongQs.length}문제 다시 풀기</button>`}
-    <button type="button" class="s8-cta alt" id="s8ResAgain">이 일차 처음부터 다시 하기</button>
-    <button type="button" class="s8-cta alt" id="s8ResHome">오늘 미션으로</button>`;
+      : `<button type="button" class="s8-nextbtn" id="s8ResRetry">틀린 ${r.wrongQs.length}문제 다시 풀기</button>`}`;
   const story = document.getElementById('s8ResStory');
-  if(story) story.addEventListener('click', () => { S8.step = 'story'; renderS8(); });
+  if(story) story.addEventListener('click', () => s8OpenStory(g));
   const next = document.getElementById('s8ResNext');
   if(next) next.addEventListener('click', () => startDay8(nextG));
   const ex = document.getElementById('s8ResExam');
   if(ex) ex.addEventListener('click', startExam8);
   const rt = document.getElementById('s8ResRetry');
   if(rt) rt.addEventListener('click', s8RetryWrong);
-  document.getElementById('s8ResAgain').addEventListener('click', () => startDay8(g, 'fresh'));
-  document.getElementById('s8ResHome').addEventListener('click', () => { closeFlow(); showTab('today'); });
 }
 function s8AnswerLabel(q){
   const a = s8AnsText(q);
@@ -6174,158 +6178,7 @@ function s8RetryWrong(){
   renderS8();
 }
 
-/* ======================= 4 이야기 카드 ======================= */
-function s8RenderStory(){
-  const g = S8.g, who = S8.who, st = storyAt(g), th = s8Theme(g);
-  s8Steps(3);
-  s8SetBar(g + '일차 · 이야기 카드', '이야기 ' + g + ' / 10장');
-  const unlocked = !!S8.done || !!planRec(who, g);
-  const body = document.getElementById('flowBody');
-  if(!unlocked){
-    body.innerHTML = `
-      <div class="s8-p4head"><h1>오늘의 이야기 카드</h1><p>아직 잠겨 있어요</p></div>
-      <div class="s8-locked">
-        <div class="lk">🔒</div>
-        <b>${g}일차 이야기 카드는 퀴즈를 통과하면 열려요</b>
-        <span>퀴즈 8문제에서 80점 이상(8문제 중 7문제)을 맞혀 보세요.</span>
-        <button type="button" class="s8-nextbtn" id="s8LockedQuiz">퀴즈 풀러 가기 →</button>
-      </div>`;
-    document.getElementById('s8LockedQuiz').addEventListener('click', () => s8GoStep(2));
-    return;
-  }
-  const chars = dayChars(g).map(c => HANJA_BY[c]).filter(Boolean);
-  const seals = chars.map(c => {
-    const hun = hunOf(c.hun || ''), eum = c.eum || '';
-    return `<div class="s8-seal"><div class="sn"><span class="hj">${esc(c.h)}</span></div><em>${esc(hun)} ${esc(eum)}</em></div>`;
-  }).join('');
-  const last = g >= 10;
-  body.innerHTML = `
-    <div class="s8-p4head">
-      <h1>오늘의 이야기 카드</h1>
-      <p>금빛 도장 5개를 모두 모았어요 · ${esc(th.tag)}</p>
-    </div>
-    <div class="s8-stamps">${seals}</div>
-    <div class="s8-unlock">✦ 금빛 도장 5개 완성! 이야기 카드가 열렸어요</div>
-    <div class="s8-story">
-      <div class="imgbox">
-        <img src="${esc(assetURL(st.img))}" alt="${esc(st.t)}">
-        <div class="veil"></div>
-        <span class="s8-stampfin"><b>열림</b><span>${g}일차</span></span>
-        <div class="s8-stxt"><span class="ch">${esc(st.ch)}</span><h2>${esc(st.t)}</h2></div>
-        <div class="pbar2"><i id="s8Prog"></i></div>
-      </div>
-      <div class="s8-storysub" id="s8Sub"><span>${esc(st.s || '')}</span></div>
-    </div>
-    <button type="button" class="s8-listen" id="s8Listen"><span class="pl">▶</span><span class="lab">이야기 읽어 주기</span></button>
-    ${last
-      ? `<button type="button" class="s8-cta" id="s8StoryNext">🏆 8급 실전 모의고사 →</button>`
-      : `<button type="button" class="s8-cta" id="s8StoryNext">다음 날로 →</button>`}
-    <p class="note" style="text-align:center">나레이션이 흐르는 동안 자막으로 이야기를 따라 읽을 수 있어요. ${last ? '모의고사는 8급 50자 전체에서 20문제가 나와요!' : '이야기 모아보기에서 지난 이야기를 다시 들을 수 있어요.'}</p>`;
-  const lb = document.getElementById('s8Listen');
-  if(lb) lb.addEventListener('click', s8PlayStory);
-  const nx = document.getElementById('s8StoryNext');
-  if(nx) nx.addEventListener('click', () => {
-    if(last){ s8StopStory(true); startExam8(); }
-    else { s8StopStory(true); startDay8(g + 1); }
-  });
-  S8.playing = false; S8.silent = false; S8.subIdx = -1;
-}
-function s8PauseStory(){
-  S8.playing = false;
-  if(S8.raf){ cancelAnimationFrame(S8.raf); S8.raf = 0; }
-  if(S8.audio){ try{ S8.audio.pause(); }catch(e){} }
-  try{ bgmUnduck('s8narr'); }catch(e){}
-  const b = document.getElementById('s8Listen');
-  if(b){ b.classList.remove('playing'); const lab = b.querySelector('.lab'); if(lab) lab.textContent = '▶ 이어 듣기'; }
-}
-function s8StopStory(reset){
-  if(S8.raf){ cancelAnimationFrame(S8.raf); S8.raf = 0; }
-  S8.playing = false; S8.silent = false; S8.subIdx = -1;
-  if(S8.audio){ try{ S8.audio.pause(); }catch(e){} if(reset){ try{ S8.audio.currentTime = 0; }catch(e){} } }
-  try{ bgmUnduck('s8narr'); }catch(e){}
-  const b = document.getElementById('s8Listen');
-  if(b){ b.classList.remove('playing'); const lab = b.querySelector('.lab'); if(lab) lab.textContent = '이야기 읽어 주기'; }
-  const pr = document.getElementById('s8Prog'); if(reset && pr) pr.style.width = '0%';
-}
-function s8PlayStory(){
-  const g = S8.g, sd = storyDayOf(g), tm = storyNarr8(sd);
-  if(!tm) return;
-  if(S8.playing){ s8PauseStory(); return; }
-  if(!S8.audio){
-    S8.audio = new Audio(); S8.audio.preload = 'auto';
-    S8.audio.addEventListener('ended', () => { if(S8.playing) s8StoryEnd(); });
-    S8.audio.addEventListener('error', () => { if(S8.playing && !S8.silent) s8StorySilent(); });
-  }
-  const a = S8.audio;
-  if(a.getAttribute('src') !== STORY8_SRC){ try{ a.src = STORY8_SRC; }catch(e){} }
-  S8.tm = tm; S8.silent = false; S8.playing = true; S8.subIdx = -1;
-  const same = a.dataset.s8day === String(sd);
-  const inRange = same && a.currentTime >= tm.start - 0.05 && a.currentTime < tm.end - 0.4;
-  const seekTo = inRange ? a.currentTime : tm.start;
-  a.dataset.s8day = String(sd);
-  const btn = document.getElementById('s8Listen');
-  const startAt = () => {
-    if(!S8.playing) return;
-    try{ a.currentTime = seekTo; }catch(e){}
-    let pr = null;
-    try{ pr = a.play(); }catch(e){ pr = null; }
-    if(pr && pr.catch) pr.catch(() => { if(!S8.playing || S8.silent) return; s8StorySilent(); });
-    if(btn){ btn.classList.add('playing'); const lab = btn.querySelector('.lab'); if(lab) lab.textContent = '❚❚ 잠시 멈춤'; }
-    try{ bgmDuck('s8narr', (tm.total + 3) * 1000); }catch(e){}
-    S8.t0 = performance.now();
-    if(S8.raf) cancelAnimationFrame(S8.raf);
-    S8.raf = requestAnimationFrame(s8StoryTick);
-  };
-  if(a.readyState >= 1) startAt();
-  else {
-    const onMeta = () => { try{ a.removeEventListener('loadedmetadata', onMeta); }catch(e){} startAt(); };
-    a.addEventListener('loadedmetadata', onMeta);
-    try{ a.load(); }catch(e){}
-  }
-}
-function s8StorySilent(){
-  S8.silent = true; S8.t0 = performance.now();
-  if(S8.audio){ try{ S8.audio.pause(); }catch(e){} }
-  const btn = document.getElementById('s8Listen');
-  if(btn){ btn.classList.add('playing'); const lab = btn.querySelector('.lab'); if(lab) lab.textContent = '❚❚ 자막으로 보는 중'; }
-  const sub = document.getElementById('s8Sub');
-  if(sub && S8.subIdx < 0 && S8.tm) sub.innerHTML = `<span>${esc(S8.tm.segs[0].t)}</span>`;
-}
-function s8StoryTick(){
-  if(!S8.playing) return;
-  const tm = S8.tm; if(!tm){ s8StoryEnd(); return; }
-  const a = S8.audio;
-  let t;
-  if(S8.silent) t = (performance.now() - S8.t0) / 1000;
-  else {
-    if(!a){ s8StoryEnd(); return; }
-    if(a.currentTime >= tm.end - 0.03){ s8StoryEnd(); return; }
-    t = Math.max(0, a.currentTime - tm.start);
-  }
-  if(t >= tm.total - 0.05){ s8StoryEnd(); return; }
-  const pr = document.getElementById('s8Prog');
-  if(pr) pr.style.width = Math.max(0, Math.min(100, t / tm.total * 100)).toFixed(1) + '%';
-  const segs = tm.segs || [];
-  let i = 0;
-  for(let k = 0; k < segs.length; k++) if(t >= segs[k].start - 0.06) i = k;
-  if(i !== S8.subIdx){
-    S8.subIdx = i;
-    const sub = document.getElementById('s8Sub');
-    if(sub && segs[i]) sub.innerHTML = `<span class="cur">${esc(segs[i].t)}</span>`;
-  }
-  S8.raf = requestAnimationFrame(s8StoryTick);
-}
-function s8StoryEnd(){
-  S8.playing = false;
-  if(S8.raf){ cancelAnimationFrame(S8.raf); S8.raf = 0; }
-  const a = S8.audio; if(a){ try{ a.pause(); }catch(e){} }
-  const pr = document.getElementById('s8Prog'); if(pr) pr.style.width = '100%';
-  const btn = document.getElementById('s8Listen');
-  if(btn){ btn.classList.remove('playing'); const lab = btn.querySelector('.lab'); if(lab) lab.textContent = '↻ 다시 들려주기'; }
-  const sub = document.getElementById('s8Sub');
-  if(sub) sub.innerHTML = '<b>이야기 끝!</b> 마음에 남는 장면을 다시 떠올려 보세요.';
-  try{ bgmUnduck('s8narr'); }catch(e){}
-}
+/* 4 이야기 카드 화면은 6급과 같은 codexPage 이야기 플레이어(showStory → albumGo/albumStart)를 그대로 쓴다. */
 
 /* ======================= 8급 실전 모의고사 (20문제) ======================= */
 function startExam8(){
@@ -6334,7 +6187,6 @@ function startExam8(){
     showToast(nextCodex(), '10일차까지 모두 마치면 8급 실전 모의고사가 열려요!', null);
     return;
   }
-  s8StopStory(true);
   S8.who = who; S8.g = 0; S8.done = false;
   S8.exam = { who, pool: EXAM8.map(q => Object.assign({}, q)), ans: {}, res: {}, idx: 0 };
   S8.examRes = null;
@@ -6441,10 +6293,6 @@ function s8RenderExamResult(){
 /* ---- 흐름을 닫을 때 정리 ---- */
 function s8Close(){
   clearTimeout(S8.timer); S8.timer = 0;
-  if(S8.raf){ cancelAnimationFrame(S8.raf); S8.raf = 0; }
-  S8.playing = false; S8.silent = false;
-  if(S8.audio){ try{ S8.audio.pause(); }catch(e){} }
-  try{ bgmUnduck('s8narr'); }catch(e){}
 }
 
 
