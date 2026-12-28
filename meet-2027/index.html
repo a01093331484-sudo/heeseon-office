@@ -30,7 +30,7 @@
     word-break:keep-all;
   }
   button{font-family:inherit}
-  .app{max-width:430px;margin:0 auto;padding:14px 12px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+  .app{max-width:430px;margin:0 auto;padding:14px 10px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 
   /* header */
   .hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 5px 2px}
@@ -82,13 +82,14 @@
   .st-btn.on[data-st="clear"]{background:#8d8579;border-color:#8d8579;color:#fff}
 
   /* 3. calendar */
+  .cal-card{padding:12px 11px 14px}
   .month-tabs{display:flex;background:#f8f1e8;border-radius:14px;padding:4px;gap:4px;margin-bottom:10px}
   .month-tabs button{flex:1;font-size:14px;font-weight:800;color:#9a9083;border:none;background:transparent;border-radius:11px;padding:9px 0;cursor:pointer;transition:background .15s,color .15s}
   .month-tabs button.on{background:#fff;color:#2f2b26;box-shadow:0 2px 8px rgba(120,90,60,.12)}
   .weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px;font-weight:700;color:#b0a79a;padding:2px 0 6px}
   .weekdays span:nth-child(1){color:#f08a80}
   .weekdays span:nth-child(7){color:#7aa6f5}
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
   .cell{position:relative;min-height:56px;border-radius:13px;border:1.5px solid #f3ece2;background:#fffdfb;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .1s, background .15s;color:inherit}
   .cell:active{transform:scale(.94)}
   .cell.empty{border:none;background:transparent;cursor:default;pointer-events:none}
@@ -203,7 +204,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card cal-card">
     <div class="month-tabs" id="monthTabs">
       <button type="button" data-m="1" class="on">1월</button>
       <button type="button" data-m="2">2월</button>
