@@ -339,6 +339,43 @@
   }
   .input-clear-btn:active { transform: scale(0.97); }
 
+  /* 방금 받아쓴 문장 확인 · ↩️ 취소 슬림 배너 */
+  .transcript-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    padding: 6px 8px 6px 11px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 10px;
+    background: rgba(34, 211, 238, 0.08);
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #bfeef8;
+  }
+  .transcript-chip .tc-text {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .transcript-chip .tc-text b { color: #f4fdff; font-weight: 700; }
+  .transcript-chip .tc-undo {
+    flex: none;
+    padding: 5px 9px;
+    border: 1px solid rgba(34, 211, 238, 0.55);
+    border-radius: 8px;
+    background: rgba(3, 11, 18, 0.6);
+    color: #e8fdff;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .transcript-chip .tc-undo:active { transform: scale(0.97); }
+
   /* 2단계 상단 · 영문 키보드 + 받아쓰기 안내 배너 */
   .kbd-guide {
     display: flex;
@@ -1567,6 +1604,7 @@
 
       <p class="input-note"><span><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</span><button class="input-clear-btn" id="koClearBtn" type="button" onclick="clearAndSpeak('ko')">🧹 지우고 다시 말하기</button></p>
       <textarea class="say-input" id="koInput" lang="ko" autocapitalize="sentences" placeholder="여기에 내가 말한 내용이 들어와요"></textarea>
+      <div class="transcript-chip hidden" id="koTranscriptChip"><span class="tc-text">🎤 방금 들린 말: <b id="koTranscriptText"></b></span><button class="tc-undo" id="koTranscriptUndo" type="button" onclick="undoTranscript('ko')">↩️ 취소</button></div>
       <button class="btn-main" id="koCheckBtn" onclick="evaluateKorean()">말한 내용 확인하기</button>
       <div id="koFeedback" class="fb hidden"></div>
     </div>
@@ -1619,6 +1657,7 @@
 
       <p class="input-note"><span><b>🎙️ 말한 내용</b>이 여기에 자동으로 들어가요</span><button class="input-clear-btn" id="enClearBtn" type="button" onclick="clearAndSpeak('en')">🧹 지우고 다시 말하기</button></p>
       <textarea class="say-input" id="enInput" lang="en" autocapitalize="sentences" autocorrect="on" placeholder="여기에 영어로 말한 내용이 들어와요"></textarea>
+      <div class="transcript-chip hidden" id="enTranscriptChip"><span class="tc-text">🎤 방금 들린 말: <b id="enTranscriptText"></b></span><button class="tc-undo" id="enTranscriptUndo" type="button" onclick="undoTranscript('en')">↩️ 취소</button></div>
       <button class="btn-main" id="enCheckBtn" onclick="evaluateEnglish()">말한 내용 확인하기</button>
       <div id="enFeedback" class="fb hidden"></div>
 
@@ -1685,6 +1724,7 @@
       <div id="fqAnswerBox" class="hidden">
         <p class="input-note"><span><b>🎙️ 받아친 내용</b>이 여기에 자동으로 들어가요</span><button class="input-clear-btn" id="fqClearBtn" type="button" onclick="clearAndSpeak('fq')">🧹 지우고 다시 말하기</button></p>
         <textarea class="say-input" id="fqInput" lang="en" autocapitalize="sentences" autocorrect="on" placeholder="여기에 내가 받아친 영어가 들어와요"></textarea>
+        <div class="transcript-chip hidden" id="fqTranscriptChip"><span class="tc-text">🎤 방금 들린 말: <b id="fqTranscriptText"></b></span><button class="tc-undo" id="fqTranscriptUndo" type="button" onclick="undoTranscript('fq')">↩️ 취소</button></div>
         <button class="btn-main" id="fqCheckBtn" onclick="evaluateFollowup()">받아친 내용 확인하기</button>
       </div>
       <div id="fqFeedback" class="fb hidden"></div>
@@ -2631,6 +2671,9 @@ function selectMission(id) {
   document.getElementById("koInput").value = "";
   document.getElementById("enInput").value = "";
   document.getElementById("fqInput").value = "";
+  resetTranscriptUndo("ko");
+  resetTranscriptUndo("en");
+  resetTranscriptUndo("fq");
   document.getElementById("koFeedback").classList.add("hidden");
   document.getElementById("enFeedback").classList.add("hidden");
   document.getElementById("fqFeedback").classList.add("hidden");
@@ -3978,6 +4021,7 @@ function stopMic(mode) {
 /* 입력칸을 비우고 처음부터 다시 말하기 — 이 버튼을 눌렀을 때만 앞서 말한 글자를 지웁니다. */
 function clearAndSpeak(mode) {
   stopMic(mode);
+  resetTranscriptUndo(mode);
   const els = micEls(mode);
   const target = document.getElementById(els.target);
   if (target) target.value = "";
@@ -4024,22 +4068,147 @@ function blobToBase64(blob) {
   });
 }
 
+/* 최소 녹음 길이·실제 오디오 에너지 가드 상수 */
+const MIC_MIN_MS = 800;              // 이보다 짧게 누르고 멈추면 전사하지 않음
+const MIC_ENERGY_PEAK_MIN = 0.025;   // 전체 피크가 이보다 낮으면 무음으로 봄
+const MIC_ENERGY_RMS_MIN = 0.012;    // 20ms 프레임 RMS가 이 이상이면 '소리 있는 프레임'
+const MIC_ENERGY_VOICED_SEC = 0.35;  // 소리 있는 프레임 합이 이보다 짧으면 차단
+const MIC_QUIET_MSG = "소리가 잘 안 들렸어요. 마이크 가까이에서 다시 말해 주세요!";
+const lastTranscript = { ko: null, en: null, fq: null };   // { prev, text, next } — ↩️ 취소용
+
+function hideTranscriptChip(mode) {
+  const chip = document.getElementById(mode + "TranscriptChip");
+  const t = document.getElementById(mode + "TranscriptText");
+  if (chip) chip.classList.add("hidden");
+  if (t) t.textContent = "";
+}
+
+function showTranscriptChip(mode, text) {
+  const chip = document.getElementById(mode + "TranscriptChip");
+  const t = document.getElementById(mode + "TranscriptText");
+  if (t) t.textContent = text;
+  if (chip) chip.classList.remove("hidden");
+}
+
+function resetTranscriptUndo(mode) {
+  lastTranscript[mode] = null;
+  hideTranscriptChip(mode);
+}
+
 function appendTranscript(mode, text) {
   const els = micEls(mode);
   const target = document.getElementById(els.target);
   if (!target) return;
-  const prev = String(target.value || "").replace(/\s+$/, "");
-  target.value = prev ? prev + " " + text : text;
+  const rawPrev = String(target.value || "");
+  const prev = rawPrev.replace(/\s+$/, "");
+  const next = prev ? prev + " " + text : text;
+  target.value = next;
+  lastTranscript[mode] = { prev: rawPrev, text: text, next: next };
+  showTranscriptChip(mode, text);
   if (mode !== "fq") updateCoach(mode);
 }
 
-/* 녹음이 끝나면 받아쓰기 API(step:"transcribe")로 보내 입력칸 뒤에 붙입니다. */
+/* 방금 붙은 받아쓰기 문장만 되돌립니다. (앞서 적혀 있던 문장은 그대로) */
+function undoTranscript(mode) {
+  const t = lastTranscript[mode];
+  if (!t) return;
+  const target = document.getElementById(micEls(mode).target);
+  if (target) {
+    const cur = String(target.value || "");
+    if (cur === t.next) {
+      target.value = t.prev;
+    } else if (cur.slice(-t.text.length) === t.text) {
+      target.value = cur.slice(0, cur.length - t.text.length).replace(/\s+$/, "");
+    } else {
+      const i = cur.lastIndexOf(t.text);
+      if (i >= 0) target.value = (cur.slice(0, i) + cur.slice(i + t.text.length)).replace(/\s{2,}/g, " ").trim();
+      else target.value = t.prev;
+    }
+  }
+  resetTranscriptUndo(mode);
+  if (mode !== "fq") updateCoach(mode);
+}
+
+/* 전사 결과 위생 필터: 조각이나 다른 언어가 섞인 결과는 버립니다. */
+function cleanTranscript(lang, raw) {
+  const text = String(raw || "").trim();
+  if (!text) return { text: "", reason: "empty" };
+  if (lang === "ko") {
+    if (text.replace(/\s+/g, "").length < 2) return { text: "", reason: "short" };
+    return { text: text, reason: "" };
+  }
+  if (/[가-힣]/.test(text)) return { text: "", reason: "hangul" };
+  const words = text.split(/\s+/).map(w => w.replace(/[^A-Za-z0-9']/g, "")).filter(Boolean);
+  if (words.length < 3) return { text: "", reason: "short_en" };
+  return { text: text, reason: "" };
+}
+
+/* 녹음 blob의 실제 소리 크기 검사 (decodeAudioData 기반 — iOS Safari AudioContext suspended 우회).
+   · 20ms 프레임 RMS를 계산해 전체 피크와 '소리 있는 프레임 합'을 봅니다.
+   · 디코딩 자체가 안 되면 null을 돌려줘 기존 AnalyserNode peak 검사로 폴백합니다. */
+function measureBlobAudio(blob) {
+  return new Promise(resolve => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || !blob || typeof blob.arrayBuffer !== "function") { resolve(null); return; }
+    let ac = null;
+    let settled = false;
+    const done = val => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(guard);
+      if (ac) { try { ac.close(); } catch (e) {} }
+      resolve(val);
+    };
+    const guard = setTimeout(() => done(null), 5000);
+    try { ac = new AC(); } catch (e) { done(null); return; }
+    blob.arrayBuffer().then(ab => {
+      let handled = false;
+      const onOk = buf => {
+        if (handled) return; handled = true;
+        try {
+          const ch = buf.getChannelData ? buf.getChannelData(0) : null;
+          if (!ch || !ch.length) { done(null); return; }
+          const sr = buf.sampleRate || 44100;
+          const frame = Math.max(1, Math.round(sr * 0.02));
+          let peak = 0, voicedFrames = 0;
+          for (let start = 0; start < ch.length; start += frame) {
+            const end = Math.min(ch.length, start + frame);
+            let sum = 0;
+            for (let i = start; i < end; i++) {
+              const v = ch[i];
+              const a = v < 0 ? -v : v;
+              if (a > peak) peak = a;
+              sum += v * v;
+            }
+            const rms = Math.sqrt(sum / Math.max(1, end - start));
+            if (rms >= MIC_ENERGY_RMS_MIN) voicedFrames++;
+          }
+          const voicedSec = (voicedFrames * frame) / sr;
+          const ok = peak >= MIC_ENERGY_PEAK_MIN && voicedSec >= MIC_ENERGY_VOICED_SEC;
+          done({ ok: ok, peak: peak, voicedSec: voicedSec, durationSec: ch.length / sr });
+        } catch (e) { done(null); }
+      };
+      const onErr = () => {
+        if (handled) return; handled = true;
+        done(null);
+      };
+      try {
+        const p = ac.decodeAudioData(ab, onOk, onErr);
+        if (p && typeof p.then === "function") p.then(onOk, onErr);
+      } catch (e) { onErr(); }
+    }).catch(() => done(null));
+  });
+}
+
+/* 녹음이 끝나면 받아쓰기 API(step:"transcribe")로 보내 입력칸 뒤에 붙입니다.
+   · 0.8초 미만의 짧은 녹음, 실제 소리가 없는 녹음은 전사 호출 없이 안내만 하고 끝냅니다. */
 function finishMicRecording(mode) {
   const rec = micRec[mode];
   const mime = (rec && rec.mimeType) || "";
   const chunks = (micChunks[mode] || []).slice();
   const wasLevelOn = micLevelOn[mode];
   const peak = micPeak[mode];
+  const elapsedMs = micStartedAt[mode] ? (Date.now() - micStartedAt[mode]) : 0;
   micChunks[mode] = [];
   micRec[mode] = null;
   clearMicTimer(mode);
@@ -4047,35 +4216,62 @@ function finishMicRecording(mode) {
   micOn[mode] = false;
   setListening(mode, false);
 
-  const blob = new Blob(chunks, { type: mime || "audio/webm" });
-  const tooQuiet = wasLevelOn && peak < 0.006;   // 무음 감지(레벨 측정이 실제로 돌았을 때만)
-  if (!blob.size || tooQuiet) {
+  const giveUp = msg => {
     micBusy[mode] = false;
     setMicHint(mode, micIdleMain(mode), micIdleSub(mode));
-    showToast("소리가 잘 안 들렸어요. 마이크 가까이서 다시 말해 볼까요?");
+    showToast(msg);
+  };
+
+  // 1) 최소 녹음 길이
+  if (elapsedMs < MIC_MIN_MS) {
+    giveUp("소리가 너무 짧았어요. 1초 이상 또렷하게 말해 주세요!");
+    return;
+  }
+
+  const blob = new Blob(chunks, { type: mime || "audio/webm" });
+  const tooQuietOld = wasLevelOn && peak < 0.006;   // 구형 무음 감지(레벨 측정이 실제로 돌았을 때만)
+  if (!blob.size || tooQuietOld) {
+    giveUp(MIC_QUIET_MSG);
     return;
   }
   micBusy[mode] = true;
+  const lang = mode === "ko" ? "ko" : "en";
   setMicHint(mode, "🤖 AI가 방금 한 말을 받아적고 있어요...", "잠시만 기다려 주세요");
 
-  blobToBase64(blob).then(b64 => callCoach({
-    step: "transcribe",
-    lang: mode === "ko" ? "ko" : "en",
-    audioBase64: b64,
-    mimeType: blob.type || mime || "audio/webm"
-  })).then(res => {
+  measureBlobAudio(blob).then(audio => {
+    // 2) 실제 오디오 에너지 — 디코딩 성공 시 이 판정이 최종. 실패 시(null)에만 기존 peak 검사로 폴백.
+    if (audio) {
+      if (!audio.ok) { giveUp(MIC_QUIET_MSG); return undefined; }
+    } else if (wasLevelOn && peak < 0.006) {
+      giveUp(MIC_QUIET_MSG); return undefined;
+    }
+    return blobToBase64(blob).then(b64 => callCoach({
+      step: "transcribe",
+      lang: lang,
+      audioBase64: b64,
+      mimeType: blob.type || mime || "audio/webm"
+    }));
+  }).then(res => {
+    if (res === undefined) return;   // 위에서 이미 차단하고 안내함
     micBusy[mode] = false;
     setMicHint(mode, micIdleMain(mode), micIdleSub(mode));
     if (!res) {
       showToast("AI 연결이 잠깐 안 돼서 받아쓰지 못했어요. 한 번 더 눌러 다시 말해 볼까요?");
       return;
     }
-    const text = String(res.text || "").trim();
-    if (!text) {
-      showToast("소리가 잘 안 들렸어요. 마이크 가까이서 다시 말해 볼까요?");
+    // 3) 전사 결과 위생 필터
+    const clean = cleanTranscript(lang, res.text);
+    if (!clean.text) {
+      if (clean.reason === "hangul" || clean.reason === "short_en") {
+        showToast("영어로 3단어 이상 또렷하게 다시 말해 주세요!");
+      } else if (clean.reason === "short") {
+        showToast("소리가 너무 짧았어요. 1초 이상 또렷하게 말해 주세요!");
+      } else {
+        showToast(MIC_QUIET_MSG);
+      }
       return;
     }
-    appendTranscript(mode, text);
+    appendTranscript(mode, clean.text);
   }).catch(() => {
     micBusy[mode] = false;
     setMicHint(mode, micIdleMain(mode), micIdleSub(mode));
@@ -4162,16 +4358,26 @@ function startMic(mode) {
   setListening(mode, true);
   setMicHint(mode, "🎙️ 녹음 중이에요... 다 말하면 한 번 더 누르세요", "0:00 · 마이크를 한 번 더 누르면 멈춰요");
 
+  // iOS Safari: AudioContext 는 버튼 클릭 제스처 안에서 만들고 바로 resume 해야 깨어 있어요.
+  // (getUserMedia().then 안에서 만들면 suspended 로 남아 레벨 측정이 꺼짐 — 최종 무음 판정은 finishMicRecording 의 decodeAudioData 가 맡습니다.)
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      releaseMicAudio(mode);
+      const ac = new AC();
+      micAudioCtx[mode] = ac;
+      try { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    }
+  } catch (e) { micAudioCtx[mode] = null; }
+
   navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
-    if (!micOn[mode] || micRec[mode]) { try { stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {} return; }
+    if (!micOn[mode] || micRec[mode]) { try { stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {} releaseMicAudio(mode); return; }
     micStream[mode] = stream;
 
     // 무음 감지(가능한 기기에서만) — 아무 말도 안 했는데 AI가 문장을 지어내지 않게
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        const ac = new AC();
-        micAudioCtx[mode] = ac;
+      const ac = micAudioCtx[mode];
+      if (ac) {
         try { if (ac.state === "suspended" && typeof ac.resume === "function") { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
         const src = ac.createMediaStreamSource(stream);
         const an = ac.createAnalyser();
@@ -4242,6 +4448,7 @@ function startMic(mode) {
     }, 250);
   }).catch(err => {
     // 권한 거부(NotAllowedError) · 마이크 없음 · 미지원 → 키보드 받아쓰기로 자동 전환
+    releaseMicAudio(mode);
     micOn[mode] = false;
     setListening(mode, false);
     micDenied = true;
