@@ -2925,7 +2925,8 @@
   let newsElapsedSec = 0;   // currentTime을 못 읽는 태블릿/웹뷰용 경과 시간 보조
   let newsLastTick = 0;
   let newsWatch = null;     // 재생 중 0.5초마다 확인하는 안전장치
-  function newsDuration() {
+  // 실제 오디오 길이(초). 메타데이터를 아직 못 읽었으면 0
+  function newsRealDuration() {
     const d = newsAudio.duration;
     if (isFinite(d) && d > 0) return d;
     try {
@@ -2934,14 +2935,24 @@
         if (isFinite(end) && end > 0) return end;
       }
     } catch (e) {}
-    return NEWS_FALLBACK_SEC;
+    return 0;
+  }
+  // 진행바 표시용 길이: 실제 길이를 우선 쓰고, 아직 모를 때만 NEWS_FALLBACK_SEC
+  function newsDuration() {
+    return newsRealDuration() || NEWS_FALLBACK_SEC;
   }
   function newsReachedEnd() {
+    // 재생 종료는 audio의 실제 ended 이벤트로만 처리합니다.
+    // (예전에는 재생 중에도 95%(≈끝 3.5초 전)에 도달하면 완청으로 보고 markNewsHeard()가
+    //  audio.pause()를 걸어 마지막 문장이 잘렸습니다. 2026-12-28 수정)
     if (newsAudio.ended) return true;
-    const d = newsDuration();
+    // 재생 중에는 절대 "끝"으로 판정하지 않습니다.
+    if (!newsAudio.paused) return false;
+    // ended 이벤트가 오지 않는 환경에서는 "멈춘 채 실제 길이의 끝에 도달"한 경우만 완청으로 봅니다.
+    const d = newsRealDuration();
     if (!d) return false;
     const t = Math.max(newsAudio.currentTime || 0, newsMaxTime, newsElapsedSec);
-    return t >= d - 1.5 || t >= d * 0.95;
+    return t >= d - 0.3;
   }
   function updateNewsProgress() {
     const d = newsDuration();
@@ -3022,13 +3033,16 @@
     if (!newsLastTick) newsLastTick = Date.now();
     newsWatch = setInterval(() => {
       const now = Date.now();
+      const curPos = newsAudio.currentTime || 0;
       if (newsPlaying && !newsAudio.paused) {
         if (newsLastTick) newsElapsedSec += (now - newsLastTick) / 1000;
         newsLastTick = now;
+        // currentTime을 읽을 수 있으면 그 값을 우선 사용 (버퍼링·백그라운드 타이머로 시간이 앞서가지 않게)
+        if (curPos > 0) newsElapsedSec = curPos;
       } else {
         newsLastTick = 0;
       }
-      const t = Math.max(newsAudio.currentTime || 0, newsElapsedSec);
+      const t = Math.max(curPos, newsElapsedSec);
       if (!newsAudio.paused && t > newsMaxTime) newsMaxTime = t;
       updateNewsProgress();
       if (isNewsHeardToday()) { newsWatchStop(); return; }
