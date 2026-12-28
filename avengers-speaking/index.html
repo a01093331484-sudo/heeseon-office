@@ -4360,15 +4360,42 @@ function momRecord(id) {
   try { return JSON.parse(localStorage.getItem("av_rec_" + id) || "null"); } catch (e) { return null; }
 }
 
+/* av_rec_<id> 가 없을 때(Day 1 처럼 문장 기록 없이 점수만 있는 날) 점수만 따로 읽는 폴백 */
+function momScores(id) {
+  try {
+    const s = JSON.parse(localStorage.getItem("av_scores_" + id) || "null");
+    return s && typeof s === "object" ? s : null;
+  } catch (e) { return null; }
+}
+
+/* 완료 시각(completedAt → 없으면 updatedAt)을 ms 로. 기록이 없으면 0 → 맨 뒤로. */
+function momRecTime(rec) {
+  if (!rec) return 0;
+  const t = rec.completedAt || rec.updatedAt || "";
+  if (!t) return 0;
+  const ms = Date.parse(t);
+  return isNaN(ms) ? 0 : ms;
+}
+
+/* 최신 완료순 정렬: 가장 최근에 완료한 Day 가 맨 위, 시간이 없으면 맨 뒤,
+   같은 시간(또는 둘 다 시간 없음)이면 Day 번호 내림차순. */
+function momSortItems(items) {
+  return items.slice().sort(function (a, b) {
+    const ta = momRecTime(a.rec), tb = momRecTime(b.rec);
+    if (ta !== tb) return tb - ta;
+    return (Number(b.m.day) || 0) - (Number(a.m.day) || 0);
+  });
+}
+
 function renderMom() {
   const coins = parseInt(localStorage.getItem("av_allowance") || "0", 10) || 0;
   const doneCount = MISSIONS.filter(m => isDone(m.id)).length;
   document.getElementById("momCoins").textContent = coins.toLocaleString();
   document.getElementById("momDone").textContent = doneCount + " / " + MISSIONS.length;
 
-  const items = MISSIONS.filter(m => isDone(m.id) || momRecord(m.id))
-    .map(m => ({ m: m, rec: momRecord(m.id) }));
-  const last = items.map(x => x.rec && x.rec.completedAt).filter(Boolean).sort().pop();
+  const items = momSortItems(MISSIONS.filter(m => isDone(m.id) || momRecord(m.id))
+    .map(m => ({ m: m, rec: momRecord(m.id), sc: momScores(m.id) })));
+  const last = items.map(x => x.rec && (x.rec.completedAt || x.rec.updatedAt)).filter(Boolean).sort().pop();
   document.getElementById("momLastSub").textContent = last
     ? "마지막 완료 " + momFmtTime(last)
     : (doneCount ? "완료 기록 " + doneCount + "일" : "아직 완료한 미션이 없어요");
@@ -4379,20 +4406,24 @@ function renderMom() {
     return;
   }
 
-  box.innerHTML = items.map(({ m, rec }) => {
-    const when = rec && rec.completedAt ? momFmtTime(rec.completedAt) : "";
+  box.innerHTML = items.map(({ m, rec, sc }) => {
+    const when = rec && (rec.completedAt || rec.updatedAt) ? momFmtTime(rec.completedAt || rec.updatedAt) : "";
     const ko = rec && rec.koText ? rec.koText : "";
     const en = rec && rec.enText ? rec.enText : "";
-    const koScore = rec && rec.koScore ? rec.koScore + "점" : "점수 없음";
-    const enScore = rec && rec.enScore ? rec.enScore + "점" : "점수 없음";
+    const koNum = (rec && rec.koScore) || (sc && (sc.ko || sc.koScore)) || 0;
+    const enNum = (rec && rec.enScore) || (sc && (sc.en || sc.enScore)) || 0;
+    const koScore = koNum ? koNum + "점" : "점수 없음";
+    const enScore = enNum ? enNum + "점" : "점수 없음";
+    const koEmpty = koNum ? "문장 기록 없음" : "말한 문장이 아직 저장되지 않았어요";
+    const enEmpty = enNum ? "문장 기록 없음" : "말한 문장이 아직 저장되지 않았어요";
     return `<div class="mom-item">
       <div class="mom-item-head">
         <span class="mom-day">DAY ${m.day}</span>
         <span class="mom-when">${when ? escapeHtml(when) : "시간 기록 없음"}</span>
       </div>
       <div class="mom-item-title">${escapeHtml(m.title)}</div>
-      <div class="mom-line"><span class="mom-tag ko">한국어 ${escapeHtml(koScore)}</span><p class="${ko ? '' : 'muted'}">${ko ? escapeHtml(ko) : "말한 문장이 아직 저장되지 않았어요"}</p></div>
-      <div class="mom-line"><span class="mom-tag en">영어 ${escapeHtml(enScore)}</span><p class="${en ? '' : 'muted'}">${en ? escapeHtml(en) : "말한 문장이 아직 저장되지 않았어요"}</p></div>
+      <div class="mom-line"><span class="mom-tag ko">한국어 ${escapeHtml(koScore)}</span><p class="${ko ? '' : 'muted'}">${ko ? escapeHtml(ko) : koEmpty}</p></div>
+      <div class="mom-line"><span class="mom-tag en">영어 ${escapeHtml(enScore)}</span><p class="${en ? '' : 'muted'}">${en ? escapeHtml(en) : enEmpty}</p></div>
     </div>`;
   }).join("");
 }
