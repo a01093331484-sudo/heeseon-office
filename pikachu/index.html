@@ -773,6 +773,69 @@
   .cv-btn.cry-on { animation: cvCryPop 0.5s ease; }
   @keyframes cvCryPop { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.06); } }
 
+  /* ── 시즌 2 · ✨ 이로치 도감 (2026-12-31 추가) ─────────────────────────── */
+  .dex-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .dex-tab {
+    border: 1.5px solid var(--border); background: #FFFFFF; border-radius: 12px;
+    padding: 8px 2px; text-align: center; font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 13px; color: var(--muted); line-height: 1.15; cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .dex-tab b { display: block; font-weight: 400; font-size: 13.5px; }
+  .dex-tab .dex-tab-sub { display: block; font-family: 'Pretendard', sans-serif; font-size: 10px; font-weight: 800; opacity: 0.9; margin-top: 1px; }
+  .dex-tab.active { background: #FFF6CC; border-color: #F2D04E; color: #8A5B00; box-shadow: 0 2px 0 #F2D04E; }
+  .dex-tab:active { transform: scale(0.97); }
+  .dex-up-banner {
+    display: flex; align-items: center; gap: 8px;
+    background: linear-gradient(90deg, #FFF1A8, #FFE0EC);
+    border: 1.5px solid #F2C14E; border-radius: 14px; padding: 7px 11px; margin-bottom: 10px;
+    font-size: 11.5px; font-weight: 800; color: #6B4E14; line-height: 1.3;
+  }
+  .dex-up-banner .up-ic { font-size: 18px; }
+  .dex-up-banner b { display: block; font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 14.5px; color: #9A5B00; }
+  .up-badge {
+    display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px;
+    background: linear-gradient(90deg, #FFF1A8, #FFE0EC); border: 1.5px solid #F2C14E;
+    font-size: 11.5px; font-weight: 800; color: #8A5B00;
+  }
+  .art-spr { background-repeat: no-repeat; }
+  /* ✨ 이로치 카드: 반짝이 홀로그램 */
+  .poke-card.shiny {
+    background: linear-gradient(155deg, #EAFBFF, #FFF0FA 45%, #FFFBE0) !important;
+    border: 2px solid transparent !important;
+    background-clip: padding-box;
+    box-shadow: 0 0 0 2px #FFB3D9, 0 0 0 4px #9BE7FF, 0 6px 16px rgba(236, 72, 153, 0.18);
+    overflow: hidden;
+  }
+  .poke-card.shiny .rarity-tag { background: linear-gradient(90deg, #22C1C3, #EC4899, #F59E0B) !important; color: #FFFFFF; }
+  .poke-card.shiny::before {
+    content: ""; position: absolute; top: -60%; left: -80%; width: 55%; height: 220%;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(18deg); animation: shinySweep 2.8s ease-in-out infinite; pointer-events: none; z-index: 0;
+  }
+  @keyframes shinySweep { 0%, 40% { left: -80%; } 100% { left: 135%; } }
+  .poke-card.shiny.locked { opacity: 0.5; filter: none; cursor: default; }
+  .poke-card.shiny.locked .poke-img { filter: brightness(0) opacity(0.3); }
+  .shiny-btn {
+    margin-top: 8px; width: 100%;
+    border: 2px solid #EC4899; border-radius: 12px;
+    background: linear-gradient(135deg, #FFE3F2, #E2F6FF);
+    color: #A21C6B;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 12px; padding: 8px 6px; cursor: pointer;
+    box-shadow: 0 3px 0 rgba(236, 72, 153, 0.3);
+  }
+  .shiny-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(236, 72, 153, 0.3); }
+  .shiny-done { margin-top: 7px; font-size: 10.5px; font-weight: 800; color: #C2258A; }
+  .shiny-hint { margin-top: 5px; font-size: 10px; font-weight: 800; color: #C77DAE; }
+  .shiny-mark {
+    position: absolute; top: 26px; left: 8px; font-size: 12px; line-height: 1;
+    filter: drop-shadow(0 0 4px rgba(255, 190, 0, 0.9));
+  }
+  .cv-front.shiny-cv { background: linear-gradient(165deg, #EAFBFF 0%, #FFE6F6 45%, #FFF6C8 100%) !important; }
+  .cv-front.shiny-cv .cv-rar { color: #A21C6B; border-color: rgba(236, 72, 153, 0.45); }
+  .evo-title.shiny-title { color: #C2258A; }
+
 </style>
 </head>
 <body>
@@ -902,6 +965,7 @@
       <div class="hatch-flash" id="hatchFlash"></div>
       <div style="font-family:'Jua',sans-serif;font-size:21px" id="gachaOwnerTitle">🔴 예하의 몬스터볼 부화</div>
       <div style="font-size:13px;color:var(--muted);margin-top:4px">기본 미션(⭐1) + 보너스 3개(⭐1) = 하루 최대 2마리 탄생!</div>
+      <div class="up-badge">✨ 미보유 확률 UP · 아직 못 모은 포켓몬이 2배 잘 나와요!</div>
       <div class="pokeball-stage" id="pokeballStage">
         <div class="pokeball" id="packBox" title="눌러서 몬스터볼 열기">
           <div class="pokeball-btn"></div>
@@ -914,8 +978,10 @@
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <div style="font-family:'Jua',sans-serif;font-size:18px" id="dexTitle">📖 내 카드 도감</div>
-        <div style="font-size:12px;font-weight:700;color:var(--muted)" id="dexCount">0 / 54종</div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted)" id="dexCount">0 / 78종</div>
       </div>
+      <div class="dex-tabs" id="dexTabs"></div>
+      <div class="dex-up-banner" id="dexUpBanner"><span class="up-ic">✨</span><div><b>미보유 확률 UP!</b>아직 못 모은 포켓몬이 나올 확률이 2배 높아져요!</div></div>
       <div class="dex-filter" id="dexFilter"></div>
       <div class="poke-grid" id="dexGrid"></div>    </section>
   </div>
@@ -1041,6 +1107,7 @@
     <div class="cv-hint" id="cvHint">← 손가락으로 돌려 보세요 →</div>
     <div class="cv-actions">
       <button class="cv-btn" id="cvCryBtn" type="button">🔊 울음소리</button>
+      <button class="cv-btn ghost" id="cvShinyBtn" type="button" style="display:none">✨ 이로치 보기</button>
       <button class="cv-btn ghost" id="cvFlipBtn" type="button">🔄 뒤집기</button>
     </div>
   </div>
@@ -1139,6 +1206,86 @@
     { id: "zeraora", name: "제라오라", img: "img/zeraora.png", type: "전기", rarity: "SSR", hp: 150, atk: 44, skill: "플라스마피스트" },
     { id: "arceus", name: "아르세우스", img: "img/arceus.png", type: "신성", rarity: "SSR", hp: 170, atk: 40, skill: "심판의뭉치" }
   ];
+
+  // ── 🆕 시즌 2 신규 24종 (2026-12-31 추가) ────────────────────────────────
+  // 기존 CARDS 54종은 위에 한 글자도 바꾸지 않고 그대로 두고, 시즌 2는 여기에만 추가합니다.
+  // (id = p{PokeAPI 도감번호}, 카드 소유는 기존 pika_k#_cards 객체에 새 id 키로 추가 저장)
+  const CARDS2 = [
+    { id: "p1007", no: 1007, name: "코라이돈", en: "Koraidon", genus: "패러독스포켓몬", type: "격투/드래곤", rarity: "SSR", hp: 175, atk: 46, skill: "콜라이더", season: 2, legend: true },
+    { id: "p1008", no: 1008, name: "미라이돈", en: "Miraidon", genus: "패러독스포켓몬", type: "전기/드래곤", rarity: "SSR", hp: 170, atk: 47, skill: "일렉트로드라이브", season: 2, legend: true },
+    { id: "p778", no: 778, name: "따라큐", en: "Mimikyu", genus: "탈포켓몬", type: "고스트/페어리", rarity: "R", hp: 110, atk: 28, skill: "그림자연격", season: 2 },
+    { id: "p815", no: 815, name: "에이스번", en: "Cinderace", genus: "스트라이커포켓몬", type: "불꽃", rarity: "R", hp: 130, atk: 33, skill: "불꽃무장", season: 2 },
+    { id: "p893", no: 893, name: "자루도", en: "Zarude", genus: "나쁜원숭이포켓몬", type: "악/풀", rarity: "R", hp: 130, atk: 32, skill: "전력질주", season: 2, legend: true },
+    { id: "p887", no: 887, name: "드래펄트", en: "Dragapult", genus: "스텔스포켓몬", type: "드래곤/고스트", rarity: "R", hp: 125, atk: 32, skill: "드래곤애로", season: 2 },
+    { id: "p785", no: 785, name: "카푸꼬꼬꼭", en: "Tapu Koko", genus: "토속신포켓몬", type: "전기/페어리", rarity: "SR", hp: 140, atk: 36, skill: "자연의분노", season: 2, legend: true },
+    { id: "p888", no: 888, name: "자시안", en: "Zacian", genus: "강자포켓몬", type: "페어리", rarity: "SSR", hp: 170, atk: 48, skill: "거수참", season: 2, legend: true },
+    { id: "p889", no: 889, name: "자마젠타", en: "Zamazenta", genus: "강자포켓몬", type: "격투", rarity: "SSR", hp: 185, atk: 43, skill: "거수탄", season: 2, legend: true },
+    { id: "p890", no: 890, name: "무한다이노", en: "Eternatus", genus: "거대포켓몬", type: "독/드래곤", rarity: "SSR", hp: 195, atk: 45, skill: "무한다이맥스", season: 2, legend: true },
+    { id: "p719", no: 719, name: "디안시", en: "Diancie", genus: "보석포켓몬", type: "바위/페어리", rarity: "SR", hp: 135, atk: 34, skill: "다이아스톰", season: 2, legend: true },
+    { id: "p802", no: 802, name: "마샤도", en: "Marshadow", genus: "그림자살이포켓몬", type: "격투/고스트", rarity: "SR", hp: 130, atk: 37, skill: "무영권", season: 2, legend: true },
+    { id: "p250", no: 250, name: "칠색조", en: "Ho-Oh", genus: "무지개색포켓몬", type: "불꽃/비행", rarity: "SSR", hp: 180, atk: 42, skill: "성스러운불꽃", season: 2, legend: true },
+    { id: "p386", no: 386, name: "테오키스", en: "Deoxys", genus: "DNA포켓몬", type: "에스퍼", rarity: "SR", hp: 130, atk: 38, skill: "사이코부스트", season: 2, legend: true },
+    { id: "p445", no: 445, name: "한카리아스", en: "Garchomp", genus: "마하포켓몬", type: "드래곤/땅", rarity: "R", hp: 150, atk: 36, skill: "드래곤다이브", season: 2 },
+    { id: "p722", no: 722, name: "나몰빼미", en: "Rowlet", genus: "풀깃포켓몬", type: "풀/비행", rarity: "N", hp: 95, atk: 20, skill: "깃털댄스", season: 2 },
+    { id: "p909", no: 909, name: "뜨아거", en: "Fuecoco", genus: "불꽃악어포켓몬", type: "불꽃", rarity: "N", hp: 100, atk: 21, skill: "불꽃세례", season: 2 },
+    { id: "p912", no: 912, name: "꾸왁스", en: "Quaxly", genus: "꼬마오리포켓몬", type: "물", rarity: "N", hp: 95, atk: 21, skill: "물대포", season: 2 },
+    { id: "p906", no: 906, name: "나오하", en: "Sprigatito", genus: "풀고양이포켓몬", type: "풀", rarity: "N", hp: 92, atk: 20, skill: "풀뭉치", season: 2 },
+    { id: "p791", no: 791, name: "솔가레오", en: "Solgaleo", genus: "일륜포켓몬", type: "에스퍼/강철", rarity: "SR", hp: 160, atk: 40, skill: "선샤인블로", season: 2, legend: true },
+    { id: "p792", no: 792, name: "루나아라", en: "Lunala", genus: "월륜포켓몬", type: "에스퍼/고스트", rarity: "SR", hp: 155, atk: 39, skill: "문라이트블래스터", season: 2, legend: true },
+    { id: "p376", no: 376, name: "메타그로스", en: "Metagross", genus: "무쇠다리포켓몬", type: "강철/에스퍼", rarity: "SR", hp: 150, atk: 37, skill: "코멧펀치", season: 2 },
+    { id: "p382", no: 382, name: "가이오가", en: "Kyogre", genus: "해저포켓몬", type: "물", rarity: "SSR", hp: 185, atk: 43, skill: "근원의파동", season: 2, legend: true },
+    { id: "p383", no: 383, name: "그란돈", en: "Groudon", genus: "대륙포켓몬", type: "땅", rarity: "SSR", hp: 190, atk: 44, skill: "단애의칼", season: 2, legend: true },
+  ];
+  const ALL_CARDS = CARDS.concat(CARDS2);
+
+  // ── 카드 아트 스프라이트 ─────────────────────────────────────────────────
+  // 시즌 1 일반 카드는 기존 img/*.png 그대로, 시즌 2 일반과 이로치(78종)는
+  // 스프라이트 시트 3장(img/s2·sh1·sh2.webp)에서 잘라 씁니다. (미니앱은 폴더 파일 80개 제한)
+  const ART_SHEETS = {
+    s2:  { url: "img/s2.webp?v=20261231",  cols: 6, rows: 4 },
+    sh1: { url: "img/sh1.webp?v=20261231", cols: 9, rows: 6 },
+    sh2: { url: "img/sh2.webp?v=20261231", cols: 6, rows: 4 }
+  };
+  const ART_S2 = { p1007: [0, 0], p1008: [1, 0], p778: [2, 0], p815: [3, 0], p893: [4, 0], p887: [5, 0], p785: [0, 1], p888: [1, 1], p889: [2, 1], p890: [3, 1], p719: [4, 1], p802: [5, 1], p250: [0, 2], p386: [1, 2], p445: [2, 2], p722: [3, 2], p909: [4, 2], p912: [5, 2], p906: [0, 3], p791: [1, 3], p792: [2, 3], p376: [3, 3], p382: [4, 3], p383: [5, 3] };            // 시즌 2 일반 → s2 시트 [col, row]
+  const ART_SHINY = { pika: ["sh1", 0, 0], raichu: ["sh1", 1, 0], alolan_raichu: ["sh1", 2, 0], cap_pika: ["sh1", 3, 0], charmander: ["sh1", 4, 0], charmeleon: ["sh1", 5, 0], charizard: ["sh1", 6, 0], megacharizardx: ["sh1", 7, 0], megacharizardy: ["sh1", 8, 0], squirtle: ["sh1", 0, 1], wartortle: ["sh1", 1, 1], blastoise: ["sh1", 2, 1], megablastoise: ["sh1", 3, 1], bulbasaur: ["sh1", 4, 1], ivysaur: ["sh1", 5, 1], venusaur: ["sh1", 6, 1], megavenusaur: ["sh1", 7, 1], eevee: ["sh1", 8, 1], vaporeon: ["sh1", 0, 2], jolteon: ["sh1", 1, 2], flareon: ["sh1", 2, 2], espeon: ["sh1", 3, 2], umbreon: ["sh1", 4, 2], leafeon: ["sh1", 5, 2], glaceon: ["sh1", 6, 2], sylveon: ["sh1", 7, 2], ralts: ["sh1", 8, 2], kirlia: ["sh1", 0, 3], gardevoir: ["sh1", 1, 3], gallade: ["sh1", 2, 3], gastly: ["sh1", 3, 3], haunter: ["sh1", 4, 3], gengar: ["sh1", 5, 3], dratini: ["sh1", 6, 3], dragonair: ["sh1", 7, 3], dragonite: ["sh1", 8, 3], froakie: ["sh1", 0, 4], frogadier: ["sh1", 1, 4], greninja: ["sh1", 2, 4], snorlax: ["sh1", 3, 4], lucario: ["sh1", 4, 4], megalucario: ["sh1", 5, 4], gyarados: ["sh1", 6, 4], mewtwo: ["sh1", 7, 4], megamewtwox: ["sh1", 8, 4], megamewtwoy: ["sh1", 0, 5], mew: ["sh1", 1, 5], rayquaza: ["sh1", 2, 5], lugia: ["sh1", 3, 5], giratina: ["sh1", 4, 5], dialga: ["sh1", 5, 5], palkia: ["sh1", 6, 5], zeraora: ["sh1", 7, 5], arceus: ["sh1", 8, 5], p1007: ["sh2", 0, 0], p1008: ["sh2", 1, 0], p778: ["sh2", 2, 0], p815: ["sh2", 3, 0], p893: ["sh2", 4, 0], p887: ["sh2", 5, 0], p785: ["sh2", 0, 1], p888: ["sh2", 1, 1], p889: ["sh2", 2, 1], p890: ["sh2", 3, 1], p719: ["sh2", 4, 1], p802: ["sh2", 5, 1], p250: ["sh2", 0, 2], p386: ["sh2", 1, 2], p445: ["sh2", 2, 2], p722: ["sh2", 3, 2], p909: ["sh2", 4, 2], p912: ["sh2", 5, 2], p906: ["sh2", 0, 3], p791: ["sh2", 1, 3], p792: ["sh2", 2, 3], p376: ["sh2", 3, 3], p382: ["sh2", 4, 3], p383: ["sh2", 5, 3] };      // ✨ 이로치 → [시트, col, row]
+  const BLANK_ART = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==";
+  function artAttrs(card, shiny) {
+    if (shiny && ART_SHINY[card.id]) {
+      const p = ART_SHINY[card.id];
+      return sprAttrs(p[0], p[1], p[2]);
+    }
+    if (card.season === 2 && ART_S2[card.id]) {
+      const q = ART_S2[card.id];
+      return sprAttrs("s2", q[0], q[1]);
+    }
+    return { src: card.img, style: "" };
+  }
+  function sprAttrs(sheet, col, row) {
+    const sh = ART_SHEETS[sheet];
+    const x = sh.cols > 1 ? (col / (sh.cols - 1)) * 100 : 0;
+    const y = sh.rows > 1 ? (row / (sh.rows - 1)) * 100 : 0;
+    return {
+      src: BLANK_ART,
+      style: `background-image:url('${sh.url}');background-size:${sh.cols * 100}% ${sh.rows * 100}%;background-position:${x.toFixed(4)}% ${y.toFixed(4)}%;background-repeat:no-repeat`
+    };
+  }
+  // <img> 하나로 일반(png)과 스프라이트(webp)를 모두 그립니다. 스프라이트는 투명 1px gif + CSS 배경.
+  function artImg(card, cls, alt, opts) {
+    opts = opts || {};
+    const a = artAttrs(card, !!opts.shiny);
+    const extra = opts.style ? ";" + opts.style : "";
+    if (a.style) {
+      return `<img class="${cls ? cls + " " : ""}art-spr" src="${a.src}" style="${a.style}${extra}" alt="" aria-label="${card.name}"${opts.attrs || ""}>`;
+    }
+    return `<img class="${cls || ""}" src="${a.src}"${extra ? ` style="${opts.style}"` : ""} alt="${alt != null ? alt : card.name}"${opts.attrs || ""}>`;
+  }
+  function setArtEl(el, card, shiny) {
+    const a = artAttrs(card, shiny);
+    el.src = a.src;
+    if (a.style) el.style.cssText = a.style;
+    else el.removeAttribute("style");
+    el.alt = a.style ? "" : card.name;
+  }
 
   // 같은 카드 3장 → 진화체 1장 (배열이면 그중 랜덤 1종!)
   const EVOLUTION = {
@@ -1453,17 +1600,39 @@
   }
 
   // Gacha
-  let dexFilter = "all"; // all | owned | evolvable
+  let dexTab = "s2";        // s1 | s2 | shiny (도감 탭)
+  let dexFilter = "all";    // all | owned | evolvable | missing
   const RARITY_RANK = { SSR: 4, SR: 3, R: 2, N: 1 };
+  const SHINY_COST = 3;     // 같은 포켓몬 3장 → ✨ 이로치 해금
 
-  function renderDexFilter(owned, ownedSpecies, evolvableCount) {
+  // ✨ 이로치 해금 목록: 새 저장 키 pika_k{0,1}_shiny (기존 카드 배열 pika_k#_cards 는 그대로)
+  function shinyStoreKey(k) { return `pika_k${k}_shiny`; }
+  function getShinyList(k) {
+    try {
+      const v = JSON.parse(localStorage.getItem(shinyStoreKey(k)) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function setShinyList(k, list) { localStorage.setItem(shinyStoreKey(k), JSON.stringify(list || [])); }
+  function hasShiny(k, id) { return getShinyList(k).indexOf(id) !== -1; }
+
+  function renderDexTabs() {
+    const box = document.getElementById("dexTabs");
+    if (!box) return;
+    const shCount = getShinyList(activeKid).length;
+    const items = [
+      { key: "s1", label: "시즌 1", sub: `${CARDS.length}종` },
+      { key: "s2", label: "시즌 2", sub: `${CARDS2.length}종 · NEW` },
+      { key: "shiny", label: "✨ 이로치", sub: `도감 ${shCount}` }
+    ];
+    box.innerHTML = items
+      .map((it) => `<button class="dex-tab ${dexTab === it.key ? "active" : ""}" type="button" data-tab="${it.key}"><b>${it.label}</b><span class="dex-tab-sub">${it.sub}</span></button>`)
+      .join("");
+  }
+
+  function renderDexFilter(items) {
     const box = document.getElementById("dexFilter");
     if (!box) return;
-    const items = [
-      { key: "all", label: `전체 ${CARDS.length}` },
-      { key: "owned", label: `보유 ${ownedSpecies}` },
-      { key: "evolvable", label: `진화가능 ${evolvableCount}` }
-    ];
     box.innerHTML = items
       .map((it) => `<button class="dex-fbtn ${dexFilter === it.key ? "active" : ""}" type="button" data-filter="${it.key}">${it.label}</button>`)
       .join("");
@@ -1473,19 +1642,47 @@
     const s = loadKidSettings(activeKid);
     const stars = getStars(activeKid);
     const owned = getCards(activeKid);
+    const shinyList = getShinyList(activeKid);
     document.getElementById("gachaOwnerTitle").textContent = `🔴 ${s.name}의 몬스터볼 부화`;
     const btn = document.getElementById("drawCardBtn");
     btn.disabled = stars < 1 || gachaBusy;
     btn.textContent = stars >= 1 ? `🔴 몬스터볼 열기! (⭐ ${stars}개 보유)` : "⭐ 별을 모으면 몬스터볼이 열려요!";
 
-    let ownedSpecies = 0;
-    let evolvableCount = 0;
+    let ownedSpecies = 0, evolvableCount = 0, s1Owned = 0, s2Owned = 0;
     CARDS.forEach((c) => {
       const cnt = owned[c.id] || 0;
-      if (cnt > 0) ownedSpecies++;
+      if (cnt > 0) { ownedSpecies++; s1Owned++; }
       if (cnt > 0 && evoOptions(c.id).length && cnt >= EVOLVE_COST) evolvableCount++;
     });
-    renderDexFilter(owned, ownedSpecies, evolvableCount);
+    CARDS2.forEach((c) => {
+      if ((owned[c.id] || 0) > 0) { ownedSpecies++; s2Owned++; }
+    });
+    const shinyOwned = ALL_CARDS.filter((c) => shinyList.indexOf(c.id) !== -1).length;
+
+    renderDexTabs();
+    let items;
+    if (dexTab === "s1") {
+      items = [
+        { key: "all", label: `전체 ${CARDS.length}` },
+        { key: "owned", label: `보유 ${s1Owned}` },
+        { key: "evolvable", label: `진화가능 ${evolvableCount}` }
+      ];
+    } else if (dexTab === "s2") {
+      items = [
+        { key: "all", label: `전체 ${CARDS2.length}` },
+        { key: "owned", label: `보유 ${s2Owned}` },
+        { key: "missing", label: `미보유 ${CARDS2.length - s2Owned}` }
+      ];
+    } else {
+      items = [
+        { key: "all", label: `전체 ${ALL_CARDS.length}` },
+        { key: "owned", label: `보유한 이로치 ${shinyOwned}` },
+        { key: "missing", label: `미보유 ${ALL_CARDS.length - shinyOwned}` }
+      ];
+    }
+    if (!items.some((it) => it.key === dexFilter)) dexFilter = "all";
+    renderDexFilter(items);
+
     // 보유 카드를 누르면 360° 회전 카드 뷰어가 열린다는 안내
     let tapHintEl = document.getElementById("dexTapHint");
     if (!tapHintEl) {
@@ -1495,13 +1692,66 @@
       const filterBox = document.getElementById("dexFilter");
       if (filterBox && filterBox.parentNode) filterBox.parentNode.insertBefore(tapHintEl, filterBox);
     }
-    tapHintEl.textContent = ownedSpecies > 0 ? "👆 카드를 누르면 크게 돌려 보고 울음소리를 들어요" : "";
-    tapHintEl.style.display = ownedSpecies > 0 ? "block" : "none";
+    if (dexTab === "shiny") {
+      tapHintEl.textContent = shinyOwned > 0 ? "👆 해금한 이로치 카드를 누르면 크게 돌려 보고 울음소리를 들어요" : "같은 포켓몬 3장을 모으면 ✨ 이로치가 해금돼요!";
+      tapHintEl.style.display = "block";
+    } else {
+      tapHintEl.textContent = ownedSpecies > 0 ? "👆 카드를 누르면 크게 돌려 보고 울음소리를 들어요" : "";
+      tapHintEl.style.display = ownedSpecies > 0 ? "block" : "none";
+    }
 
     const dex = document.getElementById("dexGrid");
     dex.innerHTML = "";
-    let list = CARDS.map((c, idx) => ({ c, idx }));
+
+    // ── ✨ 이로치 도감 탭: 전체 78종을 이로치 카드로 보여 주고, 해금한 것만 컬러로 ──
+    if (dexTab === "shiny") {
+      const unlocked = (c) => shinyList.indexOf(c.id) !== -1;
+      let list = ALL_CARDS.map((c, idx) => ({ c, idx }));
+      if (dexFilter === "owned") list = list.filter(({ c }) => unlocked(c));
+      if (dexFilter === "missing") list = list.filter(({ c }) => !unlocked(c));
+      list.sort((a, b) => {
+        const oa = unlocked(a.c) ? 0 : 1;
+        const ob = unlocked(b.c) ? 0 : 1;
+        if (oa !== ob) return oa - ob;
+        const ra = RARITY_RANK[a.c.rarity] || 0;
+        const rb = RARITY_RANK[b.c.rarity] || 0;
+        if (ra !== rb) return rb - ra;
+        return a.idx - b.idx;
+      });
+      if (!list.length) {
+        dex.innerHTML = `<div class="dex-empty">${dexFilter === "owned" ? "아직 해금한 이로치가 없어요. 같은 포켓몬 3장을 모으면 ✨ 이로치로 해금할 수 있어요!" : "이로치를 모두 모았어요! ✨"}</div>`;
+      }
+      list.forEach(({ c }) => {
+        const ok = unlocked(c);
+        const el = document.createElement("div");
+        el.className = `poke-card shiny r-${c.rarity} ${ok ? "" : "locked"}`;
+        if (ok) {
+          el.dataset.card = c.id;
+          el.dataset.shinyView = "1";
+          el.setAttribute("role", "button");
+          el.tabIndex = 0;
+          el.setAttribute("aria-label", `이로치 ${c.name} 카드 크게 보기`);
+        }
+        el.innerHTML = `
+          <span class="rarity-tag">✨ 이로치</span>
+          ${ok ? `<span class="count-tag">x1</span>` : ""}
+          ${artImg(c, "poke-img", ok ? c.name : "미보유", { shiny: true })}
+          <div class="poke-name">${ok ? c.name : "???"}</div>
+          <div class="poke-type">${c.type}</div>
+          <div class="poke-stats">${ok ? "이로치 한정판 ✨" : "미보유"}</div>
+        `;
+        dex.appendChild(el);
+      });
+      document.getElementById("dexTitle").textContent = `✨ ${s.name}의 이로치 도감`;
+      document.getElementById("dexCount").textContent = `${shinyOwned} / ${ALL_CARDS.length}종`;
+      return;
+    }
+
+    // ── 시즌 1 / 시즌 2 도감 ──
+    const base = dexTab === "s1" ? CARDS : CARDS2;
+    let list = base.map((c, idx) => ({ c, idx }));
     if (dexFilter === "owned") list = list.filter(({ c }) => (owned[c.id] || 0) > 0);
+    if (dexFilter === "missing") list = list.filter(({ c }) => (owned[c.id] || 0) === 0);
     if (dexFilter === "evolvable") list = list.filter(({ c }) => (owned[c.id] || 0) >= EVOLVE_COST && evoOptions(c.id).length > 0);
     // 보유한 카드 먼저, 그 다음 등급 높은 순(도감에서 내 포켓몬이 위로)
     list.sort((a, b) => {
@@ -1514,7 +1764,7 @@
       return a.idx - b.idx;
     });
     if (!list.length) {
-      dex.innerHTML = `<div class="dex-empty">${dexFilter === "evolvable" ? "지금 바로 진화할 수 있는 카드가 없어요. 같은 카드 3장을 모아 보세요! 🎲" : "아직 모은 포켓몬이 없어요. 별을 모아 몬스터볼을 열어 보세요! 🔴"}</div>`;
+      dex.innerHTML = `<div class="dex-empty">${dexFilter === "evolvable" ? "지금 바로 진화할 수 있는 카드가 없어요. 같은 카드 3장을 모아 보세요! 🎲" : dexFilter === "missing" ? "이번 시즌 포켓몬을 모두 모았어요! 🎉" : "아직 모은 포켓몬이 없어요. 별을 모아 몬스터볼을 열어 보세요! 🔴"}</div>`;
     }
     list.forEach(({ c }) => {
       const cnt = owned[c.id] || 0;
@@ -1523,24 +1773,35 @@
       const isBranch = evoIds.length > 1;
       const canEvolve = !!evoCard && cnt >= EVOLVE_COST;
       const poolName = evoIds.map((id) => cardById(id).name).join(", ");
+      const unlockedShiny = shinyList.indexOf(c.id) !== -1;
       const el = document.createElement("div");
-      el.className = `poke-card r-${c.rarity} ${cnt === 0 ? "locked" : ""}`;
+      let cardCls = `poke-card r-${c.rarity}`;
+      if (cnt === 0) cardCls += " locked";
+      if (unlockedShiny) cardCls += " has-shiny";
+      el.className = cardCls;
       if (cnt > 0) { el.dataset.card = c.id; el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", `${c.name} 카드 크게 보기`); }
       let evoRow = "";
       if (cnt > 0 && evoCard) {
         if (canEvolve) {
-          evoRow = `<button class="evolve-btn" type="button" data-evolve="${c.id}" title="${isBranch ? "후보: " + poolName : evoCard.name}">${isBranch ? "🎲 랜덤 진화!" : "✨ 진화하기!"} (3장 → 1장)</button>`
+          evoRow += `<button class="evolve-btn" type="button" data-evolve="${c.id}" title="${isBranch ? "후보: " + poolName : evoCard.name}">${isBranch ? "🎲 랜덤 진화!" : "✨ 진화하기!"} (3장 → 1장)</button>`
             + (isBranch ? `<div class="evo-pool">🎲 ${evoBranchLabel(evoIds)}</div>` : "");
         } else if (isBranch) {
-          evoRow = `<div class="evo-hint">🎲 3장 모으면 랜덤 진화 ✨ (${EVOLVE_COST - cnt}장 더)<span class="evo-pool">후보: ${evoBranchLabel(evoIds)}</span></div>`;
+          evoRow += `<div class="evo-hint">🎲 3장 모으면 랜덤 진화 ✨ (${EVOLVE_COST - cnt}장 더)<span class="evo-pool">후보: ${evoBranchLabel(evoIds)}</span></div>`;
         } else {
-          evoRow = `<div class="evo-hint">3장 모으면 ${evoCard.name} ✨ (${EVOLVE_COST - cnt}장 더)</div>`;
+          evoRow += `<div class="evo-hint">3장 모으면 ${evoCard.name} ✨ (${EVOLVE_COST - cnt}장 더)</div>`;
         }
+      }
+      // ✨ 이로치 해금: 같은 포켓몬 중복 3장 (기존 랜덤 진화 3장→1장은 그대로 유지, 둘 중 선택)
+      if (cnt > 0) {
+        if (unlockedShiny) evoRow += `<div class="shiny-done">✨ 이로치 해금 완료!</div>`;
+        else if (cnt >= SHINY_COST) evoRow += `<button class="shiny-btn" type="button" data-shiny="${c.id}">✨ 이로치 해금 (3장)</button>`;
+        else evoRow += `<div class="shiny-hint">✨ 이로치까지 ${SHINY_COST - cnt}장 더!</div>`;
       }
       el.innerHTML = `
         <span class="rarity-tag">${c.rarity}</span>
         ${cnt > 0 ? `<span class="count-tag">x${cnt}</span>` : ""}
-        <img class="poke-img" src="${c.img}" alt="${cnt > 0 ? c.name : '미보유'}">
+        ${unlockedShiny ? `<span class="shiny-mark" title="이로치 해금">✨</span>` : ""}
+        ${artImg(c, "poke-img", cnt > 0 ? c.name : "미보유", { attrs: "" })}
         <div class="poke-name">${cnt > 0 ? c.name : "???"}</div>
         <div class="poke-type">${c.type} · ${c.skill}</div>
         <div class="poke-stats">HP ${c.hp} · ATK ${c.atk}</div>
@@ -1549,7 +1810,7 @@
       dex.appendChild(el);
     });
     document.getElementById("dexTitle").textContent = `📖 ${s.name}의 카드 도감`;
-    document.getElementById("dexCount").textContent = `${ownedSpecies} / ${CARDS.length}종`;
+    document.getElementById("dexCount").textContent = `${ownedSpecies} / ${ALL_CARDS.length}종`;
   }
 
   let evoOverlayTimer = null;
@@ -1594,6 +1855,50 @@
     renderGacha();
   }
 
+  // ✨ 이로치 해금: 같은 포켓몬 3장을 모아 이로치 카드로 (pika_k#_shiny 목록에 추가 저장)
+  function unlockShiny(cardId) {
+    const card = ALL_CARDS.find((c) => c.id === cardId);
+    if (!card) return;
+    const owned = getCards(activeKid);
+    const cnt = owned[cardId] || 0;
+    const list = getShinyList(activeKid);
+    if (cnt < SHINY_COST || list.indexOf(cardId) !== -1) return;
+    owned[cardId] = cnt - SHINY_COST;
+    if (owned[cardId] <= 0) delete owned[cardId];
+    setCards(activeKid, owned);
+    list.push(cardId);
+    setShinyList(activeKid, list);
+    showShinyReveal(card);
+    renderTopbarNames();
+    renderGacha();
+  }
+
+  function showShinyReveal(card) {
+    const ov = document.getElementById("evoOverlay");
+    document.getElementById("evoCard").innerHTML = `
+      <div class="evo-title shiny-title">✨ 이로치 해금! ✨</div>
+      <div class="evo-sprites">
+        ${artImg(card, "evo-old", card.name)}
+        <div class="evo-arrow">→</div>
+        ${artImg(card, "evo-new shiny-new", card.name, { shiny: true })}
+      </div>
+      <div class="evo-name">✨ 이로치 ${card.name} 획득!</div>
+      <div class="evo-sub">${card.name} 3장이 반짝반짝 이로치 카드로 변했어요!</div>
+    `;
+    ov.classList.add("open");
+    launchConfetti();
+    if (evoOverlayTimer) clearTimeout(evoOverlayTimer);
+    evoOverlayTimer = setTimeout(() => ov.classList.remove("open"), 3000);
+  }
+
+  document.getElementById("dexTabs") && document.getElementById("dexTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-tab]");
+    if (!btn) return;
+    dexTab = btn.dataset.tab;
+    dexFilter = "all";
+    renderGacha();
+  });
+
   document.getElementById("dexFilter") && document.getElementById("dexFilter").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-filter]");
     if (!btn) return;
@@ -1609,10 +1914,17 @@
       evolveCard(btn.dataset.evolve, btn);
       return;
     }
+    const shBtn = e.target.closest("[data-shiny]");
+    if (shBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      unlockShiny(shBtn.dataset.shiny);
+      return;
+    }
     const cardEl = e.target.closest("[data-card]");
     if (cardEl) {
       e.preventDefault();
-      openCardViewer(cardEl.dataset.card);   // 360° 회전 카드 + 울음소리
+      openCardViewer(cardEl.dataset.card, cardEl.dataset.shinyView === "1");   // 360° 회전 카드 + 울음소리 (이로치는 shiny)
     }
   });
 
@@ -1765,26 +2077,28 @@
   cryAudio.addEventListener("error", () => { if (cvOpenId) synthCry(cvOpenId); });
 
   // ── 카드 뷰어 열기/닫기 ──
-  function openCardViewer(cardId) {
+  function openCardViewer(cardId, shiny) {
     const card = cardById(cardId);
     const cnt = (getCards(activeKid) || {})[cardId] || 0;
-    if (!card || cnt <= 0) return;
+    const shinyOk = hasShiny(activeKid, cardId);
+    if (!card || (cnt <= 0 && !shinyOk)) return;
+    const isShiny = !!shiny && shinyOk;
     cvOpenId = cardId;
-    const no = CARDS.map((c) => c.id).indexOf(cardId) + 1;
-    cvFront.className = `cv-face cv-front r-${card.rarity}`;
+    const no = ALL_CARDS.map((c) => c.id).indexOf(cardId) + 1;
+    cvFront.className = `cv-face cv-front r-${card.rarity}${isShiny ? " shiny-cv" : ""}`;
     cvFront.innerHTML = `
       <div class="cv-top">
-        <span class="cv-rar">${card.rarity}</span>
+        <span class="cv-rar">${isShiny ? "✨ 이로치" : card.rarity}</span>
         <span class="cv-no">NO.${String(no).padStart(3, "0")}</span>
       </div>
       <div class="cv-art">
         <div class="cv-spark"></div>
-        <img src="${card.img}" alt="${card.name}">
+        ${artImg(card, "", card.name, { shiny: isShiny })}
         <div class="cv-holo"></div>
       </div>
       <div class="cv-name-row">
-        <div class="cv-name">${card.name}</div>
-        <div class="cv-count">x${cnt}</div>
+        <div class="cv-name">${isShiny ? "✨ " : ""}${card.name}</div>
+        <div class="cv-count">${isShiny ? "이로치" : "x" + cnt}</div>
       </div>
       <div class="cv-meta">${card.type} · ${card.skill}</div>
       <div class="cv-stats">
@@ -1792,6 +2106,12 @@
         <div class="cv-stat">ATK ${card.atk}</div>
       </div>
     `;
+    const shBtn = document.getElementById("cvShinyBtn");
+    if (shBtn) {
+      shBtn.style.display = shinyOk ? "" : "none";
+      shBtn.textContent = isShiny ? "🔄 일반 보기" : "✨ 이로치 보기";
+      shBtn.onclick = () => openCardViewer(cardId, !isShiny);
+    }
     cvApply(0, -6);
     cvHint.textContent = "← 손가락으로 돌려 보세요 →";
     cvEl.classList.add("open");
@@ -1868,7 +2188,26 @@
     if (e.key === "Escape" && cvEl.classList.contains("open")) closeCardViewer();
   });
 
+  // 미보유 카드 가중치 2배 (아직 못 모은 포켓몬이 더 잘 나와요) — ✨ 미보유 확률 UP
+  const UNOWNED_WEIGHT = 2;
+  function weightedPick(pool, owned) {
+    if (!pool.length) return null;
+    let total = 0;
+    const w = pool.map((c) => {
+      const weight = (owned[c.id] || 0) > 0 ? 1 : UNOWNED_WEIGHT;
+      total += weight;
+      return weight;
+    });
+    let t = Math.random() * total;
+    for (let i = 0; i < pool.length; i++) {
+      t -= w[i];
+      if (t < 0) return pool[i];
+    }
+    return pool[pool.length - 1];
+  }
+
   function pickRandomCard() {
+    const owned = getCards(activeKid);
     const r = Math.random();
     // 아르세우스: 1% — 가챠에서 보기 힘든 최종 전설
     if (r < 0.01) return cardById("arceus");
@@ -1878,12 +2217,13 @@
       return cardById(mega);
     }
     const isMega = (c) => MEGA_IDS.includes(c.id);
+    const pool0 = ALL_CARDS.filter((c) => !isMega(c) && c.id !== "arceus");
     let pool;
-    if (r < 0.148) pool = CARDS.filter((c) => c.rarity === "SSR" && !isMega(c) && c.id !== "arceus");
-    else if (r < 0.398) pool = CARDS.filter((c) => c.rarity === "SR");
-    else if (r < 0.708) pool = CARDS.filter((c) => c.rarity === "R");
-    else pool = CARDS.filter((c) => c.rarity === "N");
-    return pool[Math.floor(Math.random() * pool.length)] || cardById("pika");
+    if (r < 0.148) pool = pool0.filter((c) => c.rarity === "SSR");
+    else if (r < 0.398) pool = pool0.filter((c) => c.rarity === "SR");
+    else if (r < 0.708) pool = pool0.filter((c) => c.rarity === "R");
+    else pool = pool0.filter((c) => c.rarity === "N");
+    return weightedPick(pool, owned) || cardById("pika");
   }
 
   let gachaBusy = false;
@@ -1917,7 +2257,7 @@
     box.style.display = "block";
     const isArceus = card.id === "arceus";
     const isMega = MEGA_IDS.includes(card.id);
-    const isLegend = LEGEND_IDS.includes(card.id) && card.id !== "arceus";
+    const isLegend = (LEGEND_IDS.includes(card.id) || !!card.legend) && card.id !== "arceus";
     const headline = isArceus
       ? "🌈 전설의 포켓몬, 아르세우스가 강림했어요!!"
       : isMega
@@ -1930,8 +2270,8 @@
       <div class="born-pop">
         <div style="font-family:'Jua',sans-serif;font-size:17px;color:${headlineColor};margin-bottom:8px">${headline}</div>
         <div class="poke-card r-${card.rarity}" style="max-width:220px;margin:0 auto;box-shadow:0 10px 26px rgba(0,0,0,0.14)">
-          <span class="rarity-tag">${card.rarity} NEW!</span>
-          <img class="poke-img" src="${card.img}" alt="${card.name}" style="width:110px;height:110px">
+          <span class="rarity-tag">${card.rarity}${card.season === 2 ? " 시즌2 NEW!" : " NEW!"}</span>
+          ${artImg(card, "poke-img", card.name, { style: "width:110px;height:110px" })}
           <div class="poke-name" style="font-size:21px">${card.name}</div>
           <div class="poke-type">${card.type} · ${card.skill}</div>
           <div class="poke-stats">HP ${card.hp} · ATK ${card.atk}</div>
@@ -1982,7 +2322,7 @@
     return next;
   }
 
-  function cardById(id) { return CARDS.find((c) => c.id === id) || CARDS[0]; }
+  function cardById(id) { return ALL_CARDS.find((c) => c.id === id) || CARDS[0]; }
 
   function initBattle() {
     const c1 = cardById(p1CardId);
@@ -2016,21 +2356,21 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = `deck-chip ${p1CardId === id ? "sel" : ""}`;
-      b.innerHTML = `<img src="${c.img}" alt=""> ${c.name} (${c.rarity})`;
+      b.innerHTML = `${artImg(c, "", "", {})} ${c.name} (${c.rarity})`;
       b.onclick = () => { p1CardId = id; initBattle(); };
       d1.appendChild(b);
     });
 
     const d2 = document.getElementById("p2Deck");
     d2.innerHTML = "";
-    const pool2 = battleMode === "pvp" ? Object.keys(getCards(1)) : CARDS.map((c) => c.id);
+    const pool2 = battleMode === "pvp" ? Object.keys(getCards(1)) : ALL_CARDS.map((c) => c.id);
     if (!pool2.includes(p2CardId)) p2CardId = pool2[0] || "pika";
     (pool2.length ? pool2 : ["pika"]).forEach((id) => {
       const c = cardById(id);
       const b = document.createElement("button");
       b.type = "button";
       b.className = `deck-chip ${p2CardId === id ? "sel" : ""}`;
-      b.innerHTML = `<img src="${c.img}" alt=""> ${c.name} (${c.rarity})`;
+      b.innerHTML = `${artImg(c, "", "", {})} ${c.name} (${c.rarity})`;
       b.onclick = () => { p2CardId = id; initBattle(); };
       d2.appendChild(b);
     });
@@ -2093,8 +2433,8 @@
 
     const sp1 = document.getElementById("sprite1");
     const sp2 = document.getElementById("sprite2");
-    sp1.src = c1.img;
-    sp2.src = c2.img;
+    setArtEl(sp1, c1);
+    setArtEl(sp2, c2);
     sp1.classList.toggle("ko", battleState.hp1 <= 0);
     sp2.classList.toggle("ko", battleState.hp2 <= 0);
 

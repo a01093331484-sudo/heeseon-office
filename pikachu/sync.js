@@ -29,7 +29,7 @@
   var RETRY_MS = 20000; // 서버가 안 될 때 다시 시도 간격
 
   /* 공유하는 localStorage 키 (기기별 설정인 pika_active_kid·pika_bgm_on 제외) */
-  var KEY_RE = /^(pika_k[01]_(stars|settings|date|awarded|awarded_bonus|m[0-6])|pika_(battle_daily|battle_wins|news_heard_date))$/;
+  var KEY_RE = /^(pika_k[01]_(stars|settings|date|awarded|awarded_bonus|m[0-6]|shiny)|pika_(battle_daily|battle_wins|news_heard_date))$/;
   var CARDS_RE = /^pika_k([01])_cards$/;
   function tracked(k) { return KEY_RE.test(k) || CARDS_RE.test(k); }
 
