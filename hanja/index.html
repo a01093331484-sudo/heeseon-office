@@ -547,6 +547,16 @@ body.flowon{overflow:hidden}
 .alb-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8892f,#ffd98e)}
 .alb-body{padding:13px 15px 15px}
 .alb-ch{font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:.05em}
+/* 7급(삼국 전성기) 스토리 v2 — 나라 색 칩·연도 배지·상상 표기·8급 복습 */
+.alb-ch7{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:.03em}
+.alb-ch7 .nat{color:#fff;border-radius:99px;padding:3px 8px;font-size:9.5px;letter-spacing:-.1px}
+.alb-ch7 .yr{background:rgba(20,13,9,.08);border:1px solid var(--line);color:var(--ink2);border-radius:99px;padding:2px 7px;font-size:9.5px;letter-spacing:-.1px}
+.alb-ch7 .fict{color:#8a6a55;font-weight:700;font-size:9px;border:1px dashed rgba(138,106,85,.5);border-radius:99px;padding:2px 6px;letter-spacing:-.2px}
+.alb-intro7{margin:7px 0 0;padding:8px 10px;border-radius:10px;background:rgba(185,28,28,.08);border:1px solid rgba(185,28,28,.25);color:#8f1f1c;font-size:11.5px;font-weight:700;line-height:1.5}
+.alb-rev7{display:inline-flex;align-items:center;gap:5px;margin-top:11px;padding:4px 9px;border:1px dashed rgba(181,138,28,.45);border-radius:99px;font-size:10.5px;color:var(--ink2);background:var(--paper2)}
+.alb-rev7 b{font-family:var(--hj);font-size:14px;color:var(--ink);font-weight:400;letter-spacing:1px}
+.end7grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 8px}
+.end7grid img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 14%;border-radius:10px;border:1.5px solid rgba(181,138,28,.5)}
 .alb-title{font-family:var(--serif);font-size:24px;letter-spacing:-.6px;line-height:1.22;margin:4px 0 8px}
 .alb-p{font-size:13px;line-height:1.8;color:var(--ink);margin:0}
 .alb-hj{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
@@ -884,9 +894,9 @@ body.flowon{overflow:hidden}
 .jpin.z3.done{background:linear-gradient(180deg,#f6cf6a,#c98e1f);border-color:#fff3c4;color:#4a2f00;box-shadow:0 2px 6px rgba(70,45,5,.4)}
 /* ===== 7급(삼국 전성기) 핀 색 — 백제 플럼 · 가야 브론즈 · 신라 틸 · 고구려 크림슨 ===== */
 .jpin.z7-0.done{background:linear-gradient(180deg,#a678e0,#5a2f8f);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(35,15,60,.4)}
-.jpin.z7-1.done{background:linear-gradient(180deg,#c99257,#7a4a1e);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(50,28,8,.4)}
-.jpin.z7-2.done{background:linear-gradient(180deg,#3fa39c,#0f5f5c);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(5,40,40,.4)}
-.jpin.z7-3.done{background:linear-gradient(180deg,#d9504a,#8f1f1c);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(60,10,10,.4)}
+.jpin.z7-1.done{background:linear-gradient(180deg,#f0a43a,#b45309);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(80,40,6,.4)}
+.jpin.z7-2.done{background:linear-gradient(180deg,#34b081,#1e7e5a);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(8,50,34,.4)}
+.jpin.z7-3.done{background:linear-gradient(180deg,#e0524c,#b91c1c);border-color:#f0cc74;color:#fff;box-shadow:0 2px 6px rgba(70,10,10,.4)}
 .jpin .ck{position:absolute;right:-5px;top:-5px;width:13px;height:13px;border-radius:50%;
   background:#fffdf3;border:1px solid #c99a2b;color:#a8322a;font-size:8.5px;font-weight:900;
   display:flex;align-items:center;justify-content:center;line-height:1;z-index:2}
@@ -919,9 +929,9 @@ body.flowon{overflow:hidden}
 .jm-zones .zw-goguryeo{background:#2f8a56}
 .jm-zones .zw-unified{background:linear-gradient(135deg,#f6cf6a,#c98e1f)}
 .jm-zones .zw-baekje7{background:#6b3f8f}
-.jm-zones .zw-gaya7{background:#8a5a2b}
-.jm-zones .zw-silla7{background:#14746f}
-.jm-zones .zw-goguryeo7{background:#a3302b}
+.jm-zones .zw-gaya7{background:#d97706}
+.jm-zones .zw-silla7{background:#1e7e5a}
+.jm-zones .zw-goguryeo7{background:#b91c1c}
 .jm-tip{text-align:center;font-size:11px;color:var(--ink2);margin:8px 0 0}
 /* ===== 8급 3D 여정 지도 (10개 거점 이름표) ===== */
 .jm-zones .zw-gojoseon{background:linear-gradient(135deg,#f6cf6a,#c98e1f)}
@@ -1603,18 +1613,73 @@ const STORY8 = [
    s:'한국(韓國)의 뿌리, 군사(軍)가 지키고 만(萬) 백성이 바깥(外) 세상과 만난 날 — 세 나라가 뻗어 나갔다.',
    long:'팔월 보름, 고구려·백제·신라 세 나라 사람들이 한 해의 수확을 함께 나누고 산봉우리에 봉화를 올렸다. 아이들은 학교에서 글을 배우고, 세 나라는 형과 아우처럼 나란히 뻗어 나갔다. 이렇게 세 나라가 이어진 오늘날의 ‘한국’, 다음 이야기는 7급 삼국 전성기에서 이어진다.'}
 ];
-/* 급수에 맞는 이야기 목록·길이·한 장 (8급 = 고조선~삼국 건국 10장 / 7·6급 = 삼국통일 30장) */
+/* 7급(15일 · 삼국 전성기) 백제→가야→신라→고구려 15장 — 확정 v2 원문 */
+const STORY7 = [
+  {d:1, ch:'제1장 · 백제의 전성기', yr:'4세기 중반', nat:'백제', nk:'baekje', t:'한성 들판', img:'hero-geunchogo.webp', imag:'full',
+   s:'한강(江) 옆 집(家)마다 아이들의 웃음이 울리며 백제의 아침이 밝았다.',
+   long:'백제의 근초고왕이 넓은 한강(江) 들판을 바라보았다. 집(家)과 배움터가 나란히 서고, 스승의 가르침(敎)을 실은 수레가 들길을 달렸다. 백제가 가장 크게 뻗어 나가는 첫날이었다.'},
+  {d:2, ch:'제1장 · 백제의 전성기', yr:'4세기 중반', nat:'백제', nk:'baekje', t:'한성 궁문', img:'hero-geunchogo.webp',
+   s:'바람에 나부끼는 깃발(旗) 아래, 나라의 큰 역사를 기록(記)할 날이 밝았다.',
+   long:'한성 궁문이 열리자 백제 군사들이 줄을 맞춰 섰다. 높은 깃발(旗) 아래 근초고왕은 남쪽 마한 땅의 고을들을 하나로 모았다. 그리고 백제의 역사를 붓으로 꼼꼼히 기록(記)하게 했다.'},
+  {d:3, ch:'제1장 · 백제의 전성기', yr:'4세기 중반', nat:'백제', nk:'baekje', t:'한성 서문', img:'hero-geunchogo.webp', imag:'full',
+   s:'한성 밖으로 뻗은 큰 길(道) 위로 사람과 물자가 힘차게 움직였다(動).',
+   long:'풍년이 든 백제 들판마다 곡식이 가득 쌓였다. 서문 밖 큰 길(道)에는 이웃 나라로 떠나는 상인들이 끊임없이 움직였다(動). 바다 너머까지 뱃길이 열리며 백제는 더욱 부강해졌다.'},
+  {d:4, ch:'제1장 · 백제의 전성기', yr:'4세기 중반', nat:'백제', nk:'baekje', t:'백제 북길', img:'hero-geunchogo.webp', imag:'part',
+   s:'찬 겨울(冬) 산을 오르며(登), 많은 병사가 힘(力)을 모아 북쪽으로 나아갔다.',
+   long:'추운 겨울(冬) 바람을 뚫고 백제 군사가 북쪽 길을 따라 행군했다. 높은 언덕에 오른(登) 근초고왕 뒤로 많은 병사가 힘(力)찬 함성을 올렸다. 백제의 전성기가 드디어 절정에 닿았다.'},
+  {d:5, ch:'제2장 · 사비의 등불과 가야 동맹', yr:'538년', nat:'백제·가야', nk:'both', t:'가야 다리', img:'hero-seongwang.webp',
+   s:'사비로 도읍을 옮긴 성왕이 글월(文)을 들고 가야의 안부를 물었다(問).',
+   long:'538년, 백제의 성왕은 수도를 사비로 옮기며 나라에 새 이름(名)과 빛을 불어넣었다. 성왕은 정성스레 쓴 글월(文)을 사신 편에 보내 가야의 안부를 물었다(問). 강 위 다리를 건넌 두 나라는 굳게 손을 잡았다.'},
+  {d:6, ch:'제2장 · 사비의 등불과 가야 동맹', yr:'538년', nat:'가야', nk:'gaya', t:'가야 철기 마을', img:'hero-seongwang.webp', imag:'part',
+   s:'뜨거운 화로 앞에서 단단한 쇠를 벼리며 큰 일(事)을 함께 준비했다.',
+   long:'가야 철기 마을엔 불빛이 일백(百) 개나 환하게 켜져 있었다. 백성들은 땀을 닦으며 망치를 내려쳐 튼튼한 농기구와 갑옷을 만들었다. 백제와 가야는 힘을 모아 나라를 지키는 큰 일(事)을 준비했다.'},
+  {d:7, ch:'제2장 · 사비의 등불과 가야 동맹', yr:'538년', nat:'가야', nk:'gaya', t:'가야 큰 다리', img:'hero-seongwang.webp', imag:'full',
+   s:'저녁(夕) 노을 빛(色)이 물들 때, 두 나라는 앞날을 차근차근 셈하며(算) 약속했다.',
+   long:'붉은 저녁(夕) 빛(色)이 먼 산 위로 내려앉았다. 성왕은 가야 다리 위에서 앞으로의 내일을 조용히 셈해(算) 보았다. 먼저 손을 내민 두 나라의 우정은 강물처럼 깊었다.'},
+  {d:8, ch:'제3장 · 신라의 비상', yr:'553년', nat:'신라', nk:'silla', t:'금성 궁문', img:'hero-jinheung.webp', imag:'full',
+   s:'때(時)가 무르익자, 신라의 진흥왕이 젊은 화랑들과 손(手)을 맞잡았다.',
+   long:'신라 금성의 궁문이 열리자 어린 임금 진흥왕의 눈빛이 빛났다. 이제 때(時)가 왔다고 생각한 그는 저자(市)를 열어 나라에 활기를 불어넣었다. 진흥왕은 젊은 화랑들의 손(手)을 잡고 큰 꿈을 키웠다.'},
+  {d:9, ch:'제3장 · 신라의 비상', yr:'553년', nat:'신라', nk:'silla', t:'금성 황룡사', img:'hero-jinheung.webp', imag:'part',
+   s:'553년, 임금과 백성이 한 마음(心)으로 편안(安)을 비는 절을 짓기 시작했다.',
+   long:'553년, 진흥왕은 신라의 새로운 꿈을 담아 황룡사 터를 닦았다. 백성들이 오래도록 편안(安)하기를 바라는 한 마음(心)을 모았다. 뜰에는 앞날을 기원하며 고운 나무를 정성스레 심었다(植).'},
+  {d:10, ch:'제3장 · 신라의 비상', yr:'553년', nat:'신라', nk:'silla', t:'금성 봉화대', img:'hero-jinheung.webp',
+   s:'한강 유역을 차지한 신라가 인재를 길러(育) 새로운 길을 열었다.',
+   long:'뜻이 있는(有) 곳에 길이 열린다는 믿음으로 신라는 한강 유역까지 영토를 넓혔다. 진흥왕은 젊은 인재를 정성껏 길러(育) 나라의 힘을 키웠다. 밤하늘 아래 금성 봉화대 불빛도 든든하게 타올랐다.'},
+  {d:11, ch:'제3장 · 신라의 비상', yr:'553년', nat:'신라', nk:'silla', t:'신라 북성', img:'hero-jinheung.webp',
+   s:'진흥왕이 세운 비석에 역사의 글자(字)를 바르게(正) 새겼다.',
+   long:'북쪽 땅에 이른 신라 군사가 평화를 다짐하며 돌비석을 세웠다. 그 위에는 그날의 발자취를 담은 글자(字)들이 바르게(正) 새겨졌다. 긴 세월이 흘러도 순수비는 신라의 이야기를 전해 주었다.'},
+  {d:12, ch:'제4장 · 고구려의 기상', yr:'4세기 말~5세기 초', nat:'고구려', nk:'goguryeo', t:'고구려 산성', img:'hero-gwanggaeto.webp', imag:'full', intro:'앞선 4세기 말, 북쪽 고구려에선 광개토대왕이 활약했어요!',
+   s:'넓은 땅(地)을 지키는 임금(主)이 무거운(重) 다짐을 가슴에 품었다.',
+   long:'붉은 산성에 올라선 광개토대왕이 발아래 넓은 땅(地)을 바라보았다. 백성들을 지키는 임금(主)의 무거운(重) 책임을 가슴에 품었다. 드넓은 북녘 벌판을 향한 큰 발걸음이 시작됐다.'},
+  {d:13, ch:'제4장 · 고구려의 기상', yr:'4세기 말~5세기 초', nat:'고구려', nk:'goguryeo', t:'고구려 산길', img:'hero-gwanggaeto.webp', imag:'part',
+   s:'높은 하늘(天) 아래 봄(春)부터 이어진 천(千) 리 산길을 달렸다.',
+   long:'맑은 하늘(天) 아래 고구려 기병들이 험한 산길을 따라 힘차게 달렸다. 봄(春)바람을 타고 떠난 행군은 끝없는 천(千) 리 길 위에서도 멈추지 않았다. 고구려의 기상은 산길마다 뜨겁게 빛났다.'},
+  {d:14, ch:'제4장 · 고구려의 기상', yr:'4세기 말~5세기 초', nat:'고구려', nk:'goguryeo', t:'고구려 고개', img:'hero-gwanggaeto.webp', imag:'full',
+   s:'뜨거운 여름(夏) 고개를 넘어 평평한(平) 벌판으로 나아갔다.',
+   long:'뜨거운 여름(夏) 해가 중천에 뜬 날, 군사들이 높은 고개를 넘었다. 험한 길을 지나자 드넓고 평평한(平) 벌판이 눈앞에 펼쳐졌다. 그 넓은 땅에서 고구려 사람들은 힘차게 살아갔다.'},
+  {d:15, ch:'제4장 · 고구려의 기상', yr:'4세기 말~5세기 초', nat:'고구려', nk:'goguryeo', t:'국내성·요동', img:'hero-gwanggaeto.webp', imag:'part',
+   s:'요동과 바다(海) 너머까지 기세가 닿아, 살아 숨 쉬는(活) 큰 나라가 되었다.',
+   long:'광개토대왕의 활약으로 고구려는 요동과 먼 바다(海) 가까이까지 영토를 넓혔다. 백성들의 삶이 살아 숨 쉬는(活) 든든한 큰 나라가 됐다. 긴 원정을 마친 대왕은 국내성에서 평온한 쉼(休)을 맞이했다.'}
+];
+/* 7급 15일 이야기 나레이션 — 한 파일 스프라이트(audio/story7-sprite.m4a)에서 그날 구간만 잘라 재생 */
+const STORY7_SRC = 'audio/story7-sprite.m4a';
+const NARR7 = {"total":236.771,"gapWithin":0.25,"gapDays":0.3,"days":{"1":{"start":0.0,"end":14.448,"total":14.448,"segs":[{"t":"첫째 날, 한성 들판.","start":0.0,"dur":2.166},{"t":"백제의 근초고왕이 넓은 한강 들판을 바라보았다.","start":2.416,"dur":3.653},{"t":"집과 배움터가 나란히 서고, 스승의 가르침을 실은 수레가 들길을 달렸다.","start":6.319,"dur":5.087},{"t":"백제가 가장 크게 뻗어 나가는 첫날이었다.","start":11.656,"dur":2.792}]},"2":{"start":14.748,"end":29.603,"total":14.855,"segs":[{"t":"둘째 날, 한성 궁문.","start":0.0,"dur":2.071},{"t":"한성 궁문이 열리자 백제 군사들이 줄을 맞춰 섰다.","start":2.321,"dur":3.732},{"t":"높은 깃발 아래 근초고왕은 남쪽 마한 땅의 고을들을 하나로 모았다.","start":6.302,"dur":4.717},{"t":"그리고 백제의 역사를 붓으로 꼼꼼히 기록하게 했다.","start":11.269,"dur":3.586}]},"3":{"start":29.903,"end":45.143,"total":15.239,"segs":[{"t":"셋째 날, 한성 서문.","start":0.0,"dur":2.056},{"t":"풍년이 든 백제 들판마다 곡식이 가득 쌓였다.","start":2.306,"dur":3.705},{"t":"서문 밖 큰 길에는 이웃 나라로 떠나는 상인들이 끊임없이 움직였다.","start":6.262,"dur":4.704},{"t":"바다 너머까지 뱃길이 열리며 백제는 더욱 부강해졌다.","start":11.216,"dur":4.024}]},"4":{"start":45.443,"end":60.442,"total":14.999,"segs":[{"t":"넷째 날, 백제 북길.","start":0.0,"dur":2.179},{"t":"추운 겨울 바람을 뚫고 백제 군사가 북쪽 길을 따라 행군했다.","start":2.429,"dur":4.487},{"t":"높은 언덕에 오른 근초고왕 뒤로 많은 병사가 힘찬 함성을 올렸다.","start":7.166,"dur":4.759},{"t":"백제의 전성기가 드디어 절정에 닿았다.","start":12.175,"dur":2.824}]},"5":{"start":60.742,"end":77.631,"total":16.889,"segs":[{"t":"다섯째 날, 가야 다리.","start":0.0,"dur":1.977},{"t":"538년, 백제의 성왕은 수도를 사비로 옮기며 나라에 새 이름과 빛을 불어넣었다.","start":2.227,"dur":6.057},{"t":"성왕은 정성스레 쓴 글월을 사신 편에 보내 가야의 안부를 물었다.","start":8.534,"dur":4.747},{"t":"강 위 다리를 건넌 두 나라는 굳게 손을 잡았다.","start":13.532,"dur":3.357}]},"6":{"start":77.931,"end":94.197,"total":16.266,"segs":[{"t":"여섯째 날, 가야 철기 마을.","start":0.0,"dur":2.501},{"t":"가야 철기 마을엔 불빛이 일백 개나 환하게 켜져 있었다.","start":2.751,"dur":3.953},{"t":"백성들은 땀을 닦으며 망치를 내려쳐 튼튼한 농기구와 갑옷을 만들었다.","start":6.954,"dur":5.123},{"t":"백제와 가야는 힘을 모아 나라를 지키는 큰 일을 준비했다.","start":12.327,"dur":3.939}]},"7":{"start":94.497,"end":108.342,"total":13.845,"segs":[{"t":"일곱째 날, 가야 큰 다리.","start":0.0,"dur":2.367},{"t":"붉은 저녁 빛이 먼 산 위로 내려앉았다.","start":2.617,"dur":2.836},{"t":"성왕은 가야 다리 위에서 앞으로의 내일을 조용히 셈해 보았다.","start":5.703,"dur":4.223},{"t":"먼저 손을 내민 두 나라의 우정은 강물처럼 깊었다.","start":10.176,"dur":3.669}]},"8":{"start":108.642,"end":124.41,"total":15.768,"segs":[{"t":"여덟째 날, 금성 궁문.","start":0.0,"dur":2.3},{"t":"신라 금성의 궁문이 열리자 어린 임금 진흥왕의 눈빛이 빛났다.","start":2.55,"dur":4.481},{"t":"이제 때가 왔다고 생각한 그는 저자를 열어 나라에 활기를 불어넣었다.","start":7.281,"dur":4.482},{"t":"진흥왕은 젊은 화랑들의 손을 잡고 큰 꿈을 키웠다.","start":12.013,"dur":3.754}]},"9":{"start":124.71,"end":140.756,"total":16.046,"segs":[{"t":"아홉째 날, 금성 황룡사.","start":0.0,"dur":2.409},{"t":"553년, 진흥왕은 신라의 새로운 꿈을 담아 황룡사 터를 닦았다.","start":2.659,"dur":5.409},{"t":"백성들이 오래도록 편안하기를 바라는 한 마음을 모았다.","start":8.319,"dur":3.594},{"t":"뜰에는 앞날을 기원하며 고운 나무를 정성스레 심었다.","start":12.163,"dur":3.882}]},"10":{"start":141.056,"end":157.164,"total":16.109,"segs":[{"t":"열째 날, 금성 봉화대.","start":0.0,"dur":2.205},{"t":"뜻이 있는 곳에 길이 열린다는 믿음으로 신라는 한강 유역까지 영토를 넓혔다.","start":2.455,"dur":5.346},{"t":"진흥왕은 젊은 인재를 정성껏 길러 나라의 힘을 키웠다.","start":8.051,"dur":3.823},{"t":"밤하늘 아래 금성 봉화대 불빛도 든든하게 타올랐다.","start":12.124,"dur":3.985}]},"11":{"start":157.464,"end":172.67,"total":15.206,"segs":[{"t":"열한째 날, 신라 북성.","start":0.0,"dur":2.254},{"t":"북쪽 땅에 이른 신라 군사가 평화를 다짐하며 돌비석을 세웠다.","start":2.504,"dur":4.215},{"t":"그 위에는 그날의 발자취를 담은 글자들이 바르게 새겨졌다.","start":6.969,"dur":4.291},{"t":"긴 세월이 흘러도 순수비는 신라의 이야기를 전해 주었다.","start":11.51,"dur":3.696}]},"12":{"start":172.97,"end":188.092,"total":15.123,"segs":[{"t":"열두째 날, 고구려 산성.","start":0.0,"dur":2.38},{"t":"붉은 산성에 올라선 광개토대왕이 발아래 넓은 땅을 바라보았다.","start":2.63,"dur":4.735},{"t":"백성들을 지키는 임금의 무거운 책임을 가슴에 품었다.","start":7.615,"dur":3.755},{"t":"드넓은 북녘 벌판을 향한 큰 발걸음이 시작됐다.","start":11.62,"dur":3.503}]},"13":{"start":188.392,"end":204.135,"total":15.742,"segs":[{"t":"열셋째 날, 고구려 산길.","start":0.0,"dur":2.376},{"t":"맑은 하늘 아래 고구려 기병들이 험한 산길을 따라 힘차게 달렸다.","start":2.626,"dur":4.657},{"t":"봄바람을 타고 떠난 행군은 끝없는 천 리 길 위에서도 멈추지 않았다.","start":7.533,"dur":4.645},{"t":"고구려의 기상은 산길마다 뜨겁게 빛났다.","start":12.428,"dur":3.315}]},"14":{"start":204.435,"end":219.809,"total":15.374,"segs":[{"t":"열넷째 날, 고구려 고개.","start":0.0,"dur":2.218},{"t":"뜨거운 여름 해가 중천에 뜬 날, 군사들이 높은 고개를 넘었다.","start":2.468,"dur":4.48},{"t":"험한 길을 지나자 드넓고 평평한 벌판이 눈앞에 펼쳐졌다.","start":7.198,"dur":4.317},{"t":"그 넓은 땅에서 고구려 사람들은 힘차게 살아갔다.","start":11.765,"dur":3.61}]},"15":{"start":220.109,"end":236.771,"total":16.662,"segs":[{"t":"열다섯째 날, 국내성, 요동.","start":0.0,"dur":3.025},{"t":"광개토대왕의 활약으로 고구려는 요동과 먼 바다 가까이까지 영토를 넓혔다.","start":3.275,"dur":5.182},{"t":"백성들의 삶이 살아 숨 쉬는 든든한 큰 나라가 됐다.","start":8.706,"dur":3.657},{"t":"긴 원정을 마친 대왕은 국내성에서 평온한 쉼을 맞이했다.","start":12.613,"dur":4.049}]}}};
+function storyNarr7(sd){ const d = NARR7.days[sd|0]; if(!d) return null; return {sprite:true, file:STORY7_SRC, start:d.start, end:d.end, total:d.total, segs:d.segs}; }
+/* 7급 나라별 색 — 백제 #6b3f8f · 가야 #d97706 · 신라 #1e7e5a · 고구려 #b91c1c */
+function natCol7(nk){ return nk==='baekje' ? '#6b3f8f' : nk==='both' ? 'linear-gradient(90deg,#6b3f8f,#d97706)' : nk==='gaya' ? '#d97706' : nk==='silla' ? '#1e7e5a' : '#b91c1c'; }
+/* 급수에 맞는 이야기 목록·길이·한 장 (8급 = 고조선~삼국 건국 10장 / 7급 = 삼국 전성기 15장 / 6급 = 삼국통일 30장) */
 function isStory8(){ return S.level === 8; }
-function storyList(){ return isStory8() ? STORY8 : STORY; }
+function isStory7(){ return S.level === 7; }
+function storyList(){ return isStory8() ? STORY8 : (isStory7() ? STORY7 : STORY); }
 function storyLen(){ return storyList().length; }
 function storyAt(sd){ const L = storyList(); const i = Math.min(L.length, Math.max(1, sd|0)) - 1; return L[i] || L[0]; }
-function storyFace(sd){ return isStory8() ? '50% 50%' : (STORY_FACE[sd] || '50% 6%'); }
+function storyFace(sd){ return isStory8() ? '50% 50%' : (isStory7() ? '50% 12%' : (STORY_FACE[sd] || '50% 6%')); }
 function storyReward(sd){ return (isStory8() || (S.level === 7)) ? null : REWARDS[sd]; }
 /* 8급 10일 이야기 나레이션 — 한 파일 스프라이트(audio/story8-sprite.m4a)에서 그날 구간만 잘라 재생 */
 const STORY8_SRC = 'audio/story8-sprite.m4a';
 const STORY8_SPRITE = {"total":219.643,"gapWithin":0.25,"gapDays":0.3,"days":{"1":{"start":0.0,"end":22.904,"total":22.904,"segs":[{"t":"첫째 날, 단군왕검과 고조선.","start":0.0,"dur":2.75},{"t":"하늘의 아들 환웅이 태백산 신단수 아래로 빛과 함께 내려왔다.","start":3.0,"dur":4.304},{"t":"환웅은 백성들에게 농사짓기와 예절을 가르쳤고, 곰에서 사람이 된 웅녀와 만나 단군왕검을 낳았다.","start":7.553,"dur":7.047},{"t":"단군은 아홉 고을을 하나로 모아 나라 고조선을 세웠다.","start":14.85,"dur":3.548},{"t":"학교에서 가르치고 군사가 나라를 지키는 첫 이야기가 시작된다.","start":18.648,"dur":4.256}]},"2":{"start":23.204,"end":46.189,"total":22.985,"segs":[{"t":"둘째 날, 홍익인간과 여덟 가지 법.","start":0.0,"dur":2.83},{"t":"단군왕검은 사람을 널리 이롭게 하라는 홍익인간의 마음으로 나라를 다스렸다.","start":3.08,"dur":5.131},{"t":"반짝이는 쇠로 괭이와 낫을 만들어 백성들이 농사짓기 편하게 했고, 남자와 여자 모두에게 고른 여덟 가지 법을 정했다.","start":8.462,"dur":8.561},{"t":"그 소문은 남녘 마을까지 퍼졌고, 고조선은 오랜 세월 큰 나라로 자라났다.","start":17.273,"dur":5.712}]},"3":{"start":46.489,"end":68.825,"total":22.336,"segs":[{"t":"셋째 날, 해모수와 유화, 알을 낳다.","start":0.0,"dur":3.235},{"t":"동녘에서 내려온 하늘의 아들 해모수가 큰 나무 그늘에서 하백의 딸 유화를 만났다.","start":3.485,"dur":5.583},{"t":"유화는 금와왕의 궁에 머물다가, 햇빛이 비치는 곳에서 달처럼 둥근 알 하나를 낳았다.","start":9.318,"dur":6.043},{"t":"별이 만 개 쏟아질 듯 빛나던 유월의 밤, 이 알 속에 훗날 고구려를 세울 주몽이 잠들어 있었다.","start":15.612,"dur":6.725}]},"4":{"start":69.125,"end":89.468,"total":20.343,"segs":[{"t":"넷째 날, 주몽, 고구려를 세우다.","start":0.0,"dur":3.199},{"t":"알에서 깨어난 주몽은 아버지 해모수를 닮은 활솜씨로 이름났다.","start":3.449,"dur":4.205},{"t":"형들의 시기를 피해 궁의 문을 나와 강을 건널 때, 물고기와 자라가 다리를 놓아 주었다.","start":7.904,"dur":6.074},{"t":"북녘 졸본에 이른 주몽은 친구 오이, 마리, 협보와 백성을 모아 나라 고구려를 세웠다.","start":14.228,"dur":6.115}]},"5":{"start":89.768,"end":111.869,"total":22.101,"segs":[{"t":"다섯째 날, 비류와 온조, 남쪽으로 떠난 형제.","start":0.0,"dur":4.07},{"t":"어머니 소서노가 두 아들 비류와 온조를 데리고 남쪽으로 새 나라를 찾아 떠났다.","start":4.32,"dur":5.548},{"t":"셋은 겹겹이 산을 넘으며 사방을 둘러보았고, 멀리 파란 서쪽 바다가 반짝이는 새 터를 찾았다.","start":10.118,"dur":6.743},{"t":"형 비류는 서녘 바다를 향하고, 동생 온조는 살아갈 곳을 찾아 나섰다.","start":17.112,"dur":4.99}]},"6":{"start":112.169,"end":130.768,"total":18.599,"segs":[{"t":"여섯째 날, 온조와 백제의 시작.","start":0.0,"dur":2.704},{"t":"형 비류가 먼저 서쪽 바다에 터를 잡았지만 땅이 거칠어 살기 어려웠다.","start":2.954,"dur":4.686},{"t":"온조는 열 명의 신하와 한강 물가로 가서 나무로 궁실을 짓고, 작은 나라 십제를 세웠다.","start":7.89,"dur":6.285},{"t":"사람들이 하나둘 모여 들자, 나라 이름을 백제로 바꾸었다.","start":14.425,"dur":4.174}]},"7":{"start":131.068,"end":153.027,"total":21.958,"segs":[{"t":"일곱째 날, 알에서 태어난 박혁거세.","start":0.0,"dur":2.999},{"t":"진한 땅 서라벌의 여섯 촌장이 마을 바깥 우물가에서 달처럼 둥근 알을 발견했다.","start":3.249,"dur":5.705},{"t":"오색 빛이 알을 감싸 안았고, 알에서 환한 아이가 태어났다.","start":9.204,"dur":4.237},{"t":"촌장들은 이 아이를 왕으로 모시고 박혁거세라 불렀다.","start":13.691,"dur":3.862},{"t":"계룡이 낳은 딸 알영과 함께, 두 사람이 나라를 이끌게 되었다.","start":17.803,"dur":4.156}]},"8":{"start":153.327,"end":173.633,"total":20.306,"segs":[{"t":"여덟째 날, 서라벌, 신라의 시작.","start":0.0,"dur":3.145},{"t":"혁거세는 여러 마을을 하나로 묶어 나라 서라벌을 다스렸다.","start":3.395,"dur":3.952},{"t":"해가 뜨는 날마다 사람들은 함께 모여 일하고 노래했고, 나라는 아우처럼 사이좋게 긴 세월 자라났다.","start":7.597,"dur":7.125},{"t":"뒤를 이은 아들 남해와 백성들이 힘을 모아, 서라벌은 점점 큰 나라가 되었다.","start":14.971,"dur":5.335}]},"9":{"start":173.933,"end":196.38,"total":22.447,"segs":[{"t":"아홉째 날, 김수로왕과 가야.","start":0.0,"dur":2.67},{"t":"구지봉에 아홉 간이 모여 노래하고 춤을 추자, 하늘 한가운데에서 일곱 빛깔 빛이 내려왔다.","start":2.92,"dur":6.371},{"t":"그 빛 속에서 황금빛 알 여섯이 떨어졌고, 첫째 알에서 태어난 아이가 김수로왕이 되었다.","start":9.54,"dur":6.034},{"t":"김수로왕은 푸른 바다와 흙의 땅, 가야를 세우고 여섯 동생들에게 고을을 나누어 주었다.","start":15.825,"dur":6.623}]},"10":{"start":196.68,"end":219.643,"total":22.963,"segs":[{"t":"열째 날, 세 나라가 뻗어 나가다.","start":0.0,"dur":2.492},{"t":"팔월 보름, 고구려, 백제, 신라 세 나라 사람들이 한 해의 수확을 함께 나누고 산봉우리에 봉화를 올렸다.","start":2.742,"dur":8.08},{"t":"아이들은 학교에서 글을 배우고, 세 나라는 형과 아우처럼 나란히 뻗어 나갔다.","start":11.072,"dur":5.437},{"t":"이렇게 세 나라가 이어진 오늘날의 한국, 다음 이야기는 칠급 삼국 전성기에서 이어진다.","start":16.759,"dur":6.204}]}}};
 function storyNarr8(sd){ const d = STORY8_SPRITE.days[sd|0]; if(!d) return null; return {sprite:true, file:STORY8_SRC, start:d.start, end:d.end, total:d.total, segs:d.segs}; }
-function storyNarr(sd){ return isStory8() ? storyNarr8(sd) : NARR[sd]; }
+function storyNarr(sd){ return isStory8() ? storyNarr8(sd) : (isStory7() ? storyNarr7(sd) : NARR[sd]); }
 const STORY_FACE = {1:'50% 0%',2:'50% 8%',3:'50% 4%',4:'50% 12%',5:'50% 38%',6:'50% 30%',7:'50% 8%',8:'50% 16%',9:'50% 18%',10:'50% 40%',11:'50% 18%',12:'50% 14%',13:'50% 0%',14:'50% 26%',15:'50% 0%',16:'50% 34%',17:'50% 40%',18:'50% 35%',19:'50% 30%',20:'50% 30%',21:'50% 40%',22:'50% 35%',23:'50% 40%',24:'50% 30%',25:'50% 35%',26:'50% 35%',27:'50% 30%',28:'50% 35%',29:'50% 30%',30:'50% 42%'};
 const REWARDS = {10:'jinchunchu', 15:'uija', 20:'yeon', 30:'yushin'};
 const CODEX = [
@@ -1813,6 +1878,7 @@ function planRoundDone(who, s){
 /* 코스 일차 → 이야기 장 번호 (8급은 10일 = 10장 그대로 / 7급은 15일을 30장에 고르게) */
 function storyDayOf(g){
   if(isStory8()) return Math.min(10, Math.max(1, g|0));
+  if(isStory7()) return Math.min(15, Math.max(1, g|0));
   const N = courseLen();
   if(N <= 1) return 30;
   return Math.min(30, Math.max(1, 1 + Math.round((g-1) * 29 / (N-1))));
@@ -2827,7 +2893,7 @@ function renderLevelBar(){
   const is8 = S.level === 8, is7lv = S.level === 7;
   const clt = document.getElementById('codexLinkT'), cls = document.getElementById('codexLinkS');
   if(clt) clt.textContent = is8 ? '이야기 모아보기 · 고조선·삼국 건국' : (is7lv ? '영웅 도감 · 이야기 모아보기' : '장군 도감 · 이야기 모아보기');
-  if(cls) cls.textContent = is8 ? '고조선·삼국 건국 이야기 10장' : (is7lv ? '삼국 이야기 30장과 네 영웅의 카드' : '삼국 이야기 30장과 네 장군의 카드');
+  if(cls) cls.textContent = is8 ? '고조선·삼국 건국 이야기 10장' : (is7lv ? '삼국 전성기 이야기 15장과 네 영웅의 카드' : '삼국 이야기 30장과 네 장군의 카드');
   const box = document.getElementById('lvlBar'); if(!box) return;
   box.innerHTML = '';
 }
@@ -2933,7 +2999,7 @@ function renderHero(){
           <button class="btn gold" id="heroWrong" style="flex:1">🚨 틀린 한자만 다시 풀기${wn ? ' (' + wn + ')' : ''}</button>
           <button class="btn primary" id="heroReview" style="flex:1">🔄 전체 총정리</button>
         </div>
-        <button class="btn ghost" id="heroCodex" style="width:100%;margin-top:8px">🏯 장군 도감 보기</button>
+        <button class="btn ghost" id="heroCodex" style="width:100%;margin-top:8px">${S.level === 7 ? '🏯 영웅 도감 보기' : '🏯 장군 도감 보기'}</button>
         <p class="note" style="text-align:center">급수를 바꾸려면 위쪽 <b>급수 버튼</b>을 눌러요.</p>
       </div>`, { onEnding: () => { if(planRec(S.who, N)) openEnding(); else openLockedSheet(); } });
     document.getElementById('heroWrong').addEventListener('click', () => startReview());
@@ -2946,14 +3012,14 @@ function renderHero(){
   const prog = loadProg(S.who, g);
   const left = prog ? leftOf(prog) : 0;
   const resume = (prog && !planRec(S.who, g)) ? (left === 0 ? ' · 답 다 골랐어요' : ' · 이어서 ' + left + '문제') : '';
-  const is8 = S.level === 8, th8 = is8 ? s8Theme(g) : null;
+  const is8 = S.level === 8, is7lv = S.level === 7, th8 = is8 ? s8Theme(g) : null;
   const stepHtml = is8
     ? `<span class="on">① 만나기</span><span>② ${g <= 2 ? '성문 열기' : '짝꿍 찾기'}</span><span>③ 퀴즈 ${s.count}</span><span>④ 이야기 카드</span>`
     : `<span class="on">① 한자 미리보기</span>${wc ? '<span>② 따라쓰기</span>' : ''}<span>${wc ? '③' : '②'} 퀴즈</span><span>${wc ? '④' : '③'} 이야기 카드</span>`;
   JOURNEY.render(box, `
     <div class="jinfo">
-      <div class="jinfo-top"><span class="jinfo-day">${g}일차</span><span class="jinfo-meta">${is8 ? esc(th8.tag) : s.stage} · 퀴즈 ${s.count}문제${resume}</span></div>
-      <div class="jinfo-ch">${lv.label} · ${esc(st.ch)}${is8 ? ' · ' + esc(th8.tag) : ''}</div>
+      <div class="jinfo-top"><span class="jinfo-day">${g}일차</span><span class="jinfo-meta">${is8 ? esc(th8.tag) : (is7lv ? esc(st.ch) : s.stage)} · 퀴즈 ${s.count}문제${resume}</span></div>
+      <div class="jinfo-ch">${lv.label} · ${is7lv ? esc(st.yr) : esc(st.ch)}${is8 ? ' · ' + esc(th8.tag) : ''}</div>
       <div class="jinfo-title">${esc(st.t)}</div>
       <div class="jinfo-meta2">한자 <b>${rc}자</b>${wc ? ' (쓰기 ' + wc + '자)' : ''} + ${is8 ? '놀이 미션 + ' : ''}퀴즈 <b>${s.count}문제</b> · 약 ${S.level === 8 ? 8 : 10}분</div>
       <div class="jsteps">${stepHtml}</div>
@@ -3012,7 +3078,7 @@ function renderDayList(){
   const dn = document.getElementById('dayNote');
   if(dn) dn.innerHTML = '하루 = <b>한자 ' + LEVELS[S.level].per + '자 + ' + (S.level === 8 ? '놀이 미션 + ' : '') + '퀴즈 ' + quizRange(S.level) + '문제 (약 ' + (S.level === 8 ? 8 : 10) + '분)</b>. '
     + (S.level === 8 ? '8급은 <b>쓰기 시험이 없어요</b>. 놀이 미션(성문 열기·짝꿍 찾기)을 지나 퀴즈에서 <b>80점 이상</b>을 받으면 이야기 카드가 열려요. ' : '쓰기는 <b>' + (S.level === 7 ? '8급 50자' : '8급·7급 150자') + '</b>만 해요. ')
-    + '하루치를 마치면 그날의 ' + (S.level === 8 ? '고조선·삼국 건국' : '삼국') + ' 이야기 카드가 열려요.';
+    + '하루치를 마치면 그날의 ' + (S.level === 8 ? '고조선·삼국 건국' : (S.level === 7 ? '삼국 전성기' : '삼국')) + ' 이야기 카드가 열려요.';
   box.innerHTML = sessions().map(s => {
     const rec = planRec(who,s.g);
     const cls = rec ? 'done' : (s.g===nx ? 'today' : '');
@@ -3026,7 +3092,7 @@ function renderDayList(){
     return `<button class="daycard ${cls}" data-g="${s.g}">
       <span class="dc-thumb"><img src="${esc(assetURL(st.bimg||st.img))}" alt="" style="object-position:${storyFace(sd)}"></span>
       <span class="dc-body">
-        <span class="dc-line"><b>${s.g}일차</b><span>${S.level === 8 ? esc(s8Theme(s.g).tag) : s.stage}${(S.level !== 8 && s.g % 5 === 0) ? ' · 🔁 중간 점검' : ''}</span></span>
+        <span class="dc-line"><b>${s.g}일차</b><span>${S.level === 8 ? esc(s8Theme(s.g).tag) : (S.level === 7 ? esc(st.ch) : s.stage)}${(S.level !== 8 && s.g % 5 === 0) ? ' · 🔁 중간 점검' : ''}</span></span>
         <span class="dc-title">${esc(st.ch.split(' · ')[0])} · ${esc(st.t)}</span>
         <span class="dc-meta">퀴즈 ${s.count} + 한자 ${rc}자${wc ? ' (쓰기 ' + wc + ')' : ''}${score}${rw}</span>      </span>
       ${badge}
@@ -3036,7 +3102,7 @@ function renderDayList(){
 }
 function openDaySheet(g){
   const who = S.who, s = sessionOf(g), sd = storyDayOf(g), st = storyAt(sd);
-  const is8 = S.level === 8, stg = is8 ? s8Theme(g).tag : s.stage;
+  const is8 = S.level === 8, is7lv = S.level === 7, stg = is8 ? s8Theme(g).tag : (is7lv ? (st.ch + ' · ' + st.yr) : s.stage);
   const rec = planRec(who,g), rc = dayChars(g).length, wc = dayWrite(g).length;
   const nx = planNext(who), locked = !rec && !!nx && g > nx;
   const rw = storyReward(sd) ? codex(storyReward(sd)) : null;
@@ -3071,7 +3137,9 @@ function openDaySheet(g){
       ${rec ? `<span class="pw" style="color:var(--teal)">완료 <b>${rec.s}/${rec.t}</b></span>` : ''}
       ${rw ? `<span class="pw" style="color:var(--seal)">${esc(rw.name)} 카드</span>` : ''}
     </div>
+    ${is7lv && st.intro ? `<p class="alb-intro7" style="margin:9px 0 0">${esc(st.intro)}</p>` : ''}
     <p style="font-size:12.5px;line-height:1.75;color:var(--ink2);margin:10px 0 0">${esc(st.long)}</p>
+    ${is7lv && wc ? `<div class="alb-rev7">8급 복습: <b>${esc(dayWrite(g).map(x => x.h).join('·'))}</b></div>` : ''}
     ${(!is8 && g % 5 === 0) ? `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#fff8ea,#fdf0d6);border:1px solid rgba(181,138,28,.35)">
       <b style="font-size:13px">🔁 ${g}일차 중간 점검</b>
       <p class="note" style="margin:4px 0 0">앞선 ${g - 1}일차에서 틀린 문제와 핵심 한자를 모아 10~14문제로 점검해요.</p>
@@ -3221,7 +3289,7 @@ function renderPreview(g, prog){
   document.getElementById('flowNum').textContent = '이야기 ' + sd + ' / ' + storyLen() + '장';
   document.getElementById('flowBody').innerHTML = `
     <div class="card prevcard">
-      <div class="kicker">${g}일차 · ${s.stage} · ${esc(st.ch)}</div>
+      <div class="kicker">${g}일차 · ${S.level === 7 ? esc(st.ch) + ' · ' + esc(st.yr) : s.stage + ' · ' + esc(st.ch)}</div>
       <h2>${esc(st.t)}</h2>
       <p class="lead">오늘 한자 <b>${dayChars(g).length}자</b>${wchars.length ? ' 중 쓰기 <b>' + wchars.length + '자</b>' : ''}${revN ? ' + 복수전 한자 <b>' + revN + '자</b>' : ''}, 모두 <b>${chars.length}장</b>이에요. 한 장씩 넘기며 <b>뜻·소리</b>를 먼저 귀에 익혀요.</p>
       <div class="chcar">
@@ -4211,11 +4279,11 @@ function renderResult(){
         ? (isDay?`<button class="btn primary" id="resStory" style="flex:1">🎴 이야기 카드 보기</button>`:'')
         : `<button class="btn gold" id="resRetry" style="width:100%">틀린 ${r.wrongQs.length}문제 다시 풀기</button>`}
     </div>
-    ${isDay && lastDay && pass?`<button class="btn gold" id="resEnding" style="width:100%;margin-top:8px">🏯 삼국통일 엔딩 보기</button>`:''}
+    ${isDay && lastDay && pass?`<button class="btn gold" id="resEnding" style="width:100%;margin-top:8px">🏯 ${S.level === 8 ? '삼국 건국' : (S.level === 7 ? '삼국 전성기 완주' : '삼국통일')} 엔딩 보기</button>`:''}
     ${isDay && nx && pass?`<button class="btn primary" id="resNext" style="width:100%;margin-top:8px">다음 · ${nx}일차</button>`:''}
     ${isDay && pass && r.g % 5 === 0 ? `<button class="btn gold" id="resMid" style="width:100%;margin-top:8px">🔁 ${r.g}일차 중간 점검 복습</button>` : ''}
     ${isDay?`<button class="btn ghost" id="resAgain" style="width:100%;margin-top:8px">이 일차 처음부터 다시 풀기</button>`:''}
-    <button class="btn ghost" id="resCodex" style="width:100%;margin-top:8px">${S.level === 8 ? '🏯 이야기 모아보기 · 고조선·삼국 건국' : '🏯 장군 도감 · 이야기 모아보기'}</button>
+    <button class="btn ghost" id="resCodex" style="width:100%;margin-top:8px">${S.level === 8 ? '🏯 이야기 모아보기 · 고조선·삼국 건국' : (S.level === 7 ? '🏯 영웅 도감 · 이야기 모아보기' : '🏯 장군 도감 · 이야기 모아보기')}</button>
     <p class="note" style="text-align:center">${r.wrongQs.length?'틀린 문제를 모두 맞혀 <b>0개</b>가 되면 이야기 카드와 다음 일차가 열려요.':'모두 맞혔어요! 이야기 카드를 보고 다음 일차로 넘어가요.'}</p>`;
   const wb = document.getElementById('resRetry');
   if(wb) wb.addEventListener('click', () => { closeFlow(); retryWrong(r); });
@@ -4276,12 +4344,32 @@ function showStory(g, opts){
   }
 }
 function openLockedSheet(){
-  openModal(`<p class="note" style="text-align:center;margin:16px 0 6px;font-size:13px">아직 마지막 장면은 잠겨 있어요.<br><b>${courseLen()}일차</b>를 마치면 삼국통일 엔딩이 열립니다.</p>
+  openModal(`<p class="note" style="text-align:center;margin:16px 0 6px;font-size:13px">아직 마지막 장면은 잠겨 있어요.<br><b>${courseLen()}일차</b>를 마치면 ${isStory8() ? '삼국 건국 엔딩' : (S.level === 7 ? '삼국 전성기 완주 엔딩' : '삼국통일 엔딩')}이 열립니다.</p>
     <button class="btn" data-close="1" style="width:100%;margin-top:12px">닫기</button>`);
+}
+function openEnding7(){
+  const who = S.who, total = planDoneN(who);
+  const hs = ['hero-geunchogo.webp','hero-seongwang.webp','hero-jinheung.webp','hero-gwanggaeto.webp'];
+  openModal(`
+    <div style="text-align:center">
+      <div class="rib">7급 · 삼국 전성기 완주!</div>
+      <div class="end7grid">${hs.map(f => `<img src="${esc(assetURL(f))}" alt="">`).join('')}</div>
+      <h2 style="font-family:var(--serif);font-size:22px;margin:6px 0 6px;letter-spacing:-.5px;line-height:1.3">삼국 전성기 지도를 모두 채웠어요!</h2>
+      <p class="note" style="text-align:center;line-height:1.8">근초고왕의 한성, 성왕의 사비와 가야, 진흥왕의 금성, 광개토대왕의 국내성까지 15일을 달려왔어요!<br>이제 <b>새 한자 100자</b>와 <b>8급 복습 50자</b>, 모두 <b>150자</b>가 머릿속에 반짝여요.<br>다음 무대는 <b>6급 삼국통일</b>이에요!</p>
+      <p class="note" style="text-align:center">${esc(pfName(who))} · ${total}/15일차 완주</p>
+      <div class="btnrow" style="margin-top:10px;gap:7px">
+        <button class="btn primary" id="end7Album" style="flex:1">앨범 다시 보기</button>
+        <button class="btn gold" id="end7Go6" style="flex:1">6급 도전하러 가기</button>
+      </div>
+      <button class="btn ghost" data-close="1" style="width:100%;margin-top:8px">닫기</button>
+    </div>`);
+  document.getElementById('end7Album').addEventListener('click', () => { closeModal(); openCodex(); });
+  document.getElementById('end7Go6').addEventListener('click', () => { closeModal(); setLevel(6); });
 }
 function openEnding(auto){
   unlockAudio();
   if(auto !== false) playFanfare();
+  if(S.level === 7){ openEnding7(); return; }
   const who = S.who, total = planDoneN(who);
   openModal(`
     <div style="text-align:center">
@@ -4348,6 +4436,7 @@ const ALB = {g:0, playing:false, silent:false, done:false, t0:0, raf:0, total:0,
 
 function albCuts(sd){
   if(isStory8()) return [storyAt(sd).img];   /* 8급은 하루 그림 한 장 */
+  if(isStory7()) return [storyAt(sd).img];   /* 7급도 그 일차 주인공 원화 한 장 */
   if(STORY_CUTS[sd]) return STORY_CUTS[sd].slice();
   const pool = [STORY[sd-1].img];
   [sd % 30, (sd+27) % 30, (sd+1) % 30].forEach(k => {
@@ -4362,10 +4451,10 @@ function albDefaultDay(){
   return last ? storyDayOf(last) : 1;
 }
 function albumHTML(g){
-  const sd = g, st = storyAt(sd), is8 = isStory8();
-  const hist = is8 ? null : histOf(sd), c = is8 ? null : (CODEX.find(x => x.id === hist.who) || CODEX[0]);
-  const sj = is8 ? null : SAJA[(g-1) % SAJA.length], rd = is8 ? null : SAJA_READ[(g-1) % SAJA.length];
-  const vid = is8 ? null : STORY_MOTION[sd], un = albUnlocked(sd);
+  const sd = g, st = storyAt(sd), is8 = isStory8(), is7 = isStory7();
+  const hist = (is8 || is7) ? null : histOf(sd), c = (is8 || is7) ? null : (CODEX.find(x => x.id === hist.who) || CODEX[0]);
+  const sj = (is8 || is7) ? null : SAJA[(g-1) % SAJA.length], rd = (is8 || is7) ? null : SAJA_READ[(g-1) % SAJA.length];
+  const vid = (is8 || is7) ? null : STORY_MOTION[sd], un = albUnlocked(sd);
   const face = storyFace(sd);
   const cday = chapterDay(sd);
   const chars = cday ? (is8 ? dayRead(cday) : dayWrite(cday)) : [];
@@ -4381,6 +4470,11 @@ function albumHTML(g){
     return `<button class="alb-cell ${gg===g ? 'on' : (ok ? 'seen' : 'locked')}" data-albg="${gg}">${gg}</button>`;
   }).join('');
   const chapName = st.ch.split(' · ').pop();
+  const ncol = is7 ? natCol7(st.nk) : '';
+  const revTxt = (is7 && chars.length) ? chars.map(x => x.h).join('·') : '';
+  const dayBadge = is8 ? `${g}장 ${esc(chapName)} 이야기` : (is7 ? `${g}일차 · ${esc(chapName)}` : '삼국 이야기');
+  const yearBadge = is8 ? '고조선~삼국 건국' : (is7 ? esc(st.yr) : esc(hist.d) + '년');
+  const capK = (is8 || is7) ? `${g}일차 · ${esc(st.ch)}` : esc(c.name) + ' · ' + esc(st.ch.split(' · ')[0]);
   return `
   <div class="alb-card" id="albCard">
     <div class="alb-stage" id="albStage">
@@ -4389,12 +4483,12 @@ function albumHTML(g){
       ${vid && un ? `<img class="alb-vid" id="albVid" data-src="${esc(assetURL(vid))}" alt="" style="opacity:0" onload="albVidLoaded()" onerror="albVideoFallback()">` : ''}
       <div class="alb-veil"></div>
       <div class="alb-badges">
-        <span class="alb-day">${g}장 ${is8 ? esc(chapName) + ' 이야기' : '삼국 이야기'}</span>
-        <span class="alb-year">${is8 ? '고조선~삼국 건국' : esc(hist.d) + '년'}</span>
+        <span class="alb-day"${is7 ? ` style="background:${ncol}"` : ''}>${dayBadge}</span>
+        <span class="alb-year">${yearBadge}</span>
       </div>
       ${g > 1 ? `<button class="alb-arrow l" data-albgo="${g-1}" aria-label="이전 이야기">‹</button>` : ''}
       ${g < LEN ? `<button class="alb-arrow r" data-albgo="${g+1}" aria-label="다음 이야기">›</button>` : ''}
-      <div class="alb-cap"><div class="k">${is8 ? `${g}일차 · ${esc(st.ch)}` : esc(c.name) + ' · ' + esc(st.ch.split(' · ')[0])}</div><p id="albCapP">${tm ? esc(first) : `<span class="on">${esc(first)}</span>`}</p></div>
+      <div class="alb-cap"><div class="k">${capK}</div><p id="albCapP">${tm ? esc(first) : `<span class="on">${esc(first)}</span>`}</p></div>
       ${tm && un ? `<button class="alb-play" id="albPlay">▶ 이야기 듣기</button>` : ''}
       ${vid && un ? `<span class="alb-aiv">AI 영상 5초 → 무빙툰</span>` : ''}
       <div class="alb-prog"><i id="albProgI"></i></div>
@@ -4402,11 +4496,14 @@ function albumHTML(g){
 
     </div>
     <div class="alb-body">
-      <div class="alb-ch">${esc(st.ch)}</div>
+      ${is7 ? `<div class="alb-ch7"><span class="nat" style="background:${ncol}">${esc(st.nat)}</span><span>${esc(st.ch)}</span><span class="yr">${esc(st.yr)}</span>${st.imag ? `<span class="fict">${st.imag === 'full' ? '이야기적 상상' : '일부 이야기적 상상'}</span>` : ''}</div>` : `<div class="alb-ch">${esc(st.ch)}</div>`}
       <div class="alb-title">${esc(st.t)}</div>
-      <p class="alb-p">${esc(un ? st.long : '아직은 잠겨 있는 이야기예요. 오늘 미션을 마치면 장면과 나레이션이 함께 열립니다.')}</p>
+      ${is7 && st.intro ? `<div class="alb-intro7">${esc(st.intro)}</div>` : ''}
+      <p class="alb-p"${is7 && st.intro ? ' style="margin-top:8px"' : ''}>${esc(un ? st.long : '아직은 잠겨 있는 이야기예요. 오늘 미션을 마치면 장면과 나레이션이 함께 열립니다.')}</p>
       ${un ? glossHTML(st.long) : ''}
-      ${un && chars.length ? `<div class="alb-hj">${chars.map(x=>`<span><b>${esc(x.h)}</b>${esc(hunOf(x.hun))} ${esc(x.eum||'')}</span>`).join('')}</div>` : ''}
+      ${un && chars.length ? (is7
+        ? `<div class="alb-rev7">8급 복습: <b>${esc(revTxt)}</b></div>`
+        : `<div class="alb-hj">${chars.map(x=>`<span><b>${esc(x.h)}</b>${esc(hunOf(x.hun))} ${esc(x.eum||'')}</span>`).join('')}</div>`) : ''}
       ${sj ? `<div class="alb-saja ${un ? '' : 'dim'}" id="albSaja">
         <div class="lb">오늘의 사자성어</div>
         <div class="rr"><b>${esc(sj[0])}</b><em>${esc(rd)}</em></div>
@@ -4418,7 +4515,9 @@ function albumHTML(g){
       <div class="alb-grid">${cells}</div>
       <p class="note" style="margin-top:8px">${is8
         ? '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>단군왕검의 고조선부터 세 나라의 건국까지</b> 10일 이야기가 순서대로 이어집니다.'
-        : '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>642년 대야성부터 681년 문무왕의 유언까지</b> 시대 순서로 이어집니다.'}</p>
+        : (is7
+          ? '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>근초고왕의 한성부터 광개토대왕의 국내성·요동까지</b> 15일 이야기가 순서대로 이어집니다.'
+          : '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>642년 대야성부터 681년 문무왕의 유언까지</b> 시대 순서로 이어집니다.')}</p>
       ${is8 && g === LEN && un && planDoneN(S.who) >= courseLen() ? `<button type="button" class="s8-nextbtn" id="albExam8">🏆 8급 실전 모의고사 →</button>` : ''}
     </div>
   </div>`;
@@ -4517,10 +4616,11 @@ function albumStart(auto){
   let seekTo = null;   /* 8급 스프라이트: 이번에 맞춰야 할 시작 초 */
   if(ALB.sprite){
     /* 8급은 한 파일 안에서 그날 구간(tm.start~tm.end)만 재생 — 멈췄다 이어 들을 때는 자리 유지 */
-    const same = a.dataset.sprDay === String(sd) && !prevDone;
+    const skey = S.level + ':' + sd, sprSrc = tm.file || STORY8_SRC;
+    const same = a.dataset.sprDay === skey && !prevDone;
     const inRange = same && a.currentTime >= tm.start - 0.05 && a.currentTime < tm.end - 0.02;
-    a.dataset.day = String(sd); a.dataset.sprDay = String(sd);
-    if(a.getAttribute('src') !== STORY8_SRC){ a.src = STORY8_SRC; seekTo = tm.start; }
+    a.dataset.day = String(sd); a.dataset.sprDay = skey;
+    if(a.getAttribute('src') !== sprSrc){ a.src = sprSrc; seekTo = tm.start; }
     else if(!inRange){ seekTo = tm.start; }
   } else if(a.dataset.day !== String(sd) || prevDone || a.dataset.sprDay){
     a.src = 'assets/' + tm.file; a.dataset.day = String(sd);
@@ -4722,7 +4822,8 @@ function renderCodex(){
   const wrongN = wrongKeys(who).length;
   document.getElementById('codexNum').textContent = total + ' / ' + N + '일차';
   const ttl = document.getElementById('codexTtl');
-  if(ttl) ttl.textContent = is8 ? '이야기 모아보기 · 고조선·삼국 건국' : (S.level === 7 ? '영웅 도감 · 삼국 이야기' : '장군 도감 · 삼국 이야기');
+  const is7 = isStory7();
+  if(ttl) ttl.textContent = is8 ? '이야기 모아보기 · 고조선·삼국 건국' : (is7 ? '영웅 도감 · 삼국 전성기 이야기' : '장군 도감 · 삼국 이야기');
   let g = ALB.g || albDefaultDay();
   g = Math.min(storyLen(), Math.max(1, g));
   ALB.g = g;
@@ -4770,14 +4871,16 @@ function renderCodex(){
     ${stampGroups}
     ${is8 ? '' : `<p class="h" style="margin-top:16px">마지막 장면</p>
     <button class="endcard ${endUn?'':'locked'}" data-end="1" style="width:100%">
-      <img src="assets/story-ending.jpg" alt="신라 삼국통일 엔딩">
+      <img src="${is7 ? esc(assetURL('hero-gwanggaeto.webp')) : 'assets/story-ending.jpg'}" alt="${is7 ? '7급 삼국 전성기 완주' : '신라 삼국통일 엔딩'}">
       <div class="veil"></div>
       ${endUn?'<span class="vidbadge">▶ 엔딩</span>':'<div class="lk">🔒 '+N+'일차 완주 시 해금</div>'}
-      <div class="txt"><b>신라 삼국통일 완성!</b><span>${endUn?'대사·음향이 들어간 삼국통일 엔딩 ›':N+'일 대장정의 마지막 장면'}</span></div>
+      <div class="txt"><b>${is7 ? '삼국 전성기 지도를 모두 채웠어요!' : '신라 삼국통일 완성!'}</b><span>${endUn?(is7 ? '15일 대장정의 마지막 장면 ›' : '대사·음향이 들어간 삼국통일 엔딩 ›'):N+'일 대장정의 마지막 장면'}</span></div>
     </button>`}
     <p class="note" style="margin-top:10px">${is8
       ? '고조선·삼국 건국 이야기 10장은 언제든 다시 읽고 들을 수 있어요. 그림은 8급 전용 일러스트로 새로 그렸습니다.'
-      : '삼국 이야기 30장은 언제든 다시 읽고 들을 수 있어요. 그림은 「문무」 사극 컷으로 새로 그렸습니다.'}</p>`;
+      : (is7
+        ? '삼국 전성기 이야기 15장은 언제든 다시 읽고 들을 수 있어요. 그림은 7급 네 영웅 원화로 새로 그렸습니다.'
+        : '삼국 이야기 30장은 언제든 다시 읽고 들을 수 있어요. 그림은 「문무」 사극 컷으로 새로 그렸습니다.')}</p>`;
   albumWire(g);
   body.querySelectorAll('[data-cx]').forEach(el => el.addEventListener('click', () => openCodexSheet(el.dataset.cx)));
   const end = body.querySelector('[data-end]');
@@ -5243,10 +5346,10 @@ var JOURNEY = (function(){
   /* 7급(15일 · 삼국 전성기): 15일 지도(fullmap7) + 4개 나라 명패(백제·가야·신라·고구려) */
   const FULLMAP7 = '../hanja-assets/fullmap7.webp';
   const SITES7 = [
-    ['사비 들판','백제의 아침'],['사비성 궁문','백제 궁궐'],['사비성 서문','서쪽 성문'],['백제 북길','성 밖 길목'],
+    ['한성 들판','백제의 아침'],['한성 궁문','백제 궁궐'],['한성 서문','서쪽 성문'],['백제 북길','성 밖 길목'],
     ['가야 다리','돌다리 앞'],['가야 철기 마을','용광로 마을'],['가야 큰 다리','다리 위'],
-    ['금성 궁문','신라 궁궐'],['금성 황금탑','일곱 층 탑'],['금성 봉화대','봉수 자리'],['신라 북성','성채 앞'],
-    ['고구려 산성','붉은 산성'],['고구려 산길','구불길'],['고구려 고개','산 고개'],['평양성 성문','고구려 왕성']
+    ['금성 궁문','신라 궁궐'],['금성 황룡사','황룡사 터'],['금성 봉화대','봉수 자리'],['신라 북성','성채 앞'],
+    ['고구려 산성','붉은 산성'],['고구려 산길','구불길'],['고구려 고개','산 고개'],['국내성·요동','고구려 왕성']
   ];
   /* 7급 전체 지도(fullmap7, 756×1344) 위 1~15일 거점 위치 (%) — 확정 시안 번호 배지 중심 좌표 */
   const POS7 = {
@@ -5257,9 +5360,9 @@ var JOURNEY = (function(){
   /* 7급 구역(명패 순서): 1~4 백제 · 5~7 가야 · 8~11 신라 · 12~15 고구려 + 그 구역 주인공(4인 v2) */
   const ZONE7 = [
     { key:'baekje7',   to:4,  name:'백제',   hero:'geunchogo',  heroImg:'hero-geunchogo.webp',  color:'#6b3f8f' },
-    { key:'gaya7',     to:7,  name:'가야',   hero:'seongwang',  heroImg:'hero-seongwang.webp',  color:'#8a5a2b' },
-    { key:'silla7',    to:11, name:'신라',   hero:'jinheung',   heroImg:'hero-jinheung.webp',   color:'#14746f' },
-    { key:'goguryeo7', to:15, name:'고구려', hero:'gwanggaeto', heroImg:'hero-gwanggaeto.webp', color:'#a3302b' }
+    { key:'gaya7',     to:7,  name:'가야',   hero:'seongwang',  heroImg:'hero-seongwang.webp',  color:'#d97706' },
+    { key:'silla7',    to:11, name:'신라',   hero:'jinheung',   heroImg:'hero-jinheung.webp',   color:'#1e7e5a' },
+    { key:'goguryeo7', to:15, name:'고구려', hero:'gwanggaeto', heroImg:'hero-gwanggaeto.webp', color:'#b91c1c' }
   ];
   /* 거점 색: 고조선 금 · 고구려 초록 · 백제 빨강 · 신라·가야 파랑 */
   const ZCLASS8 = [3,3,2,2,1,1,0,0,0,3];
@@ -5328,7 +5431,7 @@ var JOURNEY = (function(){
     const z = info.zone;
     const eight = is8();
     const ctaText = info.complete
-      ? (eight ? '🏯 삼국 건국 엔딩 보기' : '🏯 삼국통일 엔딩 보기')
+      ? (eight ? '🏯 삼국 건국 엔딩 보기' : (is7() ? '🏯 삼국 전성기 완주 엔딩 보기' : '🏯 삼국통일 엔딩 보기'))
       : (eight ? ('⚔️ Day ' + info.g + ' 모험 시작') : ('⚔️ 오늘의 미션 시작 · ' + info.g + '일차'));
     const bgAlt = eight ? '8급 삼국 건국 여정 일러스트' : (z.name + (is7() ? ' 구역 주인공 일러스트' : ' 구역 일러스트'));
     const dl0 = document.getElementById('dayList'); if(dl0) dl0.hidden = true;
