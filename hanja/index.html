@@ -5343,7 +5343,8 @@ var JOURNEY = (function(){
     1:[32.75,13.75], 2:[35.5,27.95], 3:[73.25,22.96], 4:[56.5,34.63], 5:[34.5,45.11],
     6:[63.0,54.32], 7:[32.75,62.97], 8:[58.5,73.95], 9:[31.5,81.75], 10:[71.25,86.46]
   };
-  /* 7급(15일 · 삼국 전성기): 15일 지도(fullmap7) + 4개 나라 명패(백제·가야·신라·고구려) */
+  /* 7급(15일 · 삼국 전성기): 3D 메인 디오라마 + 15일 지도(fullmap7) + 4개 나라 명패(백제·가야·신라·고구려) */
+  const IMG7 = '../hanja-assets/zone7-main.webp?v=1';
   const FULLMAP7 = '../hanja-assets/fullmap7.webp';
   const SITES7 = [
     ['한성 들판','백제의 아침'],['한성 궁문','백제 궁궐'],['한성 서문','서쪽 성문'],['백제 북길','성 밖 길목'],
@@ -5414,7 +5415,7 @@ var JOURNEY = (function(){
     if(is7()){
       const g7 = next || 15;
       const z7 = zoneOfDay7(g7);
-      return { N:15, who:who, g:g7, k:g7, zone:Object.assign({}, z7, { img: z7img(z7) }), complete:complete, done:done, site:SITES7[g7-1] || ['거점',''] };
+      return { N:15, who:who, g:g7, k:g7, zone:Object.assign({}, z7, { img: IMG7 }), complete:complete, done:done, site:SITES7[g7-1] || ['거점',''] };
     }
     const N = courseN();
     const g = next || N;              /* 완주하면 마지막 날(삼국통일) 구역을 보여줘요 */
@@ -5433,7 +5434,7 @@ var JOURNEY = (function(){
     const ctaText = info.complete
       ? (eight ? '🏯 삼국 건국 엔딩 보기' : (is7() ? '🏯 삼국 전성기 완주 엔딩 보기' : '🏯 삼국통일 엔딩 보기'))
       : (eight ? ('⚔️ Day ' + info.g + ' 모험 시작') : ('⚔️ 오늘의 미션 시작 · ' + info.g + '일차'));
-    const bgAlt = eight ? '8급 삼국 건국 여정 일러스트' : (z.name + (is7() ? ' 구역 주인공 일러스트' : ' 구역 일러스트'));
+    const bgAlt = eight ? '8급 삼국 건국 여정 일러스트' : (is7() ? '7급 삼국 전성기 3D 디오라마' : (z.name + ' 구역 일러스트'));
     const dl0 = document.getElementById('dayList'); if(dl0) dl0.hidden = true;
     box.innerHTML = `
       <div class="jhero" data-zone="${z.key}">
@@ -5523,7 +5524,7 @@ var JOURNEY = (function(){
     if(!eight && !render._pre){
       render._pre = 1;
       setTimeout(() => {
-        const list = is7() ? ZONE7.map(z7img) : ZONES.map(x => x.img);
+        const list = is7() ? [IMG7] : ZONES.map(x => x.img);
         list.forEach(src => { if(src !== z.img){ const im = new Image(); im.src = src; } });
       }, 1200);
     }
