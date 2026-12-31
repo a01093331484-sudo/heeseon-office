@@ -370,8 +370,10 @@
   .perfect .sect { margin-top: 0; }
   .ptx { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.6; color: #fbf3e2; letter-spacing: -0.005em; word-break: keep-all; }
   .ptx mark { background: rgba(var(--gold-rgb), 0.16); color: var(--gold-hi); border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -1px 0 rgba(var(--gold-rgb), 0.7); }
-  .fixes { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
-  .fixes span { padding: 2px 7px; border-radius: 6px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(var(--gold-rgb), 0.22); font-size: 10px; font-weight: 500; color: #d8c698; white-space: nowrap; }
+  /* v6: 바꾸는 곳은 한 줄에 하나씩 — 긴 교정도 카드 밖으로 넘치지 않고, 자잘한 조각이 혼자 줄을 차지하지 않아요 */
+  .fixes { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .fixes .fix-pill { display: block; padding: 5px 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(var(--gold-rgb), 0.22); font-size: 10.5px; font-weight: 500; line-height: 1.5; color: #d8c698; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+  .fixes .fix-pill .fix-from { color: #b9a97f; }
   .fixes b { color: var(--gold-hi); font-weight: 600; }
   .perfect .btn-gold { margin-top: 10px; }
   .perfect .btn-ghost { margin-top: 8px; }
@@ -767,9 +769,6 @@
   }
   .dock-cap:empty { display: none; }
   .dock-right { justify-self: end; display: flex; justify-content: flex-end; }
-  #dockLang { flex-direction: column; gap: 3px; }
-  #dockLang .lang-pill { padding: 3px 8px; font-size: 9.5px; border-radius: 999px; }
-  html:not([data-tab="chat"]) #dockLang { display: none; }
 
   /* ── 영웅 고르기 바텀시트 ── */
   .sheet-back { position: fixed; inset: 0; z-index: 70; background: rgba(2, 5, 9, 0.62); display: none; }
@@ -1113,12 +1112,8 @@
         </svg>
       </button>
     </div>
-    <div class="dock-right">
-      <div class="lang-pills" id="dockLang" role="group" aria-label="말할 언어">
-        <button class="lang-pill on" id="chatLangKo" type="button" onclick="setChatLang('ko')">한국어</button>
-        <button class="lang-pill" id="chatLangEn" type="button" onclick="setChatLang('en')">English</button>
-      </div>
-    </div>
+    <!-- ③ 자유 대화는 영어 전용 — 언어 선택 토글 없음(도크 오른쪽은 자리만 차지) -->
+    <div class="dock-right"></div>
   </div>
 </div>
 
@@ -1352,9 +1347,10 @@ window.AV_CFG = { coachUrl: "https://dpdccnkscoqxknmqiklp.supabase.co/functions/
    어벤져스 스피킹 — 예하(형아)·유하(동생) 통합 앱
    · 프로필 전환: 형아 예하(중2 · 3문장 · 80점 · +500) / 동생 유하(초3 · 2문장 · 80점 · +200)
    · 🌙 하루 1회 미션 잠금: 하루에 새 Day는 딱 1개만 (오늘 완료한 Day의 completedAt 으로 판단 · 자정에 자동 해제)
-   · 3탭: ① 한국어(한국어만) ② 영어(영어만) ③ 어벤져스 자유 대화(+5번 말하면 하루 1번 +100코인)
+   · 3탭: ① 한국어(한국어만) ② 영어(영어만) ③ 어벤져스 자유 대화(영어만 · 5번 말하면 하루 1번 +100코인)
    · 키보드 입력창 0개 — 큰 영웅 마이크(5영웅 선택)로만 말해요
-   · 채점 후 🔊 100점짜리 들어보기(자비스 톤) + 🎙️ 바뀐 문장 읽어 보기
+   · ① 한국어 채점이 끝나면 100점 교정문을 자동으로 한 번 들려줘요(자비스 톤 · 자동재생이 막히면 조용히 넘어가고 🔊 들어보기로 다시 듣기). 따라 읽기는 없어요.
+   · ② 영어 100점 교정 카드는 그대로(🔊 들어보기 + 🎙️ 따라 읽기)
    · 기존 예하 데이터(avengers_yeha: · av_*)와 유하 데이터(doom_yuha: · doom_*)는
      한 글자도 바꾸지 않고 그대로 이어서 씁니다.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -1798,7 +1794,6 @@ var YUHA_MISSIONS = [
 /* ── 상태 ────────────────────────────────────────────────────────────── */
 var WHO = (QS.get("who") === "yuha" ? "yuha" : (QS.get("who") === "yeha" ? "yeha" : (lsGet("ui_who") === "yuha" ? "yuha" : "yeha")));
 var TAB = (function () { try { var t = sessionStorage.getItem("ui_tab"); return (t === "ko" || t === "en" || t === "chat") ? t : "ko"; } catch (e) { return "ko"; } })();
-var CHAT_LANG = (function () { try { return sessionStorage.getItem("ui_chat_lang") === "en" ? "en" : "ko"; } catch (e) { return "ko"; } })();
 var MOM_WHO = WHO;
 var curDay = { yeha: 1, yuha: 1 };
 var tempKoScore = { yeha: 0, yuha: 0 };
@@ -2334,14 +2329,36 @@ function polishKoSentence(part) {
   var end = /[?!]$/.test(raw) ? raw.slice(-1) : ".";
   var t = raw.replace(/[.?!]+$/, "").trim();
   if (!t) return "";
+  /* 이미 해요체(~요·~죠·~네·~까)면 그대로 */
+  if (/(요|죠|네|까)$/.test(t)) return t + end;
+  /* 1인칭 평서(~본다·~한다·~할 것이다·~이다)은 명령·청유(~해 봐요·~하세요)로 바꾸지 않고
+     자연스러운 1인칭 다짐·해요체(~해 볼 거예요·~할 거예요·~이에요)로 다듬어요. */
+  if (/것이다$/.test(t)) return t.slice(0, -3) + "거예요" + end;      // 할 것이다 → 할 거예요
+  if (/거다$/.test(t)) return t.slice(0, -2) + "거예요" + end;        // 할 거다 → 할 거예요
+  if (/아니다$/.test(t)) return t.slice(0, -3) + "아니에요" + end;    // 아니다 → 아니에요
+  if (/이다$/.test(t)) return t.slice(0, -2) + "이에요" + end;        // 때문이다 → 때문이에요
+  if (/(려고|으려고)\s*한다$/.test(t)) return t.replace(/\s*한다$/, " 해요") + end;   // 지키려고 한다 → 지키려고 해요
   if (/거야$/.test(t)) return t.slice(0, -2) + "거예요" + end;
   if (/거니$/.test(t)) return t.slice(0, -2) + "거예요" + end;
-  if (/(요|죠|네|까)$/.test(t)) return t + end;
-  if (/다$/.test(t)) return t + end;
+  var mv = t.match(/^(.*?)(해|어|아|여)\s*본다$/);                    // 도전해 본다 → 도전해 볼 거예요 / 먹어 본다 → 먹어 볼 거예요
+  if (mv) return mv[1] + mv[2] + " 볼 거예요" + end;
+  if (/한다$/.test(t)) return t.slice(0, -2) + "할 거예요" + end;     // 도전한다 → 도전할 거예요
+  if (/다$/.test(t)) return t + end;                                   // 그 밖의 1인칭 평서(~간다·~먹는다)는 그대로
   if (/(았|었|겠)$/.test(t)) return t + "어요" + end;
   if (/하$/.test(t)) return t.slice(0, -1) + "해요" + end;
   if (/[가-힣]$/.test(t)) return t + "요" + end;
   return t + end;
+}
+
+/* AI 100점 교정문이 1인칭 평서(~본다·~한다) 말을 명령·청유(~해 봐요)로 바꿔 놓으면
+   자연스러운 1인칭 다짐(~해 볼 거예요)으로 되돌려요. 아이가 직접 '~해 봐요'라고 말한 경우는 그대로 둡니다. */
+function naturalizeKoPolite(text, original) {
+  var p = String(text == null ? "" : text);
+  var o = String(original == null ? "" : original);
+  if (!p) return "";
+  if (!/[가-힣]다(?=[\s.!?,]|$)/.test(o)) return p;               // 아이가 1인칭 평서로 말하지 않았으면 건드리지 않아요
+  if (/(해|어|아|여)\s*(?:봐요|보세요|보자)/.test(o)) return p;   // 아이가 직접 청유·명령을 말했으면 그대로
+  return p.replace(/((?:해|어|아|여))\s*(?:봐요|보세요|보자)(?=\s|[.!?,'"’”]|$)/g, "$1 볼 거예요");
 }
 function stripKoTicks(sentence) {
   return String(sentence == null ? "" : sentence).split(/\s+/).filter(function (w) {
@@ -2469,12 +2486,27 @@ function highlightPerfect(perfect, original) {
   }).join(" ");
 }
 function fixesHtml(fixes) {
-  if (!fixes || !fixes.length) return "";
-  return '<div class="fixes">' + fixes.map(function (f) {
-    if (f.from && f.to) return "<span>" + escapeHtml(f.from) + " <b>→ " + escapeHtml(f.to) + "</b></span>";
-    if (f.from) return "<span><b>" + escapeHtml(f.from) + "</b> 빼기</span>";
-    return "<span><b>" + escapeHtml(f.to) + "</b> 넣기</span>";
+  var list = normalizeFixList(fixes);
+  if (!list.length) return "";
+  return '<div class="fixes">' + list.map(function (f) {
+    if (f.from && f.to) return '<span class="fix-pill"><span class="fix-from">' + escapeHtml(f.from) + "</span> <b>→ " + escapeHtml(f.to) + "</b></span>";
+    if (f.from) return '<span class="fix-pill"><b>' + escapeHtml(f.from) + "</b> 빼기</span>";
+    return '<span class="fix-pill"><b>' + escapeHtml(f.to) + "</b> 넣기</span>";
   }).join("") + "</div>";
+}
+/* 바꾼 곳 정리 — 한 낱말짜리 '넣기' 조각(예: '다시 넣기')이 다른 교정 옆에서 혼자 줄을 차지하지 않게 빼고,
+   너무 긴 문장 조각은 잘라서 교정 카드가 깔끔하게 접히도록 해요. */
+function normalizeFixList(fixes) {
+  var clip = function (s) { s = String(s == null ? "" : s).trim().replace(/\s+/g, " "); return s.length > 64 ? s.slice(0, 62).trim() + "…" : s; };
+  var list = (Array.isArray(fixes) ? fixes : []).map(function (f) { return { from: clip(f && f.from), to: clip(f && f.to) }; })
+    .filter(function (f) { return (f.from || f.to) && f.from !== f.to; });
+  if (list.length > 1) {
+    list = list.filter(function (f) {
+      if (f.from) return true;
+      return f.to.replace(/[.,!?]+$/, "").split(/\s+/).filter(Boolean).length > 1;   // 한 낱말만 '넣기'는 다른 교정이 있으면 생략
+    });
+  }
+  return list.slice(0, 4);
 }
 
 /* ── 로컬 채점 (AI 연결 실패 · 유하 · 폴백) ──────────────────────────── */
@@ -2962,7 +2994,9 @@ function voiceFileFor(text) {
 var jamAudio = null;
 function getJamAudio() { if (!jamAudio) { jamAudio = new Audio(); jamAudio.preload = "auto"; } return jamAudio; }
 
-function playJamVoice(src, clean, lang, heroKey2) {
+/* opts.auto = 채점 직후 자동재생 — 브라우저가 자동재생을 막아도(재생 거부·not-allowed) 오류·토스트 없이 조용히 넘어갑니다. */
+function playJamVoice(src, clean, lang, heroKey2, opts) {
+  var auto = !!(opts && opts.auto);
   var token = ++speakToken;
   var a = getJamAudio();
   try { a.pause(); } catch (e) { }
@@ -2971,18 +3005,23 @@ function playJamVoice(src, clean, lang, heroKey2) {
   try { a.src = src; a.currentTime = 0; a.volume = 1; } catch (e) { }
   var done = function () { if (token === speakToken) hideVoicePill(); };
   a.onended = done;
-  a.onerror = function () { done(); showToast("자비스 목소리를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요."); };
+  a.onerror = function () {
+    done();
+    if (auto) { speakWithSynth(clean, lang, "jarvis", heroKey2, opts); return; }
+    showToast("자비스 목소리를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+  };
   showVoicePill("🔊 자비스 목소리로 들려주는 중...");
   var pr = null;
-  try { pr = a.play(); } catch (e) { pr = null; }
-  if (pr && pr.catch) pr.catch(function () { if (token === speakToken) speakWithSynth(clean, lang, "jarvis", heroKey2); });
+  try { pr = a.play(); } catch (e) { pr = null; if (auto) speakWithSynth(clean, lang, "jarvis", heroKey2, opts); }
+  if (pr && pr.catch) pr.catch(function () { if (token === speakToken) speakWithSynth(clean, lang, "jarvis", heroKey2, opts); });
   clearTimeout(pillHideTimer);
   pillHideTimer = setTimeout(done, 40000);
 }
 
-function speakWithSynth(clean, lang, toneKey, heroKey2) {
+function speakWithSynth(clean, lang, toneKey, heroKey2, opts) {
+  var auto = !!(opts && opts.auto);
   var synth = window.speechSynthesis;
-  if (!synth || typeof SpeechSynthesisUtterance !== "function") { showToast("이 기기에서는 음성 읽기를 지원하지 않아요."); return; }
+  if (!synth || typeof SpeechSynthesisUtterance !== "function") { if (!auto) showToast("이 기기에서는 음성 읽기를 지원하지 않아요."); return; }
   var key = toneKey || "jarvis";
   var hero = HEROES[key] || null;
   var pitch = hero ? hero.pitch : 0.76;   // JARVIS 톤: 살짝 낮은 피치
@@ -2999,13 +3038,14 @@ function speakWithSynth(clean, lang, toneKey, heroKey2) {
   u.onend = function () { ended = true; if (token === speakToken) hideVoicePill(); };
   u.onerror = function (ev) {
     if (token === speakToken) hideVoicePill();
+    if (auto) return;   // 자동재생 거부(not-allowed 등)는 조용히 넘어가요 — 🔊 들어보기 버튼은 그대로 있어요
     var code = (ev && ev.error) || "";
     if (code === "interrupted" || code === "canceled" || code === "not-allowed") return;
     showToast("음성이 나오지 않았어요. 아이폰 무음 스위치를 풀고 볼륨을 올린 뒤 다시 눌러 주세요.");
   };
   showVoicePill("🔊 자비스 목소리로 들려주는 중...");
   /* 버튼을 누른 제스처 안에서 곧바로(동기적으로) 말해야 iOS에서 소리가 나요 */
-  try { synth.speak(u); } catch (e) { hideVoicePill(); showToast("음성을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요."); return; }
+  try { synth.speak(u); } catch (e) { hideVoicePill(); if (!auto) showToast("음성을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요."); return; }
   clearTimeout(pillHideTimer);
   pillHideTimer = setTimeout(function () { if (token === speakToken) hideVoicePill(); }, Math.min(26000, 1800 + clean.length * 95));
   setTimeout(function () {
@@ -3013,24 +3053,33 @@ function speakWithSynth(clean, lang, toneKey, heroKey2) {
     try { if (synth.speaking || synth.pending) started = true; } catch (e) { }
     if (started) return;
     hideVoicePill();
+    if (auto) return;   // 자동재생이 조용히 막힌 경우 — 토스트 없이 넘어가요
     showToast("음성이 재생되지 않았어요. 아이폰 무음 모드를 풀고 볼륨을 올린 뒤 다시 눌러 주세요.");
   }, 1500);
 }
 
 /* 100점 교정문 듣기 — MP3가 있는 고정 문장은 MP3, 아니면 자비스 톤(HUD blip + 낮은 피치 합성) */
-function speakJarvis(text, lang, heroKey2) {
+function speakJarvis(text, lang, heroKey2, opts) {
   var clean = String(text == null ? "" : text).trim();
   if (!clean) return;
   var src = voiceFileFor(clean);
-  if (src) { playJamVoice(src, clean, lang, heroKey2); return; }
+  if (src) { playJamVoice(src, clean, lang, heroKey2, opts); return; }
   jarvisBlip();
-  speakWithSynth(clean, lang, heroKey2 || "jarvis", heroKey2);
+  speakWithSynth(clean, lang, heroKey2 || "jarvis", heroKey2, opts);
 }
 function speakText(text, lang, heroKey2) { speakJarvis(text, lang, heroKey2); }
 
 function listenPerfect(mode) {
   var s = S[WHO][mode]; if (!s || !s.perfect) return;
   speakJarvis(s.perfect, mode === "ko" ? "ko-KR" : "en-US");
+}
+
+/* ① 한국어 채점 직후 — 100점 교정문을 누르지 않아도 자동으로 한 번 들려줘요.
+   자동재생이 막히면(사파리 등) 오류·토스트 없이 조용히 넘어가고, 🔊 들어보기 버튼으로 다시 들을 수 있어요. */
+function autoListenPerfectKo() {
+  var s = S[WHO] && S[WHO].ko;
+  if (!s || !s.perfect) return;
+  speakJarvis(s.perfect, "ko-KR", null, { auto: true });
 }
 
 /* ── 마이크: 진짜 녹음(MediaRecorder)만 — 키보드 입력창 없음 ─────────── */
@@ -3139,10 +3188,8 @@ function stopAllMics(except) { MIC_STATE.forEach(function (m) { if (m !== except
 
 function micLang(mode) {
   if (mode === "ko" || mode === "readko") return "ko";
-  if (mode === "en" || mode === "readen" || mode === "fq") return "en";
-  /* 자유 대화: 새 서버(lang:"auto" 지원)가 확인되면 말한 언어를 알아서 받아적고,
-     그 전에는 위의 말할 언어 선택(한국어/English)을 따릅니다. */
-  return chatServerMode === "on" ? "auto" : CHAT_LANG;
+  /* ② 영어 · ③ 자유 대화(영어 전용)는 영어(en)로만 받아적어요 */
+  return "en";
 }
 function pickRecorderMime() {
   var cands = isIOS() ? ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"] : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
@@ -3416,6 +3463,17 @@ function usedLineHtml(words, connectors) {
 }
 function perfectCardHtml(mode, s) {
   var langLabel = mode === "ko" ? "100점 교정 · 조사·맞춤법" : "100점 교정 · 자연스러운 영어";
+  /* ① 한국어는 깔끔하게 — 100점 교정문 + 🔊 들어보기만! (채점 직후 자동으로 한 번 들려줘요 · 따라 읽기 없음)
+     ② 영어는 기존 그대로 — 🔊 들어보기 + 🎙️ 따라 읽기 + 읽은 결과 */
+  if (mode === "ko") {
+    return '<div class="perfect" id="koPerfectBox">' +
+      '<div class="sect gold">' + langLabel + '</div>' +
+      '<div class="ptx" id="koPerfectTx">' + highlightPerfect(s.perfect, s.text) + "</div>" +
+      fixesHtml(s.fixes) +
+      '<div class="act-row">' +
+        '<button class="mini-btn act" id="koListenBtn" type="button" onclick="listenPerfect(\'ko\')">🔊 다시 듣기</button>' +
+      "</div></div>";
+  }
   return '<div class="perfect" id="' + mode + 'PerfectBox">' +
     '<div class="sect gold">' + langLabel + '</div>' +
     '<div class="ptx" id="' + mode + 'PerfectTx">' + highlightPerfect(s.perfect, s.text) + "</div>" +
@@ -3525,15 +3583,20 @@ function renderKoreanFeedback(text, res, offline) {
   if (!verdict) verdict = koVerdict(koParts(text));
 
   var suggestion = mixed ? "" : String(res.suggestion || "").trim();
-  s.perfect = suggestion || (who === "yeha" ? buildLocalSuggestion(text) : perfectKorean(text));
-  s.fixes = (Array.isArray(res.fixes) && res.fixes.length) ? res.fixes : diffFixes(text, s.perfect);
+  s.perfect = naturalizeKoPolite(suggestion || (who === "yeha" ? buildLocalSuggestion(text) : perfectKorean(text)), text);
+  if (Array.isArray(res.fixes) && res.fixes.length) {
+    /* 바꾼 곳의 '바꾼 뒤'에도 같은 청유→1인칭 다짐 보정을 해요 ('도전해 봐요' → '도전해 볼 거예요') */
+    s.fixes = res.fixes.map(function (f) { return { from: String((f && f.from) || ""), to: naturalizeKoPolite(String((f && f.to) || ""), text) }; });
+  } else {
+    s.fixes = diffFixes(text, s.perfect);
+  }
   s.readText = ""; s.readResult = null;
 
   var p = lg;
   var parts = who === "yeha"
     ? [["무슨 일", !!p.situation], ["왜냐하면", !!p.reason], ["그래서", !!p.result], ["3문장", sent >= 3], ["문법", !res.hasGrammarError && !mixed]]
     : [["무슨 일", !!p.situation], ["이유", !!p.reason], ["다음", !!p.result], ["2문장", sent >= 2]];
-  var grammarFix = String(res.grammarFix || "").trim();
+  var grammarFix = naturalizeKoPolite(String(res.grammarFix || "").trim(), text);   // '~본다를 ~봐요로 바꾸세요' 같은 청유 교정은 '~볼 거예요'로
   var note = (offline && res.localNote) ? res.localNote : "";
 
   var nextBtn;
@@ -3557,6 +3620,8 @@ function renderKoreanFeedback(text, res, offline) {
     '<div class="next-wrap">' + nextBtn + "</div>");
   updateCoach("ko");
   updateHeard("ko");
+  /* ① 한국어: 100점 교정 카드가 새로 그려지면 100점 문장을 누르지 않아도 자동으로 한 번 들려줘요 (새 채점 결과마다 1번) */
+  if (!mixed && s.perfect) autoListenPerfectKo();
   if (!passed && !mixed && score >= P.pass) showToast(sent + "문장이에요. " + P.needSent + "문장 이상 말해야 넘어갈 수 있어요!");
   if (mixed) showToast("영어가 섞여 있어요! 한국어로 다시 말해 주세요.");
   try { fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { }
@@ -4019,11 +4084,29 @@ function finalizeSettlement(amount) {
   });
 })();
 
-/* ── ③ 어벤져스 자유 대화 (+ 오늘 5번 말하면 +100코인 · 하루 1회) ─────── */
+/* ── ③ 어벤져스 자유 대화 — 영어 전용 (+ 오늘 5번 말하면 +100코인 · 하루 1회) ───────
+   · 말하기: 영어(en)로만 받아적어요 (② 영어 탭과 같은 언어) · 인사말·대답·코칭 팁·영웅 목소리 전부 영어
+   · 한국어로 말하면(영어 단어 0~1개) 5/5 횟수에 세지 않고, 영웅이 “Try saying it in English!” 하고 부드럽게 안내해요 */
 function chatHero() { return heroKey(WHO); }
 function chatLogKey() { return "ui_chatlog_" + WHO; }
 function loadChatLog() {
-  try { var a = JSON.parse(lsGet(chatLogKey()) || "[]"); return Array.isArray(a) ? a.filter(function (m) { return m && typeof m.text === "string"; }) : []; } catch (e) { return []; }
+  try {
+    var a = JSON.parse(lsGet(chatLogKey()) || "[]");
+    if (!Array.isArray(a)) return [];
+    var changed = false;
+    var list = a.filter(function (m) { return m && typeof m.text === "string"; }).map(function (m) {
+      /* 예전에 저장된 한국어 인사말은 영어 인사말로 바꿔서 저장해 둬요 */
+      if (m.greet) {
+        var gh = HEROES[m.hero] || HEROES.doom;
+        var gt = gh.greetEn.replace("{name}", PROFILES[WHO].name);
+        if (m.lang !== "en" || m.text !== gt) changed = true;
+        return { who: "hero", hero: m.hero, greet: true, lang: "en", text: gt };
+      }
+      return m;
+    });
+    if (changed) saveChatLog(list);
+    return list;
+  } catch (e) { return []; }
 }
 function saveChatLog(arr) { try { localStorage.setItem(chatLogKey(), JSON.stringify(arr.slice(-30))); } catch (e) { } }
 
@@ -4033,31 +4116,44 @@ function chatBadgeText(who) {
   who = who || WHO;
   var n = Math.min(chatCount(who), 5);
   if (chatDoneToday(who)) return "🎉 오늘 자유 대화 5번 달성! +100코인 받았어요 · 내일 또 받을 수 있어요";
-  if (chatCount(who) >= 5) return "💬 오늘 자유 대화 " + n + "/5 · 5번 달성 시 +100코인!";
   return "💬 오늘 자유 대화 " + n + "/5 · 5번 달성 시 +100코인!";
 }
+
+/* 거의 한국어로 말했나요? — 한글이 있고 영어 단어가 0~1개면 영어로 다시 말해 보라고 안내 */
+function chatEnglishWordCount(text) {
+  return String(text || "").replace(/[^A-Za-z0-9'\s-]/g, " ").split(/\s+/).filter(Boolean).length;
+}
+function chatMostlyKorean(text) {
+  var t = String(text || "");
+  if (!/[가-힣]/.test(t)) return false;
+  return chatEnglishWordCount(t) <= 1;
+}
+var CHAT_NUDGE_EN = [
+  "Try saying it in English! You can do it!",
+  "Let's speak English together! Can you say it in English?",
+  "Oops, that was Korean! Tell me in English, please!",
+  "Say it in English! I'm listening!"
+];
+function chatNudgeText() { return CHAT_NUDGE_EN[Math.floor(Math.random() * CHAT_NUDGE_EN.length)]; }
 
 function ensureChatGreeting() {
   var hk = heroKey();
   var hero = HEROES[hk];
   var last = chatLog[chatLog.length - 1];
+  var text = hero.greetEn.replace("{name}", PROFILES[WHO].name);
   if (last && last.greet) {
-    if (last.hero === hk) return;
-    chatLog.pop();   // 영웅을 바꾸면 앞 인사말은 새 영웅 인사말로 바꿔요
+    if (last.hero === hk && last.lang === "en" && last.text === text) return;
+    chatLog.pop();   // 영웅을 바꿨거나 예전 한국어 인사말이면 새 영어 인사말로 바꿔요
   } else if (last) {
     return;          // 대화가 이미 시작됐으면 인사말을 끼워 넣지 않아요
   }
-  var text = CHAT_LANG === "en" ? hero.greetEn : hero.greetKo;
-  chatLog.push({ who: "hero", hero: hk, greet: true, lang: CHAT_LANG, text: text.replace("{name}", PROFILES[WHO].name) });
+  chatLog.push({ who: "hero", hero: hk, greet: true, lang: "en", text: text });
   saveChatLog(chatLog);
 }
 
 function renderChat() {
   var box = $id("chatLog"); if (!box) return;
   var hk = chatHero(), hero = HEROES[hk];
-  var lgKo = $id("chatLangKo"), lgEn = $id("chatLangEn");
-  if (lgKo) lgKo.classList.toggle("on", CHAT_LANG === "ko");
-  if (lgEn) lgEn.classList.toggle("on", CHAT_LANG === "en");
   ensureChatGreeting();
   var myImg = WHO === "yeha" ? "assets/ironman.png" : "assets/doom_face.png";
   box.innerHTML = chatLog.map(function (m, i) {
@@ -4068,7 +4164,7 @@ function renderChat() {
     }
     var h = HEROES[m.hero] || hero;
     return '<div class="line hero"><span class="who" style="background-image:url(\'' + h.img + '\')"></span><div class="bub">' +
-      '<div class="hero-name">' + escapeHtml(h.name) + " <i>" + (m.lang === "en" ? "· English" : "· 한국어로 대답") + "</i>" +
+      '<div class="hero-name">' + escapeHtml(h.name) + " <i>· English</i>" +
       '<button type="button" onclick="speakChatMsg(' + i + ')">🔊 듣기</button></div>' +
       escapeHtml(m.text) + "</div></div>";
   }).join("") + (chatTyping ? '<div class="line hero" id="chatTyping"><span class="who" style="background-image:url(\'' + hero.img + '\')"></span><div class="bub typing">' + escapeHtml(hero.name) + "가 생각 중…</div></div>" : "");
@@ -4081,15 +4177,10 @@ function renderChat() {
 }
 var chatTyping = false;
 
-function setChatLang(l) {
-  CHAT_LANG = l === "en" ? "en" : "ko";
-  try { sessionStorage.setItem("ui_chat_lang", CHAT_LANG); } catch (e) { }
-  renderChat();
-}
 function speakChatMsg(i) {
   var m = chatLog[i]; if (!m) return;
   var h = HEROES[m.hero] || HEROES[chatHero()];
-  speakJarvis(m.text, m.lang === "en" ? "en-US" : "ko-KR", h.key);
+  speakJarvis(m.text, "en-US", h.key);
 }
 
 function bumpChatCount(who) {
@@ -4117,38 +4208,50 @@ function grantChatCoinIfNeeded(who, n) {
 }
 function closeCelebrate() { $id("celebrateBox").classList.remove("show"); }
 
-function chatTip(text, lang) {
-  var fixed = lang === "ko" ? perfectKorean(text) : perfectEnglish(text);
+function chatTip(text) {
+  /* 영어 전용 — 영어 문장에만 영어 팁 (한국어가 섞인 말에는 팁을 붙이지 않아요) */
+  if (/[가-힣]/.test(String(text || ""))) return "";
+  var fixed = perfectEnglish(text);
   if (!fixed) return "";
   if (fixed.trim() === String(text).trim()) return "";
-  return "💡 이렇게 말하면 더 자연스러워요: " + fixed;
+  return "💡 Say it like this: " + fixed;
 }
 function handleChatUser(text) {
   var who = WHO, hk = chatHero(), hero = HEROES[hk];
   var trimmed = String(text || "").trim();
   if (!trimmed) return;
-  var lang = /[가-힣]/.test(trimmed) ? "ko" : "en";
-  chatLog.push({ who: "me", text: trimmed, lang: lang, tip: chatTip(trimmed, lang) });
+  /* 영어 전용: 거의 한국어로 말했으면 5/5 횟수·코인은 세지 않고, 영웅이 영어로 다시 말해 보라고 안내해요 */
+  if (chatMostlyKorean(trimmed)) {
+    var nudge = chatNudgeText();
+    chatTyping = false;
+    chatLog.push({ who: "me", text: trimmed, lang: "ko", tip: "" });
+    chatLog.push({ who: "hero", hero: hk, lang: "en", text: nudge });
+    saveChatLog(chatLog);
+    renderChat();
+    speakJarvis(nudge, "en-US", hk);
+    return;
+  }
+  chatLog.push({ who: "me", text: trimmed, lang: "en", tip: chatTip(trimmed) });
   saveChatLog(chatLog);
   var n = bumpChatCount(who);
   chatTyping = true;
   renderChat();
-  callChatReply(who, hk, trimmed, lang).then(function (reply) {
+  callChatReply(who, hk, trimmed).then(function (reply) {
     chatTyping = false;
-    chatLog.push({ who: "hero", hero: hk, lang: lang, text: reply });
+    chatLog.push({ who: "hero", hero: hk, lang: "en", text: reply });
     saveChatLog(chatLog);
     renderChat();
-    speakJarvis(reply, lang === "ko" ? "ko-KR" : "en-US", hk);
+    speakJarvis(reply, "en-US", hk);
     grantChatCoinIfNeeded(who, n);
     renderAll();
   });
 }
 
-function callChatReply(who, hk, text, lang) {
-  var local = function () { return localChatReply(who, hk, text, lang); };
+function callChatReply(who, hk, text) {
+  var local = function () { return localChatReply(who, hk, text); };
   if (chatServerMode === "off") return Promise.resolve(local());
   var history = chatLog.slice(-9, -1).map(function (m) { return { role: m.who === "me" ? "user" : "hero", text: m.text }; });
-  return callCoach({ step: "chat", level: who, hero: hk, heroName: HEROES[hk].name, lang: lang, name: PROFILES[who].name, userText: text, history: history })
+  return callCoach({ step: "chat", level: who, hero: hk, heroName: HEROES[hk].name, lang: "en", name: PROFILES[who].name, userText: text, history: history })
     .then(function (res) {
       if (res && res.step === "chat" && res.reply) { chatServerMode = "on"; return String(res.reply).trim(); }
       chatServerMode = "off";
@@ -4156,22 +4259,15 @@ function callChatReply(who, hk, text, lang) {
     }).catch(function () { chatServerMode = "off"; return local(); });
 }
 
-function localChatReply(who, hk, text, lang) {
+/* 로컬 대답도 영어만 — 영웅 facts(영어) · reactEn · qsEn */
+function localChatReply(who, hk, text) {
   var hero = HEROES[hk], name = PROFILES[who].name;
   var low = String(text).toLowerCase();
   var hit = (hero.facts || []).filter(function (f) { return f.kw.some(function (k) { return low.indexOf(k) >= 0; }); })[0];
   var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
-  var qsKo = ["그다음에 무슨 일이 있었어?", "너는 어떻게 생각해?", "그걸 좋아하는 이유가 뭐야?", "하나만 더 들려줄래?", "너라면 어떻게 할 것 같아?"];
   var qsEn = ["What do you think?", "What happened next?", "Why do you like it so much?", "Can you tell me more?", "What would you do?"];
-  if (hit) {
-    return hit[lang === "en" ? "en" : "ko"];
-  }
-  if (lang === "en") {
-    var rEn = pick(hero.reactEn).replace("{name}", name);
-    return rEn + " " + pick(qsEn);
-  }
-  var rKo = pick(hero.reactKo).replace("{name}", name);
-  return rKo + " " + pick(qsKo);
+  if (hit) return hit.en;
+  return pick(hero.reactEn).replace("{name}", name) + " " + pick(qsEn);
 }
 
 /* ── 엄마 확인 (?mom=1) ─────────────────────────────────────────────── */
