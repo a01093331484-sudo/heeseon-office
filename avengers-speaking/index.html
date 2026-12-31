@@ -4032,6 +4032,11 @@ function showVoicePill(text) {
   var pill = $id("voicePill"); if (!pill) return;
   $id("voicePillText").textContent = text; pill.classList.add("show");
 }
+/* v8.3: 지금 들려주는 목소리 주인 — 영웅이 말하면 '🔊 아이언맨 목소리로 들려주는 중...', 자비스면 그대로 */
+function voicePillText(toneKey) {
+  var h = HEROES[toneKey || "jarvis"];
+  return "🔊 " + ((h && h.name) ? h.name : "자비스") + " 목소리로 들려주는 중...";
+}
 function hideVoicePill() { var pill = $id("voicePill"); if (pill) pill.classList.remove("show"); }
 
 /* 미리 만들어 둔 자비스 MP3 (모범 문장·명대사) */
@@ -4097,7 +4102,7 @@ function speakWithSynth(clean, lang, toneKey, heroKey2, opts) {
   var v = pickVoice(langCode, key);
   if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
   var started = false, ended = false;
-  u.onstart = function () { started = true; if (token === speakToken) showVoicePill("🔊 자비스 목소리로 들려주는 중..."); };
+  u.onstart = function () { started = true; if (token === speakToken) showVoicePill(voicePillText(key)); };
   u.onend = function () { ended = true; if (token === speakToken) hideVoicePill(); };
   u.onerror = function (ev) {
     if (token === speakToken) hideVoicePill();
@@ -4106,7 +4111,7 @@ function speakWithSynth(clean, lang, toneKey, heroKey2, opts) {
     if (code === "interrupted" || code === "canceled" || code === "not-allowed") return;
     showToast("음성이 나오지 않았어요. 아이폰 무음 스위치를 풀고 볼륨을 올린 뒤 다시 눌러 주세요.");
   };
-  showVoicePill("🔊 자비스 목소리로 들려주는 중...");
+  showVoicePill(voicePillText(key));
   /* 버튼을 누른 제스처 안에서 곧바로(동기적으로) 말해야 iOS에서 소리가 나요 */
   try { synth.speak(u); } catch (e) { hideVoicePill(); if (!auto) showToast("음성을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요."); return; }
   clearTimeout(pillHideTimer);
@@ -4134,7 +4139,10 @@ var TTS_EN_VOICES = { jarvis: "en-GB-OliverNeural", doom: "en-US-ChristopherNeur
    (영어 문장 속 아이 이름 '예하·유하' 같은 한글 두 글자 때문에 영어가 한국어로 바뀌지 않게 글자 수를 비교) */
 function ttsLangOf(text, lang) {
   var s = String(text || "");
-  var koN = (s.match(/[\uAC00-\uD7A3\u3131-\u318E]/g) || []).length;
+  /* v8.3: 아이 이름(유하·예하)은 한국어 글자 수에서 빼고 셈 — "Hi 유하!"·"I see, 유하." 같은 짧은 영어 문장이
+     한국어로 잘못 분류돼 ko-KR-InJoonNeural 로 읽히는 버그 방지 */
+  var sNoName = s.replace(/유하|예하/g, " ");
+  var koN = (sNoName.match(/[\uAC00-\uD7A3\u3131-\u318E]/g) || []).length;
   var enN = (s.match(/[A-Za-z]/g) || []).length;
   if (koN === 0) return "en";
   if (enN === 0) return "ko";
@@ -4164,6 +4172,9 @@ function ttsSpeakable(text, lang) {
   });
   t = t.replace(/[\[\]{}]/g, " ").replace(/\s*[\/|｜]\s*/g, ", ").replace(/\s*(→|⇒|➔|➜|›|»)\s*/g, " ");
   t = t.replace(/[*_`#>~]/g, " ").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2B00}-\u{2BFF}]/gu, " ");
+  /* v8.3: 영어 문장 속 아이 이름은 로마자로 (Yuha·Yeha) — 화면 글자는 그대로 두고 들려주는 말만 바꿔요.
+     (한글 이름 두 글자 때문에 서버·기기가 영어 문장을 한국어 목소리로 읽는 버그 방지) */
+  if (!ko) t = t.replace(/유하/g, "Yuha").replace(/예하/g, "Yeha");
   t = t.replace(/\s+/g, " ").trim();
   return t;
 }
@@ -4207,7 +4218,7 @@ function playTtsVoice(url, clean, lang, toneKey, heroKey2, opts) {
   a.onended = function () { settled = true; if (ttsWatch) clearTimeout(ttsWatch); if (token === speakToken) hideVoicePill(); };
   a.onerror = function () { fb("error"); };
   try { a.src = url; a.currentTime = 0; a.volume = 1; a.preservesPitch = true; } catch (e) { fb("error"); return true; }
-  showVoicePill("🔊 자비스 목소리로 들려주는 중...");
+  showVoicePill(voicePillText(toneKey));
   var pr = null;
   try { pr = a.play(); } catch (e) { fb("error"); return true; }
   if (pr && pr.catch) pr.catch(function (err) {
