@@ -2575,7 +2575,7 @@ function playFanfare(){
    ========================================================================= */
 let toastTimer = null;
 /* 에셋 경로 — 웹은 assets/ 파일, 피클 미니앱은 내장 data URI(sdURL)가 있으면 그걸 씁니다 */
-function assetURL(name){ if(typeof sdURL === 'function') return sdURL(name); return 'assets/' + name + (/^story7-d03\.jpg$/.test(name) ? '?v=3' : /^story7-d(?:0[1-9]|1[0-5])\.jpg$/.test(name) ? '?v=2' : /^hero-(?:gwanggaeto|geunchogo|suro|jinheung)\.webp$/.test(name) ? '?v=9' : (/^story8-d05\.jpg$/.test(name) ? '?v=10' : /^story8-d08\.jpg$/.test(name) ? '?v=9' : /^story8-d(?:02|07)\.jpg$/.test(name) ? '?v=8' : /^story8-d(?:01|04|06|09)\.jpg$/.test(name) ? '?v=7' : (/^story8-d(?:0[1-9]|10)\.jpg$/.test(name) ? '?v=4' : (/^story-(?:yushin|jinchunchu|seondeok|uija)\.jpg$/.test(name) ? '?v=2' : '')))); }
+function assetURL(name){ if(typeof sdURL === 'function') return sdURL(name); return 'assets/' + name + (/^story7-d03\.jpg$/.test(name) ? '?v=3' : /^story7-d(?:0[1-9]|1[0-5])\.jpg$/.test(name) ? '?v=2' : /^hero-(?:gwanggaeto|geunchogo|suro|jinheung)\.webp$/.test(name) ? '?v=9' : (/^story8-d10\.jpg$/.test(name) ? '?v=11' : /^story8-d05\.jpg$/.test(name) ? '?v=10' : /^story8-d08\.jpg$/.test(name) ? '?v=9' : /^story8-d(?:02|07)\.jpg$/.test(name) ? '?v=8' : /^story8-d(?:01|04|06|09)\.jpg$/.test(name) ? '?v=7' : (/^story8-d(?:0[1-9]|10)\.jpg$/.test(name) ? '?v=4' : (/^story-(?:yushin|jinchunchu|seondeok|uija)\.jpg$/.test(name) ? '?v=2' : '')))); }
 function sdSrcOf(sd){ return assetURL(sd); }
 function showToast(c, line, ok){
   const host = document.getElementById('toastHost'); if(!host) return;
