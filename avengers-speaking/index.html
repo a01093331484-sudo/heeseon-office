@@ -1854,15 +1854,19 @@ function localDayOfIso(iso) {
 function dayClearedToday(who) {
   who = who || WHO;
   var P = PROFILES[who], ms = missionsOf(who), today = dateStr();
+  var bestDay = 0, bestT = -1;
   for (var i = 0; i < ms.length; i++) {
     var day = ms[i].day;
     if (!isDone(who, day)) continue;
     var rec = null;
     try { rec = JSON.parse(lsGet(P.kp + "rec_" + day) || "null"); } catch (e) { rec = null; }
     var stamp = rec && (rec.completedAt || rec.updatedAt);
-    if (stamp && localDayOfIso(stamp) === today) return day;
+    if (!stamp || localDayOfIso(stamp) !== today) continue;
+    var t = Date.parse(stamp); if (isNaN(t)) t = 0;
+    // 오늘 여러 Day가 완료돼 있으면(예: 예전에 한꺼번에 한 기록) 가장 최근에 끝낸 Day를 오늘의 Day로 본다
+    if (t > bestT || (t === bestT && day > bestDay)) { bestT = t; bestDay = day; }
   }
-  return 0;
+  return bestDay;
 }
 function dayLockInfo(who) {
   who = who || WHO;
