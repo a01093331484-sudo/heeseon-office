@@ -816,6 +816,11 @@
        블렌드 되는 이미지·플래시는 #heroFx 의 직계 자식(fixed · z-index 140)으로 둡니다. */
   .hero-fx { display: none; }
   .hero-fx.show { display: contents; }
+  /* v8.1: 잠긴 유물(조각 모으는 중) 톡 → 살짝 은은한 미리보기 반짝 (같은 효과를 작게·밝게) */
+  .hero-fx.fx-mini .fx-mini-wrap {
+    position: fixed; inset: 0; z-index: 138; pointer-events: none;
+    transform: scale(0.72); transform-origin: 50% 42%; opacity: 0.58;
+  }
   .fx-layer { position: fixed; pointer-events: none; }
   .fx { position: fixed; inset: 0; z-index: 140; overflow: hidden; pointer-events: none; animation: fxLife 1.3s linear both; }
   @keyframes fxLife { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
@@ -1013,6 +1018,18 @@
   .relic-card:nth-child(4) { grid-column: 2 / span 2; }
   .relic-card:nth-child(5) { grid-column: 4 / span 2; }
   .relic-card:active { transform: scale(0.975); }
+  /* v8.1: 유물 그림 톡 누르기 — 손가락 커서 · 누를 때 그림이 살짝 작아지는 누름 느낌 · 0조각 잠김은 콕 흔들기 */
+  .relic-card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .relic-thumb { transition: transform 0.12s ease; }
+  .relic-card:active .relic-thumb { transform: scale(0.93); }
+  .relic-card.shake { animation: relicShake 0.42s ease; }
+  @keyframes relicShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px) rotate(-1.5deg); }
+    40% { transform: translateX(4px) rotate(1.5deg); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+  }
   .relic-card.on { border-color: rgba(var(--rc-rgb), 0.62); box-shadow: 0 0 16px rgba(var(--rc-rgb), 0.22), inset 0 0 12px rgba(var(--rc-rgb), 0.10); }
   .relic-card.next { border-color: rgba(var(--gold-rgb), 0.42); }
   .relic-thumb {
@@ -1615,7 +1632,7 @@ var PROFILES = {
 var HERO_ORDER = ["doom", "ironman", "captain", "spiderman", "thor"];
 var HEROES = {
   doom: {
-    key: "doom", name: "닥터 둠", img: "assets/doom_face.png", accent: "#2EE59D", pitch: 0.68, rate: 0.88,
+    key: "doom", name: "닥터 둠", img: "assets/doom_face.png", accent: "#2EE59D", pitch: 0.78, rate: 0.94,
     praise: "닥터 둠: \"훌륭하다, {name}! 오늘 말도 정말 멋졌어!\"",
     greetKo: "나는 닥터 둠이다. {name}, 궁금한 것을 마이크를 누르고 물어보아라.",
     greetEn: "I am Doctor Doom. {name}, press the mic and ask me anything.",
@@ -1629,7 +1646,7 @@ var HEROES = {
     ]
   },
   ironman: {
-    key: "ironman", name: "아이언맨", img: "assets/ironman.png", accent: "#F5B041", pitch: 0.86, rate: 0.98,
+    key: "ironman", name: "아이언맨", img: "assets/ironman.png", accent: "#F5B041", pitch: 0.86, rate: 0.96,
     praise: "아이언맨: \"굿! {name}, 방금 말 진짜 멋졌어!\"",
     greetKo: "헤이 {name}! 나는 아이언맨, 토니 스타크야. 마이크를 누르고 아무거나 물어봐!",
     greetEn: "Hey {name}! I'm Iron Man, Tony Stark. Tap the mic and ask me anything!",
@@ -1643,7 +1660,7 @@ var HEROES = {
     ]
   },
   captain: {
-    key: "captain", name: "캡틴", img: "assets/captain.png", accent: "#4DA6FF", pitch: 0.80, rate: 0.94,
+    key: "captain", name: "캡틴", img: "assets/captain.png", accent: "#4DA6FF", pitch: 0.82, rate: 0.94,
     praise: "캡틴: \"잘했어, {name}! 끝까지 해냈구나!\"",
     greetKo: "안녕, {name}! 나는 캡틴 아메리카야. 마이크를 누르고 하고 싶은 이야기를 들려줘.",
     greetEn: "Hi {name}! I am Captain America. Tap the mic and tell me what's on your mind.",
@@ -1657,7 +1674,7 @@ var HEROES = {
     ]
   },
   spiderman: {
-    key: "spiderman", name: "스파이더맨", img: "assets/spiderman.png", accent: "#FF4D5A", pitch: 1.04, rate: 1.04,
+    key: "spiderman", name: "스파이더맨", img: "assets/spiderman.png", accent: "#FF4D5A", pitch: 1.0, rate: 1.0,
     praise: "스파이더맨: \"짱! {name}, 거미줄처럼 시원하게 말했어!\"",
     greetKo: "와, {name}! 나는 스파이더맨이야! 마이크를 누르고 뭐든 물어봐!",
     greetEn: "Hey {name}! I'm Spider-Man! Tap the mic and ask me anything!",
@@ -1671,7 +1688,7 @@ var HEROES = {
     ]
   },
   thor: {
-    key: "thor", name: "토르", img: "assets/thor.png", accent: "#5CE1E6", pitch: 0.74, rate: 0.92,
+    key: "thor", name: "토르", img: "assets/thor.png", accent: "#5CE1E6", pitch: 0.74, rate: 0.94,
     praise: "토르: \"번쩍! {name}, 천둥처럼 자신 있게 말했어!\"",
     greetKo: "하하! {name}, 나는 천둥의 신 토르다! 마이크를 누르고 나에게 물어보아라!",
     greetEn: "Ha ha! {name}, I am Thor, god of thunder! Tap the mic and ask me anything!",
@@ -2323,7 +2340,7 @@ function fxGauntletHtml() {
   return '<div class="fx-edge fx-edge-gold"></div>' + stones +
     '<div class="fx-rune fx-rune-gold">' + fxRuneSvg("#FFD36E", "#FFF0BF") + "</div>";
 }
-function playHeroFx(key) {
+function playHeroFx(key, opts) {
   var box = $id("heroFx"); if (!box) return;
   if (!HEROES[key] && key !== "gauntlet") return;
   var inner = "";
@@ -2334,12 +2351,15 @@ function playHeroFx(key) {
   else if (key === "ironman") inner = '<div class="fx-layer fx fx-ironman">' + fxIronmanHtml() + "</div>";
   else if (key === "gauntlet") inner = '<div class="fx-layer fx fx-gauntlet">' + fxGauntletHtml() + "</div>";
   if (!inner) return;
+  /* v8.1: opts.mini — 잠긴 유물(조각 모으는 중)을 톡 눌렀을때는 같은 효과를 작고 은은하게 살짝 미리보기 */
+  var mini = !!(opts && opts.mini);
   clearTimeout(heroFxTimer);
   box.classList.remove("show");
-  box.innerHTML = inner;
+  box.classList.toggle("fx-mini", mini);
+  box.innerHTML = mini ? ('<div class="fx-mini-wrap" aria-hidden="true">' + inner + '</div>') : inner;
   void box.offsetWidth;
   box.classList.add("show");
-  heroFxTimer = setTimeout(function () { box.classList.remove("show"); box.innerHTML = ""; }, HERO_FX_MS);
+  heroFxTimer = setTimeout(function () { box.classList.remove("show"); box.classList.remove("fx-mini"); box.innerHTML = ""; }, mini ? 1200 : HERO_FX_MS);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -2553,25 +2573,40 @@ function renderRelicVault() {
       '</button>';
   }).join("");
   grid.querySelectorAll(".relic-card").forEach(function (btn) {
-    btn.addEventListener("click", function () { relicTap(btn.dataset.relic); });
+    btn.addEventListener("click", function () { relicTap(btn.dataset.relic, btn); });
   });
 }
-function relicTap(key) {
+/* v8.1 · 유물 그림 톡 → 그 유물의 고유 효과가 피슉!
+   - 해금된 유물: 장착/해제 + 풀파워 VFX (묠니르=번개 · 방패=부메랑 · 리액터=아크 빛 · 웹슈터=거미줄 · 건틀렛=황금 룬)
+   - 잠겼지만 조각이 있는 유물(N/5): 살짝 은은한 미리보기 반짝 + "조각 N/5! 5개 모으면 풀파워 효과!"
+   - 잠겼고 조각 0: 카드가 콕 흔들리고 "③ 자유 대화 5번 하면 조각을 모을 수 있어!" 안내 */
+function relicTap(key, btn) {
   var i = RELIC_ORDER.indexOf(key); if (i < 0) return;
   var r = RELICS[key], shards = relicShards(WHO), t = relicTierOf(i, shards);
+  var cur = relicShardProgress(i, shards);
   if (t < 1) {
-    var need = relicCardInfo(i, shards).need;
-    showToast("💎 조각 " + Math.max(1, need) + "개 더 모으면 " + r.name + " 해금!");
+    if (cur > 0) {
+      playHeroFx(r.hero, { mini: true });
+      showToast("조각 " + cur + "/5! 5개 모으면 풀파워 효과!");
+      return;
+    }
+    if (btn) {
+      btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+      setTimeout(function () { try { btn.classList.remove("shake"); } catch (e) { } }, 520);
+    }
+    showToast("③ 자유 대화 5번 하면 조각을 모을 수 있어!");
     return;
   }
   if (relicEquipped(WHO) === key) {
     lsSet(PROFILES[WHO].kp + "relic_eq", "");
     renderAll(); renderRelicVault();
+    playHeroFx(r.hero);
     showToast(r.name + " 장착을 풀었어요");
     return;
   }
   lsSet(PROFILES[WHO].kp + "relic_eq", key);
   renderAll(); renderRelicVault();
+  playHeroFx(r.hero);
   showToast(r.icon + " " + r.name + " 장착! 마이크 링이 " + RELIC_TIER_NAMES[t] + " 빛으로 빛나요");
 }
 /* 엄마 확인 — 아이 이름 옆 작은 유물 배지 */
@@ -3665,15 +3700,18 @@ function pickVoice(lang, key) {
   if (!voiceCache.length) refreshVoices();
   if (!voiceCache.length) return null;
   var want = String(lang || "en-US").slice(0, 2).toLowerCase();
-  /* 기기 안에 설치된 음성(localService)만 — iOS에서 원격 음성을 지정하면 소리가 안 나요 */
+  /* v8.1: ① STRICT 언어 잠금 — 같은 언어(v.lang 이 ko* / en*) 음성만 고릅니다.
+     한국어 문장을 영어 음성으로, 영어 문장을 한국어 음성으로 읽는 일은 절대 없어요 (다른 언어면 null → u.lang 으로만 맡김). */
   var pool = voiceCache.filter(function (v) {
     var vl = String(v.lang || "").replace("_", "-").toLowerCase();
-    if (vl.slice(0, 2) !== want) return false;
-    if (v.localService === false) return false;
-    return true;
+    return vl.slice(0, 2) === want;
   });
   if (!pool.length) return null;
-  /* 1) 남자 목소리만 먼저 — 영웅별로 이름이 맞는 남성 음성을 고르고, 없으면 아무 남성 음성 */
+  /* iOS는 기기 안에 설치된 음성(localService)만 소리가 나요 — 같은 언어 안에서 localService 우선.
+     안드로이드 크롬은 구글 TTS 음성이 원격(localService=false)으로 잡히기도 해서 같은 언어면 원격도 씁니다. */
+  var local = pool.filter(function (v) { return v.localService !== false; });
+  if (isIOS() && local.length) pool = local;
+  /* ② 남자 목소리 우선(같은 언어 안에서만!) — 영웅별로 이름이 맞는 남성 음성 → 아무 남성 음성 */
   var males = pool.filter(isMaleVoice);
   var reList = HERO_VOICE_NAMES[key] || [];
   for (var i = 0; i < reList.length; i++) {
@@ -3681,7 +3719,7 @@ function pickVoice(lang, key) {
     for (var j = 0; j < males.length; j++) { if (re.test(males[j].name || "")) return males[j]; }
   }
   if (males.length) return males[0];
-  /* 2) 남성 음성이 아예 없는 기기 — 여성 이름이 아닌 음성 → 기본 음성 순서 */
+  /* ③ 남성 음성이 없는 기기 — 같은 언어 안에서 여성 이름이 아닌 음성 → 기본 음성 */
   var nonFem = pool.filter(function (v) { return !FEMALE_VOICE_RE.some(function (re) { return re.test(String(v.name || "")); }); });
   if (nonFem.length) return nonFem[0];
   var dflt = pool.filter(function (v) { return v.default; })[0];
@@ -3782,14 +3820,127 @@ function speakWithSynth(clean, lang, toneKey, heroKey2, opts) {
   }, 1500);
 }
 
-/* 100점 교정문 듣기 — MP3가 있는 고정 문장은 MP3, 아니면 자비스 톤(HUD blip + 낮은 피치 합성) */
+/* ── v8.1: 서버 신경망 남성 TTS (avengers-coach ?step=tts) ─────────────────
+   왜? 안드로이드 크롬엔 한국어 '남성' 음성이 아예 없어요(구글 한국의=여성). 그래서 기기 음성 대신
+   서버(Edge Function → Microsoft Edge 신경망 음성)에서 진짜 남성 목소리 MP3를 받아 재생합니다.
+   - 한국어 문장 → ko-KR-InJoonNeural (한국어 남성) · 영어 문장 → 영어 남성 음성 (영웅별) — 언어는 절대 안 섞임
+   - 브라우저 캐시(1일) + 실패하면 60초 쉬고 기존 기기 음성(같은 언어 남성만)으로 폴백 */
+var TTS_SERVER = { failUntil: 0, ok: 0, fail: 0 };
+var TTS_KO_VOICE = "ko-KR-InJoonNeural";
+var TTS_EN_VOICES = { jarvis: "en-GB-OliverNeural", doom: "en-US-ChristopherNeural", ironman: "en-US-RogerNeural", captain: "en-US-AndrewNeural", spiderman: "en-US-BrianNeural", thor: "en-US-GuyNeural" };
+
+/* 글에 한국어가 있으면 "ko", 영어가 주인이면 "en" — 언어 잠금
+   (영어 문장 속 아이 이름 '예하·유하' 같은 한글 두 글자 때문에 영어가 한국어로 바뀌지 않게 글자 수를 비교) */
+function ttsLangOf(text, lang) {
+  var s = String(text || "");
+  var koN = (s.match(/[\uAC00-\uD7A3\u3131-\u318E]/g) || []).length;
+  var enN = (s.match(/[A-Za-z]/g) || []).length;
+  if (koN === 0) return "en";
+  if (enN === 0) return "ko";
+  return (koN * 2 >= enN) ? "ko" : "en";
+}
+
+/* 귀로 듣기 좋은 말로 다듬기 — 화면 글자를 그대로 읽지 않아요.
+   · "(예: 아이언맨처럼 하늘을 날고 싶어서 / 헐크처럼 힘이 세지고 싶어서)" → 첫 번째 예시 하나만 자연스럽게
+   · 괄호·슬래시·화살표·이모지는 소리 내지 않음 ("예 땡땡 슬래시" XX)
+   · 영어 문장 속 한글 번역 괄호(피자 좋아!)는 빼고, 한국어 문장 속 영어 괄호도 뺌 */
+function ttsSpeakable(text, lang) {
+  var t = String(text == null ? "" : text);
+  var ko = /^ko/i.test(String(lang || ""));
+  t = t.replace(/[\u201C\u201D"]/g, "").replace(/[\u2018\u2019]/g, "'");
+  /* (예: A / B) · (예: A·B·C) → 첫 번째 예시 하나만 (앞뒤 공백은 원문 그대로 둠) */
+  t = t.replace(/\(\s*예\s*[:：]?\s*([^()]*)\)/g, function (m, inner) {
+    var first = String(inner).split(/\s*[\/|｜·]\s*|\s*,\s*/)[0] || "";
+    first = first.replace(/[…\.]{2,}/g, "").replace(/\s*(등|따위)$/g, "").trim();
+    return first;
+  });
+  /* 나머지 괄호: 반대 언어 글자(영어 문장 속 한국어 번역 등)는 통째로 빼고, 같은 언어 내용은 괄호만 벗겨요 */
+  t = t.replace(/\(([^()]*)\)/g, function (m, inner) {
+    var hasKo = /[\uAC00-\uD7A3]/.test(inner), hasEn = /[A-Za-z]{2,}/.test(inner);
+    if (!ko && hasKo) return "";
+    if (ko && hasEn && !hasKo) return "";
+    return inner;
+  });
+  t = t.replace(/[\[\]{}]/g, " ").replace(/\s*[\/|｜]\s*/g, ", ").replace(/\s*(→|⇒|➔|➜|›|»)\s*/g, " ");
+  t = t.replace(/[*_`#>~]/g, " ").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2B00}-\u{2BFF}]/gu, " ");
+  t = t.replace(/\s+/g, " ").trim();
+  return t;
+}
+
+function ttsUrl(text, tlang, toneKey) {
+  var base = "";
+  try { base = (window.AV_CFG && window.AV_CFG.coachUrl) || ""; } catch (e) { base = ""; }
+  if (!base) return "";
+  var t = String(text || "").trim();
+  if (t.length > 300) {
+    var cut = t.slice(0, 300);
+    var lastEnd = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("?"), cut.lastIndexOf("!"));
+    t = (lastEnd > 60 ? cut.slice(0, lastEnd + 1) : cut).trim();
+  }
+  if (!t) return "";
+  var vkey = (toneKey && (HEROES[toneKey] || toneKey === "jarvis")) ? toneKey : "jarvis";
+  return base + (base.indexOf("?") >= 0 ? "&" : "?") + "step=tts&lang=" + encodeURIComponent(tlang) + "&v=" + encodeURIComponent(vkey) + "&text=" + encodeURIComponent(t);
+}
+
+/* 서버 TTS MP3를 재생 — 클릭 제스처 안에서 곧바로 a.play()를 불러야 iOS에서도 소리가 나요.
+   서버가 실패하면(에러·시간초과) 같은 언어의 기기 음성(speakWithSynth)으로 조용히 폴백합니다. */
+function playTtsVoice(url, clean, lang, toneKey, heroKey2, opts) {
+  var auto = !!(opts && opts.auto);
+  var token = ++speakToken;
+  var a = getJamAudio();
+  try { a.pause(); } catch (e) { }
+  try { if (quoteAudio) quoteAudio.pause(); } catch (e) { }
+  try { var qb = $id("quoteHeroBox"); if (qb) qb.classList.remove("playing"); } catch (e) { }
+  var settled = false, ttsWatch = null;
+  var fb = function (why) {
+    if (settled || token !== speakToken) return;
+    settled = true;
+    if (ttsWatch) clearTimeout(ttsWatch);
+    a.onended = null; a.onerror = null; a.onplaying = null;
+    try { a.pause(); } catch (e) { }
+    if (why === "autoplay") { hideVoicePill(); TTS_SERVER.fail = (TTS_SERVER.fail || 0) + 1; }
+    else { TTS_SERVER.failUntil = Date.now() + 60000; TTS_SERVER.fail = (TTS_SERVER.fail || 0) + 1; }
+    /* 폴백: 기기 음성 — 같은 언어의 남성 음성만 (pickVoice 언어 잠금) */
+    speakWithSynth(clean, lang, toneKey, heroKey2, opts);
+  };
+  a.onended = function () { settled = true; if (ttsWatch) clearTimeout(ttsWatch); if (token === speakToken) hideVoicePill(); };
+  a.onerror = function () { fb("error"); };
+  try { a.src = url; a.currentTime = 0; a.volume = 1; a.preservesPitch = true; } catch (e) { fb("error"); return true; }
+  showVoicePill("🔊 자비스 목소리로 들려주는 중...");
+  var pr = null;
+  try { pr = a.play(); } catch (e) { fb("error"); return true; }
+  if (pr && pr.catch) pr.catch(function (err) {
+    var nm = (err && err.name) || "";
+    if (nm === "AbortError") return;
+    if (nm === "NotAllowedError") { fb("autoplay"); return; }
+    fb("error");
+  });
+  ttsWatch = setTimeout(function () {
+    if (settled || token !== speakToken) return;
+    if (!a.paused && a.currentTime > 0) return;   // 재생 중이면 통과
+    fb("error");
+  }, 9000);
+  clearTimeout(pillHideTimer);
+  pillHideTimer = setTimeout(function () { if (token === speakToken && !settled) hideVoicePill(); }, 30000);
+  return true;
+}
+
+/* 100점 교정문 듣기 — ① 고정 문장 MP3(남성) ② 서버 신경망 남성 TTS ③ 기기 음성(같은 언어 남성만) */
 function speakJarvis(text, lang, heroKey2, opts) {
-  var clean = String(text == null ? "" : text).trim();
-  if (!clean) return;
-  var src = voiceFileFor(clean);
-  if (src) { playJamVoice(src, clean, lang, heroKey2, opts); return; }
+  var raw = String(text == null ? "" : text).trim();
+  if (!raw) return;
+  /* v8.1: 언어 잠금 — 한글이 있으면 무조건 한국어(ko-KR), 없으면 영어(en-US) */
+  var tlang = ttsLangOf(raw, lang);
+  var normLang = tlang === "ko" ? "ko-KR" : "en-US";
+  var clean = ttsSpeakable(raw, normLang) || raw;
+  var src = voiceFileFor(raw);
+  if (src) { playJamVoice(src, clean, normLang, heroKey2, opts); return; }
+  if (Date.now() >= TTS_SERVER.failUntil) {
+    var url = ttsUrl(clean, tlang, heroKey2 || "jarvis");
+    if (url && playTtsVoice(url, clean, normLang, heroKey2 || "jarvis", heroKey2, opts)) return;
+  }
   jarvisBlip();
-  speakWithSynth(clean, lang, heroKey2 || "jarvis", heroKey2, opts);
+  speakWithSynth(clean, normLang, heroKey2 || "jarvis", heroKey2, opts);
 }
 function speakText(text, lang, heroKey2) { speakJarvis(text, lang, heroKey2); }
 
