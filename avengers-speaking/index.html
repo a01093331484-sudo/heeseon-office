@@ -1217,6 +1217,131 @@
   .celebrate-relic-hint { margin: 8px auto 0; font-size: 10px; line-height: 1.45; color: #9fb6c7; word-break: keep-all; }
   .celebrate-relic-hint.hidden { display: none !important; }
 
+  /* ══════════════════════════════════════════════════════════════════
+     v8.2 · 유물 해금·진화 시네마틱 — 전체 화면 스크림 + 유물 줌인(1.0×→1.55×)
+     + 그 유물의 고유 VFX(번개·방패 부메랑·아크 리액터·거미줄·황금 룬)
+     + unlock-sprite.mp3 영어 영웅 목소리 · 버튼은 장착하기 / 확인 / 🔊 다시 듣기
+     ══════════════════════════════════════════════════════════════════ */
+  .relic-cine {
+    position: fixed; inset: 0; z-index: 170; display: none; overflow: hidden;
+    --rc: #FFD36E; --rc-rgb: 255, 211, 110; --rc2: #FF9F2E; --rc2-rgb: 255, 159, 46;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .relic-cine.show { display: block; }
+  .rc-back {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(118% 60% at 50% 40%, rgba(var(--rc-rgb), 0.30) 0%, rgba(var(--rc-rgb), 0.08) 40%, rgba(2, 5, 9, 0) 68%),
+      linear-gradient(180deg, rgba(2, 5, 9, 0.95) 0%, rgba(3, 6, 12, 0.975) 56%, rgba(2, 4, 8, 0.99) 100%);
+    animation: rcBackIn 0.4s ease both;
+  }
+  @keyframes rcBackIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .rc-fx { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+
+  .rc-stage { position: absolute; left: 50%; top: 40%; width: 0; height: 0; z-index: 3; }
+  .rc-frame {
+    position: absolute; left: -118px; top: -118px; width: 236px; height: 236px; border-radius: 30px; overflow: hidden;
+    background: #0a0f18;
+    box-shadow: 0 0 0 2px rgba(var(--rc-rgb), 0.92), 0 0 30px rgba(var(--rc-rgb), 0.55), 0 0 92px rgba(var(--rc-rgb), 0.34);
+    transform: scale(0.30); opacity: 0;
+    animation: rcZoom 3.7s cubic-bezier(0.2, 0.72, 0.22, 1) both;
+    will-change: transform, opacity, filter;
+  }
+  .rc-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @keyframes rcZoom {
+    0%   { opacity: 0; transform: scale(0.30) rotate(-7deg); filter: brightness(2.6) saturate(0.8); }
+    6%   { opacity: 1; transform: scale(1.14) rotate(0deg); filter: brightness(1.62) saturate(1.1); }
+    10%  { transform: scale(1.0); filter: brightness(1.18); }
+    13%  { transform: scale(1.0); }
+    30%  { opacity: 1; transform: scale(1.55); filter: brightness(1.22) saturate(1.15); }
+    56%  { opacity: 1; transform: scale(1.57); filter: brightness(1.12) saturate(1.12); }
+    82%  { opacity: 1; transform: scale(1.14); filter: brightness(1.05); }
+    100% { opacity: 1; transform: scale(1.14); filter: brightness(1.05); }
+  }
+  .rc-pulse {
+    position: absolute; left: -120px; top: -120px; width: 240px; height: 240px; box-sizing: border-box; border-radius: 50%;
+    border: 2px solid rgba(var(--rc-rgb), 0.88); box-shadow: 0 0 24px rgba(var(--rc-rgb), 0.55); opacity: 0;
+    animation: rcPulse 1.05s cubic-bezier(0.18, 0.7, 0.3, 1) 0.36s both;
+  }
+  .rc-pulse.r2 { border-color: rgba(246, 224, 164, 0.7); animation-delay: 0.56s; animation-duration: 1.15s; }
+  @keyframes rcPulse {
+    0% { opacity: 0; transform: scale(0.42); }
+    10% { opacity: 0.95; }
+    100% { opacity: 0; transform: scale(2.5); }
+  }
+
+  .rc-badge {
+    position: absolute; left: 50%; top: 64%; transform: translate(-50%, 0); z-index: 6; max-width: calc(100% - 20px);
+    padding: 9px 17px; border-radius: 999px; white-space: nowrap; text-align: center;
+    font-size: clamp(13px, 4.3vw, 17px); font-weight: 800; letter-spacing: -0.01em; color: #ffffff;
+    background: linear-gradient(90deg, rgba(var(--rc-rgb), 0.30), rgba(230, 195, 106, 0.22));
+    border: 1px solid rgba(var(--rc-rgb), 0.82);
+    box-shadow: 0 0 28px rgba(var(--rc-rgb), 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    opacity: 0; pointer-events: none;
+    animation: rcBadgeIn 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) 0.50s forwards;
+  }
+  @keyframes rcBadgeIn {
+    0% { opacity: 0; transform: translate(-50%, 14px) scale(0.82); }
+    100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  }
+  .rc-sub {
+    position: absolute; left: 50%; top: calc(64% + 52px); transform: translateX(-50%); z-index: 6; white-space: nowrap;
+    font-size: 11.5px; font-weight: 700; color: var(--gold-hi); letter-spacing: 0.01em;
+    opacity: 0; pointer-events: none; animation: rcFadeUp 0.5s ease 0.85s forwards;
+  }
+  .rc-actions {
+    position: absolute; left: 50%; bottom: calc(58px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    width: min(300px, calc(100vw - 44px)); z-index: 6; display: flex; flex-direction: column; gap: 8px;
+    opacity: 0; pointer-events: none; animation: rcFadeUp 0.5s ease 3.12s forwards;
+  }
+  .rc-actions .btn-gold { min-height: 50px; font-size: 15px; font-weight: 800; border-radius: 15px; }
+  .rc-ok {
+    min-height: 46px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--hair-2);
+    color: #dbe8f2; font-size: 13.5px; font-weight: 700;
+  }
+  .rc-replay {
+    position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 6;
+    min-height: 40px; padding: 8px 15px; border-radius: 999px; background: rgba(8, 12, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #a9bfd0; font-size: 11px; font-weight: 700; letter-spacing: 0.01em; opacity: 0; pointer-events: none;
+    animation: rcFadeUp 0.5s ease 1.05s forwards;
+  }
+  .rc-replay.need-tap { color: #ffffff; border-color: rgba(var(--rc-rgb), 0.85); opacity: 1; pointer-events: auto; animation: rcReplayPulse 1.3s ease-in-out infinite; }
+  @keyframes rcReplayPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--rc-rgb), 0.55); } 50% { box-shadow: 0 0 0 9px rgba(var(--rc-rgb), 0); } }
+  @keyframes rcFadeUp {
+    0% { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
+    100% { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  }
+
+  /* 오버레이 안에서는 같은 고유 VFX 가 줌인·정착(3.7초+) 동안 이어지도록 길이만 늘립니다 */
+  .relic-cine .fx-thor-plate { animation: fxThorStrike 1.3s linear 3 both; }
+  .relic-cine .fx-flash-thor { animation: fxFlashThor 1.3s linear 2 both; }
+  .relic-cine .fx-spider-plate { animation: fxSpiderWeb 1.75s cubic-bezier(0.22, 0.7, 0.25, 1) 2 both; }
+  .relic-cine .fx-shield-arc { animation: fxShieldArc 1.55s linear 2 both; }
+  .relic-cine .fx-shield-img { animation: fxShieldSpin 1.55s linear 2 both; }
+  .relic-cine .fx { animation: rcFxLife 3.8s linear both; }
+  @keyframes rcFxLife { 0%, 86% { opacity: 1; } 100% { opacity: 0; } }
+  .relic-cine .fx-hud { top: 40%; }
+  .relic-cine .fx-reactor { left: -105px; top: -105px; width: 210px; height: 210px; animation: rcReactor 3.7s ease both; }
+  @keyframes rcReactor {
+    0% { opacity: 0; transform: scale(0.3) rotate(-60deg); }
+    14% { opacity: 1; transform: scale(1.14) rotate(0deg); }
+    22% { transform: scale(1) rotate(16deg); }
+    80% { opacity: 0.95; transform: scale(1.04) rotate(74deg); }
+    100% { opacity: 0; transform: scale(1.2) rotate(96deg); }
+  }
+  .relic-cine .fx-rune { top: 40%; width: 300px; height: 300px; margin: -150px 0 0 -150px; animation: rcRuneIn 3.7s ease both; }
+  @keyframes rcRuneIn {
+    0% { opacity: 0; transform: scale(0.4) rotate(-40deg); }
+    12% { opacity: 0.9; transform: scale(1.04) rotate(6deg); }
+    22% { opacity: 0.84; transform: scale(1) rotate(14deg); }
+    78% { opacity: 0.8; transform: scale(1) rotate(84deg); }
+    100% { opacity: 0; transform: scale(1.12) rotate(110deg); }
+  }
+  .relic-cine .fx-rune .r-in { animation: fxRuneSpinIn 3.7s linear both; }
+  .relic-cine .fx-spark, .relic-cine .fx-stone { top: 40%; }
+
   @media (min-width: 520px) {
     .app, .view-inner, .mom-inner { max-width: 480px; }
   }
@@ -1594,6 +1719,24 @@
     <div class="celebrate-relic-hint hidden" id="celebrateRelicHint"></div>
     <button class="btn-gold" type="button" onclick="closeCelebrate()">좋아! 계속 이야기할래</button>
   </div>
+</div>
+
+<!-- v8.2: 유물 해금·진화 시네마틱 — 줌인(1.0×→1.55×) + 고유 VFX + unlock-sprite.mp3 영어 영웅 목소리 -->
+<div class="relic-cine" id="relicCine" role="dialog" aria-modal="true" aria-label="유물 해금 연출" data-relic="" data-tier="0">
+  <div class="rc-back" id="relicCineBack"></div>
+  <div class="rc-fx" id="relicCineFx" aria-hidden="true"></div>
+  <div class="rc-stage" aria-hidden="true">
+    <div class="rc-pulse r1"></div>
+    <div class="rc-pulse r2"></div>
+    <div class="rc-frame" id="relicCineFrame"><img id="relicCineImg" src="assets/relic-mjolnir.webp" alt="" draggable="false"></div>
+  </div>
+  <div class="rc-badge" id="relicCineBadge">⚡ 묠니르 해금! · 노멀</div>
+  <div class="rc-sub" id="relicCineSub">+100코인 · +1 유물 조각</div>
+  <div class="rc-actions" id="relicCineActions">
+    <button class="btn-gold" id="relicCineEquip" type="button" onclick="relicCineEquip()">장착하기</button>
+    <button class="rc-ok" id="relicCineOk" type="button" onclick="relicCineConfirm()">확인</button>
+  </div>
+  <button class="rc-replay" id="relicCineReplay" type="button" onclick="relicCineReplay()">🔊 다시 듣기</button>
 </div>
 
 <script>
@@ -2601,13 +2744,171 @@ function relicTap(key, btn) {
     lsSet(PROFILES[WHO].kp + "relic_eq", "");
     renderAll(); renderRelicVault();
     playHeroFx(r.hero);
+    playRelicCue(key, { tap: true });   // v8.2: 그 유물의 영어 영웅 목소리 구간을 탭 제스처 안에서 바로 재생
     showToast(r.name + " 장착을 풀었어요");
     return;
   }
   lsSet(PROFILES[WHO].kp + "relic_eq", key);
   renderAll(); renderRelicVault();
   playHeroFx(r.hero);
+  playRelicCue(key, { tap: true });     // v8.2: 해금된 유물을 톡 누르면 고유 VFX + 목소리를 언제든 다시
   showToast(r.icon + " " + r.name + " 장착! 마이크 링이 " + RELIC_TIER_NAMES[t] + " 빛으로 빛나요");
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v8.2 · 유물 해금·진화 시네마틱 — 줌인(1.0×→1.55×) + 고유 VFX + 영어 영웅 음성
+   - ③ 자유 대화 5/5 조각이 새 유물을 '해금'(노멀) 하거나 '진화'(실버/골드/전설) 시키는 순간
+     전체 화면 스크림 위에서 유물이 팝 → 1.55× 줌인 → 정착하고 그 유물의 고유 VFX 가 함께 터지며
+     unlock-sprite.mp3 의 그 유물 구간(영어 영웅 목소리 + 효과음)이 재생됩니다.
+   - 보관함에서 이미 해금된 유물을 톡 누를 때도 같은 목소리 구간을 그 자리에서 다시 들려줘요(탭 제스처).
+   - 자동재생이 막히면(아이폰 사파리 등) 조용히 넘어가고 '🔊 다시 듣기'가 강조됩니다.
+   ═══════════════════════════════════════════════════════════════════════ */
+var UNLOCK_SPRITE_SRC = "assets/unlock-sprite.mp3";
+/* 타임스탬프 = build_unlock_sprite.py(unlock-sprite-cues.json) 와 1:1 */
+var UNLOCK_CUES = {
+  mjolnir:    { at: 0.00,  dur: 3.65, fx: "thor",      voice: "en-US-ChristopherNeural" },
+  shield:     { at: 3.65,  dur: 3.45, fx: "captain",   voice: "en-US-AndrewNeural" },
+  arc:        { at: 7.10,  dur: 3.50, fx: "ironman",   voice: "en-US-RogerNeural" },
+  webshooter: { at: 10.60, dur: 3.45, fx: "spiderman", voice: "en-US-BrianNeural" },
+  gauntlet:   { at: 14.05, dur: 4.45, fx: "gauntlet",  voice: "en-US-SteffanNeural" }
+};
+var relicAudio = null, relicAudioStopTimer = null, relicCineKey = "";
+
+function getRelicAudio() {
+  if (!relicAudio) { relicAudio = new Audio(); relicAudio.preload = "auto"; try { relicAudio.src = UNLOCK_SPRITE_SRC; } catch (e) { } }
+  return relicAudio;
+}
+function primeRelicAudio() { try { var a = getRelicAudio(); if (a.readyState < 1) a.load(); } catch (e) { } }
+/* v8.2: 해금 순간 유물 그림이 바로 뜨도록 5장 미리 받아 두기 */
+function preloadRelicImgs() {
+  try { RELIC_ORDER.forEach(function (k) { var im = new Image(); im.src = "assets/relic-" + k + ".webp"; }); } catch (e) { }
+}
+
+function relicCineSetNeedTap(on) {
+  var b = $id("relicCineReplay"); if (!b) return;
+  b.classList.toggle("need-tap", !!on);
+  b.textContent = on ? "🔊 소리를 들으려면 탭!" : "🔊 다시 듣기";
+}
+
+/* unlock-sprite.mp3 의 해당 유물 구간(at ~ at+dur)만 잘라 재생하고 끝나면 정지 */
+function playRelicCue(key, opts) {
+  var cue = UNLOCK_CUES[key]; if (!cue) return false;
+  var fromTap = !!(opts && (opts.tap || opts.fromTap));
+  var a = getRelicAudio();
+  clearTimeout(relicAudioStopTimer);
+  try { a.pause(); } catch (e) { }
+  var blocked = function () {
+    /* 자동재생 차단: 소리만 조용히 넘어가고(오류·콘솔 0) 오버레이의 다시 듣기를 강조 */
+    if (!fromTap) relicCineSetNeedTap(true);
+  };
+  var start = function () {
+    try { a.currentTime = cue.at; } catch (e) { }
+    var p = null;
+    try { p = a.play(); } catch (e) { p = null; blocked(); }
+    if (p && p.then) {
+      p.then(function () { if (!fromTap && relicCineKey === key) relicCineSetNeedTap(false); })
+        .catch(function () { blocked(); });
+    }
+    /* 구간 이동(seek)이 안 되는 환경(서버가 Range 미지원 등)이면 다른 유물 소리가 나가지 않게 바로 정지하고 조용히 넘어감 */
+    if (cue.at > 0) {
+      setTimeout(function () {
+        try { if (!a.paused && a.currentTime < cue.at - 0.25) { a.pause(); blocked(); } } catch (e) { }
+      }, 320);
+    }
+    relicAudioStopTimer = setTimeout(function () { try { a.pause(); } catch (e) { } }, Math.round((cue.dur + 0.05) * 1000));
+  };
+  if (a.readyState >= 1) { start(); }
+  else {
+    var once = function () { try { a.removeEventListener("loadedmetadata", once); } catch (e) { } start(); };
+    try { a.addEventListener("loadedmetadata", once); a.load(); } catch (e) { start(); }
+  }
+  return true;
+}
+
+function relicCineTitle(key, tier) {
+  var r = RELICS[key]; if (!r) return "";
+  if (tier <= 1) return r.icon + " " + r.name + " 해금! · 노멀";
+  if (tier === 2) return "✨ " + r.name + " 실버 진화! · 실버";
+  if (tier === 3) return "🌟 " + r.name + " 골드 진화! · 골드";
+  return "👑 " + r.name + " 전설 완성! · 전설";
+}
+
+/* 그 유물의 고유 VFX (v4/v7 실사 플레이트·HUD 그대로) */
+function relicCineFxHtml(key) {
+  var fx = (UNLOCK_CUES[key] || {}).fx;
+  if (fx === "thor") return fxThorHtml();
+  if (fx === "captain") return fxCaptainHtml();
+  if (fx === "spiderman") return fxSpiderHtml();
+  if (fx === "ironman") return '<div class="fx-layer fx fx-ironman">' + fxIronmanHtml() + "</div>";
+  if (fx === "gauntlet") return '<div class="fx-layer fx fx-gauntlet">' + fxGauntletHtml() + "</div>";
+  return "";
+}
+
+function showRelicCine(key, tier, shard) {
+  var r = RELICS[key]; if (!r) return;
+  var box = $id("relicCine"); if (!box) return;
+  var idx = RELIC_ORDER.indexOf(key);
+  if (tier == null) tier = relicTierOf(idx, relicShards(WHO));
+  var rgb = hexToRgb(r.accent), rgb2 = hexToRgb(r.accent2);
+  relicCineKey = key;
+  box.style.setProperty("--rc", r.accent);
+  box.style.setProperty("--rc-rgb", rgb.r + "," + rgb.g + "," + rgb.b);
+  box.style.setProperty("--rc2", r.accent2);
+  box.style.setProperty("--rc2-rgb", rgb2.r + "," + rgb2.g + "," + rgb2.b);
+  box.setAttribute("data-relic", key);
+  box.setAttribute("data-tier", String(tier));
+  var img = $id("relicCineImg");
+  if (img) { img.src = "assets/relic-" + key + ".webp"; img.alt = r.name; }
+  var badge = $id("relicCineBadge");
+  if (badge) badge.textContent = relicCineTitle(key, tier);
+  var sub = $id("relicCineSub");
+  if (sub) sub.textContent = (shard && shard.granted) ? "+100코인 · +1 유물 조각" : (tier <= 1 ? "새 유물이 열렸어요!" : "유물이 한 단계 진화했어요!");
+  var fx = $id("relicCineFx");
+  if (fx) fx.innerHTML = relicCineFxHtml(key);
+  var eq = relicEquipped(WHO) === key;
+  var eqBtn = $id("relicCineEquip"), okBtn = $id("relicCineOk");
+  if (eqBtn) { eqBtn.classList.toggle("hidden", eq); eqBtn.textContent = r.icon + " " + r.name + " 장착하기"; }
+  if (okBtn) okBtn.textContent = eq ? "확인 (이미 장착 중)" : "확인";
+  /* 애니메이션을 처음부터 다시 */
+  box.classList.remove("show");
+  void box.offsetWidth;
+  relicCineSetNeedTap(false);
+  box.classList.add("show");
+  playRelicCue(key, { fromCine: true });
+}
+
+function hideRelicCine() {
+  var box = $id("relicCine"); if (!box) return;
+  box.classList.remove("show");
+  box.setAttribute("data-relic", "");
+  relicCineKey = "";
+  clearTimeout(relicAudioStopTimer);
+  try { if (relicAudio) relicAudio.pause(); } catch (e) { }
+  var fx = $id("relicCineFx"); if (fx) fx.innerHTML = "";
+  var cb = $id("celebrateBox");
+  if (cb && cb.classList.contains("show")) closeCelebrate();   /* 시네마틱이 끝나면 5/5 보상 모달도 함께 닫아 깔끔하게 */
+}
+
+function relicCineEquip() {
+  var box = $id("relicCine");
+  var key = relicCineKey || (box ? box.getAttribute("data-relic") : "");
+  if (key && RELICS[key]) {
+    var i = RELIC_ORDER.indexOf(key), t = relicTierOf(i, relicShards(WHO));
+    if (t >= 1) {
+      lsSet(PROFILES[WHO].kp + "relic_eq", key);
+      renderAll(); renderRelicVault();
+      showToast(RELICS[key].icon + " " + RELICS[key].name + " 장착! 마이크 링이 " + RELIC_TIER_NAMES[t] + " 빛으로 빛나요");
+    }
+  }
+  hideRelicCine();
+}
+function relicCineConfirm() { hideRelicCine(); }
+function relicCineReplay() {
+  var box = $id("relicCine");
+  var key = relicCineKey || (box ? box.getAttribute("data-relic") : "");
+  if (!key) return;
+  relicCineSetNeedTap(false);
+  playRelicCue(key, { tap: true });
 }
 /* 엄마 확인 — 아이 이름 옆 작은 유물 배지 */
 function momRelicText(who) {
@@ -5255,7 +5556,10 @@ function grantChatCoinIfNeeded(who, n) {
   var badge = $id("chatBadge");
   if (badge) { badge.classList.add("flash"); setTimeout(function () { badge.classList.remove("flash"); }, 3000); }
   showToast("🎉 5/5! +100코인 · +1 유물 조각");
-  playCoinFx(who);   // v4/v7: 코인 적립 순간 실사 VFX (장착한 유물의 영웅)
+  /* v8.2: 이 조각이 새 유물을 해금하거나 진화시켰으면 시네마틱(줌인 + 고유 VFX + 영어 영웅 음성)을,
+     아니면 기존의 가벼운 v4/v7 코인 VFX 를 재생 */
+  if (shard && shard.unlock) showRelicCine(shard.unlock.key, shard.unlock.tier, shard);
+  else playCoinFx(who);   // v4/v7: 코인 적립 순간 실사 VFX (장착한 유물의 영웅)
   return true;
 }
 function closeCelebrate() { $id("celebrateBox").classList.remove("show"); }
@@ -5475,6 +5779,8 @@ function dayRolloverTick() {
 (function init() {
   renderHeroRow();
   preloadChatBgs();
+  preloadRelicImgs();
+  primeRelicAudio();   // v8.2: unlock-sprite.mp3 미리 받아 두기
   curDay.yeha = initDay("yeha");
   curDay.yuha = initDay("yuha");
   _dayRollDate = dateStr();
