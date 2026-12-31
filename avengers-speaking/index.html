@@ -988,6 +988,135 @@
     100% { opacity: 0; transform: translateY(102vh); }
   }
 
+  /* ══════════════════════════════════════════════════════════════════
+     v7 · 💎 유물 보관함(지갑) + 마이크 링 + 엄마 확인 배지 + 황금 VFX
+     - 메인 채팅 화면에는 아무것도 늘지 않습니다 (지갑 안에서만 보여요)
+     ══════════════════════════════════════════════════════════════════ */
+  .relic-vault { margin-top: 12px; padding: 13px 13px 12px; border-radius: 16px; background: var(--glass); border: 1px solid var(--hair); }
+  .relic-vault-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .relic-vault-title { font-size: 12.5px; font-weight: 700; color: #e8f1f8; letter-spacing: -0.01em; }
+  .relic-vault-shards { font-size: 10px; font-weight: 700; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+  .relic-vault-sub { margin-top: 4px; font-size: 9.5px; line-height: 1.5; color: var(--dim); word-break: keep-all; }
+
+  .relic-progress { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+  .relic-pips { display: flex; gap: 3px; }
+  .relic-pips i { width: 14px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.13); }
+  .relic-pips i.on { background: var(--gold-hi); box-shadow: 0 0 7px rgba(var(--gold-rgb), 0.65); }
+  .relic-progress-txt { font-size: 9px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .relic-grid { margin-top: 10px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .relic-card {
+    grid-column: span 2; position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 7px 5px 8px; border-radius: 13px; border: 1px solid var(--hair); background: rgba(6, 10, 16, 0.58);
+    color: inherit; overflow: hidden;
+  }
+  .relic-card:nth-child(4) { grid-column: 2 / span 2; }
+  .relic-card:nth-child(5) { grid-column: 4 / span 2; }
+  .relic-card:active { transform: scale(0.975); }
+  .relic-card.on { border-color: rgba(var(--rc-rgb), 0.62); box-shadow: 0 0 16px rgba(var(--rc-rgb), 0.22), inset 0 0 12px rgba(var(--rc-rgb), 0.10); }
+  .relic-card.next { border-color: rgba(var(--gold-rgb), 0.42); }
+  .relic-thumb {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, rgba(120, 160, 200, 0.10), rgba(4, 7, 11, 0.92) 74%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .relic-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .relic-card.locked .relic-thumb img { filter: grayscale(0.85) brightness(0.42) contrast(0.92); }
+  .relic-card.t1 .relic-thumb { box-shadow: inset 0 0 0 1px rgba(160, 180, 200, 0.28); }
+  .relic-card.t2 .relic-thumb { box-shadow: inset 0 0 0 1.5px rgba(226, 238, 250, 0.55), 0 0 12px rgba(200, 220, 240, 0.16); }
+  .relic-card.t3 .relic-thumb { box-shadow: inset 0 0 0 1.5px rgba(246, 224, 164, 0.62), 0 0 14px rgba(230, 195, 106, 0.22); }
+  .relic-card.t4 .relic-thumb { box-shadow: inset 0 0 0 2px rgba(160, 245, 255, 0.7), 0 0 16px rgba(230, 195, 106, 0.26); animation: relicThumbGlow 2.8s ease-in-out infinite; }
+  @keyframes relicThumbGlow {
+    0%, 100% { box-shadow: inset 0 0 0 2px rgba(160, 245, 255, 0.66), 0 0 14px rgba(230, 195, 106, 0.22); }
+    50% { box-shadow: inset 0 0 0 2px rgba(246, 224, 164, 0.8), 0 0 20px rgba(140, 240, 255, 0.3); }
+  }
+  .relic-tier {
+    font-size: 8px; font-weight: 700; letter-spacing: 0.02em; padding: 1.5px 7px; border-radius: 999px;
+    border: 1px solid var(--hair); color: #8fa4b4; background: rgba(255, 255, 255, 0.03);
+  }
+  .relic-tier.t1 { color: #C7D6E2; border-color: rgba(200, 215, 230, 0.32); background: rgba(150, 170, 190, 0.10); }
+  .relic-tier.t2 { color: #EFF5FB; border-color: rgba(226, 238, 250, 0.50); background: rgba(200, 215, 232, 0.14); }
+  .relic-tier.t3 { color: #FFE3A6; border-color: rgba(230, 195, 106, 0.52); background: rgba(230, 195, 106, 0.14); }
+  .relic-tier.t4 { color: #E9FFFD; border-color: rgba(140, 240, 255, 0.62); background: linear-gradient(90deg, rgba(140, 240, 255, 0.18), rgba(230, 195, 106, 0.18)); }
+  .relic-name { font-size: 9px; font-weight: 600; line-height: 1.3; color: #cfdee9; text-align: center; word-break: keep-all; min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
+  .relic-stage { display: flex; gap: 3px; }
+  .relic-stage i { width: 5px; height: 5px; transform: rotate(45deg); border-radius: 1px; background: rgba(255, 255, 255, 0.12); }
+  .relic-stage i.on { background: var(--rc, #9fc7e0); box-shadow: 0 0 6px rgba(var(--rc-rgb, 150, 190, 220), 0.7); }
+  .relic-prog { font-size: 8px; line-height: 1.3; color: var(--dim); white-space: nowrap; min-height: 1.3em; }
+  .relic-card.next .relic-prog { color: var(--gold-hi); font-weight: 700; }
+  .relic-card.on .relic-prog { color: var(--acc-hi); }
+  .relic-eq {
+    display: none; position: absolute; top: 5px; right: 5px; font-size: 7px; font-weight: 700; letter-spacing: 0.02em;
+    padding: 1px 5px; border-radius: 999px; background: rgba(8, 12, 20, 0.92);
+    border: 1px solid rgba(var(--rc-rgb, 150, 190, 220), 0.7); color: #ffffff;
+  }
+  .relic-card.on .relic-eq { display: block; }
+
+  /* 마이크 링 — 장착한 유물의 빛 · 단계가 올라갈수록 광택이 깊어져요 */
+  .dock-mic.eq-relic {
+    border-color: var(--rc, #8fe3f0); color: #ffffff;
+    background: radial-gradient(circle at 50% 38%, rgba(var(--rc-rgb), 0.34) 0%, rgba(8, 14, 20, 0.96) 68%);
+    transition: transform 0.12s, box-shadow 0.35s, border-color 0.35s, background 0.35s;
+  }
+  .dock-mic.eq-relic[data-tier="1"] { box-shadow: 0 0 0 4px rgba(4, 8, 12, 0.92), 0 0 16px rgba(var(--rc-rgb), 0.30), inset 0 0 14px rgba(var(--rc-rgb), 0.16); }
+  .dock-mic.eq-relic[data-tier="2"] {
+    border-width: 1.5px;
+    box-shadow: 0 0 0 4px rgba(4, 8, 12, 0.92), 0 0 22px rgba(var(--rc-rgb), 0.50), 0 0 10px rgba(226, 238, 250, 0.32), inset 0 0 16px rgba(var(--rc-rgb), 0.22);
+  }
+  .dock-mic.eq-relic[data-tier="3"] {
+    border-width: 1.7px;
+    box-shadow: 0 0 0 4px rgba(4, 8, 12, 0.92), 0 0 26px rgba(var(--rc-rgb), 0.62), 0 0 20px rgba(246, 224, 164, 0.42), inset 0 0 18px rgba(var(--rc-rgb), 0.26);
+  }
+  .dock-mic.eq-relic[data-tier="4"] {
+    border-width: 2px;
+    background: radial-gradient(circle at 50% 38%, rgba(var(--rc-rgb), 0.40) 0%, rgba(var(--rc2-rgb), 0.16) 42%, rgba(8, 14, 20, 0.96) 70%);
+    animation: relicRimPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes relicRimPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(4, 8, 12, 0.92), 0 0 26px rgba(var(--rc-rgb), 0.60), 0 0 20px rgba(var(--rc2-rgb), 0.40), inset 0 0 18px rgba(var(--rc-rgb), 0.26); }
+    50% { box-shadow: 0 0 0 4px rgba(4, 8, 12, 0.92), 0 0 38px rgba(var(--rc-rgb), 0.92), 0 0 28px rgba(var(--rc2-rgb), 0.66), inset 0 0 22px rgba(var(--rc-rgb), 0.36); }
+  }
+  /* 녹음 중에는 유물 링보다 금색 녹음 표시가 우선 */
+  .dock-mic.eq-relic.listening,
+  .dock-mic.eq-relic.listening[data-tier] {
+    border-color: rgba(var(--gold-rgb), 0.95); color: var(--gold-hi); animation: none;
+    background: radial-gradient(circle at 50% 38%, rgba(var(--gold-rgb), 0.30) 0%, rgba(14, 11, 4, 0.96) 68%);
+    box-shadow: 0 0 0 4px rgba(4, 8, 12, 0.92), 0 0 28px rgba(var(--gold-rgb), 0.55), inset 0 0 18px rgba(var(--gold-rgb), 0.28);
+  }
+
+  /* 5/5 축하 모달 — 유물 조각 줄 */
+  .celebrate-gain {
+    display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; color: #ffffff;
+    background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.22), rgba(140, 240, 255, 0.14));
+    border: 1px solid rgba(var(--gold-rgb), 0.45);
+  }
+  .celebrate-relic {
+    margin: 10px auto 0; padding: 9px 12px; border-radius: 12px; max-width: 250px;
+    font-size: 12.5px; font-weight: 700; color: #f4fbff; letter-spacing: -0.01em;
+    background: rgba(6, 10, 16, 0.88); border: 1px solid rgba(140, 240, 255, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 22px rgba(120, 200, 255, 0.14);
+  }
+  .celebrate-relic[data-tier="3"] { border-color: rgba(230, 195, 106, 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 22px rgba(230, 195, 106, 0.20); }
+  .celebrate-relic[data-tier="4"] { border-color: rgba(160, 245, 255, 0.62); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 24px rgba(140, 240, 255, 0.26); }
+
+  /* 엄마 확인 — 아이 이름 옆 유물 배지 */
+  .mom-kid { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .mom-kid-relic { font-size: 8.5px; font-weight: 600; color: var(--dim); letter-spacing: 0; white-space: nowrap; }
+  .mom-kid.on .mom-kid-relic { color: var(--acc-hi); }
+
+  /* 인피니티 건틀렛 코인 VFX — 황금 오라 + 금빛 룬 링 + 스톤 스파크 */
+  .fx-edge-gold {
+    background: radial-gradient(96% 72% at 50% 40%, rgba(255, 211, 110, 0) 44%, rgba(230, 170, 60, 0.18) 78%, rgba(255, 224, 150, 0.44) 100%);
+    animation: fxEdgeDoom 1.3s ease both;
+  }
+  .fx-stone {
+    position: absolute; left: 50%; top: 31%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%;
+    background: #fff4cf; box-shadow: 0 0 9px 1px rgba(255, 206, 110, 0.85);
+    animation: fxSparkFly 1.08s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .fx-rune-gold { filter: drop-shadow(0 0 5px rgba(255, 214, 120, 0.5)) drop-shadow(0 0 20px rgba(200, 140, 40, 0.34)); }
+
   @media (min-width: 520px) {
     .app, .view-inner, .mom-inner { max-width: 480px; }
   }
@@ -1139,6 +1268,20 @@
       <div class="wallet-label" id="walletLabel">예하가 모은 용돈 코인</div>
       <div class="wallet-big" id="walletBig">0 코인</div>
       <div class="wallet-sub"><span id="walletDone">0 / 12</span> 미션 완료 · <span id="walletPer">한 미션 +500코인</span></div>
+    </div>
+
+    <!-- v7: 💎 유물 보관함 (5유물 · 4단계 진화 · 탭해서 장착) -->
+    <div class="relic-vault" id="relicVault">
+      <div class="relic-vault-head">
+        <div class="relic-vault-title">💎 유물 보관함</div>
+        <div class="relic-vault-shards" id="relicHeadShards">0 조각</div>
+      </div>
+      <div class="relic-vault-sub" id="relicVaultSub">③ 자유 대화 5번 달성하면 하루 1조각 · 5조각마다 해금·진화</div>
+      <div class="relic-progress">
+        <span class="relic-pips" id="relicPips"></span>
+        <span class="relic-progress-txt" id="relicProgressTxt">0 / 5 조각</span>
+      </div>
+      <div class="relic-grid" id="relicGrid"></div>
     </div>
 
     <div class="settle" id="settleBox">
@@ -1302,8 +1445,8 @@
     </div>
 
     <div class="mom-kids">
-      <button class="mom-kid on" type="button" data-kid="yeha" onclick="setMomWho('yeha')">형아 예하</button>
-      <button class="mom-kid" type="button" data-kid="yuha" onclick="setMomWho('yuha')">동생 유하</button>
+      <button class="mom-kid on" type="button" data-kid="yeha" onclick="setMomWho('yeha')"><span>형아 예하</span><span class="mom-kid-relic" id="momKidRelicYeha">💎 0조각</span></button>
+      <button class="mom-kid" type="button" data-kid="yuha" onclick="setMomWho('yuha')"><span>동생 유하</span><span class="mom-kid-relic" id="momKidRelicYuha">💎 0조각</span></button>
     </div>
 
     <div class="mom-status" id="momStatus">기록을 불러오는 중…</div>
@@ -1332,7 +1475,9 @@
   <div class="celebrate-card">
     <div class="celebrate-emoji">🎉</div>
     <div class="celebrate-title" id="celebrateTitle">자유 대화 5번 달성!</div>
+    <div class="celebrate-gain" id="celebrateGain">+100코인 · +1 유물 조각</div>
     <p class="celebrate-msg" id="celebrateMsg">+100코인을 받았어요!</p>
+    <div class="celebrate-relic hidden" id="celebrateRelic"></div>
     <button class="btn-gold" type="button" onclick="closeCelebrate()">좋아! 계속 이야기할래</button>
   </div>
 </div>
@@ -1447,17 +1592,17 @@ const MISSIONS = [
     title: "오늘 있었던 일과 이유 설명하기",
     ask: ["오늘 있었던 일과", "그 이유를 말해 보세요"],
     heroLine: "토니 스타크: \"단어만 끊지 말고 'because'로 원인과 결과를 한 문장에 이어 봐!\"",
-    koPrompt: "오늘 학교나 집에서 있었던 일을 3문장으로 말해보세요. 특히 '~해서', '왜냐하면'을 넣어서 80점 이상을 받아보세요!",
+    koPrompt: "오늘 학교나 집에서 있었던 일을 3문장으로 말해 보세요. 특히 '~해서', '왜냐하면'을 넣어서 80점 이상을 받아 보세요!",
     koConnectors: ["~해서", "왜냐하면", "그런데", "결국"],
     koReason: "왜냐하면 그 일이 제 하루에 제일 중요했기 때문이에요.",
     koResult: "그래서 다음에도 같은 일이 생기면 오늘보다 더 침착하게 해낼 거예요.",
     koModel: "오늘 학교에서 수학 시험을 봤어요. 어려운 문제가 나와서 조금 긴장했기 때문이에요. 그래서 다음에는 미리 준비해서 더 침착하게 풀어 볼 거예요.",
-    enGuide: "상황 + 이유(because / therefore)를 넣어 중학생 수준 문장으로 말해보세요.",
+    enGuide: "상황 + 이유(because / therefore)를 넣어 중학생 수준 문장으로 말해 보세요.",
     enKeywords: ["because", "experience", "although", "challenge"],
     enWords: ["challenge", "experience", "effort"],
     enLinkers: ["because", "although", "so"],
-    enModel: "Today I had a tough challenge in math class. I felt proud because I solved it through my own experience and effort. Although it was hard, I will try the next one with more courage.",
-    enTip: "'Although(비록 ~이지만)'와 'challenge(도전 과제)'를 함께 쓰면 중등 수준 문장이 완성돼요.",
+    enModel: "Today I had a tough challenge in math class. I was nervous at first, but I felt proud because I solved it with my own effort. Although it was hard, I will face the next test with more courage.",
+    enTip: "'Although it was hard, ~'처럼 어려움을 먼저 인정하고 이어 말하면 원어민이 쓰는 자연스러운 문장이 돼요. challenge는 '챌린지'보다 '처'에 힘을 주세요.",
     quoteEn: "Part of the journey is the end.",
     quoteKo: "여정의 일부가 바로 끝이란다.",
     quoteMovie: "어벤져스: 엔드게임",
@@ -1474,17 +1619,17 @@ const MISSIONS = [
     title: "내가 좋아하는 것과 가치 설명하기",
     ask: ["내가 좋아하는 것과", "그 이유를 말해 보세요"],
     heroLine: "피터 파커: \"단순히 좋다(good) 말고 'helpful, creative, inspire' 같은 어휘를 써보자!\"",
-    koPrompt: "내가 가장 좋아하는 취미나 활동을 고르고, 왜 나에게 도움이 되는지 3문장으로 이어 말해보세요.",
+    koPrompt: "내가 가장 좋아하는 취미나 활동을 고르고, 왜 나에게 도움이 되는지 3문장으로 이어 말해 보세요.",
     koConnectors: ["그래서", "~할 때", "특히", "덕분에"],
     koReason: "왜냐하면 그 시간만큼은 제가 정말 좋아하는 일에 마음을 쏟을 수 있기 때문이에요.",
     koResult: "그래서 앞으로도 그 취미를 꾸준히 이어 가고 싶어요.",
     koModel: "저는 주말마다 과학 만화책을 읽는 것을 좋아해요. 새로운 세상을 알게 되어서 상상력이 자라기 때문이에요. 그래서 앞으로도 그 취미를 꾸준히 이어 가고 싶어요.",
-    enGuide: "'I prefer ~ because it helps me ~' 패턴으로 이유와 장점을 말해보세요.",
+    enGuide: "'I prefer ~ because it helps me ~' 패턴으로 이유와 장점을 말해 보세요.",
     enKeywords: ["prefer", "because", "creative", "improve"],
     enWords: ["prefer", "creative", "improve"],
     enLinkers: ["because", "when", "so"],
-    enModel: "I prefer reading science comics in my free time. They improve my imagination because every story shows me a new world. Reading them makes me more creative every day.",
-    enTip: "'like' 대신 'prefer(더 선호하다)'와 'improve(향상시키다)'를 쓰면 어휘력이 확 올라가요!",
+    enModel: "I prefer reading science comics in my free time. They spark my imagination because every story shows me a new world. Reading them makes me more creative every day.",
+    enTip: "'like' 대신 'prefer'를 쓰면 취향이 분명해져요(prefer는 '프리'에 힘). 'improve'는 뒤에 무엇이 나아지는지 꼭 붙여요 — improve my English.",
     quoteEn: "With great power comes great responsibility.",
     quoteKo: "큰 힘에는 큰 책임이 따른다.",
     quoteMovie: "스파이더맨",
@@ -1501,17 +1646,17 @@ const MISSIONS = [
     title: "포기하지 않고 약속 지키는 방법",
     ask: ["지키고 싶은 약속과", "그 방법을 말해 보세요"],
     heroLine: "캡틴 아메리카: \"'even though(비록 ~일지라도)'로 의지를 다지는 문장을 만들어 봐!\"",
-    koPrompt: "오늘 꼭 지키고 싶은 목표를 정하고, 어려운 순간에도 어떻게 해낼지 3문장으로 말해보세요.",
+    koPrompt: "오늘 꼭 지키고 싶은 목표를 정하고, 어려운 순간에도 어떻게 해낼지 3문장으로 말해 보세요.",
     koConnectors: ["~할 때", "비록 ~지만", "포기하지 않고", "앞으로"],
     koReason: "왜냐하면 스스로 정한 약속을 지킬 때 제가 더 믿음직한 사람이 되기 때문이에요.",
     koResult: "그래서 어려운 날에도 작은 것부터 하나씩 지켜 볼 거예요.",
     koModel: "저는 매일 저녁 책상을 정리하기로 약속했어요. 스스로 정한 약속을 지킬 때 제가 더 믿음직해지기 때문이에요. 그래서 힘든 날에도 작은 것부터 하나씩 지켜 볼 거예요.",
-    enGuide: "'Even though ~, I am determined to ~' 구조로 말해보세요.",
+    enGuide: "'Even though ~, I am determined to ~' 구조로 말해 보세요.",
     enKeywords: ["even though", "determined", "promise", "accomplish"],
     enWords: ["promise", "determined", "accomplish"],
     enLinkers: ["even though", "because", "so"],
     enModel: "I promised to finish my homework before dinner today. Even though the assignment looks difficult, I am determined to accomplish it. I will keep my promise without giving up.",
-    enTip: "'be determined to(~하기로 결심하다)'와 'accomplish(성취하다)'는 중학 필수 숙어·어휘예요!",
+    enTip: "'be determined to(~하기로 결심하다)'는 '디터'에 힘을 주고 'to'를 약하게 이어 붙여요. 'accomplish'는 '어캄플리시'처럼 끝을 살짝 흘려요.",
     quoteEn: "The price of freedom is high, and it is a price I am willing to pay.",
     quoteKo: "자유의 대가는 크지만, 나는 기꺼이 치를 준비가 되어 있어.",
     quoteMovie: "캡틴 아메리카: 윈터 솔져",
@@ -1528,17 +1673,17 @@ const MISSIONS = [
     title: "문제를 피하지 않고 해결한 경험",
     ask: ["문제를 해결한 경험과", "그 과정을 말해 보세요"],
     heroLine: "토르: \"'instead of(~하는 대신에)'를 써서 멋진 태도를 보여줘!\"",
-    koPrompt: "최근에 어렵거나 피하고 싶었던 일을 용기 내어 해결했던 순간을 3문장으로 말해보세요.",
+    koPrompt: "최근에 어렵거나 피하고 싶었던 일을 용기 내어 해결했던 순간을 3문장으로 말해 보세요.",
     koConnectors: ["먼저", "~하는 대신에", "용기를 내어", "결국"],
     koReason: "왜냐하면 피하기만 하면 문제가 더 커진다는 걸 그때 알았기 때문이에요.",
     koResult: "그래서 다음에도 먼저 용기를 내서 물어보고 해결해 볼 거예요.",
     koModel: "지난주에 모둠 숙제가 너무 어려워서 피하고 싶었어요. 피하기만 하면 문제가 더 커진다는 걸 알았기 때문이에요. 그래서 용기를 내어 친구에게 먼저 물어보고 해결했어요.",
-    enGuide: "'Instead of avoiding ~, I chose to ~' 구조로 말해보세요.",
+    enGuide: "'Instead of avoiding ~, I chose to ~' 구조로 말해 보세요.",
     enKeywords: ["instead of", "courage", "solution", "eventually"],
     enWords: ["courage", "solution", "problem"],
     enLinkers: ["instead of", "eventually", "because"],
     enModel: "Last week I faced a difficult problem in our group project. Instead of avoiding it, I had the courage to ask my friends for help. Eventually we found a smart solution together.",
-    enTip: "'instead of + ~ing(~하는 대신에)'와 'eventually(결국)'를 함께 써보세요.",
+    enTip: "'instead of + ~ing(~하는 대신에)'와 'eventually(결국)'를 함께 써 보세요.",
     quoteEn: "I choose to run towards my problems, not away from them.",
     quoteKo: "나는 문제를 피해 도망치지 않고, 맞서 달려가기로 선택했어.",
     quoteMovie: "토르: 라그나로크",
@@ -1555,17 +1700,17 @@ const MISSIONS = [
     title: "생각이 다를 때 해결하는 방법",
     ask: ["친구와 생각이 달랐을 때", "어떻게 풀었는지 말해 보세요"],
     heroLine: "아이언맨: \"고학년답게 '비록 ~일지라도(Although)'를 써서 두 문장을 한 번에 이어 보자!\"",
-    koPrompt: "친구나 동생과 의견이 달랐던 적을 떠올리고, 어떻게 풀었는지 '~했지만 결국 ~했다'로 3문장 말해보세요.",
+    koPrompt: "친구나 동생과 의견이 달랐던 적을 떠올리고, 어떻게 풀었는지 '~했지만 결국 ~했다'로 3문장 말해 보세요.",
     koConnectors: ["비록 ~했지만", "서로", "결국", "오히려"],
     koReason: "왜냐하면 서로의 생각을 끝까지 들어야 더 좋은 답이 나오기 때문이에요.",
     koResult: "그래서 다음에도 싸우기보다 같이 방법을 찾아볼 거예요.",
     koModel: "친구와 모둠 이름을 정할 때 생각이 달랐어요. 서로의 생각을 끝까지 들어야 더 좋은 답이 나오기 때문이에요. 그래서 싸우지 않고 같이 이야기해서 좋은 이름을 정했어요.",
-    enGuide: "'Although we had different ideas, ~' 처럼 접속사 Although나 Even though를 써보세요.",
+    enGuide: "'Although we had different ideas, ~' 처럼 접속사 Although나 Even though를 써 보세요.",
     enKeywords: ["although", "different", "together", "agreed"],
     enWords: ["different", "idea", "agree"],
     enLinkers: ["although", "because", "together"],
-    enModel: "My friend and I had different ideas about our team project. Although we disagreed at first, we listened to each other carefully. Together we agreed on a better way in the end.",
-    enTip: "'Although(비록 ~일지라도)'를 쓰면 두 가지 반대 상황을 하나의 고급 문장으로 묶을 수 있어요.",
+    enModel: "My friend and I had different ideas about our team name. Although we disagreed at first, we listened to each other carefully. In the end, we agreed on a name we both liked.",
+    enTip: "'Although ~'는 '비록 ~이지만'이에요. 'Even though'와 거의 같지만, Although 뒤에는 쉼표를 꼭 찍어 문장을 나눠 주세요 — Although we disagreed, we listened.",
     quoteEn: "Part of the journey is the end.",
     quoteKo: "여정의 일부가 바로 끝이란다.",
     quoteMovie: "어벤져스: 엔드게임",
@@ -1577,17 +1722,17 @@ const MISSIONS = [
     title: "어렵지만 해낸 나의 도전",
     ask: ["끝까지 해낸 도전과", "그 후의 기분을 말해 보세요"],
     heroLine: "스파이더맨: \"'비록 ~하더라도(Even if)'를 써서 멋진 다짐을 말해 봐!\"",
-    koPrompt: "처음에는 어렵거나 귀찮았지만 끝까지 해냈던 일을 3문장으로 연결해서 말해보세요.",
+    koPrompt: "처음에는 어렵거나 귀찮았지만 끝까지 해냈던 일을 3문장으로 연결해서 말해 보세요.",
     koConnectors: ["처음에는", "~하더라도", "포기하지 않고", "뿌듯했다"],
     koReason: "왜냐하면 끝까지 해내면 제가 어디까지 해낼 수 있는지 알게 되기 때문이에요.",
     koResult: "그래서 힘들어도 끝까지 해 보고 그 뿌듯함을 느껴 볼 거예요.",
     koModel: "처음에는 줄넘기 이중 뛰기가 너무 어려웠어요. 끝까지 해내면 제가 어디까지 해낼 수 있는지 알게 되기 때문이에요. 그래서 매일 조금씩 연습해서 이제는 열 번까지 할 수 있어요.",
-    enGuide: "'Even if it is hard, ~' (비록 어렵더라도 ~) 패턴으로 말해보세요.",
+    enGuide: "'Even if it is hard, ~' (비록 어렵더라도 ~) 패턴으로 말해 보세요.",
     enKeywords: ["even if", "difficult", "proud", "kept"],
     enWords: ["difficult", "proud", "challenge"],
     enLinkers: ["even if", "when", "so"],
-    enModel: "My first piano practice was difficult and slow. Even if a challenge looks hard at first, I kept trying every day. Now I feel proud when I play the whole song.",
-    enTip: "'Even if'와 'when'을 한 문장에 함께 쓰면 중학교 수준의 완성도 높은 문장이 됩니다!",
+    enModel: "My first jump rope practice was slow and clumsy. Even if a trick looked too hard, I kept trying every day. Now I can do ten jumps in a row, and I feel proud.",
+    enTip: "'Even if'는 '아직 일어나지 않은 어려운 일'에, 'even though'는 '이미 일어난 사실'에 써요. 이 차이만 알면 원어민처럼 들려요!",
     quoteEn: "Anyone can wear the mask.",
     quoteKo: "누구나 마스크를 쓸 수 있어.",
     quoteMovie: "스파이더맨: 뉴 유니버스",
@@ -1599,17 +1744,17 @@ const MISSIONS = [
     title: "내가 리더가 된다면 하고 싶은 말",
     ask: ["내가 팀의 리더라면", "친구들에게 할 말을 해 보세요"],
     heroLine: "캡틴 아메리카: \"'만약 내가 ~라면(If I were)'을 써서 팀을 이끄는 말을 해보자!\"",
-    koPrompt: "만약 내가 어벤져스나 학급 팀의 리더라면 친구들에게 어떤 말을 해주고 싶은지 3문장으로 말해보세요.",
+    koPrompt: "만약 내가 어벤져스나 학급 팀의 리더라면 친구들에게 어떤 말을 해주고 싶은지 3문장으로 말해 보세요.",
     koConnectors: ["만약 ~라면", "무엇보다", "함께", "믿기 때문에"],
     koReason: "왜냐하면 리더가 먼저 믿어 주면 친구들이 더 힘을 내기 때문이에요.",
     koResult: "그래서 먼저 듣고 먼저 칭찬하는 리더가 되고 싶어요.",
     koModel: "만약 제가 우리 반 리더가 된다면 친구들 이야기를 먼저 듣고 싶어요. 리더가 먼저 믿어 주면 친구들이 더 힘을 내기 때문이에요. 그래서 먼저 듣고 먼저 칭찬하는 리더가 되고 싶어요.",
-    enGuide: "'If I were the leader, I would ~' (내가 리더라면 ~할 것이다)를 연습해보세요.",
+    enGuide: "'If I were the leader, I would ~' (내가 리더라면 ~할 것이다)를 연습해 보세요.",
     enKeywords: ["if", "leader", "would", "teamwork"],
     enWords: ["leader", "teamwork", "trust"],
     enLinkers: ["if", "would", "because"],
     enModel: "If I were the team leader of our class, I would listen to every friend first. I would encourage them because teamwork makes us much stronger. If we trust each other, we can finish anything together.",
-    enTip: "'If I were ~, I would ~'는 고학년 영어에서 꼭 알아두면 멋진 가정법 표현이에요.",
+    enTip: "'If I were ~, I would ~'는 지금 사실이 아닌 일을 상상할 때 써요. 'If I was'보다 'If I were'가 자연스러워요.",
     quoteEn: "Even if everyone gives up, I can do this all day.",
     quoteKo: "모두가 포기하더라도, 난 하루 종일 할 수 있어.",
     quoteMovie: "캡틴 아메리카",
@@ -1621,17 +1766,17 @@ const MISSIONS = [
     title: "실수했을 때 다시 일어나는 법",
     ask: ["실수한 뒤에", "어떻게 다시 도전하는지 말해 보세요"],
     heroLine: "토르: \"'~하는 대신에(Instead of)'를 써서 멋진 해결 방법을 말해 보자!\"",
-    koPrompt: "시험이나 게임에서 실수했을 때 속상한 마음 대신 어떻게 다시 도전하는지 3문장으로 말해보세요.",
+    koPrompt: "시험이나 게임에서 실수했을 때 속상한 마음 대신 어떻게 다시 도전하는지 3문장으로 말해 보세요.",
     koConnectors: ["~하는 대신에", "실수했지만", "다음에는", "배웠다"],
     koReason: "왜냐하면 실수는 다음에 더 잘하라는 신호라고 생각하기 때문이에요.",
     koResult: "그래서 다음에는 같은 실수를 줄이도록 미리 한 번 더 확인할 거예요.",
     koModel: "지난번 수학 숙제에서 실수를 해서 속상했어요. 실수는 다음에 더 잘하라는 신호라고 생각하기 때문이에요. 그래서 다음에는 답을 한 번 더 확인하고 넘어갈 거예요.",
-    enGuide: "'Instead of giving up, I ~' (포기하는 대신에 나는 ~)를 써보세요.",
+    enGuide: "'Instead of giving up, I ~' (포기하는 대신에 나는 ~)를 써 보세요.",
     enKeywords: ["instead of", "mistake", "learn", "better"],
     enWords: ["mistake", "learn", "better"],
     enLinkers: ["instead of", "next time", "because"],
     enModel: "Last week I made a mistake in my math test. Instead of worrying about it all day, I tried to learn from it. Next time I will check my answers and do better.",
-    enTip: "'Instead of ~ing'를 문장 맨 앞에 놓으면 아주 세련된 영어 표현이 됩니다.",
+    enTip: "'Instead of ~ing'는 '~하는 대신에'예요. instead of 뒤에는 꼭 동사-ing가 와요(instead of giving up).",
     quoteEn: "I choose to run towards my problems, not away from them.",
     quoteKo: "난 문제에서 도망치지 않고 맞서기로 선택했어.",
     quoteMovie: "토르: 라그나로크",
@@ -1643,7 +1788,7 @@ const MISSIONS = [
     title: "내가 발명하고 싶은 미래 기술",
     ask: ["내가 발명하고 싶은 기술과", "그 이유를 말해 보세요"],
     heroLine: "아이언맨: \"'~하기 위해서(in order to)'와 관계대명사 'which'로 완벽한 설명을 해보자!\"",
-    koPrompt: "세상을 더 편하게 만들 나만의 발명품을 하나 상상하고, 누구를 위해 왜 필요한지 3문장으로 말해보세요.",
+    koPrompt: "세상을 더 편하게 만들 나만의 발명품을 하나 상상하고, 누구를 위해 왜 필요한지 3문장으로 말해 보세요.",
     koConnectors: ["~하기 위해서", "뿐만 아니라", "덕분에", "바뀔 것이다"],
     koReason: "왜냐하면 그 기술이 없어서 불편한 사람들이 아직 많기 때문이에요.",
     koResult: "그래서 커서 꼭 그 발명품을 직접 만들어 보고 싶어요.",
@@ -1657,7 +1802,7 @@ const MISSIONS = [
     quoteEn: "If you're nothing without this suit, then you shouldn't have it.",
     quoteKo: "이 슈트 없이 아무것도 아니라면, 넌 가질 자격이 없어.",
     quoteMovie: "스파이더맨: 홈커밍",
-    quoteTip: "아이언맨이 피터에게 남긴 유명한 조언! 'shouldn't have it'을 자연스럽게 이어 말해보세요."
+    quoteTip: "아이언맨이 피터에게 남긴 유명한 조언! 'shouldn't have it'을 자연스럽게 이어 말해 보세요."
   },
   {
     id: 10, day: 10, level: "Lv.3 마스터", hero: "spiderman",
@@ -1665,12 +1810,12 @@ const MISSIONS = [
     title: "우리 학교나 동네에서 바꾸고 싶은 점",
     ask: ["바꾸고 싶은 점과", "그 근거를 말해 보세요"],
     heroLine: "스파이더맨: \"'나는 ~라고 믿는다(I believe that)'로 내 주장을 분명하게 말해 봐!\"",
-    koPrompt: "우리 학교나 동네가 더 좋아지려면 무엇이 바뀌면 좋을지 근거를 들어 3문장으로 말해보세요.",
+    koPrompt: "우리 학교나 동네가 더 좋아지려면 무엇이 바뀌면 좋을지 근거를 들어 3문장으로 말해 보세요.",
     koConnectors: ["왜냐하면", "게다가", "만약 ~한다면", "믿는다"],
     koReason: "왜냐하면 작은 변화 하나가 우리 동네를 훨씬 살기 좋게 만들기 때문이에요.",
     koResult: "그래서 다음에는 우리 반 친구들과 함께 의견을 모아 볼 거예요.",
     koModel: "우리 동네에 놀이터가 더 많아졌으면 좋겠어요. 아이들이 뛰어놀 곳이 있으면 더 건강해지기 때문이에요. 그래서 다음에는 우리 반 친구들과 함께 의견을 모아 볼 거예요.",
-    enGuide: "'I believe that ~ because ~' 패턴으로 내 의견과 근거를 이어 말해보세요.",
+    enGuide: "'I believe that ~ because ~' 패턴으로 내 의견과 근거를 이어 말해 보세요.",
     enKeywords: ["believe", "that", "improve", "important"],
     enWords: ["park", "improve", "important"],
     enLinkers: ["believe", "because", "if"],
@@ -1687,12 +1832,12 @@ const MISSIONS = [
     title: "내가 생각하는 진정한 영웅이란",
     ask: ["내가 생각하는 진짜 영웅과", "그 이유를 말해 보세요"],
     heroLine: "캡틴 아메리카: \"'~하는 사람(someone who)'을 써서 멋진 정의를 내려 보자!\"",
-    koPrompt: "초능력이 없더라도 우리 주변의 진짜 영웅은 어떤 사람일지 3문장으로 이어서 말해보세요.",
+    koPrompt: "초능력이 없더라도 우리 주변의 진짜 영웅은 어떤 사람일지 3문장으로 이어서 말해 보세요.",
     koConnectors: ["초능력은 없지만", "~하는 사람", "도움을 주는", "따라서"],
     koReason: "왜냐하면 영웅은 특별한 힘보다 남을 돕는 마음이 더 중요하기 때문이에요.",
     koResult: "그래서 저도 조용히 도움을 주는 사람이 되고 싶어요.",
     koModel: "제가 생각하는 진짜 영웅은 조용히 남을 돕는 사람이에요. 특별한 힘보다 따뜻한 마음이 더 중요하기 때문이에요. 그래서 저도 눈에 띄지 않아도 도움을 주는 사람이 되고 싶어요.",
-    enGuide: "'A true hero is someone who ~' 표현을 사용해서 영어로 말해보세요.",
+    enGuide: "'A true hero is someone who ~' 표현을 사용해서 영어로 말해 보세요.",
     enKeywords: ["hero", "someone who", "helps", "courage"],
     enWords: ["hero", "courage", "kind"],
     enLinkers: ["someone who", "even when", "because"],
@@ -1709,17 +1854,17 @@ const MISSIONS = [
     title: "미래의 나에게 보내는 약속과 응원",
     ask: ["1년 뒤의 나에게", "하고 싶은 말을 해 보세요"],
     heroLine: "토르: \"지금까지 배운 연결어를 모두 써서 1년 뒤의 나에게 멋지게 말해 보자!\"",
-    koPrompt: "1년 뒤 중학생이 될 나에게 어떤 사람이 되고 싶은지 3문장으로 길고 멋지게 말해보세요.",
+    koPrompt: "1년 뒤 중학생이 될 나에게 어떤 사람이 되고 싶은지 3문장으로 길고 멋지게 말해 보세요.",
     koConnectors: ["비록 ~일지라도", "왜냐하면", "그 결과", "자랑스러운"],
     koReason: "왜냐하면 지금의 작은 습관이 1년 뒤의 저를 만들기 때문이에요.",
     koResult: "그래서 지금부터 하루에 하나씩 꾸준히 해 볼 거예요.",
     koModel: "일 년 뒤 중학생이 될 나에게 지금 말하고 싶어요. 지금의 작은 습관이 그때의 나를 만들기 때문이에요. 그래서 하루에 하나씩 꾸준히 해서 멋진 중학생이 되어 있을 거예요.",
-    enGuide: "접속사를 2개 이상 넣어서 미래의 나에게 전하는 영어 메시지를 말해보세요.",
+    enGuide: "접속사를 2개 이상 넣어서 미래의 나에게 전하는 영어 메시지를 말해 보세요.",
     enKeywords: ["future", "require", "strong", "will"],
     enWords: ["future", "require", "strong"],
     enLinkers: ["although", "will", "because"],
-    enModel: "Middle school might require harder work than now. Although it will be busy, I will stay curious and brave. I will keep my strong will so I can achieve my dreams.",
-    enTip: "고학년 필수 단어 require(요구하다)와 curious(호기심 많은)까지 완벽히 활용했어요!",
+    enModel: "Middle school will require more effort than now. Although it will be busy, I will stay curious and brave. I will keep my strong will so I can achieve my dreams.",
+    enTip: "'require'는 '~을 필요로 하다'예요. require more effort, require time처럼 뒤에 '무엇이 필요한지'를 붙여 쓰면 자연스러워요.",
     quoteEn: "The hardest choices require the strongest wills.",
     quoteKo: "가장 힘든 선택일수록 가장 강한 의지가 필요해.",
     quoteMovie: "어벤져스: 인피니티 워",
@@ -1730,64 +1875,64 @@ const MISSIONS = [
 /* ── 유하 12일 미션 (초3 · 생활·영웅 · 한국어 2문장 + 영어 2문장 직접 말하기) ── */
 var YUHA_MISSIONS = [
   { day: 1, ask1: "오늘 재미있었던", ask2: "일과 그 이유는?",
-    koPrompt: "오늘 재미있었던 일을 2문장으로 말해요. '왜냐하면'으로 이유도 꼭 붙여 봐요!",
+    koPrompt: "오늘 재미있었던 일을 두 문장으로 말해요. '왜냐하면'으로 이유도 꼭 붙여 봐요!",
     koChips: ["왜냐하면", "~해서", "그래서", "재미있었어요"],
-    enPrompt: "What made you happy today? 영어로 2문장으로 말해요. because로 이유도 말해 봐요!",
+    enPrompt: "What made you happy today? Tell me in two sentences, and use 'because' to say why. (영어로 두 문장!)",
     enWords: ["happy", "fun", "because"], enLinkers: ["because", "and"] },
   { day: 2, ask1: "내가 제일 좋아하는", ask2: "놀이는? (그 이유는?)",
-    koPrompt: "제일 좋아하는 놀이와 그 이유를 2문장으로 말해요.",
+    koPrompt: "제일 좋아하는 놀이와 그 이유를 두 문장으로 말해요.",
     koChips: ["왜냐하면", "같이", "그래서", "좋아해요"],
-    enPrompt: "What is your favorite game? Why do you like it? 영어로 2문장!",
+    enPrompt: "What is your favorite game? Tell me why you like it. (영어로 두 문장!)",
     enWords: ["favorite", "game", "because"], enLinkers: ["because", "with"] },
   { day: 3, ask1: "좋아하는 음식과", ask2: "그 이유는?",
-    koPrompt: "좋아하는 음식과 그 이유를 2문장으로 말해요.",
+    koPrompt: "좋아하는 음식과 그 이유를 두 문장으로 말해요.",
     koChips: ["왜냐하면", "먹으면", "그래서", "맛있어요"],
-    enPrompt: "What is your favorite food? Why do you like it? 영어로 2문장!",
+    enPrompt: "What is your favorite food? Tell me why you like it. (영어로 두 문장!)",
     enWords: ["favorite", "food", "because"], enLinkers: ["because", "but"] },
   { day: 4, ask1: "우리 동네에서 제일", ask2: "좋아하는 곳은?",
-    koPrompt: "우리 동네에서 제일 좋아하는 곳과 그 이유를 2문장으로 말해요.",
+    koPrompt: "우리 동네에서 제일 좋아하는 곳과 그 이유를 두 문장으로 말해요.",
     koChips: ["왜냐하면", "거기서", "그래서", "좋아해요"],
-    enPrompt: "Where is your favorite place in your town? Why? 영어로 2문장!",
+    enPrompt: "What is your favorite place in your town? Why do you like it? (영어로 두 문장!)",
     enWords: ["place", "because", "there"], enLinkers: ["because", "and"] },
   { day: 5, ask1: "좋아하는 동물과", ask2: "그 이유는?",
-    koPrompt: "좋아하는 동물과 그 이유를 2문장으로 말해요.",
+    koPrompt: "좋아하는 동물과 그 이유를 두 문장으로 말해요.",
     koChips: ["왜냐하면", "~해서", "그래서", "귀여워요"],
-    enPrompt: "What is your favorite animal? Why do you like it? 영어로 2문장!",
+    enPrompt: "What is your favorite animal? Tell me why you like it. (영어로 두 문장!)",
     enWords: ["animal", "cute", "because"], enLinkers: ["because", "so"] },
   { day: 6, ask1: "오늘 가족과", ask2: "함께 한 일은?",
-    koPrompt: "오늘 가족과 함께 한 일을 2문장으로 말해요.",
+    koPrompt: "오늘 가족과 함께 한 일을 두 문장으로 말해요.",
     koChips: ["같이", "~해서", "그래서", "재미있었어요"],
-    enPrompt: "What did you do with your family today? 영어로 2문장!",
+    enPrompt: "What did you do with your family today? Tell me two things about it. (영어로 두 문장!)",
     enWords: ["family", "together", "because"], enLinkers: ["and", "because"] },
   { day: 7, ask1: "가장 좋아하는", ask2: "어벤져스 영웅은? (그 이유는?)",
-    koPrompt: "가장 좋아하는 어벤져스 영웅과 그 이유를 2문장으로 말해요.",
+    koPrompt: "가장 좋아하는 어벤져스 영웅과 그 이유를 두 문장으로 말해요.",
     koChips: ["왜냐하면", "~해서", "그래서", "멋있어요"],
-    enPrompt: "Who is your favorite Avenger? Why? 영어로 2문장!",
+    enPrompt: "Who is your favorite Avenger? Tell me why. (영어로 두 문장!)",
     enWords: ["favorite", "hero", "because"], enLinkers: ["because", "and"] },
   { day: 8, ask1: "그 영웅의 어떤 점이", ask2: "제일 멋있어?",
-    koPrompt: "좋아하는 영웅의 멋있는 점을 2문장으로 말해요.",
+    koPrompt: "좋아하는 영웅의 멋있는 점을 두 문장으로 말해요.",
     koChips: ["왜냐하면", "힘이", "그래서", "멋있어요"],
-    enPrompt: "What makes your hero special? 영어로 2문장!",
+    enPrompt: "What makes your hero special? Tell me two things. (영어로 두 문장!)",
     enWords: ["strong", "brave", "because"], enLinkers: ["because", "so"] },
   { day: 9, ask1: "오늘 내가", ask2: "도와준 일은?",
-    koPrompt: "오늘 내가 도와준 일을 2문장으로 말해요.",
+    koPrompt: "오늘 내가 도와준 일을 두 문장으로 말해요.",
     koChips: ["왜냐하면", "~해 줬어요", "그래서", "뿌듯했어요"],
-    enPrompt: "What did you help someone with today? 영어로 2문장!",
+    enPrompt: "Who did you help today? How did you help? (영어로 두 문장!)",
     enWords: ["help", "happy", "because"], enLinkers: ["because", "and"] },
   { day: 10, ask1: "내가 제일", ask2: "잘하는 것은?",
-    koPrompt: "내가 제일 잘하는 것과 그 이유를 2문장으로 말해요.",
+    koPrompt: "내가 제일 잘하는 것과 그 이유를 두 문장으로 말해요.",
     koChips: ["왜냐하면", "~할 수 있어요", "그래서", "자신 있어요"],
-    enPrompt: "What are you good at? Why? 영어로 2문장!",
+    enPrompt: "What are you good at? Tell me why. (영어로 두 문장!)",
     enWords: ["good", "can", "because"], enLinkers: ["because", "so"] },
   { day: 11, ask1: "커서 어떤", ask2: "영웅이 되고 싶어?",
-    koPrompt: "커서 되고 싶은 영웅과 그 이유를 2문장으로 말해요.",
+    koPrompt: "커서 되고 싶은 영웅과 그 이유를 두 문장으로 말해요.",
     koChips: ["왜냐하면", "되고 싶어요", "그래서", "~할 거예요"],
-    enPrompt: "What kind of hero do you want to be? 영어로 2문장!",
+    enPrompt: "What kind of hero do you want to be? Tell me why. (영어로 두 문장!)",
     enWords: ["want", "hero", "because"], enLinkers: ["because", "will"] },
   { day: 12, ask1: "내일 꼭", ask2: "해 보고 싶은 일은?",
-    koPrompt: "내일 꼭 해 보고 싶은 일을 2문장으로 말해요.",
+    koPrompt: "내일 꼭 해 보고 싶은 일을 두 문장으로 말해요.",
     koChips: ["왜냐하면", "~하고 싶어요", "그래서", "내일은"],
-    enPrompt: "What do you want to do tomorrow? Why? 영어로 2문장!",
+    enPrompt: "What do you want to do tomorrow? Tell me why. (영어로 두 문장!)",
     enWords: ["tomorrow", "want", "because"], enLinkers: ["because", "and"] }
 ];
 
@@ -2013,7 +2158,8 @@ function fxCaptainHtml() {
 }
 
 /* 💚 닥터 둠 — 에메랄드 마법진 + 초록 불꽃 스파크 */
-function fxRuneSvg() {
+function fxRuneSvg(c1, c2) {
+  c1 = c1 || "#49f2ad"; c2 = c2 || "#8dffcf";
   var glyphs = [
     "M -4 -11 L -4 11 M -4 -4 L 5 -8 M -4 4 L 5 8",
     "M 0 -11 L 8 -1 L 0 11 L -8 -1 Z",
@@ -2027,13 +2173,13 @@ function fxRuneSvg() {
     g += '<g transform="rotate(' + (i * 22.5) + ' 160 160) translate(160 30)"><path d="' + glyphs[i % glyphs.length] + '"/></g>';
   }
   return '<svg viewBox="0 0 320 320" aria-hidden="true">' +
-    '<g fill="none" stroke="#49f2ad" stroke-linecap="round">' +
+    '<g fill="none" stroke="' + c1 + '" stroke-linecap="round">' +
     '<circle cx="160" cy="160" r="152" stroke-width="2.4"/>' +
     '<circle cx="160" cy="160" r="145" stroke-width="5" stroke-opacity="0.55" stroke-dasharray="2.4 10.2"/>' +
     '<circle cx="160" cy="160" r="116" stroke-width="1.6" stroke-opacity="0.8"/>' +
     '<g stroke-width="2.6" stroke-linejoin="round">' + g + '</g>' +
     '</g>' +
-    '<g class="r-in" fill="none" stroke="#8dffcf" stroke-linecap="round">' +
+    '<g class="r-in" fill="none" stroke="' + c2 + '" stroke-linecap="round">' +
     '<circle cx="160" cy="160" r="92" stroke-width="1.8" stroke-opacity="0.75" stroke-dasharray="18 12"/>' +
     '<circle cx="160" cy="160" r="70" stroke-width="2.2" stroke-opacity="0.9" stroke-dasharray="44 14 10 14"/>' +
     '<path d="M 160 110 L 167 148 L 204 160 L 167 172 L 160 210 L 153 172 L 116 160 L 153 148 Z" stroke-width="1.8" stroke-opacity="0.85"/>' +
@@ -2068,14 +2214,23 @@ function fxIronmanHtml() {
     '</div>' +
     '<div class="fx-hud-scan"></div>';
 }
+/* 🧤 인피니티 건틀렛 — 황금 오라 + 금빛 룬 링 + 인피니티 스톤 스파크 */
+function fxGauntletHtml() {
+  var stones = "";
+  for (var i = 0; i < 6; i++) stones += '<span class="fx-stone" style="--a:' + (i * 60 + 12) + 'deg;animation-delay:' + (0.02 + (i % 3) * 0.05).toFixed(2) + 's"></span>';
+  return '<div class="fx-edge fx-edge-gold"></div>' + stones +
+    '<div class="fx-rune fx-rune-gold">' + fxRuneSvg("#FFD36E", "#FFF0BF") + "</div>";
+}
 function playHeroFx(key) {
-  var box = $id("heroFx"); if (!box || !HEROES[key]) return;
+  var box = $id("heroFx"); if (!box) return;
+  if (!HEROES[key] && key !== "gauntlet") return;
   var inner = "";
   if (key === "thor") inner = fxThorHtml();
   else if (key === "spiderman") inner = fxSpiderHtml();
   else if (key === "captain") inner = fxCaptainHtml();
   else if (key === "doom") inner = '<div class="fx-layer fx fx-doom">' + fxDoomHtml() + "</div>";
   else if (key === "ironman") inner = '<div class="fx-layer fx fx-ironman">' + fxIronmanHtml() + "</div>";
+  else if (key === "gauntlet") inner = '<div class="fx-layer fx fx-gauntlet">' + fxGauntletHtml() + "</div>";
   if (!inner) return;
   clearTimeout(heroFxTimer);
   box.classList.remove("show");
@@ -2083,6 +2238,193 @@ function playHeroFx(key) {
   void box.offsetWidth;
   box.classList.add("show");
   heroFxTimer = setTimeout(function () { box.classList.remove("show"); box.innerHTML = ""; }, HERO_FX_MS);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v7 · 5 유물(Relic) 조각 + 4단계 진화
+   - ③ 자유 대화 5/5 (하루 1회 +100코인) 받는 순간 유물 조각 +1 (아이별 하루 1조각)
+   - 조각 5개 = 1단계: 묠니르 → 캡틴 방패 → 아크 리액터 → 웹슈터 → 인피니티 건틀렛
+     (25조각에 5개 모두 노멀) → 그 다음 5조각씩 같은 순서로 실버 → 골드 → 전설 (100조각)
+   - 저장(아이별, 기존 접두사 그대로): av_/doom_ + relic_shards · relic_eq · relic_last_date
+   - 기존 av_*·doom_*·ui_chatlog_* 값은 읽기만 하고 절대 바꾸지 않습니다.
+   ═══════════════════════════════════════════════════════════════════════ */
+var RELIC_ORDER = ["mjolnir", "shield", "arc", "webshooter", "gauntlet"];
+var RELIC_TIER_NAMES = ["잠김", "노멀", "실버", "골드", "전설"];
+var RELICS = {
+  mjolnir: { key: "mjolnir", name: "묠니르", icon: "⚡", hero: "thor", heroName: "토르", accent: "#A9E9FF", accent2: "#5CB8FF" },
+  shield: { key: "shield", name: "캡틴 방패", icon: "🛡", hero: "captain", heroName: "캡틴", accent: "#FF6470", accent2: "#6E9DFF" },
+  arc: { key: "arc", name: "아크 리액터", icon: "🔆", hero: "ironman", heroName: "아이언맨", accent: "#66E0FF", accent2: "#2E9BFF" },
+  webshooter: { key: "webshooter", name: "웹슈터", icon: "🕸", hero: "spiderman", heroName: "스파이더맨", accent: "#FF5C7A", accent2: "#CFE0FF" },
+  gauntlet: { key: "gauntlet", name: "인피니티 건틀렛", icon: "🧤", hero: "gauntlet", heroName: "전설 마스터", accent: "#FFD36E", accent2: "#FF9F2E" }
+};
+
+function relicShards(who) {
+  who = who || WHO;
+  var n = parseInt(lsGet(PROFILES[who].kp + "relic_shards") || "0", 10);
+  return isFinite(n) && n > 0 ? n : 0;
+}
+function relicStep(shards) { var s = Math.floor((Number(shards) || 0) / 5); return s > 20 ? 20 : (s < 0 ? 0 : s); }
+/* i번째 유물의 현재 단계 (0=잠김 · 1=노멀 · 2=실버 · 3=골드 · 4=전설) */
+function relicTierOf(i, shards) {
+  var step = relicStep(shards), base = Math.floor(step / 5), extra = step % 5;
+  var t = base + (i < extra ? 1 : 0);
+  return Math.max(0, Math.min(4, t));
+}
+function relicEquipped(who) {
+  who = who || WHO;
+  var k = lsGet(PROFILES[who].kp + "relic_eq");
+  if (!k || !RELICS[k]) return "";
+  return relicTierOf(RELIC_ORDER.indexOf(k), relicShards(who)) >= 1 ? k : "";
+}
+/* 다음 단계까지 남은 조각 (전체 진행 기준) */
+function relicNextNeed(shards) {
+  if (relicStep(shards) >= 20) return 0;
+  return 5 - ((Number(shards) || 0) % 5);
+}
+/* 카드 한 장의 진행 정보 — 이 유물의 다음 해금/진화까지 */
+function relicCardInfo(i, shards) {
+  var t = relicTierOf(i, shards);
+  var prevStep = t >= 1 ? 5 * (t - 1) + i + 1 : 5 * i;
+  var nextStep = t >= 1 ? 5 * t + i + 1 : 5 * (i + 1);
+  if (nextStep > 20) nextStep = 20;
+  var prevS = prevStep * 5, nextS = nextStep * 5;
+  var base = Math.max(Number(shards) || 0, prevS);
+  var cur = Math.max(0, Math.min(5, base - prevS));
+  var need = Math.max(0, nextS - base);
+  var label;
+  if (t >= 4) label = "전설 완성";
+  else if (t === 0) label = need > 0 ? ("해금까지 " + need + "조각") : "곧 해금!";
+  else label = RELIC_TIER_NAMES[t + 1] + "까지 " + need + "조각";
+  return { tier: t, cur: cur, need: need, label: label };
+}
+function relicStepText(key, tier) {
+  var r = RELICS[key]; if (!r) return "";
+  if (tier <= 1) return r.icon + " " + r.name + " 해금!";
+  return "✨ " + r.name + " · " + RELIC_TIER_NAMES[tier] + " 진화!";
+}
+/* 5/5 보상 순간에 조각 +1 (아이별 하루 1조각) — 기존 코인 적립과 같은 시점 */
+function grantRelicShardIfNeeded(who) {
+  who = who || WHO;
+  var P = PROFILES[who], today = dateStr();
+  if (lsGet(P.kp + "relic_last_date") === today) return null;   // 오늘은 이미 받았어요
+  var before = relicShards(who), after = before + 1;
+  lsSet(P.kp + "relic_shards", String(after));
+  lsSet(P.kp + "relic_last_date", today);
+  var stepB = relicStep(before), stepA = relicStep(after), unlock = null;
+  if (stepA > stepB && stepA <= 20) {
+    var idx = (stepA - 1) % 5;
+    var key = RELIC_ORDER[idx];
+    unlock = { key: key, tier: relicTierOf(idx, after), text: relicStepText(key, relicTierOf(idx, after)) };
+  }
+  return { granted: true, before: before, after: after, need: relicNextNeed(after), unlock: unlock };
+}
+/* 코인 적립 VFX — 장착한 유물의 영웅 VFX (없으면 지금 영웅) */
+function coinFxKey(who) {
+  var eq = relicEquipped(who || WHO);
+  return eq ? RELICS[eq].hero : heroKey(who || WHO);
+}
+function playCoinFx(who) { playHeroFx(coinFxKey(who || WHO)); }
+
+/* 마이크 링 — 장착한 유물 색 + 단계별 광택 */
+function renderRelicRim() {
+  var btn = $id("dockMicBtn"); if (!btn) return;
+  var eq = relicEquipped(WHO);
+  if (!eq) {
+    btn.classList.remove("eq-relic"); btn.removeAttribute("data-tier");
+    btn.style.removeProperty("--rc"); btn.style.removeProperty("--rc-rgb");
+    btn.style.removeProperty("--rc2"); btn.style.removeProperty("--rc2-rgb");
+    return;
+  }
+  var r = RELICS[eq], t = relicTierOf(RELIC_ORDER.indexOf(eq), relicShards(WHO));
+  var a = hexToRgb(r.accent), b = hexToRgb(r.accent2);
+  btn.classList.add("eq-relic");
+  btn.setAttribute("data-tier", String(t));
+  btn.style.setProperty("--rc", r.accent);
+  btn.style.setProperty("--rc-rgb", a.r + "," + a.g + "," + a.b);
+  btn.style.setProperty("--rc2", r.accent2);
+  btn.style.setProperty("--rc2-rgb", b.r + "," + b.g + "," + b.b);
+}
+
+/* 지갑 안 「💎 유물 보관함」 */
+function renderRelicVault() {
+  var who = WHO, shards = relicShards(who), eq = relicEquipped(who);
+  var grid = $id("relicGrid"); if (!grid) return;
+  var head = $id("relicHeadShards");
+  if (head) head.textContent = shards.toLocaleString() + " 조각";
+  var step = relicStep(shards), cycle = shards % 5, done = step >= 20;
+  /* 다음에 바뀔 유물 = 지금 단계 바로 다음 단계의 주인 */
+  var nextIdx = done ? -1 : step % 5;
+  var nextKey = nextIdx >= 0 ? RELIC_ORDER[nextIdx] : "";
+
+  /* 조각 5개 사이클 게이지 (모든 유물이 같은 조각 통을 같이 씁니다) */
+  var pips = $id("relicPips");
+  if (pips) {
+    var ph = "";
+    for (var p = 0; p < 5; p++) ph += '<i class="' + (done || p < cycle ? "on" : "") + '"></i>';
+    pips.innerHTML = ph;
+  }
+  var ptxt = $id("relicProgressTxt");
+  if (ptxt) ptxt.textContent = done ? "5 / 5 조각" : (cycle + " / 5 조각");
+
+  var sub = $id("relicVaultSub");
+  if (sub) {
+    if (done) sub.textContent = "🏆 5유물 전설 완성! 어벤져스 마스터예요";
+    else {
+      var nr = RELICS[nextKey], ntier = relicTierOf(nextIdx, shards + (5 - cycle));
+      sub.textContent = (eq ? RELICS[eq].name + " 장착 중 · " : "") + "조각 " + (5 - cycle) + "개 더 → " + relicStepText(nextKey, ntier).replace("!", "");
+    }
+  }
+
+  grid.innerHTML = RELIC_ORDER.map(function (key, i) {
+    var r = RELICS[key], t = relicTierOf(i, shards), on = (eq === key);
+    var a = hexToRgb(r.accent);
+    var stage = "";
+    for (var s = 0; s < 4; s++) stage += '<i class="' + (s < t ? "on" : "") + '"></i>';
+    var line = "";
+    if (on) line = "장착 중";
+    else if (i === nextIdx) line = "다음 차례";
+    else if (t >= 4) line = "전설 완성";
+    return '<button class="relic-card t' + t + (t ? "" : " locked") + (on ? " on" : "") + (i === nextIdx ? " next" : "") + '" type="button" data-relic="' + key + '"' +
+      ' style="--rc:' + r.accent + ';--rc-rgb:' + a.r + "," + a.g + "," + a.b + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+      '<span class="relic-thumb"><img src="assets/relic-' + key + '.webp" alt="' + escapeHtml(r.name) + '" loading="lazy" draggable="false"></span>' +
+      '<span class="relic-tier t' + t + '">' + RELIC_TIER_NAMES[t] + '</span>' +
+      '<span class="relic-name">' + escapeHtml(r.name) + '</span>' +
+      '<span class="relic-stage">' + stage + '</span>' +
+      '<span class="relic-prog">' + escapeHtml(line) + '</span>' +
+      '<span class="relic-eq">장착 중</span>' +
+      '</button>';
+  }).join("");
+  grid.querySelectorAll(".relic-card").forEach(function (btn) {
+    btn.addEventListener("click", function () { relicTap(btn.dataset.relic); });
+  });
+}
+function relicTap(key) {
+  var i = RELIC_ORDER.indexOf(key); if (i < 0) return;
+  var r = RELICS[key], shards = relicShards(WHO), t = relicTierOf(i, shards);
+  if (t < 1) {
+    var need = relicCardInfo(i, shards).need;
+    showToast("💎 조각 " + Math.max(1, need) + "개 더 모으면 " + r.name + " 해금!");
+    return;
+  }
+  if (relicEquipped(WHO) === key) {
+    lsSet(PROFILES[WHO].kp + "relic_eq", "");
+    renderAll(); renderRelicVault();
+    showToast(r.name + " 장착을 풀었어요");
+    return;
+  }
+  lsSet(PROFILES[WHO].kp + "relic_eq", key);
+  renderAll(); renderRelicVault();
+  showToast(r.icon + " " + r.name + " 장착! 마이크 링이 " + RELIC_TIER_NAMES[t] + " 빛으로 빛나요");
+}
+/* 엄마 확인 — 아이 이름 옆 작은 유물 배지 */
+function momRelicText(who) {
+  var shards = relicShards(who), eq = relicEquipped(who);
+  if (eq) {
+    var r = RELICS[eq], t = relicTierOf(RELIC_ORDER.indexOf(eq), shards);
+    return r.icon + " " + r.name + " · " + RELIC_TIER_NAMES[t];
+  }
+  if (!shards) return "💎 0조각";
+  return "💎 " + (shards % 5) + "/5 · " + shards + "조각";
 }
 
 /* ── 프로필 / 탭 / 날짜 ──────────────────────────────────────────────── */
@@ -2343,6 +2685,13 @@ function polishKoSentence(part) {
   var mv = t.match(/^(.*?)(해|어|아|여)\s*본다$/);                    // 도전해 본다 → 도전해 볼 거예요 / 먹어 본다 → 먹어 볼 거예요
   if (mv) return mv[1] + mv[2] + " 볼 거예요" + end;
   if (/한다$/.test(t)) return t.slice(0, -2) + "할 거예요" + end;     // 도전한다 → 도전할 거예요
+  if (/겠다$/.test(t)) return t.slice(0, -1) + "어요" + end;          // 해내겠다 → 해내겠어요
+  /* 과거 평서(~갔다·~했다·~먹었다)는 해요체로: 받침 ㅆ(갔·했) 또는 았/었/였 + 다 */
+  var last2 = t.slice(-2);
+  if (last2.length === 2 && last2.charAt(1) === "다") {
+    var prevCh = last2.charAt(0), fin = (prevCh.charCodeAt(0) - 0xAC00) % 28;
+    if (fin === 20 || /(았|었|였)$/.test(prevCh)) return t.slice(0, -1) + "어요" + end;
+  }
   if (/다$/.test(t)) return t + end;                                   // 그 밖의 1인칭 평서(~간다·~먹는다)는 그대로
   if (/(았|었|겠)$/.test(t)) return t + "어요" + end;
   if (/하$/.test(t)) return t.slice(0, -1) + "해요" + end;
@@ -2390,6 +2739,18 @@ var KO_FIX = [
   [/그니깐|그니까/g, "그러니까"],
   [/왠만하면/g, "웬만하면"], [/몇일/g, "며칠"], [/역활/g, "역할"], [/오랫만에/g, "오랜만에"],
   [/않해요/g, "안 해요"], [/않해/g, "안 해"],
+  [/됬/g, "됐"],
+  [/되서/g, "돼서"], [/안되서/g, "안 돼서"],
+  [/할께/g, "할게"], [/볼께/g, "볼게"], [/갈께/g, "갈게"], [/먹을께/g, "먹을게"], [/줄께/g, "줄게"], [/도와드릴께/g, "도와드릴게"],
+  [/거에요/g, "거예요"],
+  [/때문에요/g, "때문이에요"],
+  [/어떻해/g, "어떡해"],
+  [/금새/g, "금세"], [/웬지/g, "왠지"], [/갯수/g, "개수"],
+  [/한번더/g, "한 번 더"],
+  [/학교를\s*(갔|가요|갈|갑니다|가서)/g, "학교에 $1"], [/학원을\s*(갔|가요|갈|갑니다|가서)/g, "학원에 $1"],
+  [/도서관을\s*(갔|가요|갈|갑니다|가서)/g, "도서관에 $1"], [/공원을\s*(갔|가요|갈|갑니다|가서)/g, "공원에 $1"],
+  [/병원을\s*(갔|가요|갈|갑니다|가서)/g, "병원에 $1"], [/(마트|가게)를\s*(갔|가요|갈|갑니다|가서)/g, "$1에 $2"],
+  [/집을\s*(갔|가요|갈|갑니다|가서)/g, "집에 $1"], [/(회사|학교)에\s*다녀왔/g, "$1에 다녀왔"],
   [/거같아요/g, "것 같아요"], [/거같아/g, "것 같아"], [/거같은/g, "것 같은"], [/거같다/g, "것 같다"],
   [/\s{2,}/g, " "]
 ];
@@ -2412,10 +2773,30 @@ var EN_FIX = [
   [/\b(becuse|becuase|becaus|becase|becouse)\b/gi, "because"],
   [/\b(freind|frend)\b/gi, "friend"],
   [/\b(wanna)\b/gi, "want to"], [/\b(gonna)\b/gi, "going to"],
-  [/\ba (apple|orange|egg|elephant|animal|umbrella|ice cream)\b/gi, "an $1"]
+  [/\ba (apple|orange|egg|elephant|animal|umbrella|ice cream|hour|idea|old|answer|ocean|insect|uncle)\b/gi, "an $1"],
+  /* 콩글리시·어색한 표현 → 원어민 표현 */
+  [/\bI very like\b/gi, "I really like"], [/\bvery much like\b/gi, "really like"],
+  [/\b(I|you|we|they) (am|are) agree\b/gi, "$1 agree"], [/\b(he|she) is agree\b/gi, "$1 agrees"],
+  [/\beveryone are\b/gi, "everyone is"],
+  [/\bdiscuss about\b/gi, "discuss"], [/\bexplain me\b/gi, "explain to me"],
+  [/\bmore better\b/gi, "better"], [/\bmost best\b/gi, "best"],
+  [/\bin (the )?weekend\b/gi, "on the weekend"],
+  [/\bpeoples\b/gi, "people"], [/\bhomeworks\b/gi, "homework"], [/\binformations\b/gi, "information"], [/\badvices\b/gi, "advice"],
+  [/\bgo to home\b/gi, "go home"], [/\bby walk\b/gi, "on foot"], [/\b(go|went) to school by foot\b/gi, "walk to school"],
+  [/\bI have (\d+) years old\b/gi, "I am $1 years old"],
+  [/\bmany money\b/gi, "a lot of money"], [/\bmuch friends\b/gi, "many friends"],
+  [/\bon school\b/gi, "at school"], [/\bin home\b/gi, "at home"],
+  [/\b(he|she|it) don't\b/gi, "$1 doesn't"], [/\b(I|you|we|they) doesn't\b/gi, "$1 don't"],
+  [/\bThere is many\b/gi, "There are many"], [/\bThere are a\b/gi, "There is a"],
+  [/\bI'?m boring\b/gi, "I'm bored"], [/\bI am boring\b/gi, "I am bored"],
+  [/\blook forward to meet\b/gi, "look forward to meeting"],
+  [/\bhow to say\b/gi, "how do you say"], [/\bI very (happy|tired|excited|hungry|good)\b/gi, "I'm very $1"]
 ];
+function stripEnFillers(t) {
+  return String(t == null ? "" : t).replace(/\b(um+|uh+|erm+|hmm+)\b[,.]?\s*/gi, "").replace(/\s{2,}/g, " ").trim();
+}
 function perfectEnglish(txt) {
-  var t = String(txt == null ? "" : txt).trim().replace(/\s+/g, " ");
+  var t = stripEnFillers(String(txt == null ? "" : txt).trim().replace(/\s+/g, " "));
   if (!t) return "";
   EN_FIX.forEach(function (p) { t = t.replace(p[0], p[1]); });
   var sents = splitEnSentences(t).map(function (s) {
@@ -2510,6 +2891,45 @@ function normalizeFixList(fixes) {
 }
 
 /* ── 로컬 채점 (AI 연결 실패 · 유하 · 폴백) ──────────────────────────── */
+/* 나이에 맞는 문법·자연스러움 코칭 — 서버 없이도 아이가 바로 쓸 수 있는 모범 표현 한 줄 */
+var EN_GRAMMAR_TIPS = [
+  { re: /\b(yesterday|last\s+(night|week|weekend|month|year))\b/i, need: /\b(go|goes|eat|eats|play|plays|see|sees|have|has|do|does|make|makes|watch|watches|study|studies|meet|meets)\b/i,
+    tip: "지난 일이면 동사를 과거형으로 말해요. go → went, eat → ate, play → played ('I played soccer yesterday')." },
+  { re: /\b(tomorrow|next\s+(week|month|year|time))\b/i, need: /\b(went|ate|played|saw|had|did|made|watched|studied|met)\b/i,
+    tip: "앞으로의 일은 will이나 be going to로 말해요 ('I will play soccer tomorrow')." },
+  { re: /\b(he|she|it)\s+(don't|do not|have|go|like|want|play|make)\b(?!\s+to)/i,
+    tip: "he·she·it 뒤 동사에는 -s를 붙여요. 'He likes dogs', 'She goes to school'." },
+  { re: /\b(in|on|at)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|the weekend|school|home)\b/i,
+    tip: "전치사를 바르게: on Monday · on the weekend · at school · at home." },
+  { re: /\bI\s+(like|want|have|see)\s+(dog|cat|apple|game|book|movie|song|friend)\b(?!s)\b/i,
+    tip: "셀 수 있는 것 하나면 a를 붙여요 — 'I have a dog'. 여럿이면 복수형 — 'I like dogs'." },
+  { re: /\b(people|children|men|women)\s+(is|was)\b/i,
+    tip: "people·children은 여럿이라 are/were를 써요 ('Many people are happy')." },
+  { re: /\bbecause\s+(of\s+)?[A-Za-z]+\s+(is|was|are|were)\b/i, need: /\bbecause\s+(he|she|it|they|I|we)\b/i,
+    tip: "because 뒤에는 '누가·무엇이 어땘다'가 통째로 와요 ('because it is fun')." }
+];
+function enGrammarTip(txt) {
+  var t = String(txt == null ? "" : txt);
+  for (var i = 0; i < EN_GRAMMAR_TIPS.length; i++) {
+    var g = EN_GRAMMAR_TIPS[i];
+    if (g.need && !g.need.test(t)) continue;
+    if (g.re.test(t)) return g.tip;
+  }
+  return "";
+}
+var KO_GRAMMAR_TIPS = [
+  { re: /(학교|학원|도서관|공원|병원|마트|가게|집)를\s*(갔|가요|갈|가서)/,
+    tip: "장소에 갈 때는 '학교에 갔어요'처럼 '에'를 써요." },
+  { re: /(을|를)\s*\S*(을|를)\s/, tip: "'문제를 오답을'처럼 '~를'이 두 번 겹칠 때는 하나만 써요." },
+  { re: /(았|었|했|갔)다[.!?]?\s*$/, tip: "받아쓰기 그대로인 '~다'는 '~어요'로 맺으면 더 공손하고 자연스러워요 ('갔어요')." },
+  { re: /때문에요/, tip: "이유를 맺을 때는 '때문이에요'가 맞아요 ('바빴기 때문이에요')." }
+];
+function koGrammarTip(txt) {
+  var t = String(txt == null ? "" : txt);
+  for (var i = 0; i < KO_GRAMMAR_TIPS.length; i++) { if (KO_GRAMMAR_TIPS[i].re.test(t)) return KO_GRAMMAR_TIPS[i].tip; }
+  return "";
+}
+
 function localKoreanResult(txt) {
   var a = koAnalyze(txt), p = a.parts;
   var mixed = koMixedEnglish(koEnglishStats(txt));
@@ -2521,7 +2941,7 @@ function localKoreanResult(txt) {
   return {
     ok: false, score: score, sentenceCount: p.sentences, hasGrammarError: false, koreanMixed: mixed,
     logic: { situation: !!p.sit, reason: !!p.reason, result: !!p.result },
-    usedWords: [], usedConnectors: [], verdict: verdict, grammarFix: "",
+    usedWords: [], usedConnectors: [], verdict: verdict, grammarFix: koGrammarTip(txt),
     suggestion: suggestion, fixes: diffFixes(txt, suggestion), localNote: koNoteLine(a.habit, a.habitTotal, a.repeats)
   };
 }
@@ -2548,14 +2968,14 @@ function localYuhaKorean(txt) {
   if (mixed) verdict = KO_EN_WARN;
   else if (sents.length < 2) verdict = "한 문장만 들렸어요! ① 있었던 일, ② 왜냐하면 이유 — 두 문장으로 끝까지 또박또박 말해 볼까요?";
   else if (!hasReason) verdict = "두 문장 잘 말했어요! '왜냐하면'으로 이유를 붙이면 80점을 넘어요!";
-  else if (noSpace.length < 16) verdict = "조금 짧아요! 주어와 끝맺음을 넣어 두 문장을 완전하게 말해 봐요!";
+  else if (noSpace.length < 16) verdict = "조금 짧아요! 누가 무엇을 했는지 넣어 두 문장을 끝까지 말해 봐요!";
   else if (score >= 90) verdict = "우와! 두 문장이 아주 또렷해요. 자비스도 깜짝 놀랐어요!";
   else verdict = "이유까지 잘 붙였어요! 두 문장으로 조리 있게 말했어요.";
   var suggestion = perfectKorean(txt);
   return {
     ok: false, score: score, sentenceCount: sents.length, hasGrammarError: false, koreanMixed: mixed,
     logic: { situation: sents.length >= 1, reason: hasReason, result: hasResult },
-    usedWords: [], usedConnectors: [], verdict: verdict, grammarFix: "",
+    usedWords: [], usedConnectors: [], verdict: verdict, grammarFix: koGrammarTip(txt),
     suggestion: suggestion, fixes: diffFixes(txt, suggestion), localNote: ""
   };
 }
@@ -2579,8 +2999,8 @@ function localEnglishResult(txt) {
   var verdict;
   if (score >= 80 && words.length >= 8) {
     verdict = matchedKw.length > 0 ? "문장이 길고 이유도 들어갔어요. 오늘의 단어까지 잘 살렸어요." : "문장이 길고 자연스러워요. 오늘의 단어를 하나 더 넣으면 한 단계 위 문장이 돼요.";
-  } else if (words.length < 8) verdict = "문장이 조금 짧아요. 이유를 하나 더 붙이면 훨씬 조리 있어요.";
-  else if (!hasReason) verdict = "좋아요. 'because' 하나만 붙여도 이유가 또렷해져요.";
+  } else if (words.length < 8) verdict = "문장이 조금 짧아요. 'because'로 이유를 하나 더 붙이면 훨씬 조리 있어요.";
+  else if (!hasReason) verdict = "좋아요. 'because' 하나만 붙여도 이유가 또렷해져요 ('because it was fun').";
   else if (matchedKw.length === 0) verdict = "이유가 들어갔어요. 오늘의 단어를 하나만 더 넣으면 한 단계 위 문장이 돼요.";
   else verdict = "이유와 오늘의 단어가 다 들어갔어요. 아주 좋아요.";
   if (score >= 80 && enSent < 3) verdict += " 지금 " + enSent + "문장이에요. " + (3 - enSent) + "문장 더 말해야 +500코인을 받을 수 있어요.";
@@ -2589,7 +3009,7 @@ function localEnglishResult(txt) {
     ok: false, score: score, sentenceCount: enSent, hasGrammarError: false, koreanMixed: false,
     logic: { situation: words.length >= 8, reason: hasReason, result: words.length >= 13 },
     usedWords: matchedKw.filter(function (k) { return vm.enWords.indexOf(k) >= 0; }),
-    usedConnectors: usedEn, verdict: verdict, grammarFix: "",
+    usedConnectors: usedEn, verdict: verdict, grammarFix: enGrammarTip(txt),
     suggestion: suggestion, fixes: diffFixes(txt, suggestion)
   };
 }
@@ -2621,14 +3041,14 @@ function localYuhaEnglish(txt) {
   var verdict;
   if (mixed) verdict = "② 영어 탭에서는 영어로만 말해요! 마이크를 다시 누르고 영어로 말해 볼까요?";
   else if (sents < 2) verdict = "한 문장만 들렸어요! 영어로 한 문장 더 붙여 두 문장으로 끝까지 말해 볼까요?";
-  else if (words.length < 6) verdict = "조금 짧아요! because로 이유까지 붙여 두 문장으로 길게 말해 봐요!";
-  else if (!/(because|so )/i.test(txt)) verdict = "두 문장 잘 말했어요! because로 이유를 붙이면 80점을 넘어요!";
+  else if (words.length < 6) verdict = "조금 짧아요! 'because'로 이유까지 붙여 두 문장으로 길게 말해 봐요!";
+  else if (!/(because|so )/i.test(txt)) verdict = "두 문장 잘 말했어요! 'because I like it'처럼 because 뒤에 문장을 붙이면 80점을 넘어요!";
   else verdict = usedW.length ? "영어로 두 문장 멋지게 말했어요! 오늘의 단어도 잘 썼어요." : "영어로 두 문장 잘 말했어요! 아주 좋아요.";
   var suggestion = perfectEnglish(txt);
   return {
     ok: false, score: score, sentenceCount: sents, hasGrammarError: false, koreanMixed: mixed,
     logic: { situation: words.length >= 1, reason: /(because|so )/i.test(txt), result: sents >= 2 },
-    usedWords: usedW, usedConnectors: usedL, verdict: verdict, grammarFix: "",
+    usedWords: usedW, usedConnectors: usedL, verdict: verdict, grammarFix: enGrammarTip(txt),
     suggestion: suggestion, fixes: diffFixes(txt, suggestion)
   };
 }
@@ -2858,6 +3278,7 @@ function renderWallet() {
 
   var settleBox = $id("settleBox");
   var section = $id("walletSect"), grid = $id("quoteGrid");
+  renderRelicVault();   // v7: 💎 유물 보관함 (두 아이 모두)
   if (who === "yeha") {
     settleBox.classList.remove("hidden"); section.classList.remove("hidden"); grid.classList.remove("hidden");
     var qc = 0; MISSIONS.forEach(function (m) { if (isQuoteCollected(m.id)) qc++; });
@@ -2881,6 +3302,7 @@ function renderAll() {
   renderTop();
   renderPanes();
   applyTheme();
+  renderRelicRim();   // v7: 장착한 유물 색·단계로 마이크 링
   renderChat();
 }
 
@@ -3995,7 +4417,7 @@ function openReward(firstClear) {
   if (nxtYuha) nxtYuha.textContent = lockNow ? (lockNow.nextDay ? ("🌙 오늘 훈련 완료 · 내일 Day " + lockNow.nextDay + " 열려요") : "🌙 오늘 훈련 완료 · 12일 코스 완주!") : "다음 미션 보기 →";
   if (firstClear) playSuccessDing();
   renderAll();
-  if (firstClear) playHeroFx(heroKey(who));   // v4: +500/+200 코인 적립 순간에만 실사 VFX
+  if (firstClear) playCoinFx(who);   // v4/v7: +500/+200 코인 적립 순간 실사 VFX (장착한 유물의 영웅)
 }
 function closeReward() { closeAllViews(); renderAll(); }
 
@@ -4194,16 +4616,35 @@ function grantChatCoinIfNeeded(who, n) {
   if (chatDoneToday(who)) return false;
   lsSet(PROFILES[who].kp + "chat_done_" + dateStr(), "1");
   lsSet(PROFILES[who].kp + "allowance", String(coinsOf(who) + 100));
+  var shard = grantRelicShardIfNeeded(who);   // v7: 같은 순간 유물 조각 +1 (아이별 하루 1조각)
   renderAll();
   playSuccessDing();
   var h = HEROES[heroKey(who)];
   $id("celebrateTitle").textContent = "자유 대화 5번 달성! +100코인";
-  $id("celebrateMsg").textContent = PROFILES[who].name + "가 " + h.name + "와 오늘 5번이나 이야기했어요! 용돈 코인 지갑에 +100코인을 넣어 줬어요.";
+  var gain = $id("celebrateGain");
+  if (gain) {
+    gain.classList.remove("hidden");
+    gain.textContent = "+100코인 · +1 유물 조각";
+  }
+  $id("celebrateMsg").textContent = PROFILES[who].name + "가 " + h.name + "와 오늘 5번이나 이야기했어요! 용돈 코인 지갑에 +100코인을 넣어 주고, 유물 조각도 1개 넣어 줬어요.";
+  var line = $id("celebrateRelic");
+  if (line) {
+    if (shard && shard.unlock) {
+      line.textContent = shard.unlock.text;
+      line.classList.remove("hidden");
+      line.setAttribute("data-tier", String(shard.unlock.tier));
+      $id("celebrateMsg").textContent += " 지갑의 유물 보관함에서 바로 장착해 봐요!";
+    } else {
+      line.textContent = "";
+      line.classList.add("hidden");
+      line.removeAttribute("data-tier");
+    }
+  }
   $id("celebrateBox").classList.add("show");
   var badge = $id("chatBadge");
   if (badge) { badge.classList.add("flash"); setTimeout(function () { badge.classList.remove("flash"); }, 3000); }
-  showToast("🎉 자유 대화 5번 달성! +100코인 적립!");
-  playHeroFx(heroKey(who));   // v4: +100 코인 적립 순간에만 실사 VFX
+  showToast("🎉 5/5! +100코인 · +1 유물 조각");
+  playCoinFx(who);   // v4/v7: 코인 적립 순간 실사 VFX (장착한 유물의 영웅)
   return true;
 }
 function closeCelebrate() { $id("celebrateBox").classList.remove("show"); }
@@ -4301,7 +4742,11 @@ function renderMom() {
   $id("momTitle").textContent = P.name + "의 어벤져스 스피킹";
   $id("momCoinSub").textContent = "한 미션 완료 +" + P.coin + "코인";
   $id("momListTitle").textContent = "완료한 미션 · 최신순 (" + P.name + "가 말한 문장)";
-  document.querySelectorAll(".mom-kid").forEach(function (b) { b.classList.toggle("on", b.dataset.kid === who); });
+  document.querySelectorAll(".mom-kid").forEach(function (b) {
+    b.classList.toggle("on", b.dataset.kid === who);
+    var badge = b.querySelector(".mom-kid-relic");
+    if (badge) badge.textContent = momRelicText(b.dataset.kid);   // v7: 아이 이름 옆 유물 배지
+  });
 
   var coins = coinsOf(who);
   var doneCount = ms.filter(function (m) { return isDone(who, m.day); }).length;

@@ -22,11 +22,11 @@
   var CHANNELS = [
     {
       prefix: "avengers_yeha:", tsKey: "av_sync_ts",
-      track: /^av_(allowance|settle_pending|done_\d+|quote_\d+|scores_\d+|rec_\d+|followup_done_\d+|chat_done_\d{4}-\d{2}-\d{2})$/
+      track: /^av_(allowance|settle_pending|done_\d+|quote_\d+|scores_\d+|rec_\d+|followup_done_\d+|chat_done_\d{4}-\d{2}-\d{2}|relic_shards|relic_eq|relic_last_date)$/
     },
     {
       prefix: "doom_yuha:", tsKey: "doom_sync_ts",
-      track: /^doom_(allowance|done_\d+|scores_\d+|rec_\d+|chat_done_\d{4}-\d{2}-\d{2})$/
+      track: /^doom_(allowance|done_\d+|scores_\d+|rec_\d+|chat_done_\d{4}-\d{2}-\d{2}|relic_shards|relic_eq|relic_last_date)$/
     }
   ];
   CHANNELS.forEach(function (ch) {
