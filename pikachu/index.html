@@ -843,6 +843,7 @@
 <audio id="bgmAudio" loop preload="auto" src="bgm.mp3"></audio>
 <audio id="newsAudio" preload="metadata" src="news.mp3"></audio>
 <audio id="cryAudio" preload="auto" src="cries.mp3?v=20261217"></audio>
+<audio id="cryAudio2" preload="auto" src="cries-s2.mp3?v=20261231"></audio>
 
 <div class="evo-overlay" id="evoOverlay" aria-live="polite">
   <div class="evo-card" id="evoCard"></div>
@@ -1949,8 +1950,23 @@
     froakie: 30, frogadier: 31, greninja: 32,
     snorlax: 33, lucario: 34, megalucario: 34, gyarados: 35,
     mewtwo: 36, megamewtwox: 36, megamewtwoy: 36, mew: 37,
-    rayquaza: 38, lugia: 39, giratina: 40, dialga: 41, palkia: 42, zeraora: 43, arceus: 44
+    rayquaza: 38, lugia: 39, giratina: 40, dialga: 41, palkia: 42, zeraora: 43, arceus: 44,
+    // 시즌 2 신규 중 cries.mp3 기존 62칸에 이미 있던 3종 (지인용 보드의 같은 종과 같은 칸)
+    p445: 47, p722: 49, p778: 52
   };
+  // ── 시즌 2 신규 포켓몬 울음소리 (2026-12-31) ──────────────────────────────
+  // 기존 cries.mp3(2.2초 칸 62개)는 한 글자도 손대지 않고, 시즌 2 신규 21종은 별도 파일
+  // cries-s2.mp3에 3.2초 칸으로 이어 담았습니다. (가장 긴 울음 2.82초도 잘리지 않게 칸을 넓힘)
+  const CRY2_FILE = "cries-s2.mp3?v=20261231";   // 파일을 바꾸면 이 값도 올려 브라우저 캐시를 피합니다
+  const CRY2_SLOT = 3.2;     // 한 칸 길이(초)
+  const CRY2_LEAD = 0.15;    // 칸 앞 무음(초) — 오차가 있어도 앞 소리가 섞이지 않게
+  const CRY2_LEN = 3.05;     // 재생 길이(초) — 다음 칸 소리와 섞이지 않게
+  const CARD_CRY2 = {
+    p1007: 0, p1008: 1, p815: 2, p893: 3, p887: 4, p785: 5, p888: 6, p889: 7, p890: 8,
+    p719: 9, p802: 10, p250: 11, p386: 12, p909: 13, p912: 14, p906: 15, p791: 16,
+    p792: 17, p376: 18, p382: 19, p383: 20
+  };
+
 
   const cvEl = document.getElementById("cardViewer");
   const cvStage = document.getElementById("cvStage");
@@ -1996,20 +2012,49 @@
   }
 
   // ── 울음소리 ──
+  // 2026-12-31: 시즌 2 신규 포켓몬은 cries-s2.mp3(3.2초 칸)에서, 기존 포켓몬은 cries.mp3(2.2초 칸)에서 재생합니다.
+  // 겹침 방지: 새 울음소리를 낼 때 이전 파일 재생·대기 중 재생·합성음을 모두 먼저 멈춥니다.
   const cryAudio = document.getElementById("cryAudio") || new Audio();
   cryAudio.preload = "auto";
   cryAudio.volume = 0.9;
+  const cryAudio2 = document.getElementById("cryAudio2") || new Audio();
+  cryAudio2.preload = "auto";
+  cryAudio2.volume = 0.9;
   let crySynthAt = 0;
   let cryStopTimer = null;
+  let cryGen = 0;            // 재생 세대 — 새 재생이 시작되면 이전 비동기 콜백은 스스로 물러납니다
+  let cryActiveEl = null;    // 지금 재생 중인 오디오 요소
+  let cryMetaFix = null;     // 메타데이터를 기다리며 위치를 맞추는 중인 콜백 { el, fn }
+  let crySynthNodes = [];    // 재생 중인 합성음 오실레이터
 
-  function cryCueFor(cardId) {
+  // 카드 id → { el: 오디오, cue: 시작 위치(초), len: 재생 길이(초) }
+  function cryTargetFor(cardId) {
     const i = CARD_CRY[cardId];
-    return typeof i === "number" ? i * CRY_SLOT + CRY_LEAD : -1;
+    if (typeof i === "number") return { el: cryAudio, cue: i * CRY_SLOT + CRY_LEAD, len: CRY_LEN };
+    const j = CARD_CRY2[cardId];
+    if (typeof j === "number") return { el: cryAudio2, cue: j * CRY2_SLOT + CRY2_LEAD, len: CRY2_LEN };
+    return null;
+  }
+
+  function stopSynthCry() {
+    for (let k = 0; k < crySynthNodes.length; k++) {
+      try { crySynthNodes[k].stop(); } catch (e) {}
+      try { crySynthNodes[k].disconnect(); } catch (e) {}
+    }
+    crySynthNodes = [];
   }
 
   function stopCry() {
+    cryGen++;
+    cryActiveEl = null;
     if (cryStopTimer) { clearTimeout(cryStopTimer); cryStopTimer = null; }
+    if (cryMetaFix) {
+      try { cryMetaFix.el.removeEventListener("loadedmetadata", cryMetaFix.fn); } catch (e) {}
+      cryMetaFix = null;
+    }
     try { cryAudio.pause(); } catch (e) {}
+    try { cryAudio2.pause(); } catch (e) {}
+    stopSynthCry();
   }
 
   // 파일이 없거나 재생이 막히면(구형 브라우저·파일 누락) Web Audio로 만든 효과음
@@ -2023,6 +2068,7 @@
       if (!synthCry.ctx) synthCry.ctx = new AC();
       const ctx = synthCry.ctx;
       if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+      stopSynthCry();   // 이전 합성음이 아직 울리고 있으면 바로 멈춰 겹치지 않게
       let h = 0;
       const key = String(cardId || "pika");
       for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 997;
@@ -2040,6 +2086,12 @@
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.48);
       osc.connect(gain);
       gain.connect(ctx.destination);
+      crySynthNodes.push(osc);
+      osc.onended = () => {
+        try { osc.disconnect(); } catch (e) {}
+        try { gain.disconnect(); } catch (e) {}
+        crySynthNodes = crySynthNodes.filter((n) => n !== osc);
+      };
       osc.start(t0);
       osc.stop(t0 + 0.5);
     } catch (e) {}
@@ -2052,29 +2104,45 @@
       void btn.offsetWidth;
       btn.classList.add("cry-on");
     }
-    const cue = cryCueFor(cardId);
-    if (cue < 0) { synthCry(cardId); return; }
-    stopCry();
+    stopCry();                         // 이전 울음소리(파일·합성·대기 중 재생)를 즉시 멈춰 겹치지 않게
+    const myGen = cryGen;
+    const tgt = cryTargetFor(cardId);
+    if (!tgt) { synthCry(cardId); return; }
+    const el = tgt.el, cue = tgt.cue;
+    cryActiveEl = el;
     try {
       // 아직 준비 전이면 메타데이터가 온 뒤 위치를 맞춥니다 (재생 시작은 지금 손가락 동작 안에서)
-      if (cryAudio.readyState < 1) {
-        cryAudio.addEventListener("loadedmetadata", () => {
-          try { cryAudio.currentTime = cue; } catch (e) {}
-        }, { once: true });
+      if (el.readyState < 1) {
+        const fix = () => {
+          if (cryMetaFix && cryMetaFix.fn === fix) cryMetaFix = null;
+          if (myGen !== cryGen) return;
+          try { el.currentTime = cue; } catch (e) {}
+        };
+        cryMetaFix = { el: el, fn: fix };
+        el.addEventListener("loadedmetadata", fix, { once: true });
       } else {
-        cryAudio.currentTime = cue;
+        el.currentTime = cue;
       }
-      const p = cryAudio.play();
-      if (p && typeof p.catch === "function") p.catch(() => synthCry(cardId));
+      const p = el.play();
+      const fail = () => { if (myGen === cryGen) synthCry(cardId); };
+      if (p && typeof p.then === "function") {
+        p.then(() => { if (myGen !== cryGen && cryActiveEl !== el) { try { el.pause(); } catch (e) {} } }, fail);
+      } else if (p && typeof p.catch === "function") {
+        p.catch(fail);
+      }
       cryStopTimer = setTimeout(() => {
-        try { cryAudio.pause(); } catch (e) {}
         cryStopTimer = null;
-      }, CRY_LEN * 1000);
+        if (myGen !== cryGen) return;
+        try { el.pause(); } catch (e) {}
+      }, tgt.len * 1000);
     } catch (e) {
-      synthCry(cardId);
+      if (myGen === cryGen) synthCry(cardId);
     }
   }
-  cryAudio.addEventListener("error", () => { if (cvOpenId) synthCry(cvOpenId); });
+  // 파일 오류 → 합성음 (synthCry 안에서 이전 합성음·대기 중 재생을 정리하고 300ms 안 중복 호출은 무시)
+  function onCryError() { if (cvOpenId) synthCry(cvOpenId); }
+  cryAudio.addEventListener("error", onCryError);
+  cryAudio2.addEventListener("error", onCryError);
 
   // ── 카드 뷰어 열기/닫기 ──
   function openCardViewer(cardId, shiny) {
