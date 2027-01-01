@@ -4595,6 +4595,8 @@ function answerLabel(q){
    이야기 카드 · 엔딩
    ========================================================================= */
 function albUnlocked(sd){
+  /* 임시 미리보기 URL(?preview=1)에서는 저장값 건드리지 않고 전체 카드 열람 */
+  if(typeof QP !== 'undefined' && QP.get('preview') === '1') return true;
   /* 그 장 이야기(일차)를 끝내야 열려요 — 6급 앱과 같은 잠금 규칙 */
   const dg = chapterDay(sd);
   return dg ? !!planRec(S.who, dg) : false;
