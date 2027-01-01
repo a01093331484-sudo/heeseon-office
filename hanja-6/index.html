@@ -2560,50 +2560,19 @@ function todayStr(){ const d = new Date(); return mdz(d)+' ('+WDAY[d.getDay()]+'
    음악 · 효과음
    ========================================================================= */
 const BGM_KEY = 'hj6:bgm', BGM_VOL = 0.3;
-/* 급수별 배경음악 — 6급 삼국통일(bgm-samguk.m4a 기존곡) · 7급 삼국 전성기(bgm7.m4a) · 8급 고조선~삼국 건국(bgm8.m4a) */
-const BGM_TRACKS = { 6: 'assets/bgm-samguk.m4a', 7: 'assets/bgm7.m4a', 8: 'assets/bgm8.m4a' };
+/* 배경음악 — 8·7·6급 모두 같은 곡(6급 삼국통일 bgm-samguk.m4a) 하나만 사용 */
+const BGM_SRC = 'assets/bgm-samguk.m4a';
 let bgmOn = false, bgmArmed = false, bgmEl = null, bgmFadeT = null, bgmArmFn = null, bgmSwallow = false;
-let bgmTrackLv = 6;
-function bgmTrackFor(lv){ return BGM_TRACKS[lv] || BGM_TRACKS[6]; }
-function bgmLevelNow(){ return (typeof S !== 'undefined' && S && LEVELS[S.level]) ? S.level : 6; }
-/* 재생 직전에 지금 급수 곡과 다르면 src를 맞춰 둡니다 (토글 켤 때·duck 풀릴 때) */
+/* 재생 직전에 src가 비었거나 다르면 6급 곡으로 맞춰 둡니다 (토글 켤 때·duck 풀릴 때) */
 function bgmEnsureSrc(){
   const a = bgmAudioEl(); if(!a) return;
-  const lv = bgmLevelNow(), src = bgmTrackFor(lv);
-  if(bgmTrackLv === lv && a.getAttribute('src') === src) return;
-  bgmTrackLv = lv;
-  a.setAttribute('src', src);
+  if(a.getAttribute('src') === BGM_SRC) return;
+  a.setAttribute('src', BGM_SRC);
   a.volume = 0;
   try{ a.load(); }catch(e){}
 }
-/* 급수를 바꾸면 그 급수 곡으로 부드럽게 전환 — 듣고 있던 상태(켜짐/꺼짐·첫 탭 대기)는 그대로 존중 */
-function bgmSyncTrack(lv, instant){
-  lv = (LEVELS[lv] ? lv : 6);
-  const a = bgmAudioEl(); if(!a) return;
-  const src = bgmTrackFor(lv);
-  if(bgmTrackLv === lv && a.getAttribute('src') === src) return;
-  bgmTrackLv = lv;
-  const apply = () => {
-    if(bgmTrackLv !== lv) return;          /* 그 사이 다른 급수로 또 바뀌었으면 이 전환은 버림 */
-    const want = bgmOn && !bgmArmed && !bgmIsHeld();
-    clearInterval(bgmFadeT); bgmFadeT = null;
-    try{ a.pause(); }catch(e){}
-    a.setAttribute('src', src);
-    a.volume = 0;
-    try{ a.load(); }catch(e){}
-    if(want){
-      let p = null;
-      try{ p = a.play(); }catch(e){ p = null; }
-      const ok = () => { if(bgmOn && bgmTrackLv === lv) bgmFadeTo(BGM_VOL, 700); };
-      const blocked = () => { if(bgmOn){ bgmArmed = true; bgmArm(); bgmSetUI(); } };
-      if(p && p.then) p.then(ok).catch(blocked);
-      else if(p === undefined) ok();
-      else blocked();
-    }
-  };
-  if(instant || a.paused || bgmIsHeld()){ apply(); return; }
-  bgmFadeTo(0, 220, apply);   /* 듣고 있으면 0.22초 동안 줄인 뒤 새 급수 곡으로 */
-}
+/* 급수별 전용 곡은 없어요 — 급수를 바꿔도 배경음악은 끊지 않고 그대로 이어서 재생 */
+function bgmSyncTrack(lv, instant){}
 const bgmHolds = {}, bgmHoldTimers = {};
 function bgmAudioEl(){ if(!bgmEl) bgmEl = document.getElementById('bgmAudio'); return bgmEl; }
 function bgmIsHeld(){ for(const k in bgmHolds){ return true; } return false; }
@@ -2700,8 +2669,7 @@ function bgmInit(){
     a.addEventListener('playing', () => { if(bgmOn){ bgmArmed = false; bgmUnarm(); bgmSetUI(); } });
     a.addEventListener('error', () => { bgmArmed = false; bgmSetUI(); });
   }
-  bgmTrackLv = bgmLevelNow();
-  if(a){ const src0 = bgmTrackFor(bgmTrackLv); if(a.getAttribute('src') !== src0){ a.setAttribute('src', src0); a.volume = 0; } }
+  if(a && a.getAttribute('src') !== BGM_SRC){ a.setAttribute('src', BGM_SRC); a.volume = 0; }
   bgmOn = (LS.get(BGM_KEY) === 'on');
   bgmSetUI();
   if(bgmOn) bgmStart();
@@ -3178,7 +3146,6 @@ function setLevel(lv, force){
   S.w60 = { mode:'all', idx:0, hint:false, marked:null, checking:false };
   closeFlow(); closeCodex();
   S.level = lv;
-  try{ bgmSyncTrack(lv); }catch(e){}   /* 급수별 배경음악으로 전환 — 듣고 있던 상태(켜짐/꺼짐)는 그대로 */
   ALB.g = 0;   /* 급수가 바뀌면 이야기 앨범도 그 급수의 첫 장부터 (8급 10장 / 6·7급 30장) */
   S.w60Wrong = loadW60Wrong();
   refreshHeader(); renderHome(); renderAll(); renderWriteTab();
@@ -4638,10 +4605,69 @@ function openEnding7(){
   document.getElementById('end7Album').addEventListener('click', () => { closeModal(); openCodex(); });
   document.getElementById('end7Go6').addEventListener('click', () => { closeModal(); setLevel(6); });
 }
+function openEnding8(auto){
+  const who = S.who, total = planDoneN(who);
+  openModal(`
+    <div style="text-align:center">
+      <div class="rib">${courseLen()}일차 완주 · 삼국 건국 엔딩</div>
+      <div class="endstage" id="endStage">
+        <img class="endstill" id="endStill" src="assets/ending8-still.jpg" alt="8급 삼국 건국 엔딩">
+        <span class="endcap">🔊 나레이션·팡파르</span>
+        <button class="endplay" id="endPlay">▶ 엔딩 재생</button>
+      </div>
+      <audio id="endAudio" preload="auto" src="assets/ending8-voice.m4a"></audio>
+      <p class="note" style="text-align:center">소리를 켜고 재생해 보세요 · 8급 삼국 건국 이야기를 들려드려요</p>
+      <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px;line-height:1.3">8급 · 삼국 건국 정복 완료! ⚔️</h2>
+      <p class="note" style="text-align:center">${courseLen()}일차를 모두 지났다.<br>놀이 미션과 퀴즈 ${sessions().reduce((a,s)=>a+s.count,0)}문제, 8급 한자 50자가 하나의 이름 아래 모였다.<br><b>단군왕검 · 주몽 · 박혁거세 · 온조 · 김수로왕</b><br>한자 50자를 품은 건국의 영웅이 되었어요!</p>
+      <p class="note" style="text-align:center">${esc(pfName(who))} · ${total}/${courseLen()}일차 완주</p>
+      <div class="btnrow" style="margin-top:10px;gap:7px">
+        <button class="btn primary" id="end8Album" style="flex:1">앨범 다시 보기</button>
+        <button class="btn gold" id="end8Go7" style="flex:1">7급 도전하러 가기</button>
+      </div>
+      <div class="btnrow" style="margin-top:8px;gap:7px">
+        <button class="btn ghost" id="endWrong" style="flex:1">🚨 틀린 한자만 다시 풀기</button>
+        <button class="btn ghost" id="endAll" style="flex:1">🏆 8급 실전 모의고사</button>
+      </div>
+      <button class="btn ghost" id="endCodex" style="width:100%;margin-top:8px">🏯 이야기 모아보기 · 고조선·삼국 건국</button>
+      <p class="note" style="text-align:center">급수를 바꾸려면 위쪽 <b>급수 버튼</b>을 눌러요.</p>
+      <button class="btn" data-close="1" style="width:100%;margin-top:8px">닫기</button>
+    </div>`);
+  const start = () => {
+    const btn = document.getElementById('endPlay');
+    if(btn) btn.textContent = '↻ 다시 재생';
+    try{
+      const a = document.getElementById('endAudio');
+      if(a){
+        if(!a.dataset.bgmHold){
+          a.dataset.bgmHold = '1';
+          a.addEventListener('ended', () => bgmUnduck('ending'));
+          a.addEventListener('pause', () => bgmUnduck('ending'));
+        }
+        bgmDuck('ending', 29000);
+        a.currentTime = 0;
+        const p = a.play();
+        if(p && p.catch) p.catch(() => bgmUnduck('ending'));
+      }
+    }catch(e){ bgmUnduck('ending'); }
+  };
+  const btn = document.getElementById('endPlay');
+  if(btn) btn.addEventListener('click', start);
+  const e8a = document.getElementById('end8Album');
+  if(e8a) e8a.addEventListener('click', () => { closeModal(); openCodex(); });
+  const e8g = document.getElementById('end8Go7');
+  if(e8g) e8g.addEventListener('click', () => { closeModal(); setLevel(7); });
+  const ew = document.getElementById('endWrong');
+  if(ew) ew.addEventListener('click', () => { closeModal(); startReview(); });
+  const ea = document.getElementById('endAll');
+  if(ea) ea.addEventListener('click', () => { closeModal(); startExam8(); });
+  const ec = document.getElementById('endCodex');
+  if(ec) ec.addEventListener('click', () => { closeModal(); openCodex(); });
+}
 function openEnding(auto){
   unlockAudio();
   if(auto !== false) playFanfare();
   if(S.level === 7){ openEnding7(); return; }
+  if(S.level === 8){ openEnding8(auto); return; }
   const who = S.who, total = planDoneN(who);
   openModal(`
     <div style="text-align:center">
@@ -7160,6 +7186,8 @@ bgmInit();
 renderAll();
 /* 버전 1(아이들용)은 기존처럼 6급에서 바로 시작해요 — 8·7급은 위쪽 급수 버튼으로 골라요 */
 try{ hunAudio(); }catch(e){}   /* 훈·음 오디오 미리 받기 시작 */
+/* ?preview=1&ending=1 : 저장값·잠금 규칙은 그대로 두고 엔딩 화면만 미리 열어 보기 */
+if(typeof QP !== 'undefined' && QP.get('preview') === '1' && QP.get('ending') === '1') setTimeout(() => { try{ openEnding(false); }catch(e){} }, 560);
 
 </script>
 
