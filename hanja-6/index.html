@@ -2436,7 +2436,50 @@ function todayStr(){ const d = new Date(); return mdz(d)+' ('+WDAY[d.getDay()]+'
    음악 · 효과음
    ========================================================================= */
 const BGM_KEY = 'hj6:bgm', BGM_VOL = 0.3;
+/* 급수별 배경음악 — 6급 삼국통일(bgm-samguk.m4a 기존곡) · 7급 삼국 전성기(bgm7.m4a) · 8급 고조선~삼국 건국(bgm8.m4a) */
+const BGM_TRACKS = { 6: 'assets/bgm-samguk.m4a', 7: 'assets/bgm7.m4a', 8: 'assets/bgm8.m4a' };
 let bgmOn = false, bgmArmed = false, bgmEl = null, bgmFadeT = null, bgmArmFn = null, bgmSwallow = false;
+let bgmTrackLv = 6;
+function bgmTrackFor(lv){ return BGM_TRACKS[lv] || BGM_TRACKS[6]; }
+function bgmLevelNow(){ return (typeof S !== 'undefined' && S && LEVELS[S.level]) ? S.level : 6; }
+/* 재생 직전에 지금 급수 곡과 다르면 src를 맞춰 둡니다 (토글 켤 때·duck 풀릴 때) */
+function bgmEnsureSrc(){
+  const a = bgmAudioEl(); if(!a) return;
+  const lv = bgmLevelNow(), src = bgmTrackFor(lv);
+  if(bgmTrackLv === lv && a.getAttribute('src') === src) return;
+  bgmTrackLv = lv;
+  a.setAttribute('src', src);
+  a.volume = 0;
+  try{ a.load(); }catch(e){}
+}
+/* 급수를 바꾸면 그 급수 곡으로 부드럽게 전환 — 듣고 있던 상태(켜짐/꺼짐·첫 탭 대기)는 그대로 존중 */
+function bgmSyncTrack(lv, instant){
+  lv = (LEVELS[lv] ? lv : 6);
+  const a = bgmAudioEl(); if(!a) return;
+  const src = bgmTrackFor(lv);
+  if(bgmTrackLv === lv && a.getAttribute('src') === src) return;
+  bgmTrackLv = lv;
+  const apply = () => {
+    if(bgmTrackLv !== lv) return;          /* 그 사이 다른 급수로 또 바뀌었으면 이 전환은 버림 */
+    const want = bgmOn && !bgmArmed && !bgmIsHeld();
+    clearInterval(bgmFadeT); bgmFadeT = null;
+    try{ a.pause(); }catch(e){}
+    a.setAttribute('src', src);
+    a.volume = 0;
+    try{ a.load(); }catch(e){}
+    if(want){
+      let p = null;
+      try{ p = a.play(); }catch(e){ p = null; }
+      const ok = () => { if(bgmOn && bgmTrackLv === lv) bgmFadeTo(BGM_VOL, 700); };
+      const blocked = () => { if(bgmOn){ bgmArmed = true; bgmArm(); bgmSetUI(); } };
+      if(p && p.then) p.then(ok).catch(blocked);
+      else if(p === undefined) ok();
+      else blocked();
+    }
+  };
+  if(instant || a.paused || bgmIsHeld()){ apply(); return; }
+  bgmFadeTo(0, 220, apply);   /* 듣고 있으면 0.22초 동안 줄인 뒤 새 급수 곡으로 */
+}
 const bgmHolds = {}, bgmHoldTimers = {};
 function bgmAudioEl(){ if(!bgmEl) bgmEl = document.getElementById('bgmAudio'); return bgmEl; }
 function bgmIsHeld(){ for(const k in bgmHolds){ return true; } return false; }
@@ -2463,6 +2506,7 @@ function bgmSetUI(){
 }
 function bgmStart(){
   const a = bgmAudioEl(); if(!a) return;
+  bgmEnsureSrc();
   if(bgmFailed()){ bgmArmed = false; bgmSetUI(); return; }
   bgmArmed = false;
   a.volume = 0;
@@ -2483,6 +2527,7 @@ function bgmStop(){
 function bgmResume(){
   const a = bgmAudioEl(); if(!a) return;
   if(!bgmOn || bgmArmed || bgmIsHeld() || bgmFailed()) return;
+  bgmEnsureSrc();
   if(!a.paused && a.volume >= BGM_VOL - 0.02) return;
   if(a.ended) a.currentTime = 0;
   a.volume = 0.04;
@@ -2531,6 +2576,8 @@ function bgmInit(){
     a.addEventListener('playing', () => { if(bgmOn){ bgmArmed = false; bgmUnarm(); bgmSetUI(); } });
     a.addEventListener('error', () => { bgmArmed = false; bgmSetUI(); });
   }
+  bgmTrackLv = bgmLevelNow();
+  if(a){ const src0 = bgmTrackFor(bgmTrackLv); if(a.getAttribute('src') !== src0){ a.setAttribute('src', src0); a.volume = 0; } }
   bgmOn = (LS.get(BGM_KEY) === 'on');
   bgmSetUI();
   if(bgmOn) bgmStart();
@@ -3001,6 +3048,7 @@ function setLevel(lv, force){
   S.w60 = { mode:'all', idx:0, hint:false, marked:null, checking:false };
   closeFlow(); closeCodex();
   S.level = lv;
+  try{ bgmSyncTrack(lv); }catch(e){}   /* 급수별 배경음악으로 전환 — 듣고 있던 상태(켜짐/꺼짐)는 그대로 */
   ALB.g = 0;   /* 급수가 바뀌면 이야기 앨범도 그 급수의 첫 장부터 (8급 10장 / 6·7급 30장) */
   S.w60Wrong = loadW60Wrong();
   refreshHeader(); renderHome(); renderAll(); renderWriteTab();
