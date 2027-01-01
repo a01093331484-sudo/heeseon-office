@@ -1729,11 +1729,12 @@ const STORY8_MOVE = {
   push_in:  {z0:1.04, z1:1.16, x0:0,    x1:0,    y0:0,    y1:0},
   pull_out: {z0:1.16, z1:1.04, x0:0,    x1:0,    y0:0.8,  y1:-0.6},
   pan_down: {z0:1.18, z1:1.20, x0:0,    x1:0,    y0:-3.6, y1:3.6},
+  descend:  {z0:1.06, z1:1.10, x0:0,    x1:0,    y0:-1.6, y1:3.0},   /* 환웅 하강 — 위 여백을 살려 얼굴이 안 잘리게, 천천히 아래로 */
   pan_right:{z0:1.18, z1:1.20, x0:-3.6, x1:3.6,  y0:0,    y1:0},
   pan_left: {z0:1.18, z1:1.20, x0:3.6,  x1:-3.6, y0:0,    y1:0}
 };
 const STORY8_CUTS = {
-  1: [{s:0, m:'push_in'}, {s:3, m:'pan_down', f:'lv8-d01-cut2-hwanung.webp'}, {s:7.553, m:'pan_left', f:'lv8-d01-cut3-ungnyeo-v2.webp'}, {s:14.85, m:'pull_out', f:'lv8-d01-cut4-gojoseon-v3-lines.webp'}],
+  1: [{s:0, m:'descend', f:'lv8-d01-cut2-hwanung.webp', p:'50% 0%'}, {s:7.553, m:'pan_left', f:'lv8-d01-cut3-ungnyeo-v2.webp'}, {s:14.85, m:'pull_out', f:'lv8-d01-cut4-gojoseon-v3-lines.webp'}],   /* 시간 순서: 환웅 → 웅녀·아기 단군왕검 → 할아버지 단군왕검(고조선) */
   2: [{s:0, m:'push_in'}, {s:8.462, m:'pan_right', f:'lv8-d02-v2-cut1-hongik.webp'}, {s:17.273, m:'pull_out', f:'lv8-d02-v2-cut2-eightlaws.webp'}],
   3: [{s:0, m:'pan_left'}, {s:8.984, m:'push_in', f:'d03-cuta.webp'}, {s:17.583, m:'pull_out', f:'d03-cutb.webp'}],
   4: [{s:0, m:'push_in'}, {s:7.377, m:'pan_down', f:'d04-cuta.webp'}, {s:14.752, m:'pan_right', f:'d04-cutb.webp'}],
@@ -1747,7 +1748,7 @@ const STORY8_CUTS = {
 const S8_MC8 = {};   /* mc8 파일 → 'load' | 'ok' | 'err' (프리로드 결과) */
 function story8Cuts(sd){
   const st = storyAt(sd), rows = STORY8_CUTS[sd] || [], tm = storyNarr8(sd), tot = tm ? tm.total : 0;
-  return rows.map((r, i) => ({s:r.s, e:(rows[i+1] ? rows[i+1].s : tot), m:r.m || 'push_in', f:r.f || '', rep:st.img}));
+  return rows.map((r, i) => ({s:r.s, e:(rows[i+1] ? rows[i+1].s : tot), m:r.m || 'push_in', f:r.f || '', p:r.p || '', rep:st.img}));
 }
 function story8Preload(sd){
   const rows = STORY8_CUTS[sd] || [];
@@ -1780,6 +1781,7 @@ function albumCuts8(t){
   if(c.f && S8_MC8[c.f] !== 'err'){
     img.onerror = function(){ S8_MC8[c.f] = 'err'; img.onerror = null; img.src = rep; };   /* 네트워크 실패 → 대표 컷 폴백 */
   }
+  img.style.objectPosition = c.p || '50% 50%';   /* 컷별 세로 프레임(없으면 가운데) */
   img.dataset.cutf = c.f || '';
   img.src = story8CutSrc(c);
   el.dataset.cut = String(ci + 1); el.dataset.mv = c.m;
@@ -4564,11 +4566,11 @@ function openEnding7(){
   document.getElementById('end7Go6').addEventListener('click', () => { closeModal(); setLevel(6); });
 }
 /* 8급 건국 엔딩 시네마틱 FX (용량 0KB, 60fps) — downloads/hanja-story8-ending-fx/work/fx_render.py 수치
-   · Ken Burns: 1.000→1.075 줌인 + 위로 2.8% 패닝 (코사인 이징, 25.9초)
+   · Ken Burns: 1.000→1.075 줌인 + 위로 2.8% 패닝 (코사인 이징, 31.43초)
    · 금빛 후광(원점 50% 7.5% = 단군왕검 머리 뒤) 호흡 3초 주기 + 빛줄기 5.73°/s 회전 (mix-blend-mode:screen)
    · 황금 불티 105개: 아래→위로 떠오르며 반짝임 (<canvas>)
    · 북소리 0.50초 피크 황금 섬광: 0.42초부터 올라 0.50초 피크 뒤 exp(-(t-0.5)/0.28)로 사그라듦 */
-const END8_FX_DUR = 25.9;
+const END8_FX_DUR = 31.43;
 let END8_FX = null;
 function endFxStop(){
   if(END8_FX){ try{ END8_FX.stop(); }catch(e){} END8_FX = null; }
@@ -4658,7 +4660,7 @@ function endFxStart(){
     if(flash) flash.style.opacity = (0.40 * fl).toFixed(3);
     drawEmbers(tc);
     if(t < END8_FX_DUR + 0.02) raf = requestAnimationFrame(frame);
-    else stop();   /* 25.9초 끝 → 포스터·정지 화면으로 복귀 */
+    else stop();   /* 31.43초 끝 → 포스터·정지 화면으로 복귀 */
   }
   raf = requestAnimationFrame(frame);
 }
@@ -4679,7 +4681,7 @@ function openEnding8(auto){
         <span class="endcap">🔊 나레이션·팡파르</span>
         <button class="endplay" id="endPlay">▶ 엔딩 재생</button>
       </div>
-      <audio id="endAudio" preload="auto" src="assets/ending8-voice.m4a"></audio>
+      <audio id="endAudio" preload="auto" src="assets/ending8-voice.m4a?v=2"></audio>
       <p class="note" style="text-align:center">소리를 켜고 재생해 보세요 · 8급 삼국 건국 이야기를 들려드려요</p>
       <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px;line-height:1.3">8급 · 삼국 건국 정복 완료! ⚔️</h2>
       <p class="note" style="text-align:center">${courseLen()}일차를 모두 지났다.<br>놀이 미션과 퀴즈 ${sessions().reduce((a,s)=>a+s.count,0)}문제, 8급 한자 50자가 하나의 이름 아래 모였다.<br><b>단군왕검 · 주몽 · 박혁거세 · 온조 · 김수로왕</b><br>한자 50자를 품은 건국의 영웅이 되었어요!</p>
@@ -4708,7 +4710,7 @@ function openEnding8(auto){
           a.addEventListener('ended', () => bgmUnduck('ending'));
           a.addEventListener('pause', () => bgmUnduck('ending'));
         }
-        bgmDuck('ending', 29000);
+        bgmDuck('ending', 34500);
         a.currentTime = 0;
         const p = a.play();
         if(p && p.catch) p.catch(() => { endFxStop(); bgmUnduck('ending'); });
@@ -4828,6 +4830,9 @@ function albumHTML(g){
   const chars = cday ? (is8 ? dayRead(cday) : dayWrite(cday)) : [];
   const tm = storyNarr(sd);
   const first = un ? (tm ? tm.segs[0].t : (st.s || '')) : '';   /* 잠긴 이야기는 한 줄 요약도 숨겨요 */
+  const c8f = is8 ? (story8Cuts(sd)[0] || null) : null;   /* 8급 재생 전 커버 = 첫 컷(환웅부터 시간 순서) */
+  const coverSrc = (c8f && c8f.f) ? story8CutSrc(c8f) : assetURL(st.img);
+  const coverPos = (c8f && c8f.p) ? c8f.p : face;
   const LEN = storyLen();
   const dots = Array.from({length:LEN}, (_, i) => {
     const gg = i+1, ok = albUnlocked(gg);
@@ -4846,7 +4851,7 @@ function albumHTML(g){
   return `
   <div class="alb-card" id="albCard">
     <div class="alb-stage" id="albStage">
-      <div class="alb-layer idle" id="albL0"><img src="${esc(assetURL(st.img))}" alt="${esc(st.t)}" style="object-position:${face}"></div>
+      <div class="alb-layer idle" id="albL0"><img src="${esc(coverSrc)}" alt="${esc(st.t)}" style="object-position:${coverPos}"${(c8f && c8f.f) ? ` onerror="this.onerror=null;this.src='${esc(assetURL(st.img))}'"` : ''}></div>
       <div class="alb-layer" id="albL1"><img src="${esc(assetURL(st.img))}" alt="" style="object-position:${face}"></div>
       ${vid && un ? `<img class="alb-vid" id="albVid" data-src="${esc(assetURL(vid))}" alt="" style="opacity:0" onload="albVidLoaded()" onerror="albVideoFallback()">` : ''}
       <div class="alb-veil"></div>
