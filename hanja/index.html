@@ -75,6 +75,19 @@ section.tab.on{display:block}
   background:var(--card);color:var(--ink);font-size:11px;font-weight:700;line-height:1}
 .lvlchip b{font-size:13px;font-weight:800;letter-spacing:-.3px}
 .lvlchip span{font-size:10px;color:var(--ink2)}
+
+/* ---------- 급수 탭 [8급][7급][6급] — 헤더 아래 홈 상단 중앙 ---------- */
+.lvtabwrap{display:flex;justify-content:center;padding:4px 14px 10px;max-width:680px;margin:0 auto}
+.lvtab{display:flex;gap:5px;padding:5px;border-radius:999px;
+  background:linear-gradient(180deg,#2c2519,#1c1711);
+  border:1.5px solid rgba(214,178,95,.62);
+  box-shadow:0 8px 18px rgba(54,36,12,.24),inset 0 1px 0 rgba(255,238,196,.16)}
+.lvtab button{min-width:86px;padding:11px 22px;border-radius:999px;font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1;
+  color:#c8b894;background:transparent;-webkit-tap-highlight-color:transparent}
+.lvtab button.on{background:linear-gradient(180deg,#ffeaa9,#e9be55 58%,#cf9c2e);color:#2a1c06;
+  box-shadow:0 3px 9px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(120,80,10,.35)}
+.lvtab button:active{transform:scale(.97)}
+@media (max-width:340px){ .lvtab{width:100%} .lvtab button{min-width:0;flex:1;padding:11px 10px;font-size:16px} }
 .lvlbar{display:flex;gap:6px;margin:2px 0 10px;padding:4px;border-radius:14px;background:rgba(160,140,100,.12);border:1px solid var(--line)}
 .lvlbar button{flex:1;padding:9px 4px;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:-.3px;
   display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
@@ -790,6 +803,8 @@ body.flowon{overflow:hidden}
   background:linear-gradient(180deg,#bfe2fb 0%,#e7f4ec 55%,#d9efc9 100%);
   box-shadow:0 14px 30px rgba(52,32,14,.22),inset 0 0 0 1px rgba(255,255,255,.5)}
 .jbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* 급수 탭 바가 차지한 65px만큼 홈 지도 높이를 살짝 줄여 13일차 정보가 하단 탭에 안 잘리게 (390×844 실측 · 미니앱은 빌더가 height:500px로 덮음) */
+.jhero .jstage{aspect-ratio:800/1234}
 /* ===== 김유신 출정 1걸음 연출 (첫 화면 CTA → 성문) ===== */
 .jstage.sortie .jbg{transform:scale(1.12);transition:transform 1.65s cubic-bezier(.22,1,.36,1);will-change:transform}
 .jsortie{position:absolute;left:50%;top:69%;z-index:6;width:68px;height:68px;pointer-events:none;
@@ -1359,10 +1374,18 @@ body.flowon{overflow:hidden}
 <header><div class="head">
   <div class="brand"><b>삼국 한자 마스터</b></div>
   <div class="headrt">
-    <button class="lvlchip" id="lvlChip"><b id="lvlChipT">8급</b><span id="lvlChipS">50자</span></button>
     <button class="bgm" id="bgmBtn" aria-pressed="false"><span class="i bgmi">🔇</span><span>배경음</span></button>
   </div>
 </div></header>
+
+<!-- 급수 선택 탭 [8급][7급][6급] — 홈 상단 중앙 -->
+<div class="lvtabwrap" id="lvTabWrap">
+  <div class="lvtab" id="lvTab" role="tablist" aria-label="급수 선택">
+    <button type="button" role="tab" data-lvtab="8" aria-selected="false">8급</button>
+    <button type="button" role="tab" data-lvtab="7" aria-selected="false">7급</button>
+    <button type="button" role="tab" data-lvtab="6" aria-selected="false">6급</button>
+  </div>
+</div>
 
 <audio id="bgmAudio" src="assets/bgm-samguk.m4a" loop preload="none"></audio>
 
@@ -2962,6 +2985,12 @@ function renderLevelBar(){
   const t = document.getElementById('lvlChipT'), s = document.getElementById('lvlChipS');
   if(t) t.textContent = c0.label;
   if(s) s.textContent = c0.chars + '자 · ' + (c0.w ? '쓰기' : '읽기');
+  /* 급수 탭 [8급][7급][6급] — 지금 급수만 금색으로 켜요 */
+  document.querySelectorAll('#lvTab [data-lvtab]').forEach(b => {
+    const on = (+b.dataset.lvtab) === S.level;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
   /* 8급은 쓰기 시험이 없으니 하단 쓰기 탭을 감춥니다 */
   const wtab = document.querySelector('#tabs [data-tab="write"]');
   if(wtab) wtab.classList.toggle('hide', S.level === 8);
@@ -6652,7 +6681,10 @@ if(_flowAllBtn) _flowAllBtn.addEventListener('click', peekAllFromFlow);
 const _hallResumeBtn = document.getElementById('hallResumeBtn');
 if(_hallResumeBtn) _hallResumeBtn.addEventListener('click', resumeExamFlow);
 document.getElementById('codexLink').addEventListener('click', openCodex);
-document.getElementById('lvlChip').addEventListener('click', openLevelSheet);
+document.getElementById('lvTab').addEventListener('click', e => {
+  const b = e.target.closest('[data-lvtab]'); if(!b) return;
+  setLevel(+b.dataset.lvtab);   /* 그 급수 홈·BGM으로 즉시 전환 */
+});
 document.getElementById('codexBack').addEventListener('click', () => { closeCodex(); if(S.tab==='today') renderHome(); });
 document.addEventListener('pointerdown', () => unlockAudio(), {once:true});
 
