@@ -538,6 +538,7 @@ body.flowon{overflow:hidden}
 .alb-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:albVid 12s ease-in-out infinite alternate}
 @keyframes albVid{from{transform:scale(1)}to{transform:scale(1.06)}}
 .alb-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,7,5,.5) 0%,rgba(10,7,5,.02) 24%,rgba(10,7,5,.04) 44%,rgba(10,7,5,.7) 80%,rgba(10,7,5,.95) 100%)}
+.alb-scrim{position:absolute;left:0;right:0;bottom:0;height:40%;pointer-events:none;z-index:4;background:linear-gradient(to top,rgba(10,12,18,.82) 0%,rgba(10,12,18,.52) 48%,rgba(10,12,18,0) 100%)}
 .alb-badges{position:absolute;left:11px;top:11px;right:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:4;pointer-events:none}
 .alb-badges span{font-size:10.5px;font-weight:800;border-radius:99px;padding:5px 10px;letter-spacing:-.1px}
 .alb-badges .alb-day{background:linear-gradient(160deg,#b03a2e,#8a2721);color:#fff;box-shadow:0 4px 12px rgba(120,20,14,.35)}
@@ -545,9 +546,9 @@ body.flowon{overflow:hidden}
 .alb-arrow{position:absolute;top:38%;width:38px;height:38px;border-radius:50%;background:rgba(255,253,246,.94);color:#3a2f22;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.32);z-index:6}
 .alb-arrow:active{transform:scale(.94)}
 .alb-arrow.l{left:9px}.alb-arrow.r{right:9px}
-.alb-cap{position:absolute;left:0;right:0;bottom:0;padding:0 16px 56px;z-index:4;pointer-events:none}
-.alb-cap .k{font-size:9px;font-weight:800;letter-spacing:.16em;color:#e2ac4b;margin-bottom:6px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.alb-cap p{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.64;letter-spacing:-.3px;color:rgba(238,231,217,.42);text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.alb-cap{position:absolute;left:0;right:0;bottom:0;padding:0 16px 56px;z-index:5;pointer-events:none}
+.alb-cap .k{font-size:9px;font-weight:800;letter-spacing:.16em;color:#e2ac4b;margin-bottom:6px;text-shadow:0 1px 3px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.85)}
+.alb-cap p{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.64;letter-spacing:-.3px;color:rgba(238,231,217,.42);text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.6)}
 .alb-cap p span.on{color:#f7e6c4}
 .alb-cap p span.cur{color:#ffd98e}
 .alb-cap p.static span{color:#f4e7cd}
@@ -1800,12 +1801,12 @@ function story8Preload(sd){
     const im = new Image();
     im.onload = () => { S8_MC8[r.f] = 'ok'; };
     im.onerror = () => { S8_MC8[r.f] = 'err'; };
-    im.src = MC8_BASE + r.f + '?v=1';
+    im.src = MC8_BASE + r.f + '?v=2';
   });
 }
 function story8CutSrc(c){
   if(!c.f) return assetURL(c.rep);
-  return S8_MC8[c.f] === 'err' ? assetURL(c.rep) : (MC8_BASE + c.f + '?v=1');
+  return S8_MC8[c.f] === 'err' ? assetURL(c.rep) : (MC8_BASE + c.f + '?v=2');
 }
 /* 8급 동화책 컷 전환 — 컷이 바뀔 때마다 0.65초 opacity dissolve, 새 컷은 위층에서 부드럽게 덮고 아래층은 다 덮인 뒤 치워요 */
 function albumCuts8(t){
@@ -2811,7 +2812,7 @@ function playFanfare(){
    ========================================================================= */
 let toastTimer = null;
 /* 에셋 경로 — 웹은 assets/ 파일, 피클 미니앱은 내장 data URI(sdURL)가 있으면 그걸 씁니다 */
-function assetURL(name){ if(typeof sdURL === 'function') return sdURL(name); return 'assets/' + name + (/^story7-d03\.jpg$/.test(name) ? '?v=3' : /^story7-d(?:0[1-9]|1[0-5])\.jpg$/.test(name) ? '?v=2' : /^hero-(?:gwanggaeto|geunchogo|suro|jinheung)\.webp$/.test(name) ? '?v=9' : (/^story8-d(?:0[1-9]|10)\.jpg$/.test(name) ? '?v=13' : (/^story-(?:yushin|jinchunchu|seondeok|uija)\.jpg$/.test(name) ? '?v=2' : ''))); }
+function assetURL(name){ if(typeof sdURL === 'function') return sdURL(name); return 'assets/' + name + (/^story7-d03\.jpg$/.test(name) ? '?v=3' : /^story7-d(?:0[1-9]|1[0-5])\.jpg$/.test(name) ? '?v=2' : /^hero-(?:gwanggaeto|geunchogo|suro|jinheung)\.webp$/.test(name) ? '?v=9' : (/^story8-d02\.jpg$/.test(name) ? '?v=14' : /^story8-d(?:0[1-9]|10)\.jpg$/.test(name) ? '?v=13' : (/^story-(?:yushin|jinchunchu|seondeok|uija)\.jpg$/.test(name) ? '?v=2' : ''))); }
 function sdSrcOf(sd){ return assetURL(sd); }
 function showToast(c, line, ok){
   const host = document.getElementById('toastHost'); if(!host) return;
@@ -4754,6 +4755,7 @@ function albumHTML(g){
       <div class="alb-layer" id="albL1"><img src="${esc(assetURL(st.img))}" alt="" style="object-position:${face}"></div>
       ${vid && un ? `<img class="alb-vid" id="albVid" data-src="${esc(assetURL(vid))}" alt="" style="opacity:0" onload="albVidLoaded()" onerror="albVideoFallback()">` : ''}
       <div class="alb-veil"></div>
+      <div class="alb-scrim"></div>
       <div class="alb-badges">
         <span class="alb-day"${is7 ? ` style="background:${ncol}"` : ''}>${dayBadge}</span>
         <span class="alb-year">${yearBadge}</span>
