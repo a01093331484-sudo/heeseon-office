@@ -2728,7 +2728,7 @@ function playFanfare(){
   bgmDuck('fanfare', 8000);
   try{
     if(!fanfareEl){
-      fanfareEl = new Audio('assets/fanfare.m4a?v=3'); fanfareEl.preload = 'auto'; fanfareEl.volume = 0.9;
+      fanfareEl = new Audio('assets/fanfare.m4a?v=4'); fanfareEl.preload = 'auto'; fanfareEl.volume = 0.9;
       fanfareEl.addEventListener('ended', () => bgmUnduck('fanfare'));
     }
     fanfareEl.currentTime = 0;
@@ -4583,11 +4583,11 @@ function openEnding7(){
   document.getElementById('end7Go6').addEventListener('click', () => { closeModal(); setLevel(6); });
 }
 /* 8급 건국 엔딩 시네마틱 FX (용량 0KB, 60fps) — downloads/hanja-story8-ending-fx/work/fx_render.py 수치
-   · Ken Burns: 1.000→1.075 줌인 + 위로 2.8% 패닝 (코사인 이징, 38.06초)
+   · Ken Burns: 1.000→1.075 줌인 + 위로 2.8% 패닝 (코사인 이징, 44.20초)
    · 금빛 후광(원점 50% 7.5% = 단군왕검 머리 뒤) 호흡 3초 주기 + 빛줄기 5.73°/s 회전 (mix-blend-mode:screen)
    · 황금 불티 105개: 아래→위로 떠오르며 반짝임 (<canvas>)
-   · 대북 타격 0.08초 피크 황금 섬광: 0.03초부터 올라 0.12초 피크 뒤 exp(-(t-0.12)/0.28)로 사그라듦 */
-const END8_FX_DUR = 38.06;
+   · 새 팡파르 첫 강한 저음 타격 1.04초 피크 황금 섬광: 0.90초부터 올라 1.04초 피크 뒤 exp(-(t-1.04)/0.30)로 사그라듦 */
+const END8_FX_DUR = 44.20;
 let END8_FX = null;
 function endFxStop(){
   if(END8_FX){ try{ END8_FX.stop(); }catch(e){} END8_FX = null; }
@@ -4673,13 +4673,13 @@ function endFxStart(){
     if(im) im.style.transform = 'scale(' + (1 + 0.075 * p).toFixed(4) + ') translateY(' + (-2.8 * p).toFixed(3) + '%)';
     if(ov) ov.style.transform = im.style.transform;   /* 이름표 배지도 그림과 같은 줌·팬을 따라가 인물 발 위에 그대로 붙어요 */
     const breath2 = 0.5 + 0.5 * Math.sin(6.2832 * tc / 3 - 1.5708 + 2.0);
-    const fl = tc < 0.03 ? 0 : (tc < 0.12 ? (tc - 0.03) / 0.09 : Math.exp(-(tc - 0.12) / 0.28));
+    const fl = tc < 0.90 ? 0 : (tc < 1.04 ? (tc - 0.90) / 0.14 : Math.exp(-(tc - 1.04) / 0.30));
     if(halo) halo.style.opacity = (0.30 + 0.40 * breath2 + 0.26 * fl).toFixed(3);
     if(rays){ rays.style.transform = 'rotate(' + (5.7296 * tc).toFixed(2) + 'deg)'; rays.style.opacity = (0.36 + 0.16 * breath2 + 0.30 * fl).toFixed(3); }
     if(flash) flash.style.opacity = (0.40 * fl).toFixed(3);
     drawEmbers(tc);
     if(t < END8_FX_DUR + 0.02) raf = requestAnimationFrame(frame);
-    else stop();   /* 38.06초 끝 → 포스터·정지 화면으로 복귀 */
+    else stop();   /* 44.20초 끝 → 포스터·정지 화면으로 복귀 */
   }
   raf = requestAnimationFrame(frame);
 }
@@ -4707,7 +4707,7 @@ function openEnding8(auto){
         <span class="endcap">🔊 나레이션·팡파르</span>
       </div>
       <div class="endplayrow"><button class="endplay" id="endPlay">▶ 엔딩 재생</button></div>
-      <audio id="endAudio" preload="auto" src="assets/ending8-voice.m4a?v=3"></audio>
+      <audio id="endAudio" preload="auto" src="assets/ending8-voice.m4a?v=4"></audio>
       <p class="note" style="text-align:center">소리를 켜고 재생해 보세요 · 8급 삼국 건국 이야기를 들려드려요</p>
       <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px;line-height:1.3">8급 · 삼국 건국 이야기 완주! ✨</h2>
       <p class="note" style="text-align:center">${courseLen()}일차를 모두 마쳤다.<br>놀이 미션과 퀴즈 ${sessions().reduce((a,s)=>a+s.count,0)}문제, 8급 한자 50자가 하나의 이름 아래 모였다.<br><b>단군왕검 · 주몽 · 박혁거세 · 온조 · 김수로왕</b><br>한자 50자를 품은 건국의 영웅이 되었어요!</p>
@@ -4736,7 +4736,7 @@ function openEnding8(auto){
           a.addEventListener('ended', () => bgmUnduck('ending'));
           a.addEventListener('pause', () => bgmUnduck('ending'));
         }
-        bgmDuck('ending', 41000);
+        bgmDuck('ending', 47200);
         a.currentTime = 0;
         const p = a.play();
         if(p && p.catch) p.catch(() => { endFxStop(); bgmUnduck('ending'); });
