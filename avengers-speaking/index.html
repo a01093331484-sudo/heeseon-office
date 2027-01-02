@@ -4717,6 +4717,13 @@ function onTranscript(mode, text) {
   var next = prev ? prev.replace(/\s+$/, "") + " " + text : text;
   side.text = next;
   side.lastUndo = { prev: prev, text: text, next: next };
+  /* 다시 말하거나 이어 말하면 이전 채점 결과를 풀어 '채점받기 →' 버튼이 다시 뜨게 해요 */
+  if (mode === "ko" || mode === "en") {
+    side.res = null;
+    side.score = null;
+    side.passed = false;
+    var fb0 = $id(mode + "Feedback"); if (fb0) fb0.classList.add("hidden");
+  }
   updateHeard(mode);
   if (mode !== "fq") updateCoach(mode);
 }
@@ -4725,6 +4732,11 @@ function undoTranscript(mode) {
   if (!side || !side.lastUndo) return;
   side.text = side.lastUndo.prev;
   side.lastUndo = null;
+  if (mode === "ko" || mode === "en") {
+    side.res = null;
+    side.score = null;
+    side.passed = false;
+  }
   updateHeard(mode);
   if (mode !== "fq") updateCoach(mode);
 }
