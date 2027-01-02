@@ -198,13 +198,13 @@ nav.tabs button.on i{transform:translateY(-1px)}
   background-size:24px 24px; -webkit-overflow-scrolling:touch}
 .flow.on{display:block}
 body.flowon{overflow:hidden}
-.fbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:14px 14px 6px;
+.fbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:14px 12px 6px;
   background:linear-gradient(var(--paper) 80%,rgba(var(--paper-rgb),0))}
-.fbar .back{font-size:14px;color:var(--ink2);font-weight:700;letter-spacing:-.2px;padding:4px 6px 4px 0}
-.fbar .ttl{font-family:var(--serif);font-size:16px;letter-spacing:-.3px}
-.fbar .num{margin-left:auto;font-size:11px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.fbar .back{font-size:13.5px;color:var(--ink2);font-weight:700;letter-spacing:-.25px;padding:4px 4px 4px 0;white-space:nowrap;flex:0 0 auto}
+.fbar .ttl{font-family:var(--serif);font-size:15px;letter-spacing:-.35px;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbar .num{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.1px;white-space:nowrap;flex:0 0 auto}
 .codexpage .fbar .back,.codexpage .fbar .num{white-space:nowrap;flex:0 0 auto}
-.codexpage .fbar .ttl{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.codexpage .fbar .ttl{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fsteps{display:flex;gap:5px;padding:0 14px 10px;max-width:600px;margin:0 auto}
 .sp{flex:1;text-align:center;font-size:9.5px;letter-spacing:-.3px;padding:5px 0 4px;border-radius:8px;
   border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:700}
@@ -719,6 +719,20 @@ body.flowon{overflow:hidden}
 .endstage .endcap{position:absolute;left:9px;top:9px;font-size:10px;font-weight:800;background:rgba(20,13,9,.7);color:#f1dfb8;border-radius:99px;padding:3px 8px}
 .endplay{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:linear-gradient(180deg,#f9db92,#e6aa3d);color:#3a2408;
   font-size:13px;font-weight:800;border-radius:99px;padding:10px 18px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+/* 8급 건국 엔딩: 재생 버튼은 포스터 아래 별도 가운데 줄, 이름표는 ending8-still.jpg 인물 위치에 맞춘 반투명 다크골드 알약 배지 */
+.endplayrow{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+.endplayrow .endplay{position:static;left:auto;bottom:auto;transform:none;font-size:13.5px;padding:10px 22px;box-shadow:0 6px 16px rgba(120,85,20,.3)}
+.endstage .endov{position:absolute;inset:0;pointer-events:none;transform-origin:50% 50%;will-change:transform}
+.endstage .endgr{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,rgba(14,9,4,0) 0%,rgba(14,9,4,.24) 52%,rgba(14,9,4,.6) 100%)}
+.endstage .endnm{position:absolute;top:54.5%;left:50%;transform:translateX(-50%);background:rgba(18,14,9,.76);border:1px solid rgba(235,196,105,.55);color:#ffeab5;
+  font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.25;padding:3px 10px;border-radius:99px;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.75);box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.endstage .endtg{position:absolute;bottom:11px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.endstage .endtg b{background:rgba(18,14,9,.8);border:1px solid rgba(235,196,105,.5);color:#fff5d8;font-size:10.5px;font-weight:800;letter-spacing:-.2px;line-height:1.25;padding:2px 8px;border-radius:99px;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.endstage .endtg em{font-style:normal;font-size:8.5px;font-weight:700;color:#e9cb80;letter-spacing:.1px;text-shadow:0 1px 4px rgba(0,0,0,.95)}
+.endstage .endtg.t1{left:25.5%}
+.endstage .endtg.t2{left:41.5%}
+.endstage .endtg.t3{left:58.5%}
+.endstage .endtg.t4{left:74.5%}
 /* 8급 건국 엔딩 시네마틱 FX (용량 0KB) — fx_render.py 수치: Ken Burns 1.0→1.075·위로 2.8% 코사인, 빛줄기 5.73°/s, 호흡 3초, 북 섬광 0.50초 피크 */
 .endstage .endfx{position:absolute;inset:0;display:none;pointer-events:none;overflow:hidden}
 .endstage.fxon .endfx{display:block}
@@ -1657,7 +1671,7 @@ const STORY8 = [
    long:'구지봉에 아홉 간이 모여 노래하고 춤을 추자, 하늘 한가운데에서 일곱 빛깔 빛이 내려왔다. 그 빛 속에서 황금빛 알 여섯이 떨어졌고, 첫째 알에서 태어난 아이가 김수로왕이 되었다. 김수로왕은 푸른 바다와 흙의 땅, 가야를 세우고 여섯 동생들에게 고을을 나누어 주었다.'},
   {d:10, ch:'제5장 · 가야와 세 나라', t:'세 나라가 뻗어 나가다', img:'story8-d10.jpg',
    s:'한국(韓國)의 뿌리, 군사(軍)가 지키고 만(萬) 백성이 바깥(外) 세상과 만난 날 — 세 나라가 뻗어 나갔다.',
-   long:'팔월 보름, 고구려·백제·신라 세 나라 사람들이 한 해의 수확을 함께 나누고 산봉우리에 봉화를 올렸다. 아이들은 학교에서 글을 배우고, 세 나라는 형과 아우처럼 나란히 뻗어 나갔다. 이렇게 세 나라가 이어진 오늘날의 ‘한국’, 다음 이야기는 7급 삼국 전성기에서 이어진다.'}
+   long:'팔월 보름, 고구려·백제·신라 세 나라 사람들이 한 해의 수확을 함께 나누고 산봉우리에 봉화를 올렸다. 아이들은 학교에서 글을 배우고, 세 나라는 형과 아우처럼 나란히 뻗어 나갔다. 세 나라의 건국 이야기는 여기서 끝나고, 다음 이야기는 7급 삼국 전성기에서 이어진다.'}
 ];
 /* 7급(15일 · 삼국 전성기) 가야→백제→고구려→신라 15장 — 확정 v2 원문 (역사 순서) */
 const STORY7 = [
@@ -3081,7 +3095,7 @@ function renderLevelBar(){
   const is8 = S.level === 8, is7lv = S.level === 7;
   const clt = document.getElementById('codexLinkT'), cls = document.getElementById('codexLinkS');
   if(clt) clt.textContent = is8 ? '이야기 모아보기 · 고조선·삼국 건국' : (is7lv ? '영웅 도감 · 이야기 모아보기' : '장군 도감 · 이야기 모아보기');
-  if(cls) cls.textContent = is8 ? '고조선·삼국 건국 이야기 10장' : (is7lv ? '삼국 전성기 이야기 15장과 네 영웅의 카드' : '삼국 이야기 30장과 네 장군의 카드');
+  if(cls) cls.textContent = is8 ? '고조선·삼국 건국 이야기 10편' : (is7lv ? '삼국 전성기 이야기 15장과 네 영웅의 카드' : '삼국 이야기 30장과 네 장군의 카드');
   const box = document.getElementById('lvlBar'); if(!box) return;
   box.innerHTML = '';
 }
@@ -4581,7 +4595,7 @@ function endFxStop(){
 function endFxStart(){
   const st = document.getElementById('endStage'); if(!st) return;
   endFxStop();
-  const cv = document.getElementById('endEmb'), rays = document.getElementById('endRays'), halo = document.getElementById('endHalo'), flash = document.getElementById('endFlash'), im = document.getElementById('endStill');
+  const cv = document.getElementById('endEmb'), rays = document.getElementById('endRays'), halo = document.getElementById('endHalo'), flash = document.getElementById('endFlash'), im = document.getElementById('endStill'), ov = document.getElementById('endOv');
   st.classList.add('fxon');
   let alive = true, raf = 0;
   const t0 = performance.now();
@@ -4641,6 +4655,7 @@ function endFxStart(){
     if(raf){ cancelAnimationFrame(raf); raf = 0; }
     const s = document.getElementById('endStage'); if(s) s.classList.remove('fxon');
     if(im) im.style.transform = '';
+    if(ov) ov.style.transform = '';
     if(rays) rays.style.transform = '';
     if(halo) halo.style.opacity = '';
     if(flash) flash.style.opacity = '';
@@ -4656,6 +4671,7 @@ function endFxStart(){
     const tc = t > END8_FX_DUR ? END8_FX_DUR : (t < 0 ? 0 : t);
     const p = 0.5 - 0.5 * Math.cos(Math.PI * tc / END8_FX_DUR);
     if(im) im.style.transform = 'scale(' + (1 + 0.075 * p).toFixed(4) + ') translateY(' + (-2.8 * p).toFixed(3) + '%)';
+    if(ov) ov.style.transform = im.style.transform;   /* 이름표 배지도 그림과 같은 줌·팬을 따라가 인물 발 위에 그대로 붙어요 */
     const breath2 = 0.5 + 0.5 * Math.sin(6.2832 * tc / 3 - 1.5708 + 2.0);
     const fl = tc < 0.42 ? 0 : (tc < 0.50 ? (tc - 0.42) / 0.08 : Math.exp(-(tc - 0.50) / 0.28));
     if(halo) halo.style.opacity = (0.30 + 0.40 * breath2 + 0.26 * fl).toFixed(3);
@@ -4681,13 +4697,21 @@ function openEnding8(auto){
           <div class="endvig"></div>
           <div class="endflash" id="endFlash"></div>
         </div>
+        <div class="endov" id="endOv" aria-hidden="true">
+          <div class="endgr"></div>
+          <span class="endnm">단군왕검 · 고조선</span>
+          <div class="endtg t1"><b>주몽</b><em>고구려</em></div>
+          <div class="endtg t2"><b>박혁거세</b><em>신라</em></div>
+          <div class="endtg t3"><b>온조</b><em>백제</em></div>
+          <div class="endtg t4"><b>김수로왕</b><em>가야</em></div>
+        </div>
         <span class="endcap">🔊 나레이션·팡파르</span>
-        <button class="endplay" id="endPlay">▶ 엔딩 재생</button>
       </div>
+      <div class="endplayrow"><button class="endplay" id="endPlay">▶ 엔딩 재생</button></div>
       <audio id="endAudio" preload="auto" src="assets/ending8-voice.m4a?v=2"></audio>
       <p class="note" style="text-align:center">소리를 켜고 재생해 보세요 · 8급 삼국 건국 이야기를 들려드려요</p>
-      <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px;line-height:1.3">8급 · 삼국 건국 정복 완료! ⚔️</h2>
-      <p class="note" style="text-align:center">${courseLen()}일차를 모두 지났다.<br>놀이 미션과 퀴즈 ${sessions().reduce((a,s)=>a+s.count,0)}문제, 8급 한자 50자가 하나의 이름 아래 모였다.<br><b>단군왕검 · 주몽 · 박혁거세 · 온조 · 김수로왕</b><br>한자 50자를 품은 건국의 영웅이 되었어요!</p>
+      <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px;line-height:1.3">8급 · 삼국 건국 이야기 완주! ✨</h2>
+      <p class="note" style="text-align:center">${courseLen()}일차를 모두 마쳤다.<br>놀이 미션과 퀴즈 ${sessions().reduce((a,s)=>a+s.count,0)}문제, 8급 한자 50자가 하나의 이름 아래 모였다.<br><b>단군왕검 · 주몽 · 박혁거세 · 온조 · 김수로왕</b><br>한자 50자를 품은 건국의 영웅이 되었어요!</p>
       <p class="note" style="text-align:center">${esc(pfName(who))} · ${total}/${courseLen()}일차 완주</p>
       <div class="btnrow" style="margin-top:10px;gap:7px">
         <button class="btn primary" id="end8Album" style="flex:1">앨범 다시 보기</button>
@@ -4755,7 +4779,7 @@ function openEnding(auto){
       <audio id="endAudio" preload="auto" src="assets/ending-voice.m4a"></audio>
       <p class="note" style="text-align:center">소리를 켜고 재생해 보세요 · 대사와 음향효과가 들어 있어요</p>
       <h2 style="font-family:var(--serif);font-size:23px;margin:10px 0 4px;letter-spacing:-.4px">${esc(LEVELS[S.level].label)} 정복 완료! ⚔️</h2>
-      <p class="note" style="text-align:center">${courseLen()}일차를 모두 지났다.<br>${isStory8() ? '놀이 미션과 퀴즈 ' + sessions().reduce((a,s)=>a+s.count,0) + '문제, 8급 한자 50자가 하나의 이름 아래 모였다.<br><b>韓國 한국 · 學 배울 학</b> — 이제 실전 모의고사로!' : '퀴즈 ' + sessions().reduce((a,s)=>a+s.count,0) + '문제와 ' + LEVELS[S.level].label + ' 한자 ' + LEVELS[S.level].chars + '자가 하나의 이름 아래 모였다.<br><b>海 바다 해 · 韓 한국 한</b> — 이제 진짜 시험지 위에서.'}</p>
+      <p class="note" style="text-align:center">${courseLen()}일차를 모두 마쳤다.<br>${isStory8() ? '놀이 미션과 퀴즈 ' + sessions().reduce((a,s)=>a+s.count,0) + '문제, 8급 한자 50자가 하나의 이름 아래 모였다.<br><b>韓國 한국 · 學 배울 학</b> — 이제 실전 모의고사로!' : '퀴즈 ' + sessions().reduce((a,s)=>a+s.count,0) + '문제와 ' + LEVELS[S.level].label + ' 한자 ' + LEVELS[S.level].chars + '자가 하나의 이름 아래 모였다.<br><b>海 바다 해 · 韓 한국 한</b> — 이제 진짜 시험지 위에서.'}</p>
       <p class="note" style="text-align:center">${esc(pfName(who))} · ${total}/${courseLen()}일차 완주</p>
       <div class="btnrow" style="margin-top:10px;gap:7px">
         <button class="btn gold" id="endWrong" style="flex:1">🚨 틀린 한자만 다시 풀기</button>
@@ -4848,7 +4872,7 @@ function albumHTML(g){
   const chapName = st.ch.split(' · ').pop();
   const ncol = is7 ? natCol7(st.nk) : '';
   const revTxt = (is7 && chars.length) ? chars.map(x => x.h).join('·') : '';
-  const dayBadge = is8 ? `${g}장 ${esc(chapName)} 이야기` : (is7 ? `${g}일차 · ${esc(chapName)}` : '삼국 이야기');
+  const dayBadge = is8 ? `이야기 ${g} · ${esc(chapName)}` : (is7 ? `${g}일차 · ${esc(chapName)}` : '삼국 이야기');
   const yearBadge = is8 ? '고조선~삼국 건국' : (is7 ? esc(st.yr) : esc(hist.d) + '년');
   const capK = (is8 || is7) ? `${g}일차 · ${esc(st.ch)}` : esc(c.name) + ' · ' + esc(st.ch.split(' · ')[0]);
   return `
@@ -4888,7 +4912,7 @@ function albumHTML(g){
         <span class="seal">${esc(sj[0].slice(-1))}</span>
       </div>` : ''}
       <div class="alb-dots">${dots}</div>
-      <div class="alb-cap2"><b>${g}장</b> · 옆으로 넘겨 1~${LEN}장 이야기를 이어 읽어요</div>
+      <div class="alb-cap2"><b>${is8 ? '이야기 ' + g : g + '장'}</b> · 옆으로 넘겨 ${is8 ? '이야기 1~' + LEN + '을 이어 읽어요' : '1~' + LEN + '장 이야기를 이어 읽어요'}</div>
       <div class="alb-grid">${cells}</div>
       <p class="note" style="margin-top:8px">${is8
         ? '카드를 누르면 그날 이야기를 다시 읽고 들을 수 있어요. <b>단군왕검의 고조선부터 세 나라의 건국까지</b> 10일 이야기가 순서대로 이어집니다.'
@@ -5197,13 +5221,17 @@ function renderCodex(){
   const is8 = isStory8();
   const allChars = course().reduce((a,d) => a + d.chars.length, 0);
   const doneChars = course().reduce((a,d) => a + d.chars.split('').filter(h => storeGet(WKEY(h)) === 'o').length, 0);
-  const memChars = course().reduce((a,d) => a + d.chars.split('').filter(h => isMem(h)).length, 0);
+  /* 외운 한자 = ⭐ 외움 표시 + 완료한 일차(미션 통과)에 든 한자의 합집합 — 완주했는데 0/50으로 보이던 모순 해결 (저장값은 읽기만 하고 그대로 둬요) */
+  const memSeen = {};
+  course().forEach(d => { const dayDone = !!planRec(who, d.g); d.chars.split('').forEach(h => { if(dayDone || isMem(h)) memSeen[h] = 1; }); });
+  const memChars = Object.keys(memSeen).length;
+  const pvMode = (typeof QP !== 'undefined' && QP.get('preview') === '1');
   const wkStat = !!LEVELS[S.level].w;
   const wrongN = wrongKeys(who).length;
   document.getElementById('codexNum').textContent = total + ' / ' + N + '일차';
   const ttl = document.getElementById('codexTtl');
   const is7 = isStory7();
-  if(ttl) ttl.textContent = is8 ? '이야기 모아보기 · 고조선·삼국 건국' : (is7 ? '영웅 도감 · 삼국 전성기 이야기' : '장군 도감 · 삼국 이야기');
+  if(ttl) ttl.textContent = is8 ? '이야기 모아보기' : (is7 ? '영웅 도감 · 삼국 전성기' : '장군 도감 · 삼국 이야기');
   let g = ALB.g || albDefaultDay();
   g = Math.min(storyLen(), Math.max(1, g));
   ALB.g = g;
@@ -5239,10 +5267,11 @@ function renderCodex(){
       <div class="big">${total}일 <span style="font-size:13px;color:#b7a88e">/ ${N}일차 완주</span></div>
       <div class="sub">한 일차(${LEVELS[S.level].w ? '퀴즈 ' + quizRange(S.level) + ' + 쓰기 ' + LEVELS[S.level].w + '자 범위' : '퀴즈 ' + quizRange(S.level) + ' + 읽기 ' + LEVELS[S.level].per + '자'})를 끝내면 그날의 ${is8 ? '고조선·삼국 건국' : '삼국'} 이야기가 카드로 남아요.</div>
       <div class="row2">
-        <div><b>${wkStat ? doneChars : memChars} / ${allChars}</b><span>${wkStat ? '쓰기 통과 한자' : '외운 한자'}</span></div>
+        <div><b>${wkStat ? doneChars : memChars} / ${allChars}</b><span>${wkStat ? '쓰기 통과 한자' : (pvMode ? '학습 완료 기준' : '외운 한자')}</span></div>
         <div><b>${total} / ${N}</b><span>모은 이야기 카드</span></div>
         <div><b>${wrongN}</b><span>틀린 문제</span></div>
       </div>
+      ${pvMode ? `<p class="note" style="margin:8px 0 0;font-size:10.5px;color:#b7a88e">※ 미리보기 화면은 저장된 학습 기록 없이 열려요. 실제 학습에서는 완료한 일차와 ⭐ 외움 표시를 합쳐 <b style="color:#f2d79b">외운 한자</b>로 세요.</p>` : ''}
     </div>
     ${is8 ? '' : `<div class="alb-head"><b>${S.level === 7 ? '영웅 도감' : '장군 도감'}</b><span>이야기 카드로 만나는 네 ${S.level === 7 ? '영웅' : '장군'}</span></div>
     <div class="codexgrid">${cards}</div>
@@ -5257,7 +5286,7 @@ function renderCodex(){
       <div class="txt"><b>${is7 ? '삼국 전성기 지도를 모두 채웠어요!' : '신라 삼국통일 완성!'}</b><span>${endUn?(is7 ? '15일 대장정의 마지막 장면 ›' : '대사·음향이 들어간 삼국통일 엔딩 ›'):N+'일 대장정의 마지막 장면'}</span></div>
     </button>`}
     <p class="note" style="margin-top:10px">${is8
-      ? '고조선·삼국 건국 이야기 10장은 언제든 다시 읽고 들을 수 있어요. 그림은 8급 전용 일러스트로 새로 그렸습니다.'
+      ? '고조선·삼국 건국 이야기 10편은 언제든 다시 읽고 들을 수 있어요. 그림은 8급 전용 일러스트로 새로 그렸습니다.'
       : (is7
         ? '삼국 전성기 이야기 15장은 언제든 다시 읽고 들을 수 있어요. 그림은 7급 네 영웅 원화로 새로 그렸습니다.'
         : '삼국 이야기 30장은 언제든 다시 읽고 들을 수 있어요. 그림은 「문무」 사극 컷으로 새로 그렸습니다.')}</p>`;
@@ -6335,7 +6364,7 @@ function renderS8(){
 function s8RenderMeet(){
   const g = S8.g, chars = dayChars(g), th = s8Theme(g), done = !!S8.done;
   s8Steps(0);
-  s8SetBar(g + '일차 · 만나기', '이야기 ' + g + ' / 10장');
+  s8SetBar(g + '일차 · 만나기', '이야기 ' + g + ' / 10');
   const metN = done ? 5 : s8MetCount();
   const allMet = metN === 5;
   const nextLabel = g <= 2 ? '성문 열러 가기 →' : '짝꿍 찾으러 가기 →';
@@ -6432,7 +6461,7 @@ function s8RenderGate(){
     if(S8.gameDone) S8.game.opened = order.slice();
   }
   const G = S8.game;
-  s8SetBar(g + '일차 · 성문 열기', '이야기 ' + g + ' / 10장');
+  s8SetBar(g + '일차 · 성문 열기', '이야기 ' + g + ' / 10');
   const firstTxt = order[0], lastTxt = order[order.length - 1];
   const slots = order.map((ch, k) => G.opened[k]
     ? `<div class="s8-slot open"><span class="hj">${esc(ch)}</span><em>${k + 1}</em></div>`
@@ -6496,7 +6525,7 @@ function s8RenderPair(){
     if(S8.gameDone) chars.forEach(ch => { S8.game.matched[ch] = 1; });
   }
   const G = S8.game;
-  s8SetBar(g + '일차 · 짝꿍 찾기', '이야기 ' + g + ' / 10장');
+  s8SetBar(g + '일차 · 짝꿍 찾기', '이야기 ' + g + ' / 10');
   const matchedN = Object.keys(G.matched).length;
   const tileHtml = G.tiles.map((t, idx) => {
     const up = !!G.matched[t.ch] || G.open.indexOf(idx) >= 0;
@@ -6689,7 +6718,7 @@ function s8RenderQuiz(){
   const qz = S8.quiz; if(!qz) return s8StartQuiz();
   const g = S8.g;
   s8Steps(2);
-  s8SetBar(g + '일차 · 퀴즈 8', '이야기 ' + g + ' / 10장');
+  s8SetBar(g + '일차 · 퀴즈 8', '이야기 ' + g + ' / 10');
   const q = qz.pool[qz.idx];
   if(!q){ s8FinishQuiz(); return; }
   const ans = qz.ans[q.key], locked = ans !== undefined;
