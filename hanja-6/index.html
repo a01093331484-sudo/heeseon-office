@@ -1032,6 +1032,9 @@ nav.tabs button[hidden]{display:none}
   box-shadow:0 0 0 2px #8a5a17,0 0 14px 3px rgba(255,206,92,.8),0 5px 10px rgba(20,12,0,.4)}
 .jp8av img{width:100%;height:100%;object-fit:cover;display:block}
 .jyushin.jp8nm{transform:translate(-50%,-100%);margin-top:-57px}
+/* v4 지도: 1일차 거점이 맨 위(9.4%)라 '오늘'일 때 주몽 이름표가 위로 잘림 → 핀 아래로 뒤집어요 */
+.jp8av.dn{transform:translate(-50%,calc(-50% + 37px))}
+.jyushin.jp8nm.dn{transform:translate(-50%,0);margin-top:57px}
 .jhero.zoomin{overflow:hidden}
 .jhero.zoomin .jstage{transform:scale(1.3);opacity:.12;transition:transform .46s cubic-bezier(.4,0,.2,1),opacity .46s}
 .jhero.zoomin .jpill,.jhero.zoomin .jmapbtn,.jhero.zoomin .jcta{opacity:0;transition:opacity .18s}
@@ -6073,7 +6076,7 @@ var JOURNEY = (function(){
   const FULLMAP = '../hanja-assets/fullmap.webp';
   /* 8급(10일 · 고조선~삼국 건국): 3D 메인 일러스트 + 10개 거점 + 8급 전용 전체 여정 지도(fullmap8) */
   const IMG8 = '../hanja-assets/zone8-main.webp?v=3';
-  const FULLMAP8 = '../hanja-assets/fullmap8.webp?v=3';
+  const FULLMAP8 = '../hanja-assets/fullmap8.webp?v=4';
   const SORTIE_STEPS_SRC = '../hanja-assets/sortie-steps.m4a';
   /* 8급 나라별 메인 성 그림(역사 순서): 1~2 고조선(기존) · 3~4 신라 · 5~6 고구려 · 7~8 백제 · 9~10 가야 */
   const ZONE8_LIST = [
@@ -6086,11 +6089,11 @@ var JOURNEY = (function(){
   const ZONE8 = ZONE8_LIST[0];   /* 기존 참조 호환용(1~2일차 고조선) */
   function zoneOfDay8(g){ for(let i=0; i<ZONE8_LIST.length; i++) if(g <= ZONE8_LIST[i].to) return ZONE8_LIST[i]; return ZONE8_LIST[ZONE8_LIST.length-1]; }
   const SITES8 = ['태백산','아사달','나정','서라벌','부여','졸본성','한강','위례성','구지봉','삼국의 하늘'];
-  /* 8급 전체 지도(fullmap8 v3, 1200×2133) 위 1~10일 거점 위치 (%) — 확정 시안 번호 배지 중심 좌표
+  /* 8급 전체 지도(fullmap8 v4 디오라마, 1200×2133) 위 1~10일 거점 위치 (%) — 새 지도 금색 번호 배지 1~10 중심을 756×1344 원본에서 실측
      1 태백산 신단수 → 2 아사달 → 3 나정 → 4 서라벌 → 5 부여 → 6 졸본성 → 7 한강 → 8 위례성 → 9 구지봉 → 10 삼국의 하늘 봉화탑 */
   const POS8 = {
-    1:[32.75,13.75], 2:[35.5,27.95], 3:[32.75,62.97], 4:[58.5,73.95], 5:[73.25,22.96],
-    6:[56.5,34.63], 7:[34.5,45.11], 8:[63.0,54.32], 9:[31.5,81.75], 10:[71.25,86.46]
+    1:[50.66,9.41], 2:[53.57,18.23], 3:[49.34,63.47], 4:[25.86,82.59], 5:[62.04,35.27],
+    6:[76.06,41.63], 7:[17.46,55.54], 8:[26.59,45.35], 9:[58.73,84.99], 10:[75.60,71.80]
   };
   /* 7급(15일 · 삼국 전성기): 3D 메인 디오라마 + 15일 지도(fullmap7) + 4개 나라 명패(가야·백제·고구려·신라) */
   const IMG7 = '../hanja-assets/zone7-main.webp?v=3';
@@ -6310,8 +6313,9 @@ var JOURNEY = (function(){
       pins.push(`<button type="button" class="${cls}" data-g="${g}" style="left:${pos[0]}%;top:${pos[1]}%" aria-label="${g}일차 ${esc(name)}${done ? ' 완료' : (today ? ' 오늘' : '')}"><i>${g}</i>${done ? '<span class="ck">✓</span>' : ''}</button>`);
       pins.push(`<span class="jp8l lp-${LABEL8[g-1]}" style="left:${pos[0]}%;top:${pos[1]}%" aria-hidden="true">${esc(name)}</span>`);
       if(today && !opt.sortie){
-        pins.push(`<span class="jp8av" style="left:${pos[0]}%;top:${pos[1]}%" aria-hidden="true"><img src="${esc(sdSrcOf('sd8-jumong.webp'))}" alt=""></span>`);
-        pins.push(`<span class="jyushin jp8nm" style="left:${pos[0]}%;top:${pos[1]}%">★ 주몽</span>`);
+        const flip = (pos[1] < 14);   /* 지도 맨 위 거점(1일차)은 주몽 아바타·이름표를 핀 아래로 */
+        pins.push(`<span class="jp8av${flip ? ' dn' : ''}" style="left:${pos[0]}%;top:${pos[1]}%" aria-hidden="true"><img src="${esc(sdSrcOf('sd8-jumong.webp'))}" alt=""></span>`);
+        pins.push(`<span class="jyushin jp8nm${flip ? ' dn' : ''}" style="left:${pos[0]}%;top:${pos[1]}%">★ 주몽</span>`);
       }
     }
     const head = info.complete
