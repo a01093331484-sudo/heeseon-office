@@ -1761,12 +1761,12 @@ function story8Preload(sd){
     const im = new Image();
     im.onload = () => { S8_MC8[r.f] = 'ok'; };
     im.onerror = () => { S8_MC8[r.f] = 'err'; };
-    im.src = MC8_BASE + r.f + '?v=4';
+    im.src = MC8_BASE + r.f + '?v=5';
   });
 }
 function story8CutSrc(c){
   if(!c.f) return assetURL(c.rep);
-  return S8_MC8[c.f] === 'err' ? assetURL(c.rep) : (MC8_BASE + c.f + '?v=4');
+  return S8_MC8[c.f] === 'err' ? assetURL(c.rep) : (MC8_BASE + c.f + '?v=5');
 }
 /* 8급 동화책 컷 전환 — 컷이 바뀔 때마다 0.65초 opacity dissolve, 새 컷은 위층에서 부드럽게 덮고 아래층은 다 덮인 뒤 치워요 */
 function albumCuts8(t){
