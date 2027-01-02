@@ -2714,7 +2714,7 @@ function playFanfare(){
   bgmDuck('fanfare', 8000);
   try{
     if(!fanfareEl){
-      fanfareEl = new Audio('assets/fanfare.m4a'); fanfareEl.preload = 'auto'; fanfareEl.volume = 0.9;
+      fanfareEl = new Audio('assets/fanfare.m4a?v=2'); fanfareEl.preload = 'auto'; fanfareEl.volume = 0.9;
       fanfareEl.addEventListener('ended', () => bgmUnduck('fanfare'));
     }
     fanfareEl.currentTime = 0;
